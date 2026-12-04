@@ -273,14 +273,15 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
    better). The eight islands are stippled, with bigger dots where the land is higher and a gap at each contour
    line, so the volcanoes show as rings. The sea parts around each coast. It parts around the cursor the same way,
    then closes again. One yellow dot: you, in the variant, on your way in.
-   It has no frame; it thins out at its own edges. From 1100px it is the intro's second column, as tall as the
-   heading and bio together. Narrower than that, and on phones, it is a short band under the bio. Token colours only,
+   It has no frame; it thins out at its own edges. From 1100px it is the intro's second column, inside the page
+   column, from the top of the heading to the last line of the bio, and the sea fills all of that height. Narrower than that, and on phones, it is a short band under the bio. Token colours only,
    repainted when the theme changes. Hidden in print and in forced colours. */
 .isles{grid-area:fig;position:relative;width:100%;aspect-ratio:5/3;max-height:340px;pointer-events:none}
 .isles-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 @media (min-width:1100px){
   .intro{grid-template-columns:minmax(0,1fr) clamp(280px,calc(100% - 34 * clamp(18px,1rem + .3vw,20px) - 56px),500px);grid-template-areas:"h fig" "bio fig"}
-  .isles{aspect-ratio:auto;max-height:none;align-self:stretch;width:auto;margin-right:calc(-1 * max(24px,5vw,calc((100vw - 1240px) / 2)))}
+  .isles{aspect-ratio:auto;max-height:none;align-self:stretch;width:auto}
+  .bio p:last-child{margin-bottom:0}
 }
 @media print,(forced-colors:active){.isles{display:none}}
 .yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
@@ -375,7 +376,9 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
   const LEVELS = [250, 900, 1700, 2600, 3500];   // contour lines, in metres: a thin gap in the stipple at each
   const MOAT = 8, SHORE = 26;             // the sea keeps this far off a coast, squeezed in from this far out
   const EDGE = 30;                        // traffic fades out over this distance from the picture's edges
-  const PART = 38, REACH = 120;           // the cursor clears a path this wide (radius) and pushes marks out to here
+  const FILL = .42;                       // open sea away from the chain keeps this much traffic, so the water fills the box
+  const PART = 19, REACH = 60;            // the cursor clears a path this wide (radius) and pushes marks out to here
+  const KEEP = MOAT * .6;                 // pushed water stays at least this far off a coast
   const LIFE = 950;                       // ms for the path behind the cursor to close
   const STIFF = 150, DAMP = 17.5;         // the spring that carries each mark to where it should be
 
@@ -425,9 +428,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     /* the biggest map that fits the box with some sea around it, a little above the middle */
-    /* beside the bio the box runs out into the page's right margin. The islands stay mostly inside the page's
-       column; the margin is for the sea coming in. */
-    const room = W + .6 * (parseFloat(getComputedStyle(host).marginRight) || 0);
+    const room = W;
     const s = Math.min(.128, (room - 30) / MAP.w, (H - 64) / MAP.h);
     const fit = { s, ox: (room - MAP.w * s) / 2, oy: Math.max(30, (H - MAP.h * s) * .42) };
     /* on a small map everything shrinks a little with it: spacing and mark sizes */
@@ -446,7 +447,20 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
        itself the way a rock bends a river (the textbook flow around a cylinder), and leaves a quiet wind shadow. */
     const span = W + H;
     const A = isles[1], Z = isles[7], cx = Z.cx - A.cx, cy = Z.cy - A.cy, len = Math.hypot(cx, cy);   // the chain's spine, Kauai to Hawaii
-    const rocks = isles.map(I => ({ u: (I.cx - W) * wx + I.cy * wy, v: (I.cx - W) * nx + I.cy * ny, r: I.rad }));
+    /* the real trade winds (NOAA, University of Hawaii): islands with mountains above the trade wind inversion, about
+       2,000 m, split the flow and leave a long calm wake in their lee; lower islands barely do. And the wind speeds up
+       through the channels between islands. So each island's wake grows with its highest peak, and each channel gets
+       a jet: the streams through it run full, from a little upwind to well downwind. */
+    const tall = isles.map(() => 0);
+    for (const pk of MAP.peaks) { const c = coast(fit.ox + pk[0] * fit.s, fit.oy + pk[1] * fit.s); if (c.d < 0 && c.k >= 0) tall[c.k] = Math.max(tall[c.k], pk[2]); }
+    const rocks = isles.map((I, k) => { const h = Math.min(1, tall[k] / 3000);
+      return { u: (I.cx - W) * wx + I.cy * wy, v: (I.cx - W) * nx + I.cy * ny, r: I.rad, wl: 2.5 + 9.5 * h, deep: .5 + .4 * h }; });
+    /* Niihau, Kauai, Oahu, Molokai, Lanai, Kahoolawe, Maui, Hawaii: Kaulakahi, Kauai, Kaiwi, Pailolo, Kalohi, Auau,
+       Kealaikahiki, Alalakeiki and Alenuihaha channels */
+    const chans = [[0, 1], [1, 2], [2, 3], [3, 6], [3, 4], [4, 6], [4, 5], [5, 6], [6, 7]].map(([a, b]) => {
+      const P = isles[a].p, Q = isles[b].p; let best = 1e9, mx = 0, my = 0;
+      for (let i = 0; i < P.length; i += 2) for (let j = 0; j < Q.length; j += 2) { const d = Math.hypot(P[i] - Q[j], P[i + 1] - Q[j + 1]); if (d < best) { best = d; mx = (P[i] + Q[j]) / 2; my = (P[i + 1] + Q[j + 1]) / 2; } }
+      return { u: (mx - W) * wx + my * wy, v: (mx - W) * nx + my * ny, g: Math.max(best, 6), w: Math.max(best * .55, 5) }; });
     for (let j = Math.floor(-span / across); j * across < span; j++) {
       const variant = (j & 1) === 1, off = Math.floor(rnd(j, 7, 3) * 32), strong = rnd(j, 3, 5) < .5 ? 1.2 : .34;   // about half the streams run full, the rest are a trickle
       for (let i = Math.floor(-span / along); i * along < span; i++) {
@@ -455,24 +469,27 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
         let bend = 0, lee = 0;
         for (const k of rocks) {
           const al = u - k.u, v0 = v - k.v, r2 = k.r * k.r;
+          if (al > 0) lee = Math.max(lee, k.deep * Math.exp(-Math.pow(v0 / (k.r * .9), 2)) * Math.exp(-al / (k.r * k.wl)));   // the wake
           if (al * al + v0 * v0 > r2 * 64) continue;
           let ac = al * al < r2 * 4 && Math.abs(v0) < k.r ? (v0 < 0 ? -k.r : k.r) : v0;
           for (let q = 0; q < 6; q++) ac = v0 + r2 * ac / (al * al + ac * ac);
           bend += ac - v0;
-          if (al > 0) lee = Math.max(lee, Math.exp(-Math.pow(v0 / (k.r * .9), 2)) * Math.exp(-al / (k.r * 5)));
         }
         v += bend;
+        let jet = 0;                                                 // the channel jets
+        for (const c of chans) { const dv = (v - c.v) / c.w; if (dv * dv > 9) continue; const du = u - c.u;
+          jet = Math.max(jet, Math.exp(-dv * dv) * (du < 0 ? Math.exp(du / (c.g * 1.2)) : Math.exp(-du / (c.g * 3.5)))); }
         let x = W + u * wx + v * nx, y = u * wy + v * ny;
         if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
         /* traffic hugs the island chain: full along it, reaching further out on the windward side than in the lee */
         let t = ((x - A.cx) * cx + (y - A.cy) * cy) / (len * len); t = t < 0 ? 0 : t > 1 ? 1 : t;
         const rx = x - A.cx - t * cx, ry = y - A.cy - t * cy, da = Math.hypot(rx, ry) || 1, side = (rx * wx + ry * wy) / da;
-        let p = .9 * strong * Math.exp(-Math.pow(da / (len * (.3 - .12 * side)), 2.6));
+        let p = Math.max(strong, 1.2 * jet) * Math.max(.9 * Math.exp(-Math.pow(da / (len * (.3 - .12 * side)), 2.6)), FILL);   // fullest along the chain, and never empty
         {
           const c = coast(x, y), cd = c.d;
           if (cd < 0) continue;                                    // that spot is land
           p += .35 * Math.exp(-Math.pow(cd / 26, 2));               // surf: traffic piles up along every coast
-          p *= 1 - .75 * lee;
+          p *= (1 - lee) * (1 + .5 * jet);
           if (cd < SHORE) { const push = MOAT * (1 - cd / SHORE); x += c.nx * push; y += c.ny * push; }   // and keeps off the beach
         }
         const e = Math.max(0, Math.min(x, W - x, y, H - y) / EDGE);
@@ -556,6 +573,9 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
         let best = 0;
         for (let i = 0; i < m; i++) { const ax = x - PX[i], ay = y - PY[i], d2 = ax * ax + ay * ay;
           if (d2 < REACH * REACH) { const d = Math.sqrt(d2) || .01, push = PM[i] * (1 - d / REACH); if (push > best) { best = push; tx = ax / d * push; ty = ay / d * push; } } }
+        /* water pushed toward an island slides along its coast instead of onto the land: if the new spot is on land
+           or closer than KEEP to a coast, move it straight out to KEEP from the nearest coast */
+        if (tx || ty) { const c = coast(x + tx, y + ty); if (c.d < KEEP) { const out = (c.d < 0 ? -1 : 1) * (KEEP - c.d); tx += c.nx * out; ty += c.ny * out; } }
       }
       let dx = DX[k], dy = DY[k], vx = VX[k], vy = VY[k];
       if (!tx && !ty && !dx && !dy && !vx && !vy) continue;
