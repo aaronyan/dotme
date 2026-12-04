@@ -253,24 +253,8 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .mark{font:800 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
 .mark-sq{flex:none;width:12px;height:12px;background:var(--you);outline:1.5px solid var(--ink);view-transition-name:you-square}
 /* intro: one dense linked sentence (the h1), a short bio under it, the portrait to the right */
-.intro{padding-top:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "bio";gap:clamp(24px,3vw,36px);align-items:start}
+.intro{padding-top:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "bio" "fig";gap:clamp(24px,3vw,36px);align-items:start}
 .intro .hi{grid-area:h;margin:0}
-/* background pattern: an A/B test drawn as a texture (tools/home_pattern.py writes the SVG). Each mark is a visitor;
-   control is a small square, the variant a small dot, alternating like a checkerboard. Traffic is heaviest in the top
-   right corner and thins out down and to the left, so it fills the space beside the bio and is gone by the story cards.
-   It starts 56px right of the bio's 34em column, fades in from that edge and out toward the bottom, sits behind the
-   text and takes no clicks. Token colors, so the theme toggle recolors it with nothing to redraw. One yellow dot: you,
-   in the variant. Hidden on phones (the bio is full width there), in print and in forced colors. */
-.intro{position:relative;isolation:isolate}
-.bgpat{position:absolute;z-index:-1;top:0;bottom:0;right:0;left:calc(max(24px,5vw,calc((100% - 1240px) / 2)) + 34 * clamp(18px,1rem + .3vw,20px) + 56px);overflow:hidden;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 180px),linear-gradient(to bottom,#000 50%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 180px),linear-gradient(to bottom,#000 50%,transparent);mask-composite:intersect}
-.bgpat-svg{position:absolute;top:0;right:0;display:block}
-.bp-a{fill:var(--rule)}
-.bp-b{fill:var(--impact-shade);fill-opacity:.45}
-.bp-you{fill:var(--you);stroke:var(--ink);stroke-width:1.2}
-@media (max-width:719px){.bgpat{display:none}}
-@media print,(forced-colors:active){.bgpat{display:none}}
 
 .intro h1{margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
 .intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
@@ -282,6 +266,23 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
    Phones keep a ragged edge, since a narrow justified column opens wide gaps between words. */
 .bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
 @media (min-width:720px){.bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+/* the picture beside the bio: Hawaii in an A/B test, drawn in bits on one canvas (tools/home_islands.py bakes the
+   island outlines between the ISLES markers; the script after the intro lays out and draws the marks).
+   The sea is traffic: every mark is one visitor, riding the trade wind in from the top right. Streams alternate
+   between control (small squares) and the variant (small dots, and a few more of them, since it converts a little
+   better). The eight islands are stippled, with bigger dots where the land is higher and a gap at each contour
+   line, so the volcanoes show as rings. The sea parts around each coast. It parts around the cursor the same way,
+   then closes again. One yellow dot: you, in the variant, on your way in.
+   It has no frame; it thins out at its own edges. From 1100px it is the intro's second column, as tall as the
+   heading and bio together. Narrower than that, and on phones, it is a short band under the bio. Token colours only,
+   repainted when the theme changes. Hidden in print and in forced colours. */
+.isles{grid-area:fig;position:relative;width:100%;aspect-ratio:5/3;max-height:340px;pointer-events:none}
+.isles-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+@media (min-width:1100px){
+  .intro{grid-template-columns:minmax(0,1fr) clamp(280px,calc(100% - 34 * clamp(18px,1rem + .3vw,20px) - 56px),500px);grid-template-areas:"h fig" "bio fig"}
+  .isles{aspect-ratio:auto;max-height:none;align-self:stretch;width:auto;margin-right:calc(-1 * max(24px,5vw,calc((100vw - 1240px) / 2)))}
+}
+@media print,(forced-colors:active){.isles{display:none}}
 .yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
 .yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
 /* portrait: a clipped-corner card like the story cards. With a photo, the photo shows and hover, focus or tap
@@ -345,7 +346,6 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
 </header>
 <main id="top">
 <section class="intro wrap" aria-labelledby="hi">
-  <div class="bgpat" aria-hidden="true"><!--BGPAT--><svg class="bgpat-svg" width="760" height="720" viewBox="0 0 760 720" aria-hidden="true" focusable="false"><path class="bp-a" d="M5.9 4.5h3v3h-3zM108.2 4.1h3v3h-3zM161.2 5.5h3v3h-3zM212.1 5.6h3v3h-3zM264.8 6h3v3h-3zM316.6 6.2h3v3h-3zM342.7 5h3v3h-3zM370.2 4.3h3v3h-3zM395.8 5.2h3v3h-3zM421.7 6.1h3v3h-3zM447.2 5.4h3v3h-3zM472.6 5.8h3v3h-3zM499.3 4.4h3v3h-3zM524.2 6h3v3h-3zM537.8 4h3v3h-3zM550.4 4h3v3h-3zM577.3 4.5h3v3h-3zM590.5 5.5h3v3h-3zM603.4 5.3h3v3h-3zM615.8 6.1h3v3h-3zM629.3 6.2h3v3h-3zM642.5 4h3v3h-3zM654.8 6.2h3v3h-3zM667 5.4h3v3h-3zM680.2 5.1h3v3h-3zM693.2 4.3h3v3h-3zM706.9 4h3v3h-3zM720.1 5h3v3h-3zM733.9 4.1h3v3h-3zM746.9 4.9h3v3h-3zM759.1 5.7h3v3h-3zM434.2 30.3h3v3h-3zM459.6 31h3v3h-3zM486 30.1h3v3h-3zM511.4 31.6h3v3h-3zM537.6 31.9h3v3h-3zM564.6 30.9h3v3h-3zM588.9 31h3v3h-3zM616.1 31.1h3v3h-3zM642.8 31.2h3v3h-3zM666.8 31.2h3v3h-3zM681 31.7h3v3h-3zM695 30.8h3v3h-3zM718.8 31.4h3v3h-3zM733.1 32h3v3h-3zM745.7 29.8h3v3h-3zM758.5 31.1h3v3h-3zM239.9 56.2h3v3h-3zM291.6 57h3v3h-3zM342 57.4h3v3h-3zM369.6 56.1h3v3h-3zM394.8 57.9h3v3h-3zM420 58h3v3h-3zM445.9 56.2h3v3h-3zM473.8 56.2h3v3h-3zM499.6 58h3v3h-3zM525.7 56.7h3v3h-3zM551.4 57.3h3v3h-3zM562.9 56.2h3v3h-3zM575.8 55.9h3v3h-3zM603.9 56h3v3h-3zM616.6 56.7h3v3h-3zM628 57.3h3v3h-3zM641.5 56.3h3v3h-3zM655.8 56.9h3v3h-3zM668.6 56.6h3v3h-3zM681.2 57.7h3v3h-3zM693.4 57.9h3v3h-3zM707.7 57.5h3v3h-3zM719.3 56.4h3v3h-3zM734 57.2h3v3h-3zM746.1 57h3v3h-3zM759.8 56.3h3v3h-3zM460.1 83.3h3v3h-3zM511.4 83h3v3h-3zM538.9 83.5h3v3h-3zM564.2 82.8h3v3h-3zM590.6 81.8h3v3h-3zM616 82h3v3h-3zM641.6 82.6h3v3h-3zM667.9 82.6h3v3h-3zM694.6 82.7h3v3h-3zM720.3 83h3v3h-3zM745.2 83.8h3v3h-3zM58.1 108h3v3h-3zM162 109.7h3v3h-3zM214.2 109.8h3v3h-3zM264.2 109.5h3v3h-3zM317.4 109h3v3h-3zM342.3 108.8h3v3h-3zM369.8 109.8h3v3h-3zM395 109.2h3v3h-3zM420.6 108.9h3v3h-3zM447 109.6h3v3h-3zM473.9 108h3v3h-3zM497.9 108.2h3v3h-3zM524.4 107.8h3v3h-3zM550.8 109h3v3h-3zM578 110.1h3v3h-3zM590.6 108.5h3v3h-3zM603.8 109.3h3v3h-3zM629.1 109.6h3v3h-3zM642.4 109.1h3v3h-3zM655.2 108h3v3h-3zM667.9 108.4h3v3h-3zM682.1 109.5h3v3h-3zM693.1 109.4h3v3h-3zM707.7 108.1h3v3h-3zM720.4 108.1h3v3h-3zM732.5 108.2h3v3h-3zM746.1 109.8h3v3h-3zM759 107.9h3v3h-3zM486.9 134.6h3v3h-3zM511.9 134.5h3v3h-3zM538.9 135.2h3v3h-3zM563.7 134.2h3v3h-3zM589.9 134.5h3v3h-3zM616.6 134.9h3v3h-3zM642.8 135.3h3v3h-3zM667.9 135.7h3v3h-3zM694 134.2h3v3h-3zM719.3 135.3h3v3h-3zM746.3 134.1h3v3h-3zM290.3 161.7h3v3h-3zM343.3 160.9h3v3h-3zM395 160.3h3v3h-3zM420.2 160.8h3v3h-3zM448 160.2h3v3h-3zM473.2 160.4h3v3h-3zM498.3 160.5h3v3h-3zM525.4 161h3v3h-3zM551.8 161.9h3v3h-3zM576.4 161.7h3v3h-3zM603.1 162.1h3v3h-3zM628.7 160.6h3v3h-3zM654.4 161.8h3v3h-3zM680 161.6h3v3h-3zM706.5 160.3h3v3h-3zM720.2 160.6h3v3h-3zM734.2 162.1h3v3h-3zM759.9 161h3v3h-3zM513 185.9h3v3h-3zM565 188.1h3v3h-3zM616.6 187.4h3v3h-3zM641 186.3h3v3h-3zM669.1 186.6h3v3h-3zM693.6 187.4h3v3h-3zM720.1 187.3h3v3h-3zM745.8 187.3h3v3h-3zM5.5 212h3v3h-3zM110.1 213.8h3v3h-3zM160.3 211.9h3v3h-3zM212.8 213h3v3h-3zM265.7 213.8h3v3h-3zM317.7 213.2h3v3h-3zM342.1 213h3v3h-3zM368.1 213.7h3v3h-3zM395.7 214.2h3v3h-3zM422 214.1h3v3h-3zM448.1 212.4h3v3h-3zM473 213.5h3v3h-3zM500.2 213.6h3v3h-3zM525.7 212.9h3v3h-3zM552.1 212.6h3v3h-3zM576.5 213.9h3v3h-3zM603.5 212.5h3v3h-3zM628.7 213h3v3h-3zM655 214h3v3h-3zM682.1 213.4h3v3h-3zM706.7 213.7h3v3h-3zM732.7 214.1h3v3h-3zM758.9 211.9h3v3h-3zM539 239.1h3v3h-3zM590.4 238.1h3v3h-3zM640.9 239.7h3v3h-3zM668.4 238.9h3v3h-3zM694.7 238.6h3v3h-3zM720.6 238.8h3v3h-3zM746.6 238.2h3v3h-3zM343.7 264.2h3v3h-3zM395.7 265.4h3v3h-3zM446.5 264.9h3v3h-3zM499.3 264.6h3v3h-3zM525 265.3h3v3h-3zM550.1 266.1h3v3h-3zM578.2 264.2h3v3h-3zM602.2 266h3v3h-3zM628.1 264.3h3v3h-3zM654.8 264h3v3h-3zM681 265.8h3v3h-3zM706.4 264h3v3h-3zM733.5 264.2h3v3h-3zM758.2 265.4h3v3h-3zM160.9 317.8h3v3h-3zM265.7 317.6h3v3h-3zM318 317h3v3h-3zM368.9 318.2h3v3h-3zM421.2 318h3v3h-3zM471.8 317h3v3h-3zM498.9 317.4h3v3h-3zM524.8 317.1h3v3h-3zM550.1 317.3h3v3h-3zM577.2 316.1h3v3h-3zM602.4 316.2h3v3h-3zM628.1 316.7h3v3h-3zM654.8 318h3v3h-3zM682.2 317.6h3v3h-3zM706.1 317.2h3v3h-3zM732.8 317.9h3v3h-3zM759.2 316.5h3v3h-3zM395.3 367.8h3v3h-3zM498.3 368.7h3v3h-3zM551.4 368.7h3v3h-3zM602 369.6h3v3h-3zM655.3 368.5h3v3h-3zM706.6 368.9h3v3h-3zM758.4 369.9h3v3h-3zM109.3 420.6h3v3h-3zM213.2 422.1h3v3h-3zM318.1 421.8h3v3h-3zM369.1 421.8h3v3h-3zM422.2 420h3v3h-3zM473.2 422h3v3h-3zM523.9 420.3h3v3h-3zM576.1 421.5h3v3h-3zM628.2 420.4h3v3h-3zM655.5 420.7h3v3h-3zM681.2 422h3v3h-3zM733.7 422.2h3v3h-3zM759.9 421.6h3v3h-3zM550.8 473.3h3v3h-3zM654.7 473.9h3v3h-3zM759.8 472.3h3v3h-3zM368.2 526.2h3v3h-3zM472.1 524.2h3v3h-3zM576.6 524h3v3h-3zM629.8 524.7h3v3h-3zM680.9 524.1h3v3h-3zM733.9 524.7h3v3h-3zM317.9 630h3v3h-3zM422.1 630.1h3v3h-3zM526.2 628.7h3v3h-3zM628.4 628h3v3h-3zM732.7 628.5h3v3h-3z"/><path class="bp-b" d="M5.7 20.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M57.1 19.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M109.1 19a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M161.7 18.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M213.5 20.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M238.7 20.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M265.8 18.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M290.5 20.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M316.3 19.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M341.8 18.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M369.6 18.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M394.5 19.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M419.8 18.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M445.8 18.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M473.4 20.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M485.5 19.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M498.5 19.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M523.9 20a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M538 18.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M551.7 19.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M564.6 20a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M576.9 18.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M588.6 20.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M602.1 19.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M615.3 20.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M628.3 19a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M641.2 18.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M655.2 19.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M668.6 19.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M680.8 19.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M693.2 18.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M706.7 19.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M720.3 18.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M733.8 19.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M746.6 20a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.6 18.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M382.1 46.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M433.8 44.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M459.4 46.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M486.1 44.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M512.7 44.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M538.4 46a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M563.9 45a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589.2 46.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M616.7 46.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M627.9 45.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M642.5 45.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M653.5 44.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M666.6 46.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M679.5 45.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M693.4 45.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M707.6 46.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M720.3 44.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M733.5 45.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M745.4 46.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.5 45.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M135.7 71.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M187.1 71.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M238.7 72.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M290 71.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M317.6 72.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M342.9 72.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M369 70.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M394 70.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M419.8 70.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M446 72.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M472.7 72.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M499.6 72a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M523.5 72.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M551.6 72a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M562.6 70.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M577.8 70.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589.6 70.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M602.1 70.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M615.2 71.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M629.7 70.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M641.7 70.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M655.4 71.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.8 70.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M681.6 71.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M693.5 71.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M705.7 71.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M720.4 72a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M731.6 71.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M745.6 71.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.7 70.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M406.6 97.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M459.5 96.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M484.8 97.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M512.5 97.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M536.5 97.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M564.1 96.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589.4 98.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M615.9 97.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M642.6 98.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M655.6 98.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.4 97.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M694.2 96.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M707.9 96.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M718.7 97a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M733.6 98.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M744.7 96.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.9 97.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M57.6 123.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M108.6 123.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M161 122.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M213.8 123.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M263.9 123.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M289.5 122.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M317.3 122.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M341.9 124.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M368.1 123a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M394.9 123.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M421.4 122.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M445.7 124.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M473.6 124.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M499.3 124.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M525.8 123a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M536.6 123.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M550.8 124.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M575.9 124.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589.8 122.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M616.4 122.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M627.7 124.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M641.1 123.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M654.3 124.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.6 123.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M680 122.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M694.8 123.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M707.6 123a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M718.8 123.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M733.3 124.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M745.7 124.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M757.7 124a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M382.4 149.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M434.3 149.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M484.8 149.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M512.7 149a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M538 149.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M564.4 150.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589.4 149.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M615.9 149.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M641.9 150.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.7 149.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M681.1 149.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M694.5 149a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M720.3 148.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M733.4 149.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M744.9 150.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M289.7 175.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M341.6 174.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M369.1 175.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M395.5 174.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M421.2 174.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M447.2 175.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M472.1 176.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M499.2 176.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M523.9 175.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M550.5 176a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M577 175a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M603 176.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M616.3 175.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M629.3 176.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M654.6 174.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.9 174.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M680.7 175a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M692.8 176.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M706.7 174.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M720.4 176.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M732.7 174.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.7 176.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M511.7 200.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M564.8 200.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589.2 202.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M614.6 200.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M642 201.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.1 201.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M693.1 202.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M720.9 200.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M745.4 201.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M4.9 228.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M109.8 227.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M161.8 228.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M213.1 226.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M263.7 227.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M317.8 226.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M343.5 227.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M369.7 228.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M395.2 227.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M420.1 226.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M445.7 226.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M473.3 227.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M498.4 227.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M525.3 228.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M550 228.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M576.6 227.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M601.7 226.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M628.8 227.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M641.2 228.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M654.7 227.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M681.3 226.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M694.1 227.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M707.8 227a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M733.9 226.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M744.8 226.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M757.8 228.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M486.3 253.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M538.6 253.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M564.6 252.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M589 253.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M616.4 252.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M641.7 253.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M668.1 254.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M693.2 252.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M719.7 253.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M745.1 253.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M238.6 280a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M290.6 278.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M342.5 278.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M393.6 278.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M420 279a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M447 279.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M472.2 280.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M499.6 278.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M524.1 279.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M551 278.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M575.5 278.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M602.1 279.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M628 278.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M654.6 279.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M681.3 279.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M706.7 280a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M732.8 278.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.9 280.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M667.9 306.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M719 305.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M160.2 330.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M263.9 331.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M316.6 331.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M369.9 332.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M420.5 331.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M473.9 330.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M498.5 331.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M524.2 332.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M550.9 332.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M575.9 332a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M601.8 332.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M627.6 330.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M655 330.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M680.3 331.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M705.9 331.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M731.7 332.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M758.7 331.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M693.3 358.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M395.1 383.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M446.4 382.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M499.2 383a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M550.5 383.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M602.7 382.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M653.9 384a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M680.2 382.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M707.1 384.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M758 383.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M109.1 436.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M212 435.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M264.4 436.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M316.8 435.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M368.3 436.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M421.1 434.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M472.1 435.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M525.1 435.8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M576.3 436.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M629.2 434.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M655.4 435.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M680.7 436.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M705.6 434.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M732.7 434.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M758.3 434.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M550.8 486.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M655.2 486.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M707.7 487.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M759.3 488.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M368.6 538.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M473.7 540.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M524.7 540.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M575.8 538.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M629 539.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M679.5 539.1a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M732.8 539.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M316.6 644.7a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M421 644.4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M524.6 643.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M628.4 644.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M732.2 643.2a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"/><circle class="bp-you" cx="604.6" cy="123.3" r="2.6"/></svg><!--/BGPAT--></div>
   <hgroup class="hi">
     <h1 id="hi">Hi there!</h1>
     <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/">Automattic</a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/">experimentation platform</a>, and proud dad.</p>
@@ -354,7 +354,269 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
     <p>I bring scientific rigor to product decisions and get people excited to use their data. I build data tools that help teams measure the impact of their work, and I've helped product leads turn hunches into experiments that answer real questions. I built MCP servers so colleagues can design experiments, review past work, and understand results with their favorite AI agent. Now I'm building data governance so a metric means the same thing in every conversation and every tool.</p>
     <p>I work remotely from Hawaii, with teammates around the world. When I'm not wrangling data, you'll find me at the gym or slaying noobs in Dota 2. On here, you'll find data stories and my written thoughts.</p>
   </div>
+  <div class="isles" role="img" aria-label="The Hawaiian islands drawn in dots. The sea around them is an A/B test: small squares for control, small dots for the variant, and one yellow dot for you."><!--ISLES--><canvas class="isles-cv" aria-hidden="true"></canvas><script type="application/json" class="isles-data">{"w":5195,"h":3450,"isles":[[174,300,207,293,225,299,233,317,206,362,213,389,201,407,120,451,95,516,83,520,60,507,51,449,61,425,98,388,165,344],[935,149,943,154,941,192,919,242,905,250,904,342,881,347,891,363,886,370,875,369,808,431,664,398,651,408,593,349,506,322,495,295,480,281,481,234,528,185,531,159,546,143,591,131,694,67,741,92,749,91,749,76,766,70,816,79,843,65,882,77,925,116],[2427,948,2483,994,2430,1041,2419,1018,2330,1046,2311,1023,2265,1002,2251,968,2232,983,2242,994,2203,997,2209,989,2187,984,2183,952,2217,928,2190,911,2182,928,2161,909,2163,941,2134,917,2176,966,2171,982,2065,1006,2045,995,2027,934,1988,896,1978,855,1961,841,1940,817,1938,767,1892,725,1932,715,2040,714,2047,696,2091,664,2106,629,2139,599,2181,591,2215,622,2232,655,2228,672,2274,742,2290,744,2306,766,2306,789,2294,795,2301,839,2321,847,2337,871,2362,887,2377,867,2363,857,2365,846,2410,841,2399,862,2398,895,2425,916],[3324,1129,3364,1143,3347,1176,3282,1224,3211,1247,3138,1236,3021,1201,2833,1213,2815,1205,2804,1172,2822,1144,2854,1120,2858,1100,2846,1078,2856,1078,2905,1083,2912,1095,3099,1117,3112,1089,3121,1087,3138,1122,3185,1135,3276,1122],[3231,1423,3273,1487,3247,1536,3170,1565,3124,1568,3101,1517,3096,1454,3041,1429,3030,1410,3037,1389,3098,1373,3189,1386],[3499,1702,3523,1729,3510,1759,3525,1768,3515,1787,3464,1783,3420,1792,3389,1795,3369,1775,3381,1760,3455,1709],[4023,1500,4044,1543,4039,1582,4022,1614,3999,1621,3980,1649,3954,1649,3904,1675,3834,1674,3742,1719,3695,1708,3643,1713,3602,1664,3611,1639,3590,1519,3570,1503,3556,1504,3525,1526,3458,1492,3445,1493,3384,1418,3374,1384,3383,1336,3401,1297,3413,1295,3430,1273,3465,1267,3517,1297,3574,1396,3591,1394,3601,1382,3671,1376,3716,1349,3761,1350,3813,1368,3871,1437,3890,1433,3913,1464],[5055,2733,5105,2755,5135,2793,5132,2820,5078,2887,5037,2903,4978,2961,4938,2972,4936,2984,4903,2992,4874,3014,4771,3044,4732,3035,4689,3041,4620,3096,4587,3106,4490,3162,4450,3202,4444,3254,4398,3303,4382,3344,4329,3394,4321,3389,4322,3367,4302,3351,4196,3287,4139,3271,4127,3234,4115,3230,4100,3161,4130,2940,4066,2786,4068,2764,4052,2720,4026,2668,3991,2632,3969,2569,3989,2517,4028,2486,4055,2446,4094,2431,4144,2349,4165,2325,4179,2324,4190,2280,4135,2195,4121,2151,4119,2083,4149,2037,4183,2037,4270,2056,4295,2104,4354,2132,4412,2177,4468,2174,4567,2210,4804,2353,4880,2440,4881,2573,4907,2572,4944,2554,4971,2573,4983,2594,4980,2637,4992,2664]],"peaks":[[4521,2480,4207],[4392,2825,4169],[4147,2610,2521],[4290,2214,1670],[4690,2880,1247],[3791,1590,3055],[3477,1410,1764],[3213,1194,1512],[3208,1488,1026],[3492,1740,450],[2019,793,1220],[2350,950,960],[752,242,1598],[206,360,381]]}</script><!--/ISLES--></div>
 </section>
+<script>
+/* The intro's picture: Hawaii in an A/B test (see the .isles note in the CSS above for the idea).
+   How it works: lay out every mark once per resize, draw them in a few fills, and only run frames while the
+   cursor is parting the sea or the marks are springing back. Then stop. */
+(function () {
+  const host = document.querySelector('.isles'); if (!host) return;
+  const cv = host.querySelector('canvas'), blob = host.querySelector('.isles-data');
+  const ctx = cv && cv.getContext && cv.getContext('2d'); if (!ctx || !blob) return;
+  const MAP = JSON.parse(blob.textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* the look, in CSS pixels */
+  const WIND = 17 * Math.PI / 180;        // the trade wind blows in from the east north east: leftward and a little down
+  const ALONG = 7, ACROSS = 13;           // sea spacing along a stream and between streams
+  const LIFT = 1.12;                      // the variant's edge over control
+  const LAND = 4.2;                       // land stipple spacing
+  const LEVELS = [250, 900, 1700, 2600, 3500];   // contour lines, in metres: a thin gap in the stipple at each
+  const MOAT = 8, SHORE = 26;             // the sea keeps this far off a coast, squeezed in from this far out
+  const EDGE = 30;                        // traffic fades out over this distance from the picture's edges
+  const PART = 38, REACH = 120;           // the cursor clears a path this wide (radius) and pushes marks out to here
+  const LIFE = 950;                       // ms for the path behind the cursor to close
+  const STIFF = 150, DAMP = 17.5;         // the spring that carries each mark to where it should be
+
+  /* ordered thinning along a stream, the site's 1-bit dither in one direction: as traffic drops, every 2nd, 4th,
+     8th... visitor stays, so a full stream breaks into dashes and then single marks */
+  const B1 = Array.from({ length: 32 }, (_, i) => { let r = 0; for (let b = 0; b < 5; b++) r |= ((i >> b) & 1) << (4 - b); return (r + .5) / 32; });
+  /* a repeatable random number per grid cell, so nothing shimmers between redraws */
+  const rnd = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
+
+  let W = 0, H = 0, dpr = 1, n = 0, you = -1;
+  let X, Y, R, KIND, DX, DY, VX, VY;      // per mark: home position, size, kind (0 control, 1 variant, 2 land, 3 you), offset, speed
+  let col = {};
+  let isles = [];                         // island outlines in pixels, with their boxes
+
+  function colours() {
+    const cs = getComputedStyle(host), g = k => cs.getPropertyValue(k).trim();
+    col = { a: g('--muted'), b: g('--impact-shade'), land: g('--muted'), you: g('--you'), ink: g('--ink') };
+  }
+
+  /* how far a point is from the nearest coast (negative on land), and which way is out to sea */
+  const near = { d: 0, nx: 0, ny: 0, k: -1 };
+  function coast(x, y) {
+    let best = 1e9, bx = 0, by = 0, bk = -1, inside = false;
+    for (let k = 0; k < isles.length; k++) {
+      const I = isles[k], p = I.p, q = I.box;
+      const far = Math.max(q[0] - x, 0, x - q[2], q[1] - y, 0, y - q[3]);
+      if (far > best || far > SHORE + 60) continue;
+      let ins = false;
+      for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+        const x1 = p[j], y1 = p[j + 1], x2 = p[i], y2 = p[i + 1];
+        if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) ins = !ins;
+        const ex = x2 - x1, ey = y2 - y1; let t = ((x - x1) * ex + (y - y1) * ey) / (ex * ex + ey * ey || 1); t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const cx = x1 + t * ex, cy = y1 + t * ey, d = Math.hypot(x - cx, y - cy);
+        if (d < best) { best = d; bx = cx; by = cy; bk = k; }
+      }
+      if (ins) inside = true;
+    }
+    near.d = inside ? -best : best; near.k = bk;
+    const l = best || 1; near.nx = (x - bx) / l; near.ny = (y - by) / l;
+    return near;
+  }
+
+  function layout() {
+    const box = host.getBoundingClientRect();
+    W = Math.round(box.width); H = Math.round(box.height);
+    if (!W || !H) { n = 0; return; }
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    /* the biggest map that fits the box with some sea around it, a little above the middle */
+    /* beside the bio the box runs out into the page's right margin. The islands stay mostly inside the page's
+       column; the margin is for the sea coming in. */
+    const room = W + .6 * (parseFloat(getComputedStyle(host).marginRight) || 0);
+    const s = Math.min(.128, (room - 30) / MAP.w, (H - 64) / MAP.h);
+    const fit = { s, ox: (room - MAP.w * s) / 2, oy: Math.max(30, (H - MAP.h * s) * .42) };
+    /* on a small map everything shrinks a little with it: spacing and mark sizes */
+    const z = Math.max(.74, Math.min(1.1, Math.sqrt(s / .1))), along = ALONG * z, across = ACROSS * z, land = LAND * z;
+    isles = [];
+    for (const r of MAP.isles) {
+      const p = new Float32Array(r.length); let a = 1e9, b = 1e9, c = -1e9, d = -1e9, sx = 0, sy = 0;
+      for (let i = 0; i < r.length; i += 2) { const x = p[i] = fit.ox + r[i] * fit.s, y = p[i + 1] = fit.oy + r[i + 1] * fit.s;
+        a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); sx += x; sy += y; }
+      isles.push({ p, box: [a, b, c, d], cx: sx / (r.length / 2), cy: sy / (r.length / 2), rad: Math.sqrt((c - a) * (d - b)) * .5 });
+    }
+    const xs = [], ys = [], rs = [], ks = [];
+    const wx = -Math.cos(WIND), wy = Math.sin(WIND), nx = wy, ny = -wx;   // along the wind, and across it
+
+    /* the sea: streams of visitors along the wind, heaviest upwind in the top right. Each island bends the streams around
+       itself the way a rock bends a river (the textbook flow around a cylinder), and leaves a quiet wind shadow. */
+    const span = W + H;
+    const A = isles[1], Z = isles[7], cx = Z.cx - A.cx, cy = Z.cy - A.cy, len = Math.hypot(cx, cy);   // the chain's spine, Kauai to Hawaii
+    const rocks = isles.map(I => ({ u: (I.cx - W) * wx + I.cy * wy, v: (I.cx - W) * nx + I.cy * ny, r: I.rad }));
+    for (let j = Math.floor(-span / across); j * across < span; j++) {
+      const variant = (j & 1) === 1, off = Math.floor(rnd(j, 7, 3) * 32), strong = rnd(j, 3, 5) < .5 ? 1.2 : .34;   // about half the streams run full, the rest are a trickle
+      for (let i = Math.floor(-span / along); i * along < span; i++) {
+        const u = i * along;
+        let v = j * across + 2.6 * Math.sin(u / 90 + j * .35) + 1.3 * Math.sin(u / 41 - j * .8 + 1.3);   // a slow roll, so streams read as water
+        let bend = 0, lee = 0;
+        for (const k of rocks) {
+          const al = u - k.u, v0 = v - k.v, r2 = k.r * k.r;
+          if (al * al + v0 * v0 > r2 * 64) continue;
+          let ac = al * al < r2 * 4 && Math.abs(v0) < k.r ? (v0 < 0 ? -k.r : k.r) : v0;
+          for (let q = 0; q < 6; q++) ac = v0 + r2 * ac / (al * al + ac * ac);
+          bend += ac - v0;
+          if (al > 0) lee = Math.max(lee, Math.exp(-Math.pow(v0 / (k.r * .9), 2)) * Math.exp(-al / (k.r * 5)));
+        }
+        v += bend;
+        let x = W + u * wx + v * nx, y = u * wy + v * ny;
+        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
+        /* traffic hugs the island chain: full along it, reaching further out on the windward side than in the lee */
+        let t = ((x - A.cx) * cx + (y - A.cy) * cy) / (len * len); t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const rx = x - A.cx - t * cx, ry = y - A.cy - t * cy, da = Math.hypot(rx, ry) || 1, side = (rx * wx + ry * wy) / da;
+        let p = .9 * strong * Math.exp(-Math.pow(da / (len * (.3 - .12 * side)), 2.6));
+        {
+          const c = coast(x, y), cd = c.d;
+          if (cd < 0) continue;                                    // that spot is land
+          p += .35 * Math.exp(-Math.pow(cd / 26, 2));               // surf: traffic piles up along every coast
+          p *= 1 - .75 * lee;
+          if (cd < SHORE) { const push = MOAT * (1 - cd / SHORE); x += c.nx * push; y += c.ny * push; }   // and keeps off the beach
+        }
+        const e = Math.max(0, Math.min(x, W - x, y, H - y) / EDGE);
+        p *= e < 1 ? e * e * (3 - 2 * e) : 1;                      // no frame: the picture just thins out at its edges
+        p *= variant ? LIFT : 1 / LIFT;
+        if (p <= B1[(i + off) & 31]) continue;
+        xs.push(x); ys.push(y); ks.push(variant ? 1 : 0); rs.push((variant ? 1.5 : 1.3) * z);
+      }
+    }
+    /* the land: dots along each coast, then a tight stipple inside. Dots grow with height and leave a thin gap at
+       each contour line, so the volcanoes show as rings. */
+    {
+      const row = land * .866, high = (x, y) => { let e = 0; const mx = (x - fit.ox) / fit.s, my = (y - fit.oy) / fit.s;
+        for (const pk of MAP.peaks) { const sg = 105 * pk[2] / 1000 + 40, dd = ((mx - pk[0]) ** 2 + (my - pk[1]) ** 2) / (sg * sg); if (dd < 9) e = Math.max(e, pk[2] * Math.exp(-dd)); }
+        return e; };
+      for (const I of isles) {
+        const q = I.box, p = I.p;
+        let carry = 0;
+        for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+          const ex = p[i] - p[j], ey = p[i + 1] - p[j + 1], len = Math.hypot(ex, ey);
+          for (let t = carry; t < len; t += 3.4 * z) { xs.push(p[j] + ex * t / len); ys.push(p[j + 1] + ey * t / len); ks.push(2); rs.push(.75 * z); carry = t + 3.4 * z - len; }
+        }
+        for (let j = Math.floor((q[1] - fit.oy) / row); j * row + fit.oy <= q[3]; j++) {
+          for (let i = Math.floor((q[0] - fit.ox) / land) - 1; i * land + fit.ox <= q[2]; i++) {
+            const x = fit.ox + (i + (j & 1 ? .5 : 0)) * land + (rnd(i, j, 1) - .5) * 1.2 * z, y = fit.oy + j * row + (rnd(i, j, 2) - .5) * 1.2 * z;
+            const c = coast(x, y); if (c.d > -3 * z) continue;
+            const e = high(x, y), slope = Math.hypot(high(x + 1, y) - e, high(x, y + 1) - e);
+            let band = 0, gap = false;
+            for (const L of LEVELS) { if (e > L) band++; if (Math.abs(e - L) < slope * 1.9) gap = true; }
+            if (gap) continue;
+            xs.push(x); ys.push(y); ks.push(2); rs.push((.55 + .2 * band) * z);
+          }
+        }
+      }
+    }
+    /* you: the variant visitor nearest a spot in open sea, upwind of the islands */
+    const tx = fit.ox + 4420 * fit.s, ty = fit.oy + 1080 * fit.s;
+    let best = 1e9; you = -1;
+    for (let k = 0; k < xs.length; k++) if (ks[k] === 1) { const d = Math.hypot(xs[k] - tx, ys[k] - ty); if (d < best) { best = d; you = k; } }
+    if (you >= 0) { ks[you] = 3; rs[you] = 2.6 * Math.max(.9, z); }
+    n = xs.length;
+    X = Float32Array.from(xs); Y = Float32Array.from(ys); R = Float32Array.from(rs); KIND = Uint8Array.from(ks);
+    DX = new Float32Array(n); DY = new Float32Array(n); VX = new Float32Array(n); VY = new Float32Array(n);
+  }
+
+  /* draw every mark where it is now: one fill per colour */
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (!n) return;
+    const a = new Path2D(), b = new Path2D(), l = new Path2D(), T = Math.PI * 2;
+    for (let k = 0; k < n; k++) {
+      const x = X[k] + DX[k], y = Y[k] + DY[k], r = R[k], t = KIND[k];
+      if (t === 0) a.rect(x - r, y - r, r * 2, r * 2);
+      else if (t === 1) { b.moveTo(x + r, y); b.arc(x, y, r, 0, T); }
+      else if (t === 2) { l.moveTo(x + r, y); l.arc(x, y, r, 0, T); }
+    }
+    ctx.globalAlpha = .4; ctx.fillStyle = col.a; ctx.fill(a);
+    ctx.globalAlpha = .5; ctx.fillStyle = col.b; ctx.fill(b);
+    ctx.globalAlpha = .9; ctx.fillStyle = col.land; ctx.fill(l);
+    ctx.globalAlpha = 1;
+    if (you >= 0) { ctx.beginPath(); ctx.arc(X[you] + DX[you], Y[you] + DY[you], R[you], 0, T); ctx.fillStyle = col.you; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = col.ink; ctx.stroke(); }
+  }
+
+  /* parting the sea: the cursor and the short path behind it push marks aside; a spring carries them there and back */
+  let head = null, trail = [], raf = 0, last = 0;
+  const PX = new Float32Array(64), PY = new Float32Array(64), PM = new Float32Array(64);
+  function frame(now) {
+    raf = 0;
+    const dt = last ? Math.min(.034, (now - last) / 1000) : .016; last = now;
+    while (trail.length && now - trail[0].t >= LIFE) trail.shift();
+    let m = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const add = (x, y, s) => { if (m < 64) { PX[m] = x; PY[m] = y; PM[m++] = PART * s; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } };
+    for (const p of trail) { const s = 1 - (now - p.t) / LIFE; add(p.x, p.y, s * s * (3 - 2 * s)); }
+    if (head) add(head.x, head.y, 1);
+    x0 -= REACH; y0 -= REACH; x1 += REACH; y1 += REACH;
+    let moving = false;
+    for (let k = 0; k < n; k++) {
+      if (KIND[k] === 2) continue;                    // the land holds; only the sea parts
+      const x = X[k], y = Y[k]; let tx = 0, ty = 0;
+      if (m && x > x0 && x < x1 && y > y0 && y < y1) {
+        let best = 0;
+        for (let i = 0; i < m; i++) { const ax = x - PX[i], ay = y - PY[i], d2 = ax * ax + ay * ay;
+          if (d2 < REACH * REACH) { const d = Math.sqrt(d2) || .01, push = PM[i] * (1 - d / REACH); if (push > best) { best = push; tx = ax / d * push; ty = ay / d * push; } } }
+      }
+      let dx = DX[k], dy = DY[k], vx = VX[k], vy = VY[k];
+      if (!tx && !ty && !dx && !dy && !vx && !vy) continue;
+      vx += (STIFF * (tx - dx) - DAMP * vx) * dt; vy += (STIFF * (ty - dy) - DAMP * vy) * dt;
+      dx += vx * dt; dy += vy * dt;
+      if (Math.abs(tx - dx) + Math.abs(ty - dy) < .04 && Math.abs(vx) + Math.abs(vy) < .6) { dx = tx; dy = ty; vx = vy = 0; } else moving = true;
+      DX[k] = dx; DY[k] = dy; VX[k] = vx; VY[k] = vy;
+    }
+    draw();
+    if (moving || trail.length) raf = requestAnimationFrame(frame); else last = 0;   // settled: stop asking for frames
+  }
+  const wake = () => { if (!raf && n) raf = requestAnimationFrame(frame); };
+  function moveTo(x, y, now) {
+    const inside = x > -REACH && x < W + REACH && y > -REACH && y < H + REACH;
+    if (head) {                                       // leave a path behind: the old spot, and steps between on a fast move
+      const d = Math.hypot(x - head.x, y - head.y);
+      if (inside && d < 5) { head.x = x; head.y = y; wake(); return; }
+      const steps = Math.min(8, Math.ceil(d / 16));
+      for (let i = 0; i < steps; i++) trail.push({ x: head.x + (x - head.x) * i / steps, y: head.y + (y - head.y) * i / steps, t: now - (steps - i) * 4 });
+      while (trail.length > 60) trail.shift();
+    }
+    head = inside ? { x, y } : null;
+    if (head || trail.length) wake();
+  }
+  function onMove(e) {
+    if (!n || e.pointerType === 'touch') return;
+    const r = host.getBoundingClientRect();
+    moveTo(e.clientX - r.left, e.clientY - r.top, performance.now());
+  }
+  function onDown(e) {                                // touch: a tap parts the sea once, then it closes. Scrolling is left alone.
+    if (!n || e.pointerType !== 'touch') return;
+    const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || x > W || y < 0 || y > H) return;
+    trail.push({ x, y, t: performance.now() }); wake();
+  }
+  function onLeave() { if (head) { trail.push({ x: head.x, y: head.y, t: performance.now() }); head = null; wake(); } }
+  let on = false;
+  function listen() {
+    const want = !still.matches;                      // reduced motion: a still picture, no parting
+    if (want === on) return; on = want;
+    const f = want ? 'addEventListener' : 'removeEventListener';
+    window[f]('pointermove', onMove, { passive: true }); window[f]('pointerdown', onDown, { passive: true });
+    document.documentElement[f]('pointerleave', onLeave); window[f]('blur', onLeave);
+    if (!want) { head = null; trail = []; if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; if (n) { DX.fill(0); DY.fill(0); VX.fill(0); VY.fill(0); draw(); } }
+  }
+
+  function redo() {
+    head = null; trail = []; if (raf) cancelAnimationFrame(raf); raf = 0; last = 0;
+    layout();
+    draw();
+  }
+  let queued = 0;
+  const queue = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; const r = host.getBoundingClientRect(); if (Math.round(r.width) !== W || Math.round(r.height) !== H || Math.min(2, devicePixelRatio || 1) !== dpr) redo(); }); };
+  const repaint = () => { colours(); draw(); };
+  colours(); redo(); listen();
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(host); else addEventListener('resize', queue);
+  document.addEventListener('themechange', repaint);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+  still.addEventListener('change', listen);
+})();
+</script>
 
 <style>
 .stories{padding-bottom:clamp(48px,6vw,96px)}

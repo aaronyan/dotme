@@ -105,9 +105,20 @@ Post text is Aaron's own words and is exempt from the no-em-dash check (it sits 
 
 Every page follows the reader's system setting until they press the toggle (the half-filled circle left of "Stories"); then their choice is remembered in `localStorage` under `theme` and used on every page. All colours are tokens: `data/themes.json` (hex for every token, mode and story), `src/shared/themes.css` (generated CSS, inlined at build time) and `docs/themes.md` (roles, contrast rules, how to add a colour or a story theme, checklist). `build.py` refuses to build if themes.css is stale or a contrast floor fails.
 
-## Homepage background pattern
+## Homepage islands picture
 
-The faint pattern in the top right of the homepage is an A/B test drawn as a texture: each mark is one visitor, rows alternate between control (small squares) and the variant (small dots), and the variant rows keep a few more marks, since it converts a little better. An ordered dither thins it out down and to the left, so it is gone before the Stories rule. One dot is yellow: you, enrolled in the variant. `tools/home_pattern.py` generates it (the same every time) and writes the SVG between the `<!--BGPAT-->` markers in `src/home/index.tpl.html`; run `python3 tools/home_pattern.py src/home/index.tpl.html` after changing it. It uses theme tokens only, ignores clicks, never sits under the bio, and is hidden on phones, in print and in forced colours.
+Beside the bio on the homepage is a small picture of Hawaii in an A/B test, drawn in bits on one canvas. The sea is traffic: every sea mark is one visitor, riding the trade wind in from the top right. Streams alternate between control (small squares) and the variant (small dots, with a few more marks, since it converts a little better). The eight islands are stippled from real coastlines, with bigger dots where the land is higher and a thin gap at each contour line, so Mauna Kea, Mauna Loa and Haleakala show as rings. The streams bend around each island and leave a quiet wind shadow behind it. One dot is yellow: you, in the variant, on your way in.
+
+Move a cursor through it and the sea parts around the path, then closes again. The land stays put. On touch a tap parts it once, and scrolling is left alone. With reduced motion on it is a still picture.
+
+How it is built:
+
+- `tools/home_islands.py` holds the island outlines (Natural Earth 1:10m, public domain, cut down to about 250 points) and the high points. It writes one canvas and a small block of JSON between the `<!--ISLES-->` markers in `src/home/index.tpl.html`. Run `python3 tools/home_islands.py src/home/index.tpl.html` after changing it. The output is the same every time and nothing is fetched when the page loads.
+- The CSS (`.isles`) and the script that lays out and draws the marks live in the same template, right after the intro. The numbers at the top of the script set the look: spacing, the wind angle, contour heights, how wide the cursor's path is and how fast it closes.
+- Layout: from 1100px wide it is the intro's second column, as tall as the heading and bio together, and it runs out into the right page margin so the sea can come in from off the page. The islands stay inside the page column. Below 1100px, and on phones, it is a short band under the bio (5:3, at most 340px tall). It is a grid item, so it can never sit under the text.
+- Drawing: marks are laid out once per resize and drawn in three fills plus the yellow dot. Frames run only while the cursor is parting the sea or marks are springing back, then stop.
+- Colours come from theme tokens only (`--muted`, `--impact-shade`, `--you`, `--ink`), read at paint time, and it repaints on `themechange` and when the system colour scheme changes.
+- The wrapper has `role="img"` and a one sentence label; the canvas itself is hidden from assistive tech. It ignores clicks and is hidden in print and in forced colours. Without JavaScript the space is simply empty.
 
 ## Icons
 
