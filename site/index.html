@@ -270,17 +270,18 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
    island outlines between the ISLES markers; the script after the intro lays out and draws the marks).
    The sea is traffic: every mark is one visitor, riding the trade wind in from the top right. Streams alternate
    between control (small squares) and the variant (small dots, and a few more of them, since it converts a little
-   better). The eight islands are stippled, with bigger dots where the land is higher and a gap at each contour
-   line, so the volcanoes show as rings. The sea parts around each coast. It parts around the cursor the same way,
+   better). The eight islands are stippled in green, every dot the same size, with a gap at each contour
+   line and a deeper tone higher up, so the volcanoes show as rings. The sea parts around each coast. It parts around the cursor the same way,
    then closes again. One yellow dot: you, in the variant, on your way in.
    It has no frame; it thins out at its own edges. From 1100px it is the intro's second column, inside the page
-   column, from the top of the heading to the last line of the bio, and the sea fills all of that height. Narrower than that, and on phones, it is a short band under the bio. Token colours only,
+   column, from the top of the heading to the last line of the bio, and the sea fills all of that height.
+   Narrower than that, and on phones, it is a 5:3 band under the bio, exactly as wide as the bio's text. Token colours only,
    repainted when the theme changes. Hidden in print and in forced colours. */
-.isles{grid-area:fig;position:relative;width:100%;aspect-ratio:5/3;max-height:340px;pointer-events:none}
+.isles{grid-area:fig;position:relative;width:100%;max-width:calc(34 * clamp(18px,1rem + .3vw,20px));aspect-ratio:5/3;max-height:410px;pointer-events:none}
 .isles-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 @media (min-width:1100px){
   .intro{grid-template-columns:minmax(0,1fr) clamp(280px,calc(100% - 34 * clamp(18px,1rem + .3vw,20px) - 56px),500px);grid-template-areas:"h fig" "bio fig"}
-  .isles{aspect-ratio:auto;max-height:none;align-self:stretch;width:auto}
+  .isles{aspect-ratio:auto;max-width:none;max-height:none;align-self:stretch;width:auto}
   .bio p:last-child{margin-bottom:0}
 }
 @media print,(forced-colors:active){.isles{display:none}}
@@ -376,7 +377,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
   const LEVELS = [250, 900, 1700, 2600, 3500];   // contour lines, in metres: a thin gap in the stipple at each
   const MOAT = 8, SHORE = 26;             // the sea keeps this far off a coast, squeezed in from this far out
   const EDGE = 30;                        // traffic fades out over this distance from the picture's edges
-  const FILL = .42;                       // open sea away from the chain keeps this much traffic, so the water fills the box
+  const FILL = .54;                       // open sea away from the chain keeps this much traffic, so the water fills the box
   const PART = 19, REACH = 60;            // the cursor clears a path this wide (radius) and pushes marks out to here
   const KEEP = MOAT * .6;                 // pushed water stays at least this far off a coast
   const LIFE = 950;                       // ms for the path behind the cursor to close
@@ -389,13 +390,13 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
   const rnd = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
 
   let W = 0, H = 0, dpr = 1, n = 0, you = -1;
-  let X, Y, R, KIND, DX, DY, VX, VY;      // per mark: home position, size, kind (0 control, 1 variant, 2 land, 3 you), offset, speed
+  let X, Y, R, KIND, DX, DY, VX, VY;      // per mark: home position, size, kind (0 control, 1 variant, 2 land, 3 you, 4 high land), offset, speed
   let col = {};
   let isles = [];                         // island outlines in pixels, with their boxes
 
   function colours() {
     const cs = getComputedStyle(host), g = k => cs.getPropertyValue(k).trim();
-    col = { a: g('--muted'), b: g('--impact-shade'), land: g('--muted'), you: g('--you'), ink: g('--ink') };
+    col = { a: g('--muted'), b: g('--impact-shade'), land: g('--money-shade'), you: g('--you'), ink: g('--ink') };
   }
 
   /* how far a point is from the nearest coast (negative on land), and which way is out to sea */
@@ -454,7 +455,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
     const tall = isles.map(() => 0);
     for (const pk of MAP.peaks) { const c = coast(fit.ox + pk[0] * fit.s, fit.oy + pk[1] * fit.s); if (c.d < 0 && c.k >= 0) tall[c.k] = Math.max(tall[c.k], pk[2]); }
     const rocks = isles.map((I, k) => { const h = Math.min(1, tall[k] / 3000);
-      return { u: (I.cx - W) * wx + I.cy * wy, v: (I.cx - W) * nx + I.cy * ny, r: I.rad, wl: 2.5 + 9.5 * h, deep: .5 + .4 * h }; });
+      return { u: (I.cx - W) * wx + I.cy * wy, v: (I.cx - W) * nx + I.cy * ny, r: I.rad, wl: 2.5 + 6 * h, deep: .3 + .28 * h }; });
     /* Niihau, Kauai, Oahu, Molokai, Lanai, Kahoolawe, Maui, Hawaii: Kaulakahi, Kauai, Kaiwi, Pailolo, Kalohi, Auau,
        Kealaikahiki, Alalakeiki and Alenuihaha channels */
     const chans = [[0, 1], [1, 2], [2, 3], [3, 6], [3, 4], [4, 6], [4, 5], [5, 6], [6, 7]].map(([a, b]) => {
@@ -462,7 +463,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
       for (let i = 0; i < P.length; i += 2) for (let j = 0; j < Q.length; j += 2) { const d = Math.hypot(P[i] - Q[j], P[i + 1] - Q[j + 1]); if (d < best) { best = d; mx = (P[i] + Q[j]) / 2; my = (P[i + 1] + Q[j + 1]) / 2; } }
       return { u: (mx - W) * wx + my * wy, v: (mx - W) * nx + my * ny, g: Math.max(best, 6), w: Math.max(best * .55, 5) }; });
     for (let j = Math.floor(-span / across); j * across < span; j++) {
-      const variant = (j & 1) === 1, off = Math.floor(rnd(j, 7, 3) * 32), strong = rnd(j, 3, 5) < .5 ? 1.2 : .34;   // about half the streams run full, the rest are a trickle
+      const variant = (j & 1) === 1, off = Math.floor(rnd(j, 7, 3) * 32), strong = rnd(j, 3, 5) < .5 ? 1.2 : .46;   // about half the streams run full, the rest are a trickle
       for (let i = Math.floor(-span / along); i * along < span; i++) {
         const u = i * along;
         let v = j * across + 2.6 * Math.sin(u / 90 + j * .35) + 1.3 * Math.sin(u / 41 - j * .8 + 1.3);   // a slow roll, so streams read as water
@@ -499,8 +500,9 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
         xs.push(x); ys.push(y); ks.push(variant ? 1 : 0); rs.push((variant ? 1.5 : 1.3) * z);
       }
     }
-    /* the land: dots along each coast, then a tight stipple inside. Dots grow with height and leave a thin gap at
-       each contour line, so the volcanoes show as rings. */
+    /* the land: dots along each coast, then a tight stipple inside, every dot the same size on every island, in
+       green. Height shows two quiet ways: a thin gap at each contour line, so the volcanoes show as rings, and a
+       deeper tone above the second line. */
     {
       const row = land * .866, high = (x, y) => { let e = 0; const mx = (x - fit.ox) / fit.s, my = (y - fit.oy) / fit.s;
         for (const pk of MAP.peaks) { const sg = 105 * pk[2] / 1000 + 40, dd = ((mx - pk[0]) ** 2 + (my - pk[1]) ** 2) / (sg * sg); if (dd < 9) e = Math.max(e, pk[2] * Math.exp(-dd)); }
@@ -510,17 +512,17 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
         let carry = 0;
         for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
           const ex = p[i] - p[j], ey = p[i + 1] - p[j + 1], len = Math.hypot(ex, ey);
-          for (let t = carry; t < len; t += 3.4 * z) { xs.push(p[j] + ex * t / len); ys.push(p[j + 1] + ey * t / len); ks.push(2); rs.push(.75 * z); carry = t + 3.4 * z - len; }
+          for (let t = carry; t < len; t += 3.4 * z) { xs.push(p[j] + ex * t / len); ys.push(p[j + 1] + ey * t / len); ks.push(2); rs.push(.85 * z); carry = t + 3.4 * z - len; }
         }
         for (let j = Math.floor((q[1] - fit.oy) / row); j * row + fit.oy <= q[3]; j++) {
           for (let i = Math.floor((q[0] - fit.ox) / land) - 1; i * land + fit.ox <= q[2]; i++) {
             const x = fit.ox + (i + (j & 1 ? .5 : 0)) * land + (rnd(i, j, 1) - .5) * 1.2 * z, y = fit.oy + j * row + (rnd(i, j, 2) - .5) * 1.2 * z;
-            const c = coast(x, y); if (c.d > -3 * z) continue;
+            const c = coast(x, y); if (c.d > -2.6 * z) continue;
             const e = high(x, y), slope = Math.hypot(high(x + 1, y) - e, high(x, y + 1) - e);
             let band = 0, gap = false;
             for (const L of LEVELS) { if (e > L) band++; if (Math.abs(e - L) < slope * 1.9) gap = true; }
             if (gap) continue;
-            xs.push(x); ys.push(y); ks.push(2); rs.push((.55 + .2 * band) * z);
+            xs.push(x); ys.push(y); ks.push(band > 1 ? 4 : 2); rs.push(1.05 * z);
           }
         }
       }
@@ -539,16 +541,18 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     if (!n) return;
-    const a = new Path2D(), b = new Path2D(), l = new Path2D(), T = Math.PI * 2;
+    const a = new Path2D(), b = new Path2D(), l = new Path2D(), h = new Path2D(), T = Math.PI * 2;
     for (let k = 0; k < n; k++) {
       const x = X[k] + DX[k], y = Y[k] + DY[k], r = R[k], t = KIND[k];
       if (t === 0) a.rect(x - r, y - r, r * 2, r * 2);
       else if (t === 1) { b.moveTo(x + r, y); b.arc(x, y, r, 0, T); }
       else if (t === 2) { l.moveTo(x + r, y); l.arc(x, y, r, 0, T); }
+      else if (t === 4) { h.moveTo(x + r, y); h.arc(x, y, r, 0, T); }
     }
     ctx.globalAlpha = .4; ctx.fillStyle = col.a; ctx.fill(a);
     ctx.globalAlpha = .5; ctx.fillStyle = col.b; ctx.fill(b);
-    ctx.globalAlpha = .9; ctx.fillStyle = col.land; ctx.fill(l);
+    ctx.globalAlpha = .7; ctx.fillStyle = col.land; ctx.fill(l);
+    ctx.globalAlpha = 1; ctx.fill(h);
     ctx.globalAlpha = 1;
     if (you >= 0) { ctx.beginPath(); ctx.arc(X[you] + DX[you], Y[you] + DY[you], R[you], 0, T); ctx.fillStyle = col.you; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = col.ink; ctx.stroke(); }
   }
@@ -567,7 +571,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
     x0 -= REACH; y0 -= REACH; x1 += REACH; y1 += REACH;
     let moving = false;
     for (let k = 0; k < n; k++) {
-      if (KIND[k] === 2) continue;                    // the land holds; only the sea parts
+      if (KIND[k] === 2 || KIND[k] === 4) continue;                    // the land holds; only the sea parts
       const x = X[k], y = Y[k]; let tx = 0, ty = 0;
       if (m && x > x0 && x < x1 && y > y0 && y < y1) {
         let best = 0;
@@ -770,15 +774,22 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .verse span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .verse span.out{opacity:0;transform:translateY(6px)}
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);font:600 15px/1 var(--display);text-decoration:none}
+.links a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);font:600 15px/1 var(--display);text-decoration:none}
 .links a:hover{background:var(--ink);color:var(--paper)}
+/* each button carries an icon and a label; the label shows at full width, the icon when space is short (below) */
+.links .ic{display:none;flex:none}
+.links .ic-x{font:600 18px/1 var(--display)}
 .contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:1180px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "act act";row-gap:24px}.links{justify-content:flex-start}.contact .addr{text-align:left}}
+/* When the labelled buttons would have to drop below the text, they turn into square icons instead (the name stays
+   in the link for screen readers and shows on hover). From 1080 to 1180px the icons still fit in the row; below
+   1080px they sit under the photo and text, still as icons. */
+@media (max-width:1180px){.links{display:flex;gap:8px;justify-content:flex-end}.links a{width:44px;padding:0;justify-content:center}.links .ic{display:block}
+  .links .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:1079px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "act act";row-gap:24px}.links{justify-content:flex-start}.contact .addr{text-align:left}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
-@media (max-width:899px){.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.contact{--qf:17px}}
-@media (max-width:420px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:899px){.contact{--qf:17px}}
 /* between phone and tablet some lines fit on one line and some need two; a measure of 28em makes all four take two, and
    below 360px a slightly smaller quote keeps them all at two, so the rotation never changes the band's height */
 @media (max-width:719px){.contact-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}.contact .me{height:auto;width:120px}}
@@ -803,7 +814,7 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
       </figure>
     <div class="ct-txt"><h2 id="c-h">Elsewhere</h2><p class="verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="verse-note">Inspired by my favorite movie, <a href="your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
     <div class="ct-act">
-      <div class="links"><a href="#" data-mail>Email</a><a href="https://github.com/aaronyan" rel="me">GitHub</a><a href="https://www.linkedin.com/in/aaronmyan/" rel="me">LinkedIn</a><a href="https://x.com/aaronyan" rel="me">X</a></div>
+      <div class="links"><a href="#" data-mail title="Email"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span class="lb">Email</span></a><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg><span class="lb">GitHub</span></a><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="7.5" width="18" height="12"/><path d="M9 7.5V4.5h6v3M3 12.5h18"/></svg><span class="lb">LinkedIn</span></a><a href="https://x.com/aaronyan" rel="me" title="X"><span class="ic ic-x" aria-hidden="true">X</span><span class="lb">X</span></a></div>
       <p class="addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
     </div>
   </div>
