@@ -33,6 +33,15 @@ Deploy only `site/`. Keep `docs/voice.md` (a private analysis of Aaron's interna
 2. Run `python3 build.py`. It writes `site/`.
 3. Check it: `python3 tools/screenshot.py site/compounding/index.html shots/money 390 844` (needs Playwright).
 
+## Shared parts
+
+These live once in `src/shared/` and `build.py` adds them, so a page never carries its own copy:
+
+- Every page, in `fill()`: the theme (`themes.css` and `theme-head.tpl.html`) at the top of `<head>`, the page transition (`page-vt.tpl.html`) at the end of `<head>`, and at the end of `<body>` the site footer (`site-footer.tpl.html`) and the years-at-Automattic script (`tenure.tpl.html`).
+- Every story, in `story()`: the nav, the next arrow and progress rail, the background texture, and the "More stories" band before the story's own `<footer>`.
+
+The site footer is the "&copy; year Aaron Yan. Made with data and curiosity." line at the very bottom of every page: the homepage, each story, the writing list and each post. It goes last in `<body>`, so it always sits below the page's own ending (a story's credits, a post's "Thank you for reading" sign-off) and never inside a story's sticky graphic. It is a small centred line on the page's `--paper`, in `--muted`, so it follows light and dark and each story's colours. Its script fills `[data-year]` with the current year; it is the only year code on the site, so do not write a footer or a `data-year` in a page yourself. The build stops if a page has one, and a new page that goes through `fill()` gets the footer with no extra work.
+
 ## Adding a story
 
 The full guide is `docs/STORY-GUIDE.md`: the idea, structure, palette, texture, motion, the yellow dot, voice, accessibility and a launch checklist. The short version:

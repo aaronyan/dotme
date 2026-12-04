@@ -42,9 +42,16 @@ def theme(text):
 
 
 def fill(text, urls):
-    """Fill page links, inline the theme and add the self-updating years-at-Automattic script."""
+    """Fill page links, inline the theme, and add the site footer and the self-updating years-at-Automattic script.
+
+    Every page goes through here, so every page gets the shared site footer (src/shared/site-footer.tpl.html),
+    last in <body>: after a story's credits, an article's sign-off or the homepage's Elsewhere band.
+    """
     assert text.count("</body>") == 1
-    text = text.replace("</body>", (SRC / "shared/tenure.tpl.html").read_text() + "</body>", 1)
+    # the footer template is the only source of the footer and of [data-year]: no page brings its own
+    assert "data-year" not in text and 'class="sitefoot"' not in text, "the site footer comes from src/shared/site-footer.tpl.html only"
+    foot = (SRC / "shared/site-footer.tpl.html").read_text()
+    text = text.replace("</body>", foot + (SRC / "shared/tenure.tpl.html").read_text() + "</body>", 1)
     assert text.count("</head>") == 1
     text = text.replace("</head>", (SRC / "shared/page-vt.tpl.html").read_text() + "</head>", 1)
     for key, value in urls.items():

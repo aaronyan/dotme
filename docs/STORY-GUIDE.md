@@ -20,7 +20,8 @@ A story page, top to bottom:
 3. **Part openers.** For a long story, a full-screen `.part` (see the v2 bagel's Part 1, 2 and 3) between groups of steps. The arrow and the rail treat every `.part` as a stop.
 4. **The end.** A last step that brings the reader's dot home and signs off ("Happy compounding!").
 5. **About the numbers.** A `<section class="notes">` with `<h2>About the numbers</h2>`: one short heading per figure, where it is from (a link), what it can and cannot tell you. Simulated parts are described here too. Money content says "not financial advice".
-6. **More stories band and footer.** Added by the build; do not write them into the page.
+6. **Credits.** End the page with one `<footer>` of its own: the story's credits in a line ("The Power of Compounding, by Aaron Yan. Not financial advice.").
+7. **More stories band and site footer.** Added by the build; do not write them into the page. The band goes just before your credits. The site footer (`src/shared/site-footer.tpl.html`: "&copy; year Aaron Yan. Made with data and curiosity." and its year script) goes last in `<body>`, below your credits and outside the sticky graphic, on the page's `--paper`. No `data-year` and no copyright line in the page: the build stops if it finds one.
 
 ## 3. A palette of its own
 
@@ -102,7 +103,7 @@ To add one for a new story:
 ## 10. Build and publish
 
 1. Put the source in `src/<folder>/`. Copy the closest story as a starting point.
-2. Add the page to `build.py`: a placeholder key (for example `{LEARN}`) in `FROM_HOME`, `FROM_STORY` and `FROM_ARTICLE`, and the page in `pages` with `story(page, "<key>")`. That call adds `data-story`, the nav, the arrow and rail, the texture, the More stories band, the theme and the page transition.
+2. Add the page to `build.py`: a placeholder key (for example `{LEARN}`) in `FROM_HOME`, `FROM_STORY` and `FROM_ARTICLE`, and the page in `pages` with `story(page, "<key>")`. That call adds `data-story`, the nav, the arrow and rail, the texture, the More stories band, the theme, the page transition and the site footer.
 3. Write links between pages as placeholders (`{HOME}`, `{IMPACT}`, `{MONEY}`, `{MOVIE}`, `{WRITING}`, `{W_<slug>}` and your new key). The build fills them and stops if one is left.
 4. Add the story everywhere stories are listed:
    - the homepage story cards and header menu (`src/home/index.tpl.html`),
@@ -126,5 +127,6 @@ To add one for a new story:
 - [ ] Screenshots at 1440x900 and 390x844, light and dark: toggle at runtime, reload, follow a link.
 - [ ] No console errors, no horizontal scroll at 360px, about 60fps while scrolling on a mid phone.
 - [ ] No em or en dashes; the humanizer pass is done.
+- [ ] Scrolled to the very bottom: your credits, then the site footer once with this year, nothing under the arrow or the rail.
 - [ ] Listed on the homepage, in both menus, in the More stories band and in the page transition.
 - [ ] Aaron has read it and said yes. Deploy only `site/`.

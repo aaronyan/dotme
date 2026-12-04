@@ -156,7 +156,8 @@ try:
     arrows = read(SITE + 'story-arrows.tpl.html') if os.path.exists(SITE + 'story-arrows.tpl.html') else ''
     test = test.replace('<footer', more + '\n<footer', 1)
     test = test.replace('<body>', '<body data-story="movie">\n' + nav + arrows, 1)
-    test = test.replace('</body>', ten + '</body>', 1)
+    foot = read(SITE + 'site-footer.tpl.html') if os.path.exists(SITE + 'site-footer.tpl.html') else ''
+    test = test.replace('</body>', foot + ten + '</body>', 1)
     THEMES = read(SITE + 'themes.css')
     THEAD = read(SITE + 'theme-head.tpl.html')
     test = test.replace('<html lang="en"', '<html lang="en" data-story="movie"', 1)

@@ -262,10 +262,10 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .contact-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
 .contact h2{margin:0 0 10px;font-size:clamp(32px,2rem + 1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:750}
 .contact p{margin:0}
-.verse{min-height:1.6em;font-size:18px}
+.verse{min-height:1.6em;font-size:18px;display:flex;flex-direction:column;justify-content:flex-end}
 .verse span{text-wrap:balance}
 @media (max-width:1180px){.verse{min-height:3.2em}}
-.verse-note{margin:10px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
+.contact .verse-note{margin:4px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .verse-note cite{font-style:normal}
 .verse-note a{color:inherit;text-underline-offset:3px}
 .verse span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
@@ -273,12 +273,11 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);font:600 15px/1 var(--display);text-decoration:none}
 .links a:hover{background:var(--ink);color:var(--paper)}
-.addr{margin:12px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
+.contact .addr{margin:18px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:899px){.addr{text-align:left}}
+@media (max-width:899px){.contact .addr{margin-top:16px;text-align:left}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
-footer{padding-top:22px;padding-bottom:28px;font:500 13px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
 @media (max-width:899px){.contact-in{grid-template-columns:minmax(0,1fr)}.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.verse{font-size:17px}}
 @media (max-width:420px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -292,7 +291,6 @@ footer{padding-top:22px;padding-bottom:28px;font:500 13px/1.4 var(--display);col
   </div>
 </section>
 </main>
-<footer class="wrap">&copy; <span data-year>2026</span> Aaron Yan. Made with data and curiosity.</footer>
 
 <script>
 {
@@ -638,10 +636,10 @@ if (me) {
     const io2 = new IntersectionObserver(es => es.forEach(e => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 6000); })); io2.observe(el); el.parentElement.addEventListener('click', next); } }
 /* the address is assembled here, not written in the HTML, so simple spam scrapers miss it */
 { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); }
-/* local time in Hawaii, so people know when a reply is likely; and the footer year */
+/* local time in Hawaii, so people know when a reply is likely */
 { const t = document.querySelector('[data-hst]'); const tick = () => { try { t.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' }).format(new Date()).replace(/[\u202f\u00a0]/g, ' '); t.setAttribute('datetime', new Date().toISOString()); } catch (e) {} };
   if (t) { tick(); setInterval(tick, 30000); }
-  document.querySelectorAll('[data-year]').forEach(y => { y.textContent = new Date().getFullYear(); }); }
+}
 }
 </script>
 </body>
