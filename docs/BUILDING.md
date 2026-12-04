@@ -105,6 +105,10 @@ Post text is Aaron's own words and is exempt from the no-em-dash check (it sits 
 
 Every page follows the reader's system setting until they press the toggle (the half-filled circle left of "Stories"); then their choice is remembered in `localStorage` under `theme` and used on every page. All colours are tokens: `data/themes.json` (hex for every token, mode and story), `src/shared/themes.css` (generated CSS, inlined at build time) and `docs/themes.md` (roles, contrast rules, how to add a colour or a story theme, checklist). `build.py` refuses to build if themes.css is stale or a contrast floor fails.
 
+## Icons
+
+The favicon is the yellow "you" square with an ink edge. `tools/favicon.py` makes `favicon.svg`, `favicon-dark.svg`, `favicon.ico` and `apple-touch-icon.png` in `src/home/` from the `--you` and `--ink` tokens in `data/themes.json`, and the build copies them to the root of `site/`. Every page links them once, by root path, from `src/shared/theme-head.tpl.html`, so no page carries its own copy and the browser caches them across the site. The theme script there swaps the SVG to the dark one in dark mode, including when you press the toggle (Safari may keep showing the old icon until a reload). Pages with no icon link fall back to `/favicon.ico`. The 2015 archive keeps its own original icon.
+
 ## Years at Automattic
 
 Write tenure as `<span data-tenure>10+</span> years`. `src/shared/tenure.tpl.html`, added to every page at build time, counts full years since February 1, 2016 in the reader's browser, so it reads 11+ from February 1, 2027.

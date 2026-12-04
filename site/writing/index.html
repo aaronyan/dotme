@@ -42,6 +42,11 @@
 :root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
 :root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
+<!-- icons: the yellow "you" square with an ink edge, served once from the site root and cached (tools/favicon.py makes them).
+     /favicon.ico is also what browsers fetch for pages with no icon link, such as the 2015 archive. -->
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 /* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
    follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
@@ -63,7 +68,8 @@
   const want = () => stored() || (sys.matches ? 'dark' : 'light');
   const sync = () => { const dk = d.dataset.theme === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
-  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync();
+  const fav = document.getElementById('fav');  /* the favicon follows the mode too: a light edge on dark */
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync(); if (fav) fav.href = t === 'dark' ? '/favicon-dark.svg' : '/favicon.svg';
     if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
   apply(want(), false);
   sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
@@ -87,18 +93,6 @@
     let x = e.clientX, y = e.clientY;
     if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
     reveal(t, x, y); });
-})();
-</script>
-<!-- favicon: the yellow "you" square with an ink edge (dark ink on light, light ink on dark), following the site's light/dark mode -->
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mOUVVb/zzCAgIlhgMGoA1jQBa5ucaGphdo+e0ajYNQBow4YdcCoA0YdMOqAUQeMOmDUAaMOGFwOYBztG454BwAAMe8GDbVbMnsAAAAASUVORK5CYII=" data-fav="png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%231d2327%22%20stroke-width%3D%224%22/%3E%3C/svg%3E" data-fav="svg">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAABhklEQVR42u3UsQ2AIBRFUTGuQUVBwRqWjmvpGswDE1ASlZwzwC9ebn6IKbcNFrGbAEGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNAgaBA2CBkEjaPibY9bhep/WZahcjw8NgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdAgaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQSNoEDQIGgQNgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNHxXiCk3M+BDg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNggZBI2gQNLykAymVBzXVNr0MAAAAAElFTkSuQmCC">
-<script>
-(() => {
-  const F = { light: { svg: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%231d2327%22%20stroke-width%3D%224%22/%3E%3C/svg%3E', png: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mOUVVb/zzCAgIlhgMGoA1jQBa5ucaGphdo+e0ajYNQBow4YdcCoA0YdMOqAUQeMOmDUAaMOGFwOYBztG454BwAAMe8GDbVbMnsAAAAASUVORK5CYII=' }, dark: { svg: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%23f6f7f7%22%20stroke-width%3D%224%22/%3E%3C/svg%3E', png: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAARklEQVR42mP89v37f4YBBEwMAwxGHcCCLvDnQQltLVToGY2CUQeMOmDUAaMOGHXAqANGHTDqgFEHjDpgcDmAcbRvOOIdAAB/ZAsHnoGmugAAAABJRU5ErkJggg==' } };
-  const set = () => { const f = F[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
-    document.querySelectorAll('link[data-fav]').forEach(l => { const h = f[l.dataset.fav]; if (l.getAttribute('href') !== h) l.setAttribute('href', h); }); };
-  set(); document.addEventListener('themechange', set);
 })();
 </script>
 
