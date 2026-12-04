@@ -3,7 +3,7 @@
 This is Aaron Yan's personal site: a homepage, three Pudding-style scrollytelling stories and a Writing section. It is plain static HTML built by small Python scripts. There is no framework, bundler or npm install.
 
 ## Start here
-- `README.md`: layout, how to edit, build and deploy.
+- `README.md`: the short overview. `docs/BUILDING.md`: the full reference for editing, building, story status and deploying.
 - `docs/STORY-GUIDE.md`: how to make a new story (idea, palette, texture, motion, the yellow dot, voice, accessibility, launch checklist).
 - `DESIGN-SYSTEM.md` and `docs/themes.md`: tokens, colours, light and dark.
 

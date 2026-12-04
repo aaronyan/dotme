@@ -14,7 +14,7 @@
     },
     {
       "key": "money",
-      "status": "soon",
+      "status": "hidden",
       "title": "The Power of Compounding",
       "section": "Money",
       "minutes": 10,
@@ -35,7 +35,7 @@
     },
     {
       "key": "learn",
-      "status": "hidden",
+      "status": "soon",
       "title": "What I'm learning",
       "section": "Notes",
       "minutes": 0,

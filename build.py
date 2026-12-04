@@ -1,7 +1,7 @@
 """Build the static site from src/ into site/.
 
 Usage:  python3 build.py              every page, hidden and coming-soon stories too (they carry noindex)
-        python3 build.py --live-only  the same, but only live stories get a folder in site/ (see README, Story status)
+        python3 build.py --live-only  the same, but only live stories get a folder in site/ (see docs/BUILDING.md, Story status)
 Output: site/index.html, site/impact-machine/index.html, site/compounding/index.html,
         site/your-attention-is-everything/index.html, site/writing/index.html and
         site/writing/<slug>/index.html for every post in src/writing/posts/
@@ -53,7 +53,7 @@ def fill(text, urls):
     """Fill page links, inline the theme, and add the site footer and the self-updating years-at-Automattic script.
 
     Every page goes through here, so every page gets the shared site footer (src/shared/site-footer.tpl.html),
-    last in <body>: after a story's credits, an article's sign-off or the homepage's Elsewhere band.
+    last in <body>: after a story's credits, a post's More writing band or the homepage's Elsewhere band.
     """
     assert text.count("</body>") == 1
     # the footer template is the only source of the footer and of [data-year]: no page brings its own

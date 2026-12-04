@@ -11,7 +11,7 @@
 <style>
 /* WRITING  regular posts and the writing list. Same family as the stories (paper and ink tokens, Geist,
    the yellow square for you, the same nav, toggle and More stories band) but text first: no canvas,
-   a ~65ch serif column, Geist headings, pull quotes, and a reading rail where the yellow square is you.
+   a ~65ch serif column, Geist headings, pull quotes, and a hairline reading rail across the top.
    Colours are theme tokens only (themes.css, inlined above by the build). */
 :root{--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -21,10 +21,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* reading rail: a hairline across the top that fills as you read, with the yellow square (you) at its head */
+/* reading rail: a hairline across the top that fills as you read */
 .rp{position:fixed;left:0;right:0;top:0;height:2px;z-index:29;pointer-events:none;background:var(--rule)}
 .rp-bar{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-.rp-you{position:absolute;top:0;left:calc(var(--p,0) * (100% - 9px));width:9px;height:9px;background:var(--you);outline:1.5px solid var(--ink);outline-offset:-1.5px}
 body[data-w=index] .rp{display:none}
 
 /* one readable column */
@@ -117,7 +116,7 @@ body[data-w=index] .rp{display:none}
 </head>
 <body[[BODY]]>
 <!--NAV-->
-<div class="rp" aria-hidden="true"><i class="rp-bar"></i><i class="rp-you"></i></div>
+<div class="rp" aria-hidden="true"><i class="rp-bar"></i></div>
 <!--MAIN-->
 <!--MORE-->
 <script>

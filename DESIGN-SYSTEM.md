@@ -12,12 +12,14 @@ Each story owns **one hue from Automattic's Color Studio** (`data/automattic-col
 
 **Colours and themes:** every colour, in light and dark mode, is a token in `data/themes.json`, generated into `src/shared/themes.css` by `tools/themes.py` and inlined into every page by `build.py`. Pages declare no colours of their own, only aliases to theme roles. Roles, contrast rules, how to add a colour or a story, and a checklist: `docs/themes.md`.
 
-| Story | Folder | Hue | Field | Bit | Look |
-|---|---|---|---|---|---|
-| The Impact Measurement Machine | `impact-machine/` | Automattic Blue | `#02384d` / dark `#02506e` | `#88ccf2` | 4,096 dots that morph; clipped-corner text cards on the left |
-| The Power of Compounding | `compounding/` | Celadon | `#004533` / dark `#005c44` | `#66deb9` | Accountant's ledger: ruled green paper, your dollar as a yellow bill, slips with a double rule, charts that draw themselves and explain themselves on hover or tap; slips on the right |
-| Everything on a bagel | `everything-on-a-bagel/` | WooCommerce Purple | `#3c087e` / dark `#5007aa` | `#d1c1ff` | One ring of dots is the whole film; it breaks apart and comes back together; round sticker cards centered under the picture |
-| What I'm learning (not started) | `learning/` | Pink | `#700f3b` / dark `#8c1749` | `#f7a8c3` | A random walk with drift |
+| Story | Status | Folder | Hue | Field | Bit | Look |
+|---|---|---|---|---|---|---|
+| Your attention is everything | live | `your-attention-is-everything/` | WooCommerce Purple | `#3c087e` / dark `#5007aa` | `#d1c1ff` | One ring of dots is the whole film; it breaks apart and comes back together; round sticker cards with a googly eye, centred under the picture |
+| What I'm learning | coming soon (not started) | `learning/` | Pink | `#700f3b` / dark `#8c1749` | `#f7a8c3` | A random walk with drift |
+| The Power of Compounding | hidden (work in progress) | `compounding/` | Celadon | `#004533` / dark `#005c44` | `#66deb9` | Accountant's ledger: ruled green paper, your dollar as a yellow bill, slips with a double rule, charts that draw themselves and explain themselves on hover or tap; slips on the right |
+| The Impact Measurement Machine | hidden (work in progress) | `impact-machine/` | Automattic Blue | `#02384d` / dark `#02506e` | `#88ccf2` | 4,096 dots that morph; clipped-corner text cards on the left |
+
+Status lives in `data/stories.json` (`live`, `soon` or `hidden`); see "Story status" in `docs/BUILDING.md`. Every hue above is taken, even for a hidden story.
 
 A new story picks a new Color Studio hue, a motif made of bits, and a layout twist so it feels distinct, while keeping the shared parts below.
 
@@ -27,18 +29,18 @@ A new story picks a new Color Studio hue, a motif made of bits, and a layout twi
 - **Neutrals (Color Studio Gray):** ink `#1d2327` / dark `#f6f7f7`; muted `#50575e` / `#a7aaad`; rule `#c3c4c7` / `#3c434a`; paper white / `#101517`; surface `#ebf4fa` / `#1d2327`. All are tokens in `src/shared/themes.css` (see `docs/themes.md`).
 - **Light and dark mode:** a toggle (half-filled circle, 44px) sits just left of "Stories" in the homepage header and the story nav. First visit follows the system; a choice is stored in `localStorage` `theme` and kept on every page. `src/shared/theme-head.tpl.html` sets `<html data-theme>` before first paint and fires `themechange` on `document`, which every canvas listens for.
 - **Texture:** 1-bit 4x4 Bayer dither for bands and "half-printed" states (coming soon). Never alpha gradients.
-- **Background texture** (`src/shared/story-texture.tpl.html`): every story has a faint texture of its own over its canvas and under its cards, which drifts a little as you scroll so scrolling always moves something on screen. Impact: dithered card bits. Money: cheque safety-paper waves. Movie: everything-bagel seasoning with the odd googly eye. It uses theme tokens, moves by transform only, stays still under reduced motion and is hidden in print. How to add one: `docs/STORY-GUIDE.md`.
+- **Background texture** (`src/shared/story-texture.tpl.html`): every story has a faint texture of its own over its canvas and under its cards, which drifts a little as you scroll so scrolling always moves something on screen. Impact: dithered card bits. Money: accruing coins, tiny dots that grow along the diagonal. Movie: everything-bagel seasoning with the odd googly eye. It uses theme tokens, moves by transform only, stays still under reduced motion and is hidden in print. How to add one: `docs/STORY-GUIDE.md`.
 - **Site nav** (`src/shared/story-nav.tpl.html`): the wordmark (yellow square + "Aaron Yan") pinned top-left links home in one tap; the light/dark toggle; a "Stories" menu lists every story. It shrinks to the yellow square while reading down and returns on scroll up, hover, focus, the top and the end. It switches to light text over a story's field while `body[data-scene]` is `crowd`, `hero` or `end`.
-- **Story arrow** (`src/shared/story-arrows.tpl.html`): a 36px square "Next section" button (44px target) at the right end of the nav row, with the yellow "you" square over a chevron. Each press scrolls the next `.step` until its card sits just past the activation line (72% or 86%; the bagel uses 84%; a story can declare `data-line` on `.steps`). From the last step it goes to More stories and then hides. It uses the nav's field and paper colours, nudges once on load, steps aside while a visible card or a tooltip is under it, and scrolls instantly with no nudge under reduced motion. The reasoning is in `docs/arrows.md`.
+- **Next arrow and progress rail** (`src/shared/story-arrows.tpl.html`): a 56px round "Next section" button at the bottom centre, and a column of small squares down the right edge, one per stop (every `.step` and `.part`), that fill from top to bottom in the story's colour. A press scrolls the next stop into place; if a resting card would reach the arrow, the card's bottom is pulled up above it. The arrow lifts above a card that reaches it and hides at the last stop and in More stories. The rail sits 28px from the right on desktop and 2px on phones, with 24px targets and focus rings. Scrolls instantly under reduced motion. Keep the bottom 86px and the right 50px clear. The reasoning is in `docs/arrows.md`.
 - **More stories band** (`src/shared/more.tpl.html`): at the end of every story, a "Back to the front page" button and cards for the other stories (the current one hides itself via `body[data-story]`).
 - **Accessibility:** canvases are `aria-hidden`; every scene's meaning is in the real text; 44px targets; visible focus; Escape closes menus; `prefers-reduced-motion` turns tweens into quick fades; no horizontal scroll at 360px.
 - **Honesty:** simulated or illustrative numbers are labelled where they appear. Real data names its source in an "About the numbers" section. Money content says "not financial advice".
 
 ## Writing (regular posts)
 
-Text-first pages in the same family: paper and ink tokens, Geist headings, the same nav, toggle and More stories band, but no canvas. A ~65ch Newsreader column (19px), Geist Mono for dates and numbers, blockquotes as pull quotes with an ink rule, pictures in the clipped-corner card frame, tables in Geist Mono. The yellow square is still only you: on a post it rides a hairline across the top of the screen to show how far you have read, and it marks the post you are on in the nav menu. On the homepage, Writing is a typographic list (date, title, one-line dek, section, reading time) under the Stories cards, so a post never looks like a story. Glyphs tell the two apart everywhere: a 3x3 grid of bits for Stories, three lines of text for Writing. Source: `src/writing/`, `tools/writing.py`; how to add a post is in the README.
+Text-first pages in the same family: paper and ink tokens, Geist headings, the same nav, toggle and More stories band, but no canvas. A ~65ch Newsreader column (19px), Geist Mono for dates and numbers, blockquotes as pull quotes with an ink rule, pictures in the clipped-corner card frame, tables in Geist Mono. The yellow square is still only you: on a post it marks the post you are on in the nav menu, and a plain ink hairline across the top shows how far you have read. On the homepage, Writing is a typographic list (date, title, one-line dek, section, reading time) under the Stories cards, so a post never looks like a story. Glyphs tell the two apart everywhere: a 3x3 grid of bits for Stories, three lines of text for Writing. Source: `src/writing/`, `tools/writing.py`; how to add a post is in `docs/BUILDING.md`.
 
-## Scrollytelling engine (both stories)
+## Scrollytelling engine (every story)
 
 A sticky full-viewport `<canvas>` sits behind `.step` sections. A step becomes active when its text card's top crosses 72% of the viewport height (at 900px and wider) or 86% (narrower), which sets `body[data-scene]`. `.step.tall` sections scrub: scroll position maps to a 0 to 1 progress. On phones the cards are sticky near the bottom (computed in `resize()`), and the graphic sits in the top 57% of the screen, below the 64px nav zone. Colours are read from CSS through a hidden `#probe` element, so the canvas follows the theme; on `themechange` the page re-reads the probe and repaints.
 
@@ -48,7 +50,7 @@ Scene changes should feel continuous: elements that persist between scenes (the 
 
 ## Homepage
 
-The intro is one dense, linked sentence in the style of dhh.dk (roles as links to stories and profiles), then two short paragraphs in Aaron's words. The portrait sits in a clipped-corner frame and is redrawn in the blue 4x4 dither, with the reader's yellow square in it. Contact: email (with a copy button, since mailto can fail), GitHub, LinkedIn.
+"Hi there!" as the heading, then one linked line (data scientist at Automattic, co-creator of its experimentation platform, proud dad) and two short paragraphs in Aaron's words, ending "On here, you'll find data stories and my written thoughts." The portrait sits in a clipped-corner frame and is redrawn in a halftone of bits, with the original on hover, focus or tap. Then the Stories cards (generated from `data/stories.json`), the Writing list, and the Elsewhere band: a rotating quote with its credit, Email, GitHub, LinkedIn and X buttons, and "It's <time> for me in Hawaii right now." The site footer ends every page.
 
 ## Voice
 

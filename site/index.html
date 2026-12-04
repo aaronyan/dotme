@@ -89,6 +89,18 @@
     reveal(t, x, y); });
 })();
 </script>
+<!-- favicon: the yellow "you" square with an ink edge (dark ink on light, light ink on dark), following the site's light/dark mode -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mOUVVb/zzCAgIlhgMGoA1jQBa5ucaGphdo+e0ajYNQBow4YdcCoA0YdMOqAUQeMOmDUAaMOGFwOYBztG454BwAAMe8GDbVbMnsAAAAASUVORK5CYII=" data-fav="png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%231d2327%22%20stroke-width%3D%224%22/%3E%3C/svg%3E" data-fav="svg">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAABhklEQVR42u3UsQ2AIBRFUTGuQUVBwRqWjmvpGswDE1ASlZwzwC9ebn6IKbcNFrGbAEGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNAgaBA2CBkEjaPibY9bhep/WZahcjw8NgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdAgaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQSNoEDQIGgQNgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNHxXiCk3M+BDg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNggZBI2gQNLykAymVBzXVNr0MAAAAAElFTkSuQmCC">
+<script>
+(() => {
+  const F = { light: { svg: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%231d2327%22%20stroke-width%3D%224%22/%3E%3C/svg%3E', png: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mOUVVb/zzCAgIlhgMGoA1jQBa5ucaGphdo+e0ajYNQBow4YdcCoA0YdMOqAUQeMOmDUAaMOGFwOYBztG454BwAAMe8GDbVbMnsAAAAASUVORK5CYII=' }, dark: { svg: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%23f6f7f7%22%20stroke-width%3D%224%22/%3E%3C/svg%3E', png: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAARklEQVR42mP89v37f4YBBEwMAwxGHcCCLvDnQQltLVToGY2CUQeMOmDUAaMOGHXAqANGHTDqgFEHjDpgcDmAcbRvOOIdAAB/ZAsHnoGmugAAAABJRU5ErkJggg==' } };
+  const set = () => { const f = F[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+    document.querySelectorAll('link[data-fav]').forEach(l => { const h = f[l.dataset.fav]; if (l.getAttribute('href') !== h) l.setAttribute('href', h); }); };
+  set(); document.addEventListener('themechange', set);
+})();
+</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aaron Yan</title>
@@ -306,7 +318,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
       <p class="hn-grp">Stories</p>
       <ul>
         <li><a href="your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="hn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
-      <li><span class="hn-soon" data-story="money" style="--sw:var(--money-field)"><span class="hn-sw" aria-hidden="true"></span>The Power of Compounding<small>Coming soon</small></span></li>
+      <li><span class="hn-soon" data-story="learn" style="--sw:var(--learn-field)"><span class="hn-sw" aria-hidden="true"></span>What I'm learning<small>Coming soon</small></span></li>
       </ul>
       <a class="hn-all" href="#stories" data-all>All stories</a>
       <p class="hn-grp hn-grp-w">Writing</p>
@@ -394,13 +406,13 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
         <span class="go">Read the story</span>
       </div>
     </a>
-    <div class="st tilt st-soon" role="group" aria-label="The Power of Compounding, coming soon" data-pv="grow">
+    <div class="st tilt st-soon" role="group" aria-label="What I&#x27;m learning, coming soon" data-pv="walk">
       <i class="sh" aria-hidden="true"></i>
       <span class="pv"><canvas aria-hidden="true"></canvas></span>
       <div class="txt">
-        <p class="meta"><i style="background:var(--money-shade)"></i>Money <span class="soon">Coming soon</span></p>
-        <h3>The Power of Compounding</h3>
-        <p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data and a debt to The Psychology of Money.</p>
+        <p class="meta"><i style="background:var(--learn-shade)"></i>Notes <span class="soon">Coming soon</span></p>
+        <h3>What I'm learning</h3>
+        <p>Short notes on what I'm reading, testing and getting wrong, kept when something sticks.</p>
       </div>
     </div>
   </div>

@@ -89,6 +89,18 @@
     reveal(t, x, y); });
 })();
 </script>
+<!-- favicon: the yellow "you" square with an ink edge (dark ink on light, light ink on dark), following the site's light/dark mode -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mOUVVb/zzCAgIlhgMGoA1jQBa5ucaGphdo+e0ajYNQBow4YdcCoA0YdMOqAUQeMOmDUAaMOGFwOYBztG454BwAAMe8GDbVbMnsAAAAASUVORK5CYII=" data-fav="png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%231d2327%22%20stroke-width%3D%224%22/%3E%3C/svg%3E" data-fav="svg">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAABhklEQVR42u3UsQ2AIBRFUTGuQUVBwRqWjmvpGswDE1ASlZwzwC9ebn6IKbcNFrGbAEGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNAgaBA2CBkEjaPibY9bhep/WZahcjw8NgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdAgaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQSNoEDQIGgQNgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNHxXiCk3M+BDg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNggZBI2gQNLykAymVBzXVNr0MAAAAAElFTkSuQmCC">
+<script>
+(() => {
+  const F = { light: { svg: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%231d2327%22%20stroke-width%3D%224%22/%3E%3C/svg%3E', png: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR42mOUVVb/zzCAgIlhgMGoA1jQBa5ucaGphdo+e0ajYNQBow4YdcCoA0YdMOqAUQeMOmDUAaMOGFwOYBztG454BwAAMe8GDbVbMnsAAAAASUVORK5CYII=' }, dark: { svg: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23f2d76b%22%20stroke%3D%22%23f6f7f7%22%20stroke-width%3D%224%22/%3E%3C/svg%3E', png: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAARklEQVR42mP89v37f4YBBEwMAwxGHcCCLvDnQQltLVToGY2CUQeMOmDUAaMOGHXAqANGHTDqgFEHjDpgcDmAcbRvOOIdAAB/ZAsHnoGmugAAAABJRU5ErkJggg==' } };
+  const set = () => { const f = F[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+    document.querySelectorAll('link[data-fav]').forEach(l => { const h = f[l.dataset.fav]; if (l.getAttribute('href') !== h) l.setAttribute('href', h); }); };
+  set(); document.addEventListener('themechange', set);
+})();
+</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Working remotely Q&amp;A | Aaron Yan</title>
@@ -99,7 +111,7 @@
 <style>
 /* WRITING  regular posts and the writing list. Same family as the stories (paper and ink tokens, Geist,
    the yellow square for you, the same nav, toggle and More stories band) but text first: no canvas,
-   a ~65ch serif column, Geist headings, pull quotes, and a reading rail where the yellow square is you.
+   a ~65ch serif column, Geist headings, pull quotes, and a hairline reading rail across the top.
    Colours are theme tokens only (themes.css, inlined above by the build). */
 :root{--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -109,10 +121,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* reading rail: a hairline across the top that fills as you read, with the yellow square (you) at its head */
+/* reading rail: a hairline across the top that fills as you read */
 .rp{position:fixed;left:0;right:0;top:0;height:2px;z-index:29;pointer-events:none;background:var(--rule)}
 .rp-bar{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-.rp-you{position:absolute;top:0;left:calc(var(--p,0) * (100% - 9px));width:9px;height:9px;background:var(--you);outline:1.5px solid var(--ink);outline-offset:-1.5px}
 body[data-w=index] .rp{display:none}
 
 /* one readable column */
@@ -357,7 +368,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
     <p class="sn-grp">Stories</p>
     <ul>
       <li><a href="../../your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
-      <li><span class="sn-soon" data-story="money" style="--sw:var(--money-field)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding<small>Coming soon</small></span></li>
+      <li><span class="sn-soon" data-story="learn" style="--sw:var(--learn-field)"><span class="sn-sw" aria-hidden="true"></span>What I'm learning<small>Coming soon</small></span></li>
     </ul>
     <a class="sn-all" href="../../">All stories and about me</a>
     <p class="sn-grp sn-grp-w">Writing</p>
@@ -408,7 +419,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 }
 </script>
 
-<div class="rp" aria-hidden="true"><i class="rp-bar"></i><i class="rp-you"></i></div>
+<div class="rp" aria-hidden="true"><i class="rp-bar"></i></div>
 <main id="top">
 <article class="art" aria-labelledby="art-t">
   <header class="art-h col">

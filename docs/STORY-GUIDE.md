@@ -17,7 +17,7 @@ A story page, top to bottom:
 
 1. **Hero.** A `.step.hero` header on the story's field: the title, one or two sentences in Aaron's voice, the byline and a small cue ("Scroll to find your dot"). The canvas shows the motif with the reader's dot already in it.
 2. **Step cards.** Each `.step` has `data-scene="<name>"` and one card (`.card`, or a story's own shape such as the money slips). A scene starts when the card's top crosses the activation line (72% of the screen at 900px and wider, 86% narrower; a story can set its own with `data-line` on `.steps`). A `.step.tall` scrubs: scroll maps to progress from 0 to 1 and the card stays sticky.
-3. **Part openers.** For a long story, a full-screen `.part` (see the v2 bagel's Part 1, 2 and 3) between groups of steps. The arrow and the rail treat every `.part` as a stop.
+3. **Part openers.** For a long story, a full-screen `.part` between groups of steps (the film story tried Part 1, 2 and 3, then dropped them for one continuous scroll). The arrow and the rail treat every `.part` as a stop.
 4. **The end.** A last step that brings the reader's dot home and signs off ("Happy compounding!").
 5. **About the numbers.** A `<section class="notes">` with `<h2>About the numbers</h2>`: one short heading per figure, where it is from (a link), what it can and cannot tell you. Simulated parts are described here too. Money content says "not financial advice".
 6. **Credits.** End the page with one `<footer>` of its own: the story's credits in a line ("The Power of Compounding, by Aaron Yan. Not financial advice.").
@@ -27,7 +27,7 @@ A story page, top to bottom:
 
 Every story owns one hue from Automattic's Color Studio. The palette file is `data/automattic-color-studio-colors.json` (npm `@automattic/color-studio` 4.1.0).
 
-1. Pick a hue no other story uses. Taken: Automattic Blue (impact), Celadon (money), WooCommerce Purple (movie) and Pink (reserved for "What I'm learning"). Never Yellow: yellow is the reader.
+1. Pick a hue no other story uses. Taken: Automattic Blue (impact), Celadon (money), WooCommerce Purple (movie) and Pink ("What I'm learning", coming soon). Never Yellow: yellow is the reader.
 2. Map it to roles, in four steps of the hue: `field` (80, or 70 in dark mode), `on-field` (0), `bit` (10), `mark` (5), `accent` (50 or 60 in light, 20 or 30 in dark), `shade` (30) and the `chart-*` roles you need.
 3. Add `stories.<key>` to `data/themes.json` with `light`, `dark` and `role` for each token, plus `title` and `hue`.
 4. Run `python3 tools/themes.py`. It writes `src/shared/themes.css` and checks contrast in both modes. Fix any FAIL by moving a step darker (light mode) or lighter (dark mode).
@@ -111,7 +111,7 @@ To add one for a new story:
    - field scene names, if your field scenes are not called `crowd`, `hero` or `end`, so the nav and arrow switch to light text over the field,
    - the texture in `src/shared/story-texture.tpl.html`.
 5. Run `python3 build.py` and open `site/<folder>/index.html`. A hidden or soon page builds like any other, with `noindex`, but nothing links to it.
-6. **To launch a story, set its status to `live`** in `data/stories.json` and rebuild. `soon` in between shows a "Coming soon" card and menu entry that are not links. See "Story status" in `README.md`.
+6. **To launch a story, set its status to `live`** in `data/stories.json` and rebuild. `soon` in between shows a "Coming soon" card and menu entry that are not links. See "Story status" in `docs/BUILDING.md`.
 
 ### Launch checklist
 

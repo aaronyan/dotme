@@ -1,5 +1,7 @@
 # The story arrow: middle or side?
 
+**Update: the arrow now sits at the bottom centre.** Aaron preferred a button-like arrow at the bottom, so it moved there, with a progress rail of squares down the right edge. The problem below (it would cover card text) is solved by pulling a resting card's bottom above the arrow, lifting the arrow over a card that reaches it, and hiding it at the end. Every story keeps the bottom 86px and the right 50px clear for them. The rest of this note is the original reasoning, kept for history.
+
 **Center-bottom arrow.** This is The Pudding's convention: a "Scroll" cue centred under the title. On phones every card sits centre-bottom at full width, and so do the bagel's cards on desktop. It would cover card text in nearly every step, so it can only be a hero cue, not a system.
 
 **Side control.** Desktop cards sit left (impact), right (money) or centre (bagel); phone cards fill the bottom band. The bottom-right corner looks free at 1440px, but below about 1200px money's slips and impact's "4,096 simulated people" caption reach it. On phones it would sit on card text, right where the thumb swipes, inviting accidental jumps.
