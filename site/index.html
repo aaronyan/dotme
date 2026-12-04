@@ -267,7 +267,10 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .intro .dek a:hover{text-decoration-color:currentColor;background:var(--surface)}
 .intro h1 cite{font-style:normal}
 .bio{grid-area:bio}
+/* from 720px up the bio is justified to its own column (34em), not the page; hyphenation keeps the word gaps even.
+   Phones keep a ragged edge, since a narrow justified column opens wide gaps between words. */
 .bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
+@media (min-width:720px){.bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 .yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
 .yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
 /* portrait: a clipped-corner card like the story cards. With a photo, the photo shows and hover, focus or tap
@@ -453,17 +456,19 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </section>
 
 <style>
-.contact{background:var(--surface);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.contact{--h2:clamp(32px,2rem + 1vw,48px);--qf:18px;background:var(--surface);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
 .contact-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px);align-items:end}
 .ct-txt{grid-area:txt}.ct-act{grid-area:act}
+/* the photo is exactly as tall as the text beside it: heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the
+   quote size) + 5px + one caption line (14px x 1.4). Every quote takes two lines, so this never changes as they rotate. */
+.contact .me{--ph:calc(1.05 * var(--h2) + 12px + 2.9 * var(--qf) + 5px + 19.6px);height:var(--ph);width:calc(var(--ph) * .8);align-self:start}
 /* Elsewhere spacing, set here on purpose (not inherited): heading to quote 12px, quote to caption 5px, buttons to the
    time line 16px. The quote reserves no space: it sits right under the heading, and the band goes to one column below
    1181px, so at every width all four lines wrap to the same number of lines and rotating them never moves anything.
-   The quote's measure is 28em everywhere, which makes all four take two lines; the photo shrinks to 120px at 900px and
-   below so the text column never gets narrower than that measure. */
-.contact h2{margin:0 0 12px;font-size:clamp(32px,2rem + 1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:750}
+   The quote's measure is 28em everywhere, which makes all four take two lines. */
+.contact h2{margin:0 0 12px;font-size:var(--h2);line-height:1.05;letter-spacing:-.02em;font-weight:750}
 .contact p{margin:0}
-.verse{display:flex;flex-direction:column;font-size:18px;line-height:1.45;max-width:28em}
+.verse{display:flex;flex-direction:column;font-size:var(--qf);line-height:1.45;max-width:28em}
 .verse span{text-wrap:balance}
 .contact .verse-note{margin:5px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .verse-note cite{font-style:normal}
@@ -475,16 +480,15 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .links a:hover{background:var(--ink);color:var(--paper)}
 .contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:1180px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act";row-gap:20px}.links{justify-content:flex-start}.contact .addr{text-align:left}}
+@media (max-width:1180px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "act act";row-gap:24px}.links{justify-content:flex-start}.contact .addr{text-align:left}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
-@media (max-width:899px){.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.verse{font-size:17px}}
+@media (max-width:899px){.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.contact{--qf:17px}}
 @media (max-width:420px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* between phone and tablet some lines fit on one line and some need two; a measure of 28em makes all four take two, and
    below 360px a slightly smaller quote keeps them all at two, so the rotation never changes the band's height */
-@media (max-width:900px){.me{width:120px}}
-@media (max-width:719px){.contact-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}}
-@media (max-width:359px){.verse{font-size:16px}}
+@media (max-width:719px){.contact-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}.contact .me{height:auto;width:120px}}
+@media (max-width:359px){.contact{--qf:16px}}
 </style>
 <section class="contact wrap" aria-labelledby="c-h">
   <div class="contact-in">
