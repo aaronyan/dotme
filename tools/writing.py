@@ -9,7 +9,7 @@ builds the pieces the site needs:
     art_urls(posts)                 the same keys for the claude.ai artifact build (placeholders)
     home(page, posts, list_tpl)     fills <!--WRITING-LIST--> and <!--WRITING-MENU--> on the homepage
     nav(nav_tpl, posts)             fills <!--WRITING-MENU--> in the shared story nav
-    article(tpl, post, posts, ...)  one article page, before links and theme are filled
+    article(tpl, post, posts, ...)  one article page, before links and theme are filled (a companion story card only for a live story)
     index(tpl, posts, ...)          the writing list page, before links and theme are filled
     check_dashes(html, name)        no em or en dashes outside Aaron's own post text
 
@@ -290,7 +290,8 @@ def _shell(tpl, title, desc, body_attr, main, nav_html, more_html):
     return _put(page, "<!--MORE-->", more_html)
 
 
-def article(tpl, post, posts, list_tpl, nav_html, more_html):
+def article(tpl, post, posts, list_tpl, nav_html, more_html, live=None):
+    """One post. live: the keys of the live stories (stories.live); a companion story card is only shown for a live story."""
     p = post
     cats = [c for c in p["categories"] if c.lower() != "uncategorized"]
     filed = ""
@@ -299,8 +300,8 @@ def article(tpl, post, posts, list_tpl, nav_html, more_html):
     if p["tags"]:
         filed += (" " if filed else "") + "Tagged " + ", ".join(_esc(t) for t in p["tags"]) + "."
     story = ""
-    if p.get("story"):
-        key, _, blurb = p["story"].partition(" ")
+    key, _, blurb = p.get("story", "").partition(" ")
+    if key and (live is None or key.lower() in live):
         sw = {"IMPACT": "impact", "MONEY": "money", "MOVIE": "movie"}[key]
         story = (f'<a class="art-story" href="{{{key}}}" style="--sf:var(--{sw}-field);--so:var(--{sw}-on-field);--sb:var(--{sw}-bit)">'
                  f'<span class="art-story-k">The scroll-driven story</span>'

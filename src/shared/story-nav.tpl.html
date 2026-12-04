@@ -33,7 +33,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 .sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
 .sn-soon{opacity:.72}
 .sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
-.sn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.sn-soon small{flex:none;margin-left:auto;padding-left:8px;font-size:13px;white-space:nowrap}
 .sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
 /* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
 .sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
@@ -56,9 +56,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
   <div class="sn-panel" id="sn-panel" hidden>
     <p class="sn-grp">Stories</p>
     <ul>
-      <li><a href="{IMPACT}" data-story="impact" style="--sw:var(--impact-field,#02384d)"><span class="sn-sw" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
-      <li><a href="{MONEY}" data-story="money" style="--sw:var(--money-field,#004533)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding</a></li>
-      <li><a href="{MOVIE}" data-story="movie" style="--sw:var(--movie-field,#3c087e)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+      <!--STORY-MENU-->
     </ul>
     <a class="sn-all" href="{HOME}">All stories and about me</a>
     <p class="sn-grp sn-grp-w">Writing</p>

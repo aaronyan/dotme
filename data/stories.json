@@ -1,0 +1,47 @@
+{
+  "_about": "The one list of stories. Both builds read it for the homepage cards and header menu, the story nav menu and the More stories band. status: live (linked everywhere), soon (a non-link 'Coming soon' card and menu entry, no page links), hidden (not listed anywhere; its page still builds, with noindex). The link comes from the key: impact is {IMPACT}, money is {MONEY} and so on. colour is the story's token prefix in data/themes.json (--<colour>-field, -shade, -bit). preview is the homepage canvas (flip, grow, ring, walk). dek and dek_short are HTML; dek_short is the More stories band's shorter line (dek is used if it is missing). Order is the order on the page; live stories come before soon ones.",
+  "stories": [
+    {
+      "key": "impact",
+      "status": "hidden",
+      "title": "The Impact Measurement Machine",
+      "section": "Work",
+      "minutes": 12,
+      "colour": "impact",
+      "preview": "flip",
+      "dek": "<span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and a coin flip of your own.",
+      "dek_short": "<span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and one coin flip."
+    },
+    {
+      "key": "money",
+      "status": "soon",
+      "title": "The Power of Compounding",
+      "section": "Money",
+      "minutes": 10,
+      "colour": "money",
+      "preview": "grow",
+      "dek": "Why the dullest chart in personal finance is my favorite one, with 98 years of market data and a debt to The Psychology of Money.",
+      "dek_short": "Why the dullest chart in personal finance is my favorite one, with 98 years of market data."
+    },
+    {
+      "key": "movie",
+      "status": "live",
+      "title": "Your attention is everything",
+      "section": "Film",
+      "minutes": 11,
+      "colour": "movie",
+      "preview": "ring",
+      "dek": "What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness."
+    },
+    {
+      "key": "learn",
+      "status": "hidden",
+      "title": "What I'm learning",
+      "section": "Notes",
+      "minutes": 0,
+      "colour": "learn",
+      "preview": "walk",
+      "dek": "Short notes on what I'm reading, testing and getting wrong, kept when something sticks."
+    }
+  ]
+}

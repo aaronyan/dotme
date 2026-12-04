@@ -153,6 +153,11 @@ with open(os.path.join(D, 'index.tpl.html'), 'w', encoding='utf-8') as f:
 test = page
 try:
     nav, more, ten = read(SITE + 'story-nav.tpl.html'), read(SITE + 'more.tpl.html'), read(SITE + 'tenure.tpl.html')
+    # the story menu and the More band come from the site's one list of stories (data/stories.json, tools/stories.py)
+    sys.path.insert(0, os.path.join(D, '..', '..', '..', 'tools')); sys.dont_write_bytecode = True
+    import stories
+    ST = stories.load(os.path.join(D, '..', '..', '..', 'data', 'stories.json'), {'IMPACT', 'MONEY', 'MOVIE'})
+    nav, more = stories.nav(nav, ST).replace('<!--WRITING-MENU-->', ''), stories.more(more, ST, 'movie')
     arrows = read(SITE + 'story-arrows.tpl.html') if os.path.exists(SITE + 'story-arrows.tpl.html') else ''
     test = test.replace('<footer', more + '\n<footer', 1)
     test = test.replace('<body>', '<body data-story="movie">\n' + nav + arrows, 1)

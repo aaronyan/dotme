@@ -1,9 +1,12 @@
 """Build the static site from src/ into site/.
 
-Usage:  python3 build.py
+Usage:  python3 build.py              every page, hidden and coming-soon stories too (they carry noindex)
+        python3 build.py --live-only  the same, but only live stories get a folder in site/ (see README, Story status)
 Output: site/index.html, site/impact-machine/index.html, site/compounding/index.html,
         site/your-attention-is-everything/index.html, site/writing/index.html and
         site/writing/<slug>/index.html for every post in src/writing/posts/
+
+Which stories are listed, as a link, as "Coming soon" or not at all, is set in data/stories.json (tools/stories.py).
 
 Deploy ONLY the site/ folder. Everything else (docs/, data/, src/, tools/) is the
 working material for you and for future agents, and docs/voice.md is private.
@@ -18,6 +21,7 @@ SRC, OUT = ROOT / "src", ROOT / "site"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "tools"))
 import writing  # noqa: E402  (tools/writing.py: posts, Markdown and the writing pages)
+import stories  # noqa: E402  (tools/stories.py: data/stories.json into cards, menus and the More stories band)
 
 POSTS = writing.load_posts(SRC / "writing/posts")
 
@@ -30,6 +34,10 @@ FROM_ARTICLE = {"HOME": "../../", "IMPACT": "../../impact-machine/", "MONEY": ".
 FROM_HOME.update(writing.urls(POSTS, 0))
 FROM_STORY.update(writing.urls(POSTS, 1))
 FROM_ARTICLE.update(writing.urls(POSTS, 2))
+# Every story's status (live, soon or hidden) and card text: the one source for the homepage, both menus and the More band.
+STORIES = stories.load(ROOT / "data/stories.json", FROM_HOME)
+# The page folder for each story key, so --live-only knows what to leave out.
+STORY_PAGES = {"impact": "impact-machine/index.html", "money": "compounding/index.html", "movie": "your-attention-is-everything/index.html"}
 
 
 def theme(text):
@@ -64,7 +72,7 @@ def fill(text, urls):
 
 def story(page, key):
     """Add the shared site nav, the "next section" arrow and the background texture after <body>, and the 'More stories' band before <footer>."""
-    nav, more = shared_nav(), (SRC / "shared/more.tpl.html").read_text()
+    nav, more = shared_nav(), more_band(key)
     # the arrow comes right after the nav, so it is next in tab order
     arrows = (SRC / "shared/story-arrows.tpl.html").read_text()
     # the background texture that drifts as you scroll, one per story (see docs/STORY-GUIDE.md)
@@ -75,22 +83,29 @@ def story(page, key):
     # the story key also goes on <html>, so its accent scope in themes.css reaches the root background
     page, n = re.subn(r'<html lang="en"', f'<html lang="en" data-story="{key}"', page, count=1)
     assert n == 1
+    # a story that is not live yet still builds, but asks search engines to leave it out
+    page = stories.robots(page, key, STORIES)
     return fill(page, FROM_STORY)
 
 
 def shared_nav():
-    """The story nav, with the latest posts in its Writing group."""
-    return writing.nav((SRC / "shared/story-nav.tpl.html").read_text(), POSTS)
+    """The story nav: the stories from data/stories.json, then the latest posts in its Writing group."""
+    return writing.nav(stories.nav((SRC / "shared/story-nav.tpl.html").read_text(), STORIES), POSTS)
+
+
+def more_band(key=None):
+    """The More stories band for the page of story `key` (None on the writing pages)."""
+    return stories.more((SRC / "shared/more.tpl.html").read_text(), STORIES, key)
 
 
 def writing_pages():
     """The writing list and one page per post (tools/writing.py does the Markdown)."""
     tpl = (SRC / "writing/article.tpl.html").read_text()
     lst = (SRC / "writing/list.tpl.html").read_text()
-    nav, more = shared_nav(), (SRC / "shared/more.tpl.html").read_text()
+    nav, more = shared_nav(), more_band()
     pages = {"writing/index.html": fill(writing.index(tpl, POSTS, lst, nav, more), FROM_STORY)}
     for p in POSTS:
-        pages[f"writing/{p['slug']}/index.html"] = fill(writing.article(tpl, p, POSTS, lst, nav, more), FROM_ARTICLE)
+        pages[f"writing/{p['slug']}/index.html"] = fill(writing.article(tpl, p, POSTS, lst, nav, more, stories.live(STORIES)), FROM_ARTICLE)
     return pages
 
 
@@ -105,7 +120,7 @@ def main():
     # themes.css must match data/themes.json and pass the contrast floors (see docs/themes.md)
     subprocess.run([sys.executable, str(ROOT / "tools/themes.py"), "--check"], check=True)
     pages = {
-        "index.html": fill(writing.home((SRC / "home/index.tpl.html").read_text(), POSTS, (SRC / "writing/list.tpl.html").read_text()), FROM_HOME),
+        "index.html": fill(writing.home(stories.home((SRC / "home/index.tpl.html").read_text(), STORIES), POSTS, (SRC / "writing/list.tpl.html").read_text()), FROM_HOME),
         "impact-machine/index.html": impact_page(),
         "compounding/index.html": story((SRC / "compounding/index.tpl.html").read_text(), "money"),
         "your-attention-is-everything/index.html": story((SRC / "movie/index.tpl.html").read_text(), "movie"),
@@ -116,8 +131,20 @@ def main():
         if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"}:
             (OUT / f.name).parent.mkdir(parents=True, exist_ok=True)
             (OUT / f.name).write_bytes(f.read_bytes())
+    # --live-only: every page is still built and checked above and below, but stories that are not live get no folder in site/
+    skip = set()
+    if "--live-only" in sys.argv[1:]:
+        skip = {STORY_PAGES[s["key"]] for s in STORIES if s["status"] != "live" and s["key"] in STORY_PAGES}
     for rel, html in pages.items():
         writing.check_dashes(html, rel)  # Aaron's own post text is exempt; nothing else may have em or en dashes
+        if rel in skip:
+            stale = OUT / rel
+            if stale.exists():
+                stale.unlink()
+                if not any(stale.parent.iterdir()):
+                    stale.parent.rmdir()
+                print("removed", stale.relative_to(ROOT), "(not live)")
+            continue
         path = OUT / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html)

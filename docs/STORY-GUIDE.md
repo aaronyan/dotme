@@ -105,14 +105,13 @@ To add one for a new story:
 1. Put the source in `src/<folder>/`. Copy the closest story as a starting point.
 2. Add the page to `build.py`: a placeholder key (for example `{LEARN}`) in `FROM_HOME`, `FROM_STORY` and `FROM_ARTICLE`, and the page in `pages` with `story(page, "<key>")`. That call adds `data-story`, the nav, the arrow and rail, the texture, the More stories band, the theme, the page transition and the site footer.
 3. Write links between pages as placeholders (`{HOME}`, `{IMPACT}`, `{MONEY}`, `{MOVIE}`, `{WRITING}`, `{W_<slug>}` and your new key). The build fills them and stops if one is left.
-4. Add the story everywhere stories are listed:
-   - the homepage story cards and header menu (`src/home/index.tpl.html`),
-   - the Stories menu in `src/shared/story-nav.tpl.html` (with `--sw:var(--<key>-field)`),
-   - the More stories band in `src/shared/more.tpl.html` (a card, its art, `--mo-c` and the `body[data-story=<key>]` rule that hides it on its own page),
+4. Add the story to `data/stories.json` with `"status": "hidden"` while you work: key, title, section, minutes, dek (and `dek_short` if the More band needs a shorter one), colour and preview. The homepage card, the header menu, the story nav menu and the More stories band are all generated from it (`tools/stories.py`), so do not write them into a template. Then add:
+   - the More stories art for its card in `src/shared/more.tpl.html` (`.mo-<key> .mo-art` and `--mo-c`), and a homepage preview kind if none of `flip`, `grow`, `ring` or `walk` fits,
    - the destination colour and square position in `src/shared/page-vt.tpl.html`,
    - field scene names, if your field scenes are not called `crowd`, `hero` or `end`, so the nav and arrow switch to light text over the field,
    - the texture in `src/shared/story-texture.tpl.html`.
-5. Run `python3 build.py` and open `site/<folder>/index.html`.
+5. Run `python3 build.py` and open `site/<folder>/index.html`. A hidden or soon page builds like any other, with `noindex`, but nothing links to it.
+6. **To launch a story, set its status to `live`** in `data/stories.json` and rebuild. `soon` in between shows a "Coming soon" card and menu entry that are not links. See "Story status" in `README.md`.
 
 ### Launch checklist
 
@@ -128,5 +127,5 @@ To add one for a new story:
 - [ ] No console errors, no horizontal scroll at 360px, about 60fps while scrolling on a mid phone.
 - [ ] No em or en dashes; the humanizer pass is done.
 - [ ] Scrolled to the very bottom: your credits, then the site footer once with this year, nothing under the arrow or the rail.
-- [ ] Listed on the homepage, in both menus, in the More stories band and in the page transition.
+- [ ] Status set to `live` in `data/stories.json` (that lists it on the homepage, in both menus and in the More stories band), and its colour in the page transition.
 - [ ] Aaron has read it and said yes. Deploy only `site/`.

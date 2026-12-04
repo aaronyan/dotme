@@ -49,7 +49,7 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .hn-panel li>a,.hn-soon,.hn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;font:500 15px/1.25 var(--display);color:var(--ink);text-decoration:none}
 .hn-panel li>a:hover,.hn-all:hover{text-decoration:underline;text-underline-offset:4px}
 .hn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--ink)}
-.hn-soon{color:var(--muted)}.hn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.hn-soon{color:var(--muted)}.hn-soon small{flex:none;margin-left:auto;padding-left:8px;font-size:13px;white-space:nowrap}
 .hn-soon .hn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
 .hn-all{border-top:1px solid var(--rule);margin-top:6px;font-weight:600}
 /* Writing: its own header link on wider screens; on phones it lives in the menu, so the toggle keeps its room */
@@ -123,9 +123,7 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
     <div class="hn-panel" id="hn-panel" hidden>
       <p class="hn-grp">Stories</p>
       <ul>
-        <li><a href="{IMPACT}"><span class="hn-sw" style="--sw:var(--impact-field)" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
-        <li><a href="{MONEY}"><span class="hn-sw" style="--sw:var(--money-field)" aria-hidden="true"></span>The Power of Compounding</a></li>
-        <li><a href="{MOVIE}"><span class="hn-sw" style="--sw:var(--movie-field)" aria-hidden="true"></span>Your attention is everything</a></li>
+        <!--STORY-MENU-->
       </ul>
       <a class="hn-all" href="#stories" data-all>All stories</a>
       <p class="hn-grp hn-grp-w">Writing</p>
@@ -168,23 +166,28 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
 .shelf-h h2{margin:0;font:700 15px/1.3 var(--display)}
 .shelf-h span{font:500 14px/1.3 var(--display);color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
-.st{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;grid-column:span 5}
-.st.big,.st.wide{grid-column:span 7}
+/* the cards come from data/stories.json (live first, then soon), so the grid works by position, for any number of cards:
+   rows of two, the first card in a row 7 columns and the second 5; a card alone in its row takes the full width.
+   The first card in a row lets its picture fill the row's height. --span and --pv-ar carry the layout, so each
+   breakpoint sets them once. */
+.st{--span:5;--pv-ar:16/9;position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;grid-column:span var(--span)}
+.st:nth-child(odd){--span:7;--pv-ar:auto}
+.st:nth-child(odd):last-child{--span:12}
 .st::before,.st::after{content:"";position:absolute;z-index:0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));pointer-events:none}
 .st::before{inset:0;background:var(--ink)}
 .st::after{inset:1.5px;background:var(--paper);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
 .st>*{position:relative;z-index:1}
 .st[data-pv=flip]{--shade:var(--impact-shade)}.st[data-pv=grow]{--shade:var(--money-shade)}.st[data-pv=ring]{--shade:var(--movie-shade)}.st[data-pv=walk]{--shade:var(--learn-shade)}
 /* the preview box is sized by CSS alone; the canvas fills it absolutely, so its backing store can never feed back into layout */
-.pv{display:block;width:calc(100% - 3px);margin:1.5px 1.5px 0;aspect-ratio:16/9;overflow:hidden;clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.pv{display:block;width:calc(100% - 3px);margin:1.5px 1.5px 0;aspect-ratio:var(--pv-ar);overflow:hidden;clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
 .pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.big .pv,.wide .pv{aspect-ratio:auto;flex:1 1 0;min-height:300px}
-.big .txt{flex:none}
+.st:nth-child(odd) .pv{flex:1 1 0;min-height:300px}
+.st:nth-child(odd) .txt{flex:none}
 .txt{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .meta{font:600 14px/1.3 var(--display);color:var(--muted);display:flex;gap:10px;align-items:center}
 .meta i{width:9px;height:9px;display:inline-block}
 .st h3{margin:0;font-size:28px;line-height:1.05;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
-.big h3{font-size:clamp(32px,1.6rem + 1vw,44px)}
+.st:first-child h3{font-size:clamp(32px,1.6rem + 1vw,44px)}
 .st p{margin:0;font-size:17px;max-width:36em}
 .go{margin-top:auto;padding-top:10px;font:700 15px/1.3 var(--display);display:flex;align-items:center;gap:8px}
 .go::after{content:"";width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
@@ -192,51 +195,13 @@ a.st:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 a.st:hover .go::after{width:34px}
 a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .soon{font:600 13px/1 var(--display);padding:6px 8px;border:1.5px solid var(--muted);color:var(--muted)}
-@media (max-width:1023px){.st,.st.big,.st.wide{grid-column:span 6}.big .pv,.wide .pv{flex:none;aspect-ratio:16/10;min-height:0}}
-@media (max-width:719px){.st,.st.big,.st.wide{grid-column:1 / -1}.pv,.big .pv{aspect-ratio:4/3}.txt{padding:18px 20px 22px}.st h3{font-size:26px}}
+@media (max-width:1023px){.st:nth-child(n){--span:6;--pv-ar:16/10}.st:nth-child(odd):last-child{--span:12;--pv-ar:2/1}.st:nth-child(odd) .pv{flex:none;min-height:0}}
+@media (max-width:719px){.st:nth-child(n){--span:12;--pv-ar:4/3}.st:nth-child(odd):last-child{--pv-ar:4/3}.txt{padding:18px 20px 22px}.st:nth-child(n) h3{font-size:26px}}
 </style>
 <section class="stories wrap" id="stories">
-  <div class="shelf-h"><h2><i class="g-story" aria-hidden="true"></i>Stories</h2><span>Scroll-driven data stories, 3 live</span></div>
+  <div class="shelf-h"><h2><i class="g-story" aria-hidden="true"></i>Stories</h2><span>Scroll-driven data stories, <!--STORY-COUNT--></span></div>
   <div class="grid">
-    <a class="st big tilt" href="{IMPACT}" data-pv="flip">
-      <i class="sh" aria-hidden="true"></i>
-      <span class="pv"><canvas aria-hidden="true"></canvas></span>
-      <div class="txt">
-        <p class="meta"><i style="background:var(--impact-shade)"></i>Work, 12 minute read</p>
-        <h3>The Impact Measurement Machine</h3>
-        <p><span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and a coin flip of your own.</p>
-        <span class="go">Read the story</span>
-      </div>
-    </a>
-    <a class="st tilt" href="{MONEY}" data-pv="grow">
-      <i class="sh" aria-hidden="true"></i>
-      <span class="pv"><canvas aria-hidden="true"></canvas></span>
-      <div class="txt">
-        <p class="meta"><i style="background:var(--money-shade)"></i>Money, 10 minute read</p>
-        <h3>The Power of Compounding</h3>
-        <p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data and a debt to The Psychology of Money.</p>
-        <span class="go">Read the story</span>
-      </div>
-    </a>
-    <a class="st wide tilt" href="{MOVIE}" data-pv="ring">
-      <i class="sh" aria-hidden="true"></i>
-      <span class="pv"><canvas aria-hidden="true"></canvas></span>
-      <div class="txt">
-        <p class="meta"><i style="background:var(--movie-shade)"></i>Film, 11 minute read</p>
-        <h3>Your attention is everything</h3>
-        <p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p>
-        <span class="go">Read the story</span>
-      </div>
-    </a>
-    <div class="st tilt" data-pv="walk" aria-label="What I'm learning, coming soon">
-      <i class="sh" aria-hidden="true"></i>
-      <span class="pv"><canvas aria-hidden="true"></canvas></span>
-      <div class="txt">
-        <p class="meta"><i style="background:var(--learn-shade)"></i>Notes <span class="soon">Coming soon</span></p>
-        <h3>What I'm learning</h3>
-        <p>Short notes on what I'm reading, testing and getting wrong, kept when something sticks.</p>
-      </div>
-    </div>
+<!--STORY-CARDS-->
   </div>
 </section>
 
@@ -260,12 +225,14 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <style>
 .contact{background:var(--surface);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
 .contact-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
-.contact h2{margin:0 0 10px;font-size:clamp(32px,2rem + 1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:750}
+/* Elsewhere spacing, set here on purpose (not inherited): heading to quote 12px, quote to caption 5px, buttons to the
+   time line 16px. The quote reserves no space: it sits right under the heading, and the band goes to one column below
+   1181px, so at every width all four lines wrap to the same number of lines and rotating them never moves anything. */
+.contact h2{margin:0 0 12px;font-size:clamp(32px,2rem + 1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:750}
 .contact p{margin:0}
-.verse{min-height:1.6em;font-size:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.verse{display:flex;flex-direction:column;font-size:18px;line-height:1.45}
 .verse span{text-wrap:balance}
-@media (max-width:1180px){.verse{min-height:3.2em}}
-.contact .verse-note{margin:4px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
+.contact .verse-note{margin:5px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .verse-note cite{font-style:normal}
 .verse-note a{color:inherit;text-underline-offset:3px}
 .verse span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
@@ -273,13 +240,17 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);font:600 15px/1 var(--display);text-decoration:none}
 .links a:hover{background:var(--ink);color:var(--paper)}
-.contact .addr{margin:18px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
+.contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:899px){.contact .addr{margin-top:16px;text-align:left}}
+@media (max-width:1180px){.contact-in{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.contact .addr{text-align:left}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
-@media (max-width:899px){.contact-in{grid-template-columns:minmax(0,1fr)}.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.verse{font-size:17px}}
+@media (max-width:899px){.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.verse{font-size:17px}}
 @media (max-width:420px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* between phone and tablet some lines fit on one line and some need two; a measure of 28em makes all four take two, and
+   below 360px a slightly smaller quote keeps them all at two, so the rotation never changes the band's height */
+@media (max-width:719px){.verse{max-width:28em}}
+@media (max-width:359px){.verse{font-size:16px}}
 </style>
 <section class="contact wrap" aria-labelledby="c-h">
   <div class="contact-in">

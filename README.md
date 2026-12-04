@@ -10,8 +10,8 @@ Only the `site/` folder. It is plain static HTML (no build step needed to host i
 
 ```
 site/index.html                    homepage: intro, story cards, contact
-site/impact-machine/index.html     The Impact Measurement Machine
-site/compounding/index.html        The Power of Compounding
+site/impact-machine/index.html     The Impact Measurement Machine (hidden: unlisted, noindex)
+site/compounding/index.html        The Power of Compounding (coming soon: unlisted, noindex)
 site/your-attention-is-everything/index.html  Your attention is everything
 site/writing/index.html            Writing: the list of regular posts
 site/writing/<slug>/index.html     one page per post
@@ -27,6 +27,7 @@ Deploy only `site/`. Keep `docs/voice.md` (a private analysis of Aaron's interna
    - `src/compounding/index.tpl.html`: the money story
    - `src/movie/index.tpl.html`: Your attention is everything, the film story. It is built from `src/movie/workspace/` (page, data, engine and scenes in `src/`, plan and reviews in `plan/`, test tools in `tools/`). To change it: edit the workspace, run `python3 src/movie/workspace/build.py`, then copy `src/movie/workspace/index.tpl.html` over `src/movie/index.tpl.html` and run the main build.
    - `src/shared/story-nav.tpl.html`, `story-arrows.tpl.html`, `story-texture.tpl.html` and `more.tpl.html`: the nav, the "next section" arrow and progress rail, the background texture that drifts as you scroll, and the "More stories" band added to every story
+   - `data/stories.json`: which stories are listed and how (see "Story status" below). The story cards, both Stories menus and the More stories band are generated from it, so never write a story card or menu item into a template.
    - Colours: edit `data/themes.json`, then run `python3 tools/themes.py` to regenerate `src/shared/themes.css` and check contrast (see `docs/themes.md`). `src/shared/theme-head.tpl.html` is the light/dark script; both are inlined into every page's head.
    - `src/writing/posts/*.md`: regular posts (see "Adding a post"). `src/writing/article.tpl.html` is the page shell for a post and for the writing list; `src/writing/list.tpl.html` is the typographic list (used on the homepage, the writing list and the More writing band); `tools/writing.py` reads the posts, converts the Markdown and builds those pages.
    - Links between pages are written as `{HOME}`, `{IMPACT}`, `{MONEY}` and `{MOVIE}`, plus `{WRITING}` (the writing list) and `{W_<slug>}` (one post, for example `{W_lessons-from-laundry-taxes-and-bagels}`), and filled in at build time; the build stops if one is left unfilled.
@@ -42,13 +43,36 @@ These live once in `src/shared/` and `build.py` adds them, so a page never carri
 
 The site footer is the "&copy; year Aaron Yan. Made with data and curiosity." line at the very bottom of every page: the homepage, each story, the writing list and each post. It goes last in `<body>`, so it always sits below the page's own ending (a story's credits, a post's "Thank you for reading" sign-off) and never inside a story's sticky graphic. It is a small centred line on the page's `--paper`, in `--muted`, so it follows light and dark and each story's colours. Its script fills `[data-year]` with the current year; it is the only year code on the site, so do not write a footer or a `data-year` in a page yourself. The build stops if a page has one, and a new page that goes through `fill()` gets the footer with no extra work.
 
+## Story status
+
+`data/stories.json` is the one list of stories. Each entry has a `key` (`impact`, `money`, `movie`, `learn`), a `title`, a `section` and `minutes` (the meta line, "Film, 11 minute read"), a `dek` (and an optional shorter `dek_short` for the More stories band), a `colour` (the token prefix in `data/themes.json`: `--<colour>-field`, `-shade`, `-bit`), a `preview` (the homepage canvas: `flip`, `grow`, `ring` or `walk`) and a `status`:
+
+| status | Homepage card | Header and story nav menus | More stories band | Its page |
+| --- | --- | --- | --- | --- |
+| `live` | a link, with its canvas preview and the tilt-lift hover | a link | a link, on every page but its own | built and indexed |
+| `soon` | not a link, with a "Coming soon" tag | "Coming soon", not a link | only on a page with no other live story to suggest (today, the film story) | built, `noindex` |
+| `hidden` | not shown | not shown | not shown | built, `noindex` |
+
+To launch a story, set its status to `live` and run `python3 build.py`. To pull one, set it to `hidden`. Nothing else changes: the link comes from the key (`impact` is `{IMPACT}`), and the build stops if a live story has no page.
+
+How it is built: `tools/stories.py` reads the file and fills marker comments, the way `tools/writing.py` fills `<!--WRITING-MENU-->`:
+
+- `<!--STORY-CARDS-->`, `<!--STORY-COUNT-->` (the "1 live, 1 coming soon" label) and `<!--STORY-MENU-->` in `src/home/index.tpl.html`,
+- `<!--STORY-MENU-->` in `src/shared/story-nav.tpl.html`,
+- `<!--MORE-CARDS-->` in `src/shared/more.tpl.html`, once per page, leaving out the page's own story.
+
+Cards are listed live first, then soon, in file order. The homepage grid works by position for any number of cards: rows of two, the first card in a row 7 of 12 columns and the second 5, and a card alone in its row full width; on phones they stack. Each card keeps its own art: the generator only writes the element with its `data-pv` and classes, and the homepage script draws the preview for whatever `data-pv` it finds.
+
+**Hidden and soon pages still deploy.** `python3 build.py` builds every story page so its code stays tested, and writes it to `site/`. Nothing links to a hidden page, and it carries `<meta name="robots" content="noindex">`, but anyone who has the URL (`/impact-machine/`, `/compounding/`) can still open it. That is handy for sharing a draft with a reviewer. If you would rather an unfinished story not be online at all, and for a public launch that is the safer choice, build with `python3 build.py --live-only`: every page is still built and checked, but only live stories get a folder in `site/`, and a stale folder from an earlier build is removed.
+
 ## Adding a story
 
 The full guide is `docs/STORY-GUIDE.md`: the idea, structure, palette, texture, motion, the yellow dot, voice, accessibility and a launch checklist. The short version:
 
 1. Pick a Color Studio hue, a bit motif and a background texture (see `DESIGN-SYSTEM.md` and `docs/STORY-GUIDE.md`).
 2. Copy the closest story as a starting point into `src/<name>/`.
-3. Add a placeholder key (for example `{LEARN}`) and the page to `build.py` (`FROM_HOME`, `FROM_STORY`, `pages`), the nav, the "More stories" band (with its `body[data-story]` hide rule), the homepage cards and header menu, and the destination colour in `src/shared/page-vt.tpl.html`. `{MOVIE}` is a worked example.
+3. Add a placeholder key (for example `{LEARN}`) and the page to `build.py` (`FROM_HOME`, `FROM_STORY`, `FROM_ARTICLE`, `STORY_PAGES`, `pages`), an entry in `data/stories.json` (start it as `hidden`), its art in `more.tpl.html` (`.mo-<key> .mo-art` and `--mo-c`), and the destination colour in `src/shared/page-vt.tpl.html`. The homepage cards, both menus and the More stories band follow from `data/stories.json`. `{MOVIE}` is a worked example.
+4. To launch it, set its status to `live`.
 
 ## Adding a post
 
