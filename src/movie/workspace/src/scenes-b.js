@@ -279,7 +279,13 @@ regB('cycle', { scrub: true, live: true, td: 1000,
 const EYE_K_RGB = [21, 23, 26], EYE_W_RGB = [255, 255, 255];
 const SEED = [], SEEDN = []; let N_SEED = 0; for (let i = 0; i < NB; i++) { let h = Math.imul(i ^ 61, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; const s = (h >>> 0) % 100 < 9; SEED.push(s); SEEDN.push(s ? N_SEED++ : -1); }
 /* q 0 = bagel (dark ring, light center), 1 = googly eye (light disc, dark pupil). ox, oy = pupil offset; sy = blink squash */
-function eyeDot(i, cx, cy, R, q, ox, oy, sy) { const Rin = R * .4, Rp = R * .47, f = (i + .5) / NB, a = i * GA, rb = Math.sqrt(Rin * Rin + (R * R - Rin * Rin) * f), tw2 = Math.sin(Math.PI * q) * .8 * (rb / R),
+/* the bagel's slow orbit: dots circle the hole, faster near it (about r^-1.5, like a disk round a black hole), and bob a little.
+   BSW.ph only advances while the picture is a full bagel, and sw fades the offset out on the way to the googly eye,
+   so scrubbing never spins the dots. Callers that pass no sw are unchanged. */
+const BSW = { ph: 0, t: 0 };
+function eyeDot(i, cx, cy, R, q, ox, oy, sy, sw = 0) { const Rin = R * .4, Rp = R * .47, f = (i + .5) / NB, rb0 = Math.sqrt(Rin * Rin + (R * R - Rin * Rin) * f),
+    a = i * GA + (sw ? wrapPi(BSW.ph * Math.pow(Rin / rb0, 1.5)) * sw : 0),
+    rb = sw ? cl(rb0 + Math.sin(BSW.t * .8 + i * 2.399) * R * .014 * sw, Rin * 1.02, R) : rb0, tw2 = Math.sin(Math.PI * q) * .8 * (rb / R),
     px = cx + ox * q, py = cy + oy * q, rB = R * .0262 * Math.sqrt(720 / NB); let x, y, r, c;
   if (SEED[i]) { const s = SEEDN[i], Rh = Rp * .25, hr = Rh * Math.sqrt((s + .5) / N_SEED), ha = s * GA; x = lerp(cx + Math.cos(a + tw2) * rb, px - Rp * .34 + Math.cos(ha) * hr, q); y = lerp(cy + Math.sin(a + tw2) * rb, py - Rp * .34 + Math.sin(ha) * hr, q); r = lerp(rB * .8, Rh * .21, q); c = EYE_W_RGB; }
   else { const rr = lerp(rb, Rp * .95 * Math.sqrt(f), q), an = a + tw2; x = px + Math.cos(an) * rr; y = py + Math.sin(an) * rr; r = lerp(rB, Rp * .042, q); c = EYE_K_RGB; }
@@ -343,9 +349,10 @@ regB('bagel', { field: true, scrub: true, polar: true, live: true, td: 1200,
   stagger(d, f) { return 100 + (d.i / NB) * 650; },
   enter() { PUP.ox = PUP.oy = PUP.vx = PUP.vy = 0; PUP.ly = null; if (bagThumb) { bagThumb.style.opacity = '1'; bagThumb.style.pointerEvents = 'auto'; } },
   leave() { BAG.drag = false; if (bagThumb) { bagThumb.style.opacity = '0'; bagThumb.style.pointerEvents = 'none'; } },
-  tick(st, dt, el, p) { BAG.st = st; const g = bagGeo(st); PUP.tick(dt, g.cx, g.cy, g.R); bagSync(p); },
+  tick(st, dt, el, p) { BAG.st = st; const g = bagGeo(st); PUP.tick(dt, g.cx, g.cy, g.R); bagSync(p);
+    if (!RM.matches) { if (bagQ(p) < .05) BSW.ph += dt / 1000 * .38; BSW.t += dt / 1000; } },
   tap(st, x, y) { const g = bagGeo(st); if (Math.hypot(x - g.cx, y - g.cy) < g.R + 8) flip(); },
-  layout(st, p) { const g = bagGeo(st), q = bagQ(p); for (let i = 0; i < NB; i++) { const [x, y, r, c] = eyeDot(i, g.cx, g.cy, g.R, q, PUP.ox, PUP.oy, 1); put(i, x, y, r, c, { from: [g.cx, g.cy] }); }
+  layout(st, p) { const g = bagGeo(st), q = bagQ(p), sw = RM.matches ? 0 : 1 - ease(cl((q - .05) / .45)); for (let i = 0; i < NB; i++) { const [x, y, r, c] = eyeDot(i, g.cx, g.cy, g.R, q, PUP.ox, PUP.oy, 1, sw); put(i, x, y, r, c, { from: [g.cx, g.cy] }); }
     /* the handle is the yellow dot: its place on the scale is the step's progress */
     const s = scaleGeo(st), yx = lerp(s.x0, s.x1, cl(p)); you(yx, s.y, 7); put(OTH, yx, s.y - 17, 6, 'bit'); },
   under(st, a, t, p) { const g = bagGeo(st); eyeUnder(g.cx, g.cy, g.R, bagQ(p), PUP.ox, PUP.oy, 1, a, 1); },
