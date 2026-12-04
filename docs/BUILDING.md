@@ -105,6 +105,10 @@ Post text is Aaron's own words and is exempt from the no-em-dash check (it sits 
 
 Every page follows the reader's system setting until they press the toggle (the half-filled circle left of "Stories"); then their choice is remembered in `localStorage` under `theme` and used on every page. All colours are tokens: `data/themes.json` (hex for every token, mode and story), `src/shared/themes.css` (generated CSS, inlined at build time) and `docs/themes.md` (roles, contrast rules, how to add a colour or a story theme, checklist). `build.py` refuses to build if themes.css is stale or a contrast floor fails.
 
+## Homepage background pattern
+
+The faint pattern in the top right of the homepage is an A/B test drawn as a texture: each mark is one visitor, rows alternate between control (small squares) and the variant (small dots), and the variant rows keep a few more marks, since it converts a little better. An ordered dither thins it out down and to the left, so it is gone before the Stories rule. One dot is yellow: you, enrolled in the variant. `tools/home_pattern.py` generates it (the same every time) and writes the SVG between the `<!--BGPAT-->` markers in `src/home/index.tpl.html`; run `python3 tools/home_pattern.py src/home/index.tpl.html` after changing it. It uses theme tokens only, ignores clicks, never sits under the bio, and is hidden on phones, in print and in forced colours.
+
 ## Icons
 
 The favicon is the yellow "you" square with an ink edge. `tools/favicon.py` makes `favicon.svg`, `favicon-dark.svg`, `favicon.ico` and `apple-touch-icon.png` in `src/home/` from the `--you` and `--ink` tokens in `data/themes.json`, and the build copies them to the root of `site/`. Every page links them once, by root path, from `src/shared/theme-head.tpl.html`, so no page carries its own copy and the browser caches them across the site. The theme script there swaps the SVG to the dark one in dark mode, including when you press the toggle (Safari may keep showing the old icon until a reload). Pages with no icon link fall back to `/favicon.ico`. The 2015 archive keeps its own original icon.
