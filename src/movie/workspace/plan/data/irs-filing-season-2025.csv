@@ -1,0 +1,18 @@
+# IRS Filing Season Statistics, individual income tax returns, 2025 filing season (opened 2025-01-27; Tax Day 2025-04-15).
+# Source: weekly IRS newsroom releases, https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-<slug> (slug per row).
+# Season start: https://www.irs.gov/newsroom/irs-announces-jan-27-start-to-2025-tax-filing-season-agency-continues-historic-improvements-to-expand-enhance-tools-and-filing-options-to-help-taxpayers
+# Method: cumulative 'Total returns received' copied per release; new_this_week = difference from prior row (week 1 = all returns since opening day).
+# 2024 column is the IRS's own prior-year comparison week. COMPLETE weekly for opening through the Tax Day week; after April IRS posts less often (year-end total 2025-12-26: 165,824,000).
+week,week_ending_2025,cum_received_2025,new_this_week_2025,week_ending_2024,cum_received_2024,new_this_week_2024,irs_slug
+1,2025-01-31,13177000,13177000,2024-02-02,15318000,15318000,jan-31-2025
+2,2025-02-07,23589000,10412000,2024-02-09,25553000,10235000,feb-7-2025
+3,2025-02-14,33040000,9451000,2024-02-16,34743000,9190000,feb-14-2025
+4,2025-02-21,42707000,9667000,2024-02-23,44584000,9841000,feb-21-2025
+5,2025-02-28,52402000,9695000,2024-03-01,54030000,9446000,feb-28-2025
+6,2025-03-07,61429000,9027000,2024-03-08,62761000,8731000,march-7-2025
+7,2025-03-14,70370000,8941000,2024-03-15,71587000,8826000,march-14-2025
+8,2025-03-21,79616000,9246000,2024-03-22,80470000,8883000,march-21-2025
+9,2025-03-28,89550000,9934000,2024-03-29,90315000,9845000,march-28-2025
+10,2025-04-04,101422000,11872000,2024-04-05,101849000,11534000,april-4-2025
+11,2025-04-11,117588000,16166000,2024-04-12,119592000,17743000,april-11-2025
+12,2025-04-18,140633000,23045000,2024-04-19,139137000,19545000,april-18-2025

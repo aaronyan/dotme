@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02384d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#02506e" media="(prefers-color-scheme: dark)">
+<title>The Impact Measurement Machine</title>
+<meta name="description" content="How I built, maintain, and improve ExPlat, Automattic's experimentation platform, told one dot at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* VOICE  a practitioner talking across a desk: first person, plain verbs, honest about what was built
+   IDEA   a tabulating card: one record per person, a hole is a bit, the machine sorts the deck
+   PICTURE one sticky field of 4,096 marks that becomes each layer of the platform in turn
+   COLOUR white paper, Automattic Blue night field, yellow only ever means "you", ink disc = A, blue square = B
+   TYPE   Geist for titles and labels, Geist Mono for chart numbers, Newsreader for the essay
+   LAYOUT desktop: clipped-corner cards left, field right; phone: field on top, cards below */
+:root{/* colours, light and dark: the shared theme (themes.css, scope [data-story=impact]) is inlined above this by the
+   build. These are this page's names for its roles: a = chart-1, b = chart-2, win = chart-pos, loss = chart-neg, flat = chart-flat, warn = chart-alert */
+--field-dot:var(--bit);--a:var(--chart-1);--b:var(--chart-2);--win:var(--chart-pos);--loss:var(--chart-neg);--flat:var(--chart-flat);--warn:var(--chart-alert);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.lab,button{font-family:var(--display)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1100px){body{font-size:18px}}
+@media (max-width:719px){body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#rail{position:fixed;inset:0 0 auto;height:4px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:20;display:none}
+:root[data-variant=b] #rail{display:block}
+body[data-scene=crowd] #rail,body[data-scene=end] #rail{background:var(--on-field)}
+#probe{position:absolute;visibility:hidden;pointer-events:none}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:160px;max-width:252px;padding:10px 13px 11px;color:var(--tooltip-ink);font:500 14px/1.4 var(--display);--cut:9px}
+.tip::before,.tip::after{content:"";position:absolute;z-index:-1;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.tip::before{inset:0;background:var(--tooltip-edge)}
+.tip::after{inset:1.5px;background:var(--tooltip);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 14.5px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 3px}
+.tip .n{display:block;font:600 21px/1.2 var(--mono);letter-spacing:-.03em;margin:1px 0}
+.tip .v{display:flex;align-items:center;gap:7px;font:700 14px/1.3 var(--display);margin:5px 0 0}
+.tip small{display:block;font:500 12.5px/1.35 var(--display);color:var(--muted);margin-top:5px}
+.tip .ab{display:flex;gap:14px;font:500 13px/1.3 var(--display);color:var(--muted);margin:1px 0 2px}
+.tip .ab i{font:600 13px var(--mono);font-style:normal;color:var(--ink)}
+.tip .k{flex:none;width:10px;height:10px;background:var(--b)}
+.tip .k.a{border-radius:50%;background:var(--a)}.tip .k.win{background:var(--win)}.tip .k.flat{background:var(--flat)}.tip .k.loss{background:none;border:1.5px solid var(--loss)}
+.tip .g{color:var(--win)}.tip .r{color:var(--loss)}.tip .m{color:var(--muted)}.tip .bl{color:var(--b)}
+.tip .th{margin:2px 0 0;padding:0 0 0 18px;font-size:13.5px}.tip .th li{margin:0 0 3px}.tip .th span{font-weight:700}
+.graphic canvas.hov{cursor:crosshair}
+.note{position:absolute;right:max(24px,5vw);bottom:16px;margin:0;font:500 14px/1.3 var(--display);color:var(--muted);transition:opacity .4s}
+body[data-scene=crowd] .note,body[data-scene=end] .note{opacity:0}
+.steps{position:relative;margin-top:-100svh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
+.step{min-height:100svh;display:flex;align-items:center;pointer-events:none}
+.step.tall{min-height:150svh;align-items:flex-start}
+.step.tall .card{position:sticky;top:28svh;margin-top:28svh}
+.card{pointer-events:auto;position:relative;width:min(100%,32rem,38vw);padding:24px 26px 26px;transition:opacity .5s var(--ease)}
+.card::before,.card::after{content:"";position:absolute;z-index:0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.card::before{inset:0;background:var(--ink)}
+.card::after{inset:1.5px;background:var(--paper);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.card>*{position:relative;z-index:1}
+.step:not(.on) .card{opacity:.12}
+.card h2{font-size:clamp(28px,1.3rem + 1vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:750;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.kicker{font:600 14px/1.3 var(--display);color:var(--muted);margin:0 0 10px}
+.arm{display:inline-flex;align-items:center;gap:6px;font:700 0.95em var(--display)}
+.arm::before{content:"";width:.62em;height:.62em;background:var(--b)}
+:root[data-variant=a] .arm::before{border-radius:50%;background:var(--a)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1.5px dotted var(--muted);cursor:help;position:relative}
+.term::after{content:attr(data-tip);display:none;box-sizing:border-box;position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(280px,70vw);padding:10px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);font:400 14px/1.4 var(--display);text-align:left;opacity:0;visibility:hidden;transition:opacity .24s;z-index:5;white-space:normal}
+@media (hover:hover){.term:hover::after{display:block;opacity:1;visibility:visible}}
+.term:focus-visible::after,.term[aria-expanded=true]::after{display:block;opacity:1;visibility:visible}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.chips button{min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font:500 14px var(--display);cursor:pointer;transition:background .12s}
+.chips button:hover{background:var(--surface)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font:500 14px/1.3 var(--display)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:10px;height:10px;flex:none}
+.sw.win{background:var(--win)}.sw.loss{border:1.5px solid var(--loss)}.sw.flat{background:var(--flat)}.sw.you{background:var(--you);outline:1px solid var(--ink)}
+.chain{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px;line-height:1.4}
+.chain li{display:grid;grid-template-columns:26px 1fr;gap:8px}
+.chain b{font:700 13px/22px var(--display);width:22px;height:22px;border:1.5px solid var(--ink);border-radius:50%;text-align:center}
+.chain .w{font-family:var(--display);font-weight:700;font-size:14px;white-space:nowrap}
+.chain .w::before{content:"";display:inline-block;width:9px;height:9px;background:var(--win);margin-right:6px}
+.card mark{color:inherit;font-weight:500;background:linear-gradient(to top,var(--mark) 0 .62em,transparent .62em) no-repeat 0 100% / 100% 100%;padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s var(--ease)}
+.step:not(.on):not(.seen) .card mark{background-size:0 100%}
+@media (prefers-reduced-motion:reduce){.card mark{transition:none;background-size:100% 100%}}
+@media (forced-colors:active){.card mark{background:Mark;color:MarkText}}
+::selection{background:var(--mark);color:var(--ink)}
+.flipper{margin-top:14px;font:500 14px/1.4 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.flipbtn{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--you);color:var(--on-you);font:600 14px var(--display);cursor:pointer;transition:transform .12s}
+.flipbtn:hover{transform:translateY(-1px)}.flipbtn:active{transform:translateY(1px)}
+.small{font:500 14px/1.4 var(--display);color:var(--muted)}
+.hero{align-items:flex-start;min-height:100svh}
+.hero-in{pointer-events:auto;padding-top:clamp(72px,14svh,140px);width:min(100%,46vw);color:var(--on-field)}
+.hero h1{margin:0;font-size:clamp(44px,5.4vw,92px);line-height:.95;letter-spacing:-.02em;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.dek{font-size:clamp(18px,1.1rem + .3vw,22px);line-height:1.45;margin:22px 0 0;max-width:30em}
+body:not([data-scene=crowd]) .hero-in{color:var(--ink)}
+.hero-in{transition:color .6s}
+.byline{margin:18px 0 0;font:600 14px/1.3 var(--display)}
+.cue{margin-top:24px;font:600 14px/1.3 var(--display);display:flex;align-items:center;gap:10px}
+.cue::before{content:"";width:10px;height:10px;background:var(--on-field);border-radius:50%}
+@media (max-width:899px){
+  .hero-in{width:100%;padding-top:72px}
+  .hero h1{font-size:clamp(40px,11vw,72px)}
+  .step{align-items:flex-start;min-height:118svh}
+  .step:not(.on) .card{opacity:0}
+  .step .card{margin-top:62svh}
+  .step.tall{min-height:160svh}.step.tall .card{top:60svh;margin-top:62svh}
+  .card{width:100%;padding:20px 20px 22px;z-index:2}
+  .note{left:16px;right:auto;top:calc(58svh + 6px);bottom:auto}
+}
+</style>
+<div id="rail" aria-hidden="true"></div>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="a" style="color:var(--a)"></i><i data-k="b" style="color:var(--b)"></i><i data-k="win" style="color:var(--win)"></i><i data-k="loss" style="color:var(--loss)"></i><i data-k="flat" style="color:var(--flat)"></i><i data-k="warn" style="color:var(--warn)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i data-k="band" style="color:var(--b)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="fielddot" style="color:var(--field-dot)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-mono" style="font-family:var(--mono)"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="dots" aria-hidden="true"></canvas><div id="tip" class="tip" role="status" aria-live="polite" hidden></div><p class="note">4,096 simulated people</p></div>
+  <div class="steps">
+
+    <header class="step hero" data-scene="crowd">
+      <div class="hero-in">
+        <h1>The Impact Measurement Machine</h1>
+        <p class="dek">Hi there! I'm Aaron, and I've been a data scientist at Automattic for <span data-tenure>10+</span> years. I built, maintain, and improve our internal experimentation platform (ExPlat) to help teams measure the impact of their work, and I'm now one of its sole maintainers. Here's what my team and I built, one dot at a time.</p>
+        <p class="byline">Aaron Yan, Data Wrangler at Automattic</p>
+        <p class="cue">Scroll to find your dot</p>
+      </div>
+    </header>
+
+    <section class="step" data-scene="flip"><div class="card">
+      <h2>This dot is you</h2>
+      <p>When this page loaded, a coin flipped. Your browser drew a random ID, hashed it, and put you in group <span class="arm" data-arm>B</span>.</p>
+      <p>Every A/B test starts with a flip like this. At Automattic, my team and I build the machine behind those coins.</p>
+    </div></section>
+
+    <section class="step" data-scene="field"><div class="card">
+      <p class="kicker">The platform</p>
+      <h2>One platform, a lot of products</h2>
+      <p>ExPlat is Automattic's experimentation platform. Teams across WordPress.com, WooCommerce, Pocket Casts and Day One use it to measure the impact of their work with A/B tests.</p>
+      <p>We built its metric side end to end, and we keep every layer running. Here's how it fits together.</p>
+      <p class="small">Hover or tap anything in the graphic for the details.</p>
+      <p class="sr">The graphic shows 4,096 dots grouped into four clusters, one per product.</p>
+    </div></section>
+
+    <section class="step" data-scene="sdk"><div class="card">
+      <p class="kicker">Layer 1: the flip</p>
+      <h2>Wrote the code that flips the coin</h2>
+      <p><mark>The ExPlat <button class="term" data-tip="Software development kit: a small library each app ships with. Ours asks the platform which version a person should see.">SDKs</button></mark> live inside each product: a web app, a store, a podcast player, a journal. Each one asks the platform which version a person should see, so every team gets the same fair coin.</p>
+      <p>Each cluster now splits in two. Discs saw A, squares saw B.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="pipe" data-p0="0" data-p1=".52"><div class="card">
+      <p class="kicker">Layer 2: the count</p>
+      <h2>Defined what counts</h2>
+      <p>Next, something has to count it. We wrote the <mark>metric definitions</mark>, one shared meaning for things like "started a blog" or "kept a subscription", and <mark>the metric <button class="term" data-tip="Extract, transform, load: scheduled SQL jobs that turn raw events into clean daily tables.">ETL</button></mark> in SQL that computes them in the warehouse.</p>
+      <p>Scroll and follow your dot down the pipe.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="pipe" data-p0=".52" data-p1="1"><div class="card">
+      <p class="kicker">Layer 3: the join</p>
+      <h2>Brought everyone into one table</h2>
+      <p><mark>The <button class="term" data-tip="A distributed engine for processing very large tables across many machines at once.">Spark</button> metric layer</mark> joins who saw which version to what they did next, across millions of participants. After the join, we can compare what group A did with what group B did.</p>
+    </div></section>
+
+    <section class="step" data-scene="replays"><div class="card">
+      <p class="kicker">Layer 4: the math</p>
+      <h2>Showed the range of likely outcomes</h2>
+      <p><mark>The Python analysis library</mark> turns those tables into answers a team can act on. It reports a likely range of outcomes, so a team can see how big or small the effect might be. The dots here are simulated replays of one test.</p>
+      <p>If the band crosses zero, we can't tell A and B apart yet, and the results say so.</p>
+    </div></section>
+
+    <section class="step" data-scene="scorecard"><div class="card">
+      <p class="kicker">Layer 5: the answer</p>
+      <h2>Made results readable at a glance</h2>
+      <p>Most people meet ExPlat through <mark>the results UI</mark>. We designed it so business leads can digest a test without the math: what changed, by how much, and whether we can tell yet. Keeping it simple on top doesn't change the math underneath.</p>
+      <p class="small">Example scorecard with simulated numbers.</p>
+    </div></section>
+
+    <section class="step" data-scene="wall"><div class="card">
+      <p class="kicker">Layer 6: the questions</p>
+      <h2>Helped teams bring better questions</h2>
+      <p>We also help teams ask better questions. We wrote <mark>the ExPlat field guide</mark> and review experiment designs with teams: what's the hypothesis, what would change our minds, how long should it run. Every square is one experiment a team ran.</p>
+      <div class="chips" role="group" aria-label="Highlight a product">
+        <button type="button" data-prod="-1" aria-pressed="true">All</button><button type="button" data-prod="0" aria-pressed="false">WordPress.com</button><button type="button" data-prod="1" aria-pressed="false">WooCommerce</button><button type="button" data-prod="2" aria-pressed="false">Pocket Casts</button><button type="button" data-prod="3" aria-pressed="false">Day One</button>
+      </div>
+      <ul class="legend"><li><span class="sw win"></span>Won, <span data-win>12%</span></li><li><span class="sw flat"></span>No clear change, <span data-flat>80%</span></li><li><span class="sw loss"></span>Lost, <span data-loss>8%</span></li><li><span class="sw you"></span>This page</li></ul>
+      <p class="small" style="margin-top:10px">Illustrative counts and shares, not Automattic's real figures.</p>
+    </div></section>
+
+    <section class="step" data-scene="threads"><div class="card">
+      <p class="kicker">Layer 7: the loop</p>
+      <h2>Turned flat results into directions</h2>
+      <p>Most ideas don't move the numbers, and a flat result still teaches something. We build <mark>feedback loops</mark> that help teams write down what they learned and sharpen the next hypothesis, so a gray square still shapes the next decision.</p>
+      <ol class="chain">
+        <li><b>1</b><span>Shorter signup form: no change. Ask for the site's goal first: no change. Suggest a theme by goal: <span class="w">more sites launched</span></span></li>
+        <li><b>2</b><span>Bigger upgrade button: fewer upgrades. Plan features shown in context: no change. Offer the plan when a feature is needed: <span class="w">more upgrades</span></span></li>
+        <li><b>3</b><span>Daily reminders: fewer entries. Weekly digest: no change. A prompt after a streak: <span class="w">more entries written</span></span></li>
+      </ol>
+      <p class="small" style="margin-top:12px">Made-up examples to show the pattern, not real Automattic tests.</p>
+    </div></section>
+
+    <section class="step" data-scene="yours"><div class="card">
+      <h2>Remember your coin flip?</h2>
+      <p>You're in group <span class="arm" data-arm>B</span>. <span data-variant-copy>Group B readers get a thin progress bar along the top of this page. Group A readers don't.</span> We'd love to know whether it helps people finish.</p>
+      <p>But this page sends nothing anywhere. With no pipe, no metric and no join, nothing ever counts the results, so this experiment can never end. That counting is what my team and I do.</p>
+      <p class="flipper">Curious what the other group saw? <button class="flipbtn" type="button" data-flip>Flip my coin to group <span data-other>A</span></button></p>
+    </div></section>
+
+    <section class="step" data-scene="end"><div class="card">
+      <h2><span data-tenure>10+</span> years in</h2>
+      <p>What we care about most is making an idea cheap enough to test that a team can try it, learn whether it works, and move on. When being wrong is cheap, teams make better decisions.</p>
+      <p class="small">Your dot is back in the deck, filed right where it started.</p>
+    </div></section>
+
+  </div>
+</section>
+
+<style>
+.notes{background:var(--surface);padding:clamp(48px,7vw,96px) max(24px,5vw) clamp(40px,6vw,80px)}
+.notes-in{max-width:1180px}
+.notes h2{font-size:clamp(32px,2rem + 1.4vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:750;letter-spacing:-.03em;margin:0 0 10px}
+.notes .lede{max-width:40em;margin:0 0 36px;font-size:18px}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;gap:0;border-top:1.5px solid var(--ink);margin:0}
+.stack div{padding:18px 20px 20px 0;border-bottom:1px solid var(--rule)}
+.stack dt{font:700 17px/1.25 var(--display);margin:0 0 6px}
+.stack dd{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.method{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:44px;max-width:44em}
+.method h3{font:700 17px/1.3 var(--display);margin:0 0 8px}
+.method p{margin:0 0 10px;font-size:16px}
+pre{overflow-x:auto;background:var(--paper);border:1px solid var(--rule);padding:14px 16px;font:500 13px/1.6 var(--mono);margin:8px 0 0}
+pre code{font:inherit}
+@media (max-width:719px){.stack{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(24px,5vw);font:500 13px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
+@media (max-width:719px){.method{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="notes-h">
+  <div class="notes-in">
+    <h2 id="notes-h">What we built, in one place</h2>
+    <p class="lede">The pieces of ExPlat my team and I built and still run, from the code in each app to our conversations with the teams who use it.</p>
+    <dl class="stack">
+      <div><dt>SDKs</dt><dd>Assignment code inside WordPress.com, WooCommerce, Pocket Casts, Day One and more, each asking the platform which version a person sees.</dd></div>
+      <div><dt>Metric definitions</dt><dd>One shared meaning for each thing a team wants to move, reused from test to test.</dd></div>
+      <div><dt>Metric ETL</dt><dd>SQL pipelines in the warehouse that compute experiment metrics.</dd></div>
+      <div><dt>Spark metric layer</dt><dd>The processing layer that joins exposures to outcomes across millions of participants.</dd></div>
+      <div><dt>Python analysis library</dt><dd>The statistics behind the results, which report each effect as a likely range.</dd></div>
+      <div><dt>Results UI</dt><dd>Scorecards that help business leads digest a test and trust it.</dd></div>
+      <div><dt>The field guide</dt><dd>How to run an experiment at Automattic, from hypothesis to decision.</dd></div>
+      <div><dt>Design reviews and feedback loops</dt><dd>Working with teams before a test starts, and making sure what it taught gets used.</dd></div>
+    </dl>
+    <div class="method">
+      <div>
+        <h3>About the numbers</h3>
+        <p>The 4,096 people, the scorecard and the wall of experiments are simulated from simple rates so the story can be told in public. They are not Automattic's real figures.</p>
+        <p>Your coin flip is real. A random ID lives in your browser's local storage, and nothing is sent anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>The Impact Measurement Machine, by Aaron Yan. Thanks to every team that ever brought us a hypothesis. Happy experimenting!</footer>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

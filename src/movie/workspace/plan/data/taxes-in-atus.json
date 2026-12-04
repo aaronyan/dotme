@@ -1,0 +1,14 @@
+{
+ "_about": "Where taxes sit in the American Time Use Survey, and how long a tax return takes.",
+ "plain_answer": "In ATUS, doing your own taxes is coded as 'Financial management' (code 020901), whose examples include filling out tax forms next to paying bills, budgeting and balancing a checkbook; it sits inside 'Household management' (0209), which the essay's 'paperwork' slot shows.",
+ "can_taxes_be_split_out": "No. BLS publishes Financial management as one row (0.03 h a day, 3.2% of people on an average day, 2025) and does not separate tax forms from bills or budgeting. Paying property taxes at a government office is a different code (100103), and meeting an accountant is 080202.",
+ "codes": [
+  {"code": "0209", "name": "Household management", "hours_per_day_2025": 0.17, "pct_engaged_2025": 18.6},
+  {"code": "020901", "name": "Financial management (includes filling out tax forms)", "hours_per_day_2025": 0.03, "pct_engaged_2025": 3.2},
+  {"code": "020902", "name": "Household and personal organization and planning (includes doing paperwork)", "hours_per_day_2025": null},
+  {"code": "100103", "name": "Obtaining licenses and paying fines, fees, taxes (e.g., property tax at a government office)", "hours_per_day_2025": null},
+  {"code": "080202", "name": "Using other financial services (e.g., meeting an accountant)", "hours_per_day_2025": null}
+ ],
+ "sources": {"lexicon_with_examples": "https://www.bls.gov/tus/lexicons/lexiconwex2024.pdf", "lexicon_2025": "https://www.bls.gov/tus/lexicons/lexiconnoex0325.pdf", "values_2025": "https://www.bls.gov/tus/tables/a1-2025.pdf"},
+ "irs_taxpayer_burden_2025_form_1040": {"avg_hours_all": 12, "avg_cost_all_usd": 290, "nonbusiness_filers": {"share": 0.71, "hours": 8}, "business_filers": {"share": 0.29, "hours": 21}, "note": "National averages; IRS says most taxpayers spend less than the average. Leave the dollar figure out if money stays off-topic.", "source": "https://www.irs.gov/instructions/i1040gi"}
+}

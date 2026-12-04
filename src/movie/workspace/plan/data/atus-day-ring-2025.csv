@@ -1,0 +1,26 @@
+# American Time Use Survey (BLS), 2025 annual averages, civilian population age 15+. An average day as a 24-hour ring.
+# Sources: Table 1 https://www.bls.gov/news.release/atus.t01.htm ; Table A-1 https://www.bls.gov/tus/tables/a1-2025.pdf ; chart https://www.bls.gov/charts/american-time-use/activity-by-hldh.htm
+# Method: major categories from Table 1 (they sum to 24.00 hours, so the ring is COMPLETE). Laundry, household management, games, relaxing and thinking, computer leisure split out from Table A-1; 'Other ...' rows are the parent minus the split-out rows (derived).
+# Rounding: BLS rounds each row to 0.01 h, so the rows sum to about 23.99 to 24.01. minutes = hours x 60. pct_engaged = share of people who did it on an average day (blank for derived rows).
+group,activity,hours_total,minutes_total,hours_men,hours_women,pct_engaged_total,bls_table
+personal care,"Sleeping",9.03,541.8,8.93,9.13,99.9,T1
+personal care,"Other personal care (remainder)",0.77,46.2,0.66,0.87,,T1 derived
+eating,"Eating and drinking",1.21,72.6,1.24,1.18,96.9,T1
+household,"Laundry",0.17,10.2,0.07,0.26,16.3,A1
+household,"Household management (incl. financial management 0.03)",0.17,10.2,0.12,0.22,18.6,A1
+household,"Other household activities (cooking, cleaning, lawn, repairs)",1.65,99.0,1.39,1.90,,T1 derived
+purchasing,"Purchasing goods and services",0.69,41.4,0.61,0.77,39.7,T1
+caring,"Caring for and helping household members",0.49,29.4,0.36,0.61,22.0,T1
+caring,"Caring for and helping nonhousehold members",0.15,9.0,0.14,0.16,7.6,T1
+work,"Working and work-related activities",3.32,199.2,3.82,2.84,41.5,T1
+education,"Educational activities",0.44,26.4,0.41,0.47,8.5,T1
+civic,"Organizational, civic, and religious activities",0.28,16.8,0.25,0.31,13.6,T1
+leisure,"Watching TV",2.61,156.6,2.81,2.42,74.3,T1
+leisure,"Socializing and communicating",0.58,34.8,0.52,0.65,30.4,T1
+leisure,"Playing games",0.40,24.0,0.55,0.25,15.3,A1
+leisure,"Relaxing and thinking",0.35,21.0,0.39,0.30,20.2,A1
+leisure,"Sports, exercise, and recreation",0.34,20.4,0.43,0.26,23.4,T1
+leisure,"Computer use for leisure, excluding games",0.22,13.2,0.24,0.20,14.7,A1
+leisure,"Other leisure and sports (remainder)",0.66,39.6,0.64,0.68,,T1 derived
+communication,"Telephone calls, mail, and e-mail",0.19,11.4,0.13,0.25,19.2,T1
+other,"Other activities, not elsewhere classified",0.27,16.2,0.28,0.27,20.4,T1

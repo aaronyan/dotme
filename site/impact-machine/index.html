@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en" data-story="impact">
+<head>
+<meta charset="utf-8">
+<style id="themes">
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}
+</style>
+<style>
+/* Toggle reveal: the new mode grows as a circle from the toggle click (a same-document view transition).
+   Scoped to html.theme-vt, set only while a toggle transition runs, so page-to-page transitions are untouched.
+   Meanwhile only the root is captured (no named parts) and CSS transitions are off, so the new snapshot is final. */
+:root.theme-vt body,:root.theme-vt body *{view-transition-name:none!important}
+:root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
+:root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<script>
+/* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
+   follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
+   [data-theme-toggle] flips the mode. Every change fires 'themechange' on document ({detail:{theme}}),
+   so canvases re-read their probe colours and repaint. A toggle click reveals the new mode as a circle that
+   grows from the click (from the button's centre for Enter or Space); without view transitions, or with
+   reduced motion, it switches at once. */
+/* Every page starts at the top: no remembered scroll position between visits, reloads or Back.
+   A link to a section (#stories) still lands on that section. */
+(() => {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  const top = () => { if (!location.hash) scrollTo(0, 0); };
+  addEventListener('pageshow', top);
+  addEventListener('DOMContentLoaded', top);
+})();
+(() => {
+  const d = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  const want = () => stored() || (sys.matches ? 'dark' : 'light');
+  const sync = () => { const dk = d.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync();
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
+  apply(want(), false);
+  sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
+  addEventListener('storage', e => { if (e.key === 'theme') apply(want(), true); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(want(), true); });
+  document.addEventListener('DOMContentLoaded', sync);
+  let run = null;
+  const reveal = (t, x, y) => {
+    if (!document.startViewTransition || calm.matches || document.hidden) { apply(t, true); return; }
+    d.classList.add('theme-vt');
+    let vt;
+    try { vt = document.startViewTransition(() => apply(t, true)); } catch (err) { d.classList.remove('theme-vt'); apply(t, true); return; }
+    run = vt;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => d.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (run === vt) { run = null; d.classList.remove('theme-vt'); } });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (err) {}
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    reveal(t, x, y); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02384d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#02506e" media="(prefers-color-scheme: dark)">
+<title>The Impact Measurement Machine</title>
+<meta name="description" content="How I built, maintain, and improve ExPlat, Automattic's experimentation platform, told one dot at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* VOICE  a practitioner talking across a desk: first person, plain verbs, honest about what was built
+   IDEA   a tabulating card: one record per person, a hole is a bit, the machine sorts the deck
+   PICTURE one sticky field of 4,096 marks that becomes each layer of the platform in turn
+   COLOUR white paper, Automattic Blue night field, yellow only ever means "you", ink disc = A, blue square = B
+   TYPE   Geist for titles and labels, Geist Mono for chart numbers, Newsreader for the essay
+   LAYOUT desktop: clipped-corner cards left, field right; phone: field on top, cards below */
+:root{/* colours, light and dark: the shared theme (themes.css, scope [data-story=impact]) is inlined above this by the
+   build. These are this page's names for its roles: a = chart-1, b = chart-2, win = chart-pos, loss = chart-neg, flat = chart-flat, warn = chart-alert */
+--field-dot:var(--bit);--a:var(--chart-1);--b:var(--chart-2);--win:var(--chart-pos);--loss:var(--chart-neg);--flat:var(--chart-flat);--warn:var(--chart-alert);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.lab,button{font-family:var(--display)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1100px){body{font-size:18px}}
+@media (max-width:719px){body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Page to page: the yellow "you" square travels to its place on the next page while the old page
+   fades into the next page's field colour and the new page fades in on top. Reduced motion: no transition. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--vt-ease:cubic-bezier(.45,0,.15,1);--vt-wash:var(--paper,#ffffff)}
+::view-transition{background:var(--vt-wash)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:420ms;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes vt-in{0%,30%{opacity:0}100%{opacity:1}}
+::view-transition-group(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease);z-index:2}
+::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
+</style>
+<script>
+/* Which element carries the square: on the way out, the colour square of the link you used (a card or a
+   menu item), else the wordmark square; on the way in, the wordmark square, else the square on the card of
+   the story you came from (for Back, when the page is restored mid-scroll). Only on-screen squares travel. */
+(() => {
+  const SQ = '.mark-sq,.sn-sq', SW = '.meta i,.mo-sw,.sn-sw,.hn-sw,.mo-home-sq';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const swatchOf = (url, first) => { const k = key(url);
+    for (const a of [first, ...document.querySelectorAll('a[href]')]) { if (!a || key(a.href) !== k) continue; const s = a.querySelector(SW); if (seen(s)) return s; }
+    return null; };
+  const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
+  let last = null, named = null;
+  addEventListener('click', e => { last = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  const assign = el => {
+    if (named) named.style.viewTransitionName = '';
+    document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
+    if (el) el.style.viewTransitionName = 'you-square';
+    named = el;
+  };
+  const reset = () => { if (named) named.style.viewTransitionName = ''; named = null; document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = ''; }); };
+
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!to) return;
+    const mine = last && key(last.href) === key(to) ? last : null;
+    const s = mine && mine.querySelector(SW);
+    assign(seen(s) ? s : (own() || swatchOf(to, null)));
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !document.body) return;
+    const b = document.body, top = scrollY < innerHeight * .6;
+    document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
+    const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+    assign(own() || (from ? swatchOf(from, null) : null));
+    e.viewTransition.finished.finally(reset);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+
+  /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
+     page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
+  if ('CSSViewTransitionRule' in window) return;
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || !document.body) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || key(u) === key(location.href)) return;
+    const home = key(new URL(document.body.dataset.story ? '../' : './', location.href)), p = u.pathname.replace(/index\.html$/, '');
+    /* the next page's colour, in the mode the reader chose (data-theme, set by the theme script) */
+    const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+    const dest = /\/impact-machine\/$/.test(p) ? { c: tok('--impact-field'), x: 18, y: 28 }
+      : /\/compounding\/$/.test(p) ? { c: tok('--money-field'), x: 18, y: 28 }
+      : /\/your-attention-is-everything\/$/.test(p) ? { c: tok('--movie-field'), x: 18, y: 28 }
+      : key(u) === home ? { c: document.documentElement.dataset.theme === 'dark' ? '#101517' : '#ffffff', x: innerWidth < 720 ? 16 : Math.max(24, innerWidth * .05), y: 26 } : null;
+    if (!dest) return;
+    e.preventDefault();
+    let gone = false; const go = () => { if (!gone) { gone = true; location.href = u.href; } };
+    setTimeout(go, 300);
+    try {
+      const ease = 'cubic-bezier(.45,0,.15,1)', tint = document.createElement('div');
+      tint.className = 'vt-tint'; tint.setAttribute('aria-hidden', 'true');
+      tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
+      document.body.appendChild(tint);
+      tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
+      const s = a.querySelector(SW), src = seen(s) ? s : own();
+      if (src) {
+        const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
+        sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
+        sq.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:2147483647;pointer-events:none;transform-origin:0 0;outline:1.5px solid ${cs.outlineColor || '#1d2327'};background:${cs.backgroundColor}`;
+        document.body.appendChild(sq);
+        const k = 12 / r.width;
+        sq.animate([{ transform: 'none' }, { transform: `translate(${dest.x - r.left}px,${dest.y - r.top}px) scale(${k})`, background: '#f2d76b' }], { duration: 300, easing: ease, fill: 'forwards' });
+      }
+    } catch (err) { go(); }
+  });
+})();
+</script>
+</head>
+<body data-story="impact">
+<style>
+.sn{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;max-width:calc(100vw - 16px);color:var(--sn-f);font:500 15px/1 var(--display,"Geist","Helvetica Neue",Arial,sans-serif)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn{--sn-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sn-b:var(--sn-field-bg,var(--field,#02384d))}
+body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff))}
+.sn-bar{display:flex;align-items:center;background:var(--sn-b);transition:background-color .3s,color .3s}
+.sn a,.sn button{color:inherit;font:inherit;text-decoration:none}
+.sn-home,.sn-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;transition:opacity .2s}
+.sn-home{min-width:44px;font-weight:800}
+/* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
+.sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
+.sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark] .sn-theme svg{transform:rotate(180deg)}
+.sn-theme:hover svg{scale:1.12}
+.sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
+.sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}
+.sn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.sn a:focus-visible,.sn button:focus-visible{outline:2px solid var(--sn-f);outline-offset:-4px}
+.sn-home:hover .sn-name,.sn-btn:hover{text-decoration:underline;text-underline-offset:4px}
+/* Quiet: only the square stays; label and button fade but stay in the a11y tree */
+.sn.sn-quiet:not(:hover,:focus-within) .sn-bar{background:transparent}
+.sn.sn-quiet:not(:hover,:focus-within) :is(.sn-name,.sn-btn,.sn-theme){opacity:0;pointer-events:none}
+.sn-name{transition:opacity .2s}
+/* the square is the one element that travels between pages (see the shared page-transition snippet) */
+.sn-sq{view-transition-name:you-square}
+.sn-panel{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 16px));background:var(--sn-b);border:1.5px solid var(--sn-f);padding:6px 0}
+.sn-panel[hidden]{display:none}
+.sn-panel ul{list-style:none;margin:0;padding:0}
+.sn-panel li>a,.sn-soon,.sn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
+.sn-panel li>a:hover,.sn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.sn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--sn-f)}
+.sn-panel [aria-current=page]{font-weight:700}
+.sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
+.sn-soon{opacity:.72}
+.sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.sn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
+/* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
+.sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
+.sn-grp{margin:0;padding:10px 14px 2px;font-size:13px;font-weight:600;opacity:.72}
+.sn-grp-w{border-top:1.5px solid var(--sn-f);margin-top:6px;padding-top:12px}
+.sn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--sn-f),var(--sn-f)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 9.5px/60% 1.5px no-repeat}
+.sn-panel [aria-current=page] .sn-gl{background:var(--you,#f2d76b);outline:1px solid var(--sn-f)}
+.sn-wt{flex:1}
+.sn-panel li>a small{flex:none;font-size:13px;opacity:.72}
+@media (prefers-reduced-motion:reduce){.sn *,.sn *::after,.sn-bar{transition:none!important}}
+@media print{.sn{display:none}}
+</style>
+
+<nav class="sn" aria-label="Site">
+  <div class="sn-bar">
+    <a class="sn-home" href="../" aria-label="Aaron Yan, home"><span class="sn-sq" aria-hidden="true"></span><span class="sn-name">Aaron Yan</span></a>
+    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+    <button class="sn-btn" type="button" aria-expanded="false" aria-controls="sn-panel">Stories</button>
+  </div>
+  <div class="sn-panel" id="sn-panel" hidden>
+    <p class="sn-grp">Stories</p>
+    <ul>
+      <li><a href="../impact-machine/" data-story="impact" style="--sw:var(--impact-field,#02384d)"><span class="sn-sw" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
+      <li><a href="../compounding/" data-story="money" style="--sw:var(--money-field,#004533)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding</a></li>
+      <li><a href="../your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field,#3c087e)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+    </ul>
+    <a class="sn-all" href="../">All stories and about me</a>
+    <p class="sn-grp sn-grp-w">Writing</p>
+    <ul><li><a href="../writing/lessons-from-laundry-taxes-and-bagels/" data-w="lessons-from-laundry-taxes-and-bagels"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Lessons from Laundry, Taxes, and Bagels</span><small>2025</small></a></li><li><a href="../writing/working-remotely-qa/" data-w="working-remotely-qa"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Working remotely Q&amp;A</span><small>2020</small></a></li><li><a href="../writing/winning-the-reddit-lottery/" data-w="winning-the-reddit-lottery"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Winning the Reddit Lottery</span><small>2015</small></a></li></ul>
+    <a class="sn-all" href="../writing/" data-w="index">All writing</a>
+  </div>
+</nav>
+
+<script>
+{
+  const nav = document.querySelector('.sn');
+  const btn = nav.querySelector('.sn-btn');
+  const panel = nav.querySelector('.sn-panel');
+  nav.querySelectorAll('.sn-panel li > a').forEach(a => {
+    if (a.dataset.story && a.dataset.story === document.body.dataset.story) a.setAttribute('aria-current', 'page');
+  });
+  // writing pages: mark the post you are on (or All writing on the list page)
+  nav.querySelectorAll('.sn-panel a[data-w]').forEach(a => {
+    if (document.body.dataset.w && a.dataset.w === document.body.dataset.w) a.setAttribute('aria-current', 'page');
+  });
+
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', open);
+    panel.hidden = !open;
+    if (open) nav.classList.remove('sn-quiet');
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) setOpen(false); });
+
+  // Quiet while reading down; full wordmark on the way up, at the top and at the end.
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    const sc = document.querySelector('.scrolly'); nav.classList.toggle('sn-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    const y = scrollY, dy = y - lastY, end = innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || end || document.body.dataset.scene === 'end') nav.classList.remove('sn-quiet');
+    else if (dy > 8 && panel.hidden) nav.classList.add('sn-quiet');
+    else if (dy < -8) nav.classList.remove('sn-quiet');
+    if (Math.abs(dy) > 8) lastY = y;
+    ticking = false;
+  };
+  update();
+  document.addEventListener('themechange', update);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+}
+</script>
+<style>
+/* Story arrow: a round "next section" button at the bottom centre, where a reader expects a scroll cue.
+   Same colours as the nav: light on a story's field (the field scenes), ink on paper. It steps aside over a card. */
+.sa{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));left:50%;translate:-50% 0;display:grid;place-items:center;width:56px;height:56px;margin:0;padding:0;border:0;background:none;color:var(--sa-f);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s,visibility 0s,transform .35s cubic-bezier(.2,.7,.2,1)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sa{--sa-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sa-b:var(--sn-field-bg,var(--field,#02384d))}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .srail{--sr-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sr-a:var(--sn-field-fg,var(--on-field,#ebf4fa))}
+body .srail.sa-paper{--sr-f:var(--sn-fg,var(--ink,#1d2327));--sr-a:var(--shade,var(--ink))}
+body .sa.sa-paper{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff))}
+.sa[hidden]{display:none}
+/* a 48px round button inside the 56px target: filled, edged and lifted, so it reads as something to press */
+.sa-box{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sa-b);box-shadow:inset 0 0 0 1.5px var(--sa-f),0 6px 18px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.12);transition:background-color .3s,box-shadow .3s,color .3s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.sa svg{display:block;width:20px;height:20px;overflow:visible}
+.sa-chev{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.sa:hover .sa-box{background:var(--sa-f);color:var(--sa-b);transform:translateY(-2px)}.sa:hover .sa-chev{transform:translateY(2px)}}
+.sa:active .sa-box{transform:scale(.94)}
+.sa:focus{outline:none}
+.sa:focus-visible .sa-box{outline:2px solid var(--sa-f);outline-offset:4px}
+/* gone at More stories, and for a moment while a card or a tooltip passes under it */
+.sa.sa-gone,.sa.sa-off{opacity:0;pointer-events:none}
+.sa.sa-gone{visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+/* the one-time nudge on load: the chevron dips twice */
+@keyframes sa-chev{0%,46%,100%{transform:none}22%,68%{transform:translateY(4px)}}
+.sa.sa-nudge .sa-chev{animation:sa-chev 1.6s cubic-bezier(.3,.6,.3,1)}
+.sa-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.sa,.sa *{transition:none!important;animation:none!important}}
+@media print{.sa{display:none}}
+/* progress rail: one square per section down the right edge, filled in the story's accent as you pass it.
+   Each square is a button that jumps to its section. */
+.srail{position:fixed;z-index:29;right:max(28px,calc(env(safe-area-inset-right) + 20px));top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:0;margin:0;padding:4px 0;list-style:none;--sr-f:var(--sn-fg,var(--ink,#1d2327));--sr-a:var(--shade,var(--sr-f));transition:opacity .25s,visibility 0s}
+.srail li{margin:0}
+.srail button{display:grid;place-items:center;width:24px;height:24px;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.srail i{display:block;width:8px;height:8px;box-shadow:inset 0 0 0 1.25px var(--sr-f);opacity:.55;transition:background-color .3s,opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.srail .done i{background:var(--sr-a);box-shadow:inset 0 0 0 1.25px var(--sr-a);opacity:.9}
+.srail .now i{background:var(--sr-a);box-shadow:inset 0 0 0 1.25px var(--sr-f);opacity:1;transform:scale(1.35)}
+@media (hover:hover){.srail button:hover i{opacity:1;transform:scale(1.35)}}
+.srail button:focus{outline:none}.srail button:focus-visible{outline:2px solid var(--sr-f);outline-offset:0}.srail button:focus-visible i{opacity:1;transform:scale(1.35)}
+.srail.sa-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+@media (max-width:899px){.srail{gap:0;right:max(2px,env(safe-area-inset-right))}.srail button{width:16px;height:22px}.srail i{width:6px;height:6px}}
+@media print{.srail{display:none}}
+</style>
+<button class="sa" type="button" aria-label="Next section" title="Next section"><span class="sa-box" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path class="sa-chev" d="M10 3.5v12M4.5 10.5 10 16l5.5-5.5"/></svg></span></button>
+<p class="sa-live" aria-live="polite"></p>
+<ol class="srail" aria-label="Sections"></ol>
+<script>
+/* Each press scrolls to the next .step so its card lands just past the line where its scene starts;
+   from the last step it goes to the More stories band, and then the arrow leaves. Instant under reduced motion. */
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.sa'), live = document.querySelector('.sa-live');
+  /* stops: every scene step, plus the full-screen part openers between them (Part 1, Part 2...), in page order */
+  const steps = [...document.querySelectorAll('.step, .part')];
+  const isPart = s => s.classList.contains('part') && !s.classList.contains('step');
+  if (!btn || !steps.length) { if (btn) btn.hidden = true; return; }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const more = document.querySelector('.mo') || document.querySelector('footer');
+  const CARD = '.card,.slip,[data-card]', card = s => s.querySelector(CARD) || s;
+  /* A scene starts when its card's top crosses this line: 72% of the screen at 900px and wider, 86% narrower.
+     The bagel uses 84% everywhere. A story can declare its own on .steps, as data-line="0.84" or "0.72 0.86". */
+  const LINES = { movie: [.84, .84] };
+  const line = () => {
+    const own = ((document.querySelector('.steps') || {}).dataset || {}).line, f = own ? own.trim().split(/\s+/).map(Number) : LINES[document.body.dataset.story] || [.72, .86];
+    return innerHeight * (innerWidth >= 900 ? f[0] : f[f.length - 1]);
+  };
+  const PAST = 10; /* land this far past the line */
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const active = () => {
+    const L = line(), M = innerHeight * .5 + 8; let j = 0;
+    steps.forEach((s, i) => {
+      if (isPart(s)) { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 <= M) j = i; }
+      else if (s.classList.contains('on') || card(s).getBoundingClientRect().top <= L) j = i;
+    });
+    return j;
+  };
+  /* scroll position at which step j's card top sits just past the line, sticky cards included */
+  const yFor = j => {
+    if (isPart(steps[j])) { const r = steps[j].getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; } /* a part opener: centred */
+    const c = card(steps[j]), y = scrollY, L = line() - PAST, r = c.getBoundingClientRect(), cs = getComputedStyle(c);
+    if (cs.position === 'sticky') {
+      const T = parseFloat(cs.top);
+      /* stuck below the line: it only rises when the end of its step pushes it */
+      if (T >= L) { const p = c.parentElement, pb = p.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(p).paddingBottom) || 0) - (parseFloat(cs.marginBottom) || 0); return y + pb - r.height - L; }
+    }
+    /* pull the card up until its bottom clears the arrow's home spot, so the arrow (and your cursor on it) stays below
+       the card, ready for the next press. Never less than the scene line, never so far its top hides under the nav. */
+    const gap = parseFloat(getComputedStyle(btn).bottom) || 18, clear = innerHeight - gap - 56 - 14;
+    return Math.min(Math.max(y + r.top - L, y + r.bottom - clear), y + r.top - 72);
+  };
+  /* More stories, with its heading clear of the nav row */
+  const yMore = () => { const r = more.getBoundingClientRect(); return scrollY + r.top - Math.max(0, 68 - (parseFloat(getComputedStyle(more).paddingTop) || 0)); };
+  const title = j => { const h = steps[j] && steps[j].querySelector('h1,h2,h3'); return h ? h.textContent.trim().replace(/\s+/g, ' ') : ''; };
+
+  let goal = -1, settle = 0;
+  const go = () => {
+    let k = active(); if (goal > k) k = goal;
+    const j = Math.min(k + 1, steps.length), y = j < steps.length ? yFor(j) : yMore();
+    goal = j;
+    scrollTo({ top: Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))), behavior: calm.matches ? 'auto' : 'smooth' });
+    live.textContent = j < steps.length ? title(j) : 'More stories';
+    clearTimeout(settle); settle = setTimeout(check, 400);
+  };
+  btn.addEventListener('click', go);
+  /* the progress rail */
+  const rail = document.querySelector('.srail'), dots = steps.map((s, j) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.title = title(j) || 'Section ' + (j + 1); b.setAttribute('aria-label', 'Section ' + (j + 1) + ' of ' + steps.length + (title(j) ? ': ' + title(j) : ''));
+    b.innerHTML = '<i></i>'; b.addEventListener('click', () => { goal = j; scrollTo({ top: Math.round(Math.max(0, Math.min(maxY(), j ? yFor(j) : 0))), behavior: calm.matches ? 'auto' : 'smooth' }); clearTimeout(settle); settle = setTimeout(check, 400); });
+    li.appendChild(b); rail.appendChild(li); return li; });
+  const paintRail = () => { const k = active(); dots.forEach((d, j) => { d.className = j < k ? 'done' : j === k ? 'now' : ''; const b = d.firstChild; if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
+  /* once the scroll settles: if the scene did not start where expected, creep on until it does */
+  const check = (n = 0) => {
+    settle = 0;
+    if (goal < 0 || goal >= steps.length || active() >= goal || n > 40) { goal = -1; return; }
+    scrollBy(0, 24); requestAnimationFrame(() => requestAnimationFrame(() => check(n + 1)));
+  };
+  addEventListener('scroll', () => { if (goal >= 0 && settle) { clearTimeout(settle); settle = setTimeout(check, 200); } }, { passive: true });
+  /* the reader taking over cancels any queued step */
+  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; };
+  addEventListener('wheel', drop, { passive: true });
+  addEventListener('touchstart', drop, { passive: true });
+  addEventListener('keydown', drop);
+
+  /* colours follow the nav (paper once the story is behind you); leave at More stories */
+  const sc = document.querySelector('.scrolly'), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  let ticking = false;
+  /* never on top of a card you can see or a tooltip: step aside until it has gone (cards fade out as their scene ends) */
+  const cards = steps.map(card).filter(c => c.matches(CARD));
+  let off = false;
+  /* bottom centre, unless a visible card sits there: then it rides just above that card's top edge (sticky cards keep it
+     steady); if that would put it above the middle of the screen, it steps aside instead. Tooltips always win. */
+  const dodge = () => {
+    const W = innerWidth, H = innerHeight, gap = parseFloat(getComputedStyle(btn).bottom) || 18, home = { left: W / 2 - 28, right: W / 2 + 28, top: H - gap - 56, bottom: H - gap };
+    let lift = 0, hide = false;
+    for (const c of cards) { const r = c.getBoundingClientRect(); if (r.width > 0 && r.bottom > 0 && r.top < H && hit(home, r) && +getComputedStyle(c).opacity > .2) lift = Math.max(lift, H - r.top + 10 - gap); }
+    if (lift && H - gap - lift - 56 < H * .45) { hide = true; lift = 0; }
+    btn.style.transform = lift ? 'translateY(' + (-Math.round(lift)) + 'px)' : '';
+    const b = { left: home.left, right: home.right, top: home.top - lift, bottom: home.bottom - lift };
+    if ([...document.querySelectorAll('.tip')].some(el => { const r = el.getBoundingClientRect(); return r.width > 0 && hit(b, r) && +getComputedStyle(el).opacity > .2; })) hide = true;
+    if (hide !== off) { off = hide; btn.classList.toggle('sa-off', off); }
+  };
+  const bar = document.querySelector('.sn-bar');
+  const place = () => {}; /* bottom centre: nothing to dodge in the nav row */
+  const update = () => {
+    ticking = false;
+    btn.classList.toggle('sa-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    /* the rail stays until More stories; the arrow bows out once you reach the story's last section */
+    const atMore = !!more && more.getBoundingClientRect().top < innerHeight * .5, last = active() >= steps.length - 1;
+    const end = atMore;
+    if ((end || last) && !btn.classList.contains('sa-gone') && document.activeElement === btn) { const h = more.querySelector('h2') || more; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    btn.classList.toggle('sa-gone', end || last);
+    rail.classList.toggle('sa-gone', end); rail.classList.toggle('sa-paper', btn.classList.contains('sa-paper'));
+    dodge(); paintRail();
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { place(); queue(); });
+  place();
+  document.addEventListener('themechange', queue);
+  update();
+  addEventListener('pointermove', queue, { passive: true });
+  document.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') queue(); });
+  /* one gentle nudge, only if the reader is still at the top */
+  if (!calm.matches) setTimeout(() => { if (scrollY < 40) { btn.classList.add('sa-nudge'); setTimeout(() => btn.classList.remove('sa-nudge'), 1700); } }, 1800);
+});
+</script>
+<style>
+/* Story texture: one faint tile layer over the story's canvas and under its cards, so scrolling always moves
+   something on screen, even while a scene rests. It lives inside the sticky .graphic (the script puts it right after
+   the canvas), so it never reaches the nav, the More stories band or the footer.
+   Two tones of one tile: --stx-lo shows on paper, --stx-hi shows on a field. Each tone nearly vanishes into the other
+   ground, so the same tile works on paper and on the field, in light and dark mode, with no scene logic. Colours are
+   theme tokens, so a theme change repaints it with nothing to redraw.
+   Per story: --stx-tile (an SVG mask, from tools/texture_tiles.py), its size --stx-w and --stx-h, the two tones and
+   their strengths, and the drift: how far it moves per pixel scrolled (--stx-ry up, --stx-rx across).
+   How to add one: docs/STORY-GUIDE.md, "A texture of its own". */
+.stx{position:absolute;top:0;left:0;width:calc(100% + var(--stx-w,64px));height:calc(100% + var(--stx-h,64px));pointer-events:none;will-change:transform;contain:strict}
+.stx::before,.stx::after{content:"";position:absolute;inset:0;-webkit-mask:var(--stx-tile) 0 0/var(--stx-w,64px) var(--stx-h,64px) repeat;mask:var(--stx-tile) 0 0/var(--stx-w,64px) var(--stx-h,64px) repeat}
+.stx::before{background:var(--stx-lo,var(--ink));opacity:var(--stx-lo-a,.06)}
+/* the light tone sits one pixel down and right, so on a mid ground the marks look pressed into the page */
+.stx::after{background:var(--stx-hi,var(--paper));opacity:var(--stx-hi-a,.08);-webkit-mask-position:1px 1px;mask-position:1px 1px}
+/* Impact: bits. Card cells with dither holes punched in soft waves; the deck feeds up through the reader as you scroll. */
+body[data-story=impact] .stx{--stx-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M2 2h2v2h-2zM8 2h2v2h-2zM14 2h2v2h-2zM20 2h2v2h-2zM26 2h2v2h-2zM32 2h2v2h-2zM38 2h2v2h-2zM50 2h2v2h-2zM8 8h2v2h-2zM20 8h2v2h-2zM26 8h2v2h-2zM32 8h2v2h-2zM44 8h2v2h-2zM2 14h2v2h-2zM14 14h2v2h-2zM20 14h2v2h-2zM26 14h2v2h-2zM38 14h2v2h-2zM50 14h2v2h-2zM62 14h2v2h-2zM86 14h2v2h-2zM8 20h2v2h-2zM20 20h2v2h-2zM32 20h2v2h-2zM44 20h2v2h-2zM92 20h2v2h-2zM2 26h2v2h-2zM14 26h2v2h-2zM26 26h2v2h-2zM38 26h2v2h-2zM50 26h2v2h-2zM62 26h2v2h-2zM74 26h2v2h-2zM86 26h2v2h-2zM8 32h2v2h-2zM56 32h2v2h-2zM68 32h2v2h-2zM80 32h2v2h-2zM92 32h2v2h-2zM2 38h2v2h-2zM14 38h2v2h-2zM38 38h2v2h-2zM50 38h2v2h-2zM62 38h2v2h-2zM68 38h2v2h-2zM74 38h2v2h-2zM80 38h2v2h-2zM86 38h2v2h-2zM92 38h2v2h-2zM56 44h2v2h-2zM68 44h2v2h-2zM80 44h2v2h-2zM92 44h2v2h-2zM2 50h2v2h-2zM50 50h2v2h-2zM56 50h2v2h-2zM62 50h2v2h-2zM68 50h2v2h-2zM74 50h2v2h-2zM80 50h2v2h-2zM86 50h2v2h-2zM56 56h2v2h-2zM68 56h2v2h-2zM74 56h2v2h-2zM80 56h2v2h-2zM92 56h2v2h-2zM2 62h2v2h-2zM14 62h2v2h-2zM38 62h2v2h-2zM50 62h2v2h-2zM62 62h2v2h-2zM68 62h2v2h-2zM74 62h2v2h-2zM86 62h2v2h-2zM44 68h2v2h-2zM56 68h2v2h-2zM68 68h2v2h-2zM80 68h2v2h-2zM92 68h2v2h-2zM2 74h2v2h-2zM14 74h2v2h-2zM26 74h2v2h-2zM38 74h2v2h-2zM50 74h2v2h-2zM62 74h2v2h-2zM74 74h2v2h-2zM86 74h2v2h-2zM8 80h2v2h-2zM20 80h2v2h-2zM32 80h2v2h-2zM44 80h2v2h-2zM56 80h2v2h-2zM2 86h2v2h-2zM14 86h2v2h-2zM20 86h2v2h-2zM26 86h2v2h-2zM32 86h2v2h-2zM38 86h2v2h-2zM44 86h2v2h-2zM50 86h2v2h-2zM62 86h2v2h-2zM86 86h2v2h-2zM8 92h2v2h-2zM20 92h2v2h-2zM32 92h2v2h-2zM44 92h2v2h-2z'/%3E%3Cpath fill-opacity='.5' d='M44 2h1v1h-1zM56 2h1v1h-1zM62 2h1v1h-1zM68 2h1v1h-1zM74 2h1v1h-1zM80 2h1v1h-1zM86 2h1v1h-1zM92 2h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM38 8h1v1h-1zM50 8h1v1h-1zM56 8h1v1h-1zM62 8h1v1h-1zM68 8h1v1h-1zM74 8h1v1h-1zM80 8h1v1h-1zM86 8h1v1h-1zM92 8h1v1h-1zM8 14h1v1h-1zM32 14h1v1h-1zM44 14h1v1h-1zM56 14h1v1h-1zM68 14h1v1h-1zM74 14h1v1h-1zM80 14h1v1h-1zM92 14h1v1h-1zM2 20h1v1h-1zM14 20h1v1h-1zM26 20h1v1h-1zM38 20h1v1h-1zM50 20h1v1h-1zM56 20h1v1h-1zM62 20h1v1h-1zM68 20h1v1h-1zM74 20h1v1h-1zM80 20h1v1h-1zM86 20h1v1h-1zM8 26h1v1h-1zM20 26h1v1h-1zM32 26h1v1h-1zM44 26h1v1h-1zM56 26h1v1h-1zM68 26h1v1h-1zM80 26h1v1h-1zM92 26h1v1h-1zM2 32h1v1h-1zM14 32h1v1h-1zM20 32h1v1h-1zM26 32h1v1h-1zM32 32h1v1h-1zM38 32h1v1h-1zM44 32h1v1h-1zM50 32h1v1h-1zM62 32h1v1h-1zM74 32h1v1h-1zM86 32h1v1h-1zM8 38h1v1h-1zM20 38h1v1h-1zM26 38h1v1h-1zM32 38h1v1h-1zM44 38h1v1h-1zM56 38h1v1h-1zM2 44h1v1h-1zM8 44h1v1h-1zM14 44h1v1h-1zM20 44h1v1h-1zM26 44h1v1h-1zM32 44h1v1h-1zM38 44h1v1h-1zM44 44h1v1h-1zM50 44h1v1h-1zM62 44h1v1h-1zM74 44h1v1h-1zM86 44h1v1h-1zM8 50h1v1h-1zM14 50h1v1h-1zM20 50h1v1h-1zM26 50h1v1h-1zM32 50h1v1h-1zM38 50h1v1h-1zM44 50h1v1h-1zM92 50h1v1h-1zM2 56h1v1h-1zM8 56h1v1h-1zM14 56h1v1h-1zM20 56h1v1h-1zM26 56h1v1h-1zM32 56h1v1h-1zM38 56h1v1h-1zM44 56h1v1h-1zM50 56h1v1h-1zM62 56h1v1h-1zM86 56h1v1h-1zM8 62h1v1h-1zM20 62h1v1h-1zM26 62h1v1h-1zM32 62h1v1h-1zM44 62h1v1h-1zM56 62h1v1h-1zM80 62h1v1h-1zM92 62h1v1h-1zM2 68h1v1h-1zM8 68h1v1h-1zM14 68h1v1h-1zM20 68h1v1h-1zM26 68h1v1h-1zM32 68h1v1h-1zM38 68h1v1h-1zM50 68h1v1h-1zM62 68h1v1h-1zM74 68h1v1h-1zM86 68h1v1h-1zM8 74h1v1h-1zM20 74h1v1h-1zM32 74h1v1h-1zM44 74h1v1h-1zM56 74h1v1h-1zM68 74h1v1h-1zM80 74h1v1h-1zM92 74h1v1h-1zM2 80h1v1h-1zM14 80h1v1h-1zM26 80h1v1h-1zM38 80h1v1h-1zM50 80h1v1h-1zM62 80h1v1h-1zM68 80h1v1h-1zM74 80h1v1h-1zM80 80h1v1h-1zM86 80h1v1h-1zM92 80h1v1h-1zM8 86h1v1h-1zM56 86h1v1h-1zM68 86h1v1h-1zM74 86h1v1h-1zM80 86h1v1h-1zM92 86h1v1h-1zM2 92h1v1h-1zM14 92h1v1h-1zM26 92h1v1h-1zM38 92h1v1h-1zM50 92h1v1h-1zM56 92h1v1h-1zM62 92h1v1h-1zM68 92h1v1h-1zM74 92h1v1h-1zM80 92h1v1h-1zM86 92h1v1h-1zM92 92h1v1h-1z'/%3E%3C/svg%3E");--stx-w:96px;--stx-h:96px;--stx-lo:var(--field);--stx-hi:var(--bit);--stx-lo-a:.065;--stx-hi-a:.1;--stx-ry:.32;--stx-rx:0}
+:root[data-theme=dark] body[data-story=impact] .stx{--stx-lo:var(--bit);--stx-lo-a:.06;--stx-hi-a:.07}
+/* Money: accruing coins. A sparse, staggered field of tiny dots that grow a little along the diagonal, like interest
+   piling up. No lines: the ledger already has plenty of horizontal rules. */
+body[data-story=money] .stx{--stx-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='6.0' cy='12.0' r='0.70'/%3E%3Ccircle cx='30.0' cy='12.0' r='0.97'/%3E%3Ccircle cx='54.0' cy='12.0' r='1.23'/%3E%3Ccircle cx='78.0' cy='12.0' r='1.50'/%3E%3Ccircle cx='18.0' cy='36.0' r='0.97'/%3E%3Ccircle cx='42.0' cy='36.0' r='1.23'/%3E%3Ccircle cx='66.0' cy='36.0' r='1.50'/%3E%3Ccircle cx='90.0' cy='36.0' r='0.70'/%3E%3Ccircle cx='6.0' cy='60.0' r='1.23'/%3E%3Ccircle cx='30.0' cy='60.0' r='1.50'/%3E%3Ccircle cx='54.0' cy='60.0' r='0.70'/%3E%3Ccircle cx='78.0' cy='60.0' r='0.97'/%3E%3Ccircle cx='18.0' cy='84.0' r='1.50'/%3E%3Ccircle cx='42.0' cy='84.0' r='0.70'/%3E%3Ccircle cx='66.0' cy='84.0' r='0.97'/%3E%3Ccircle cx='90.0' cy='84.0' r='1.23'/%3E%3C/svg%3E");--stx-w:96px;--stx-h:96px;--stx-ry:.22;--stx-rx:0;--stx-lo-a:.11;--stx-hi-a:.09}
+:root[data-theme=dark] body[data-story=money] .stx{--stx-lo-a:.12;--stx-hi-a:.08}
+/* Movie: everything seasoning. Sesame seeds, poppy seeds and the odd googly eye, drifting on a slant. */
+body[data-story=movie] .stx{--stx-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176'%3E%3Ccircle cx='30.6' cy='112.8' r='2.8' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Ccircle cx='31.7' cy='113.4' r='1.2'/%3E%3Ccircle cx='66.0' cy='15.4' r='2.9' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Ccircle cx='64.6' cy='15.4' r='1.2'/%3E%3Ccircle cx='20.6' cy='75.6' r='2.6' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Ccircle cx='21.1' cy='74.5' r='1.1'/%3E%3Cellipse cx='25.6' cy='42.1' rx='1.9' ry='.9' transform='rotate%28113 25.6 42.1%29' fill-opacity='.8'/%3E%3Cellipse cx='162.3' cy='100.8' rx='1.9' ry='.9' transform='rotate%2871 162.3 100.8%29' fill-opacity='.8'/%3E%3Cellipse cx='167.1' cy='12.7' rx='1.9' ry='.9' transform='rotate%28155 167.1 12.7%29' fill-opacity='.8'/%3E%3Cellipse cx='53.1' cy='28.9' rx='1.9' ry='.9' transform='rotate%2821 53.1 28.9%29' fill-opacity='.8'/%3E%3Cellipse cx='56.2' cy='140.5' rx='1.9' ry='.9' transform='rotate%2833 56.2 140.5%29' fill-opacity='.8'/%3E%3Cellipse cx='101.5' cy='111.1' rx='1.9' ry='.9' transform='rotate%2867 101.5 111.1%29' fill-opacity='.8'/%3E%3Cellipse cx='95.9' cy='15.4' rx='1.9' ry='.9' transform='rotate%2811 95.9 15.4%29' fill-opacity='.8'/%3E%3Cellipse cx='76.0' cy='57.1' rx='1.9' ry='.9' transform='rotate%28105 76.0 57.1%29' fill-opacity='.8'/%3E%3Cellipse cx='136.9' cy='121.0' rx='1.9' ry='.9' transform='rotate%2844 136.9 121.0%29' fill-opacity='.8'/%3E%3Cellipse cx='100.4' cy='92.2' rx='1.9' ry='.9' transform='rotate%28158 100.4 92.2%29' fill-opacity='.8'/%3E%3Cellipse cx='126.1' cy='52.8' rx='1.9' ry='.9' transform='rotate%28176 126.1 52.8%29' fill-opacity='.8'/%3E%3Cellipse cx='130.7' cy='30.2' rx='1.9' ry='.9' transform='rotate%2888 130.7 30.2%29' fill-opacity='.8'/%3E%3Cellipse cx='11.5' cy='115.9' rx='1.9' ry='.9' transform='rotate%28138 11.5 115.9%29' fill-opacity='.8'/%3E%3Cellipse cx='100.1' cy='150.3' rx='1.9' ry='.9' transform='rotate%2856 100.1 150.3%29' fill-opacity='.8'/%3E%3Cellipse cx='120.4' cy='103.7' rx='1.9' ry='.9' transform='rotate%28104 120.4 103.7%29' fill-opacity='.8'/%3E%3Cellipse cx='80.7' cy='144.4' rx='1.9' ry='.9' transform='rotate%28170 80.7 144.4%29' fill-opacity='.8'/%3E%3Cellipse cx='83.7' cy='115.2' rx='1.9' ry='.9' transform='rotate%2811 83.7 115.2%29' fill-opacity='.8'/%3E%3Cellipse cx='169.9' cy='141.4' rx='1.9' ry='.9' transform='rotate%2851 169.9 141.4%29' fill-opacity='.8'/%3E%3Ccircle cx='68.8' cy='116.3' r='.85'/%3E%3Ccircle cx='7.8' cy='81.6' r='.85'/%3E%3Ccircle cx='32.2' cy='23.7' r='.85'/%3E%3Ccircle cx='13.9' cy='133.1' r='.85'/%3E%3Ccircle cx='69.7' cy='150.4' r='.85'/%3E%3Ccircle cx='141.6' cy='149.1' r='.85'/%3E%3Ccircle cx='50.8' cy='73.8' r='.85'/%3E%3Ccircle cx='164.9' cy='29.4' r='.85'/%3E%3Ccircle cx='43.2' cy='85.5' r='.85'/%3E%3Ccircle cx='103.0' cy='48.1' r='.85'/%3E%3Ccircle cx='66.0' cy='99.1' r='.85'/%3E%3Ccircle cx='164.1' cy='120.0' r='.85'/%3E%3Ccircle cx='90.6' cy='107.8' r='.85'/%3E%3Ccircle cx='117.6' cy='13.1' r='.85'/%3E%3C/svg%3E");--stx-w:176px;--stx-h:176px;--stx-lo:var(--accent);--stx-hi:var(--bit);--stx-lo-a:.1;--stx-hi-a:.13;--stx-ry:.3;--stx-rx:.1}
+:root[data-theme=dark] body[data-story=movie] .stx{--stx-lo-a:.09;--stx-hi-a:.08}
+@media (prefers-reduced-motion:reduce){.stx{transform:none!important;will-change:auto}}
+@media (forced-colors:active),print{.stx{display:none}}
+</style>
+<script>
+/* Story texture drift: one passive scroll listener, at most one write per frame, transform only (no layout, no canvas
+   work). The offset wraps at one tile, so the layer is only one tile bigger than the screen. Still under reduced motion. */
+(() => {
+  const go = () => {
+    const g = document.querySelector('.scrolly .graphic');
+    if (!g || g.querySelector('.stx')) return;
+    const t = document.createElement('div'), cv = g.querySelector('canvas');
+    t.className = 'stx'; t.setAttribute('aria-hidden', 'true');
+    if (cv) cv.after(t); else g.prepend(t);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let w = 64, h = 64, rx = 0, ry = .3, queued = false;
+    const num = (cs, k, d) => { const v = parseFloat(cs.getPropertyValue(k)); return isFinite(v) ? v : d; };
+    const read = () => { const cs = getComputedStyle(t); w = num(cs, '--stx-w', 64) || 64; h = num(cs, '--stx-h', 64) || 64; rx = num(cs, '--stx-rx', 0); ry = num(cs, '--stx-ry', .3); };
+    /* wrap at one tile and snap to whole device pixels, so one-pixel marks stay crisp */
+    const px = (v, m) => { const d = devicePixelRatio || 1; return -Math.round((((v % m) + m) % m) * d) / d; };
+    const paint = () => {
+      queued = false;
+      if (calm.matches) { t.style.transform = ''; return; }
+      const y = Math.max(0, scrollY);
+      t.style.transform = 'translate3d(' + px(y * rx, w) + 'px,' + px(y * ry, h) + 'px,0)';
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    read(); paint();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('pageshow', ask);
+    document.addEventListener('themechange', () => { read(); ask(); });
+    if (calm.addEventListener) calm.addEventListener('change', ask); else if (calm.addListener) calm.addListener(ask);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<style>
+#rail{position:fixed;inset:0 0 auto;height:4px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:20;display:none}
+:root[data-variant=b] #rail{display:block}
+body[data-scene=crowd] #rail,body[data-scene=end] #rail{background:var(--on-field)}
+#probe{position:absolute;visibility:hidden;pointer-events:none}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:160px;max-width:252px;padding:10px 13px 11px;color:var(--tooltip-ink);font:500 14px/1.4 var(--display);--cut:9px}
+.tip::before,.tip::after{content:"";position:absolute;z-index:-1;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.tip::before{inset:0;background:var(--tooltip-edge)}
+.tip::after{inset:1.5px;background:var(--tooltip);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 14.5px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 3px}
+.tip .n{display:block;font:600 21px/1.2 var(--mono);letter-spacing:-.03em;margin:1px 0}
+.tip .v{display:flex;align-items:center;gap:7px;font:700 14px/1.3 var(--display);margin:5px 0 0}
+.tip small{display:block;font:500 12.5px/1.35 var(--display);color:var(--muted);margin-top:5px}
+.tip .ab{display:flex;gap:14px;font:500 13px/1.3 var(--display);color:var(--muted);margin:1px 0 2px}
+.tip .ab i{font:600 13px var(--mono);font-style:normal;color:var(--ink)}
+.tip .k{flex:none;width:10px;height:10px;background:var(--b)}
+.tip .k.a{border-radius:50%;background:var(--a)}.tip .k.win{background:var(--win)}.tip .k.flat{background:var(--flat)}.tip .k.loss{background:none;border:1.5px solid var(--loss)}
+.tip .g{color:var(--win)}.tip .r{color:var(--loss)}.tip .m{color:var(--muted)}.tip .bl{color:var(--b)}
+.tip .th{margin:2px 0 0;padding:0 0 0 18px;font-size:13.5px}.tip .th li{margin:0 0 3px}.tip .th span{font-weight:700}
+.graphic canvas.hov{cursor:crosshair}
+.note{position:absolute;right:max(24px,5vw);bottom:16px;margin:0;font:500 14px/1.3 var(--display);color:var(--muted);transition:opacity .4s}
+body[data-scene=crowd] .note,body[data-scene=end] .note{opacity:0}
+.steps{position:relative;margin-top:-100svh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
+.step{min-height:100svh;display:flex;align-items:center;pointer-events:none}
+.step.tall{min-height:150svh;align-items:flex-start}
+.step.tall .card{position:sticky;top:28svh;margin-top:28svh}
+.card{pointer-events:auto;position:relative;width:min(100%,32rem,38vw);padding:24px 26px 26px;transition:opacity .5s var(--ease)}
+.card::before,.card::after{content:"";position:absolute;z-index:0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.card::before{inset:0;background:var(--ink)}
+.card::after{inset:1.5px;background:var(--paper);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.card>*{position:relative;z-index:1}
+.step:not(.on) .card{opacity:.12}
+.card h2{font-size:clamp(28px,1.3rem + 1vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:750;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.kicker{font:600 14px/1.3 var(--display);color:var(--muted);margin:0 0 10px}
+.arm{display:inline-flex;align-items:center;gap:6px;font:700 0.95em var(--display)}
+.arm::before{content:"";width:.62em;height:.62em;background:var(--b)}
+:root[data-variant=a] .arm::before{border-radius:50%;background:var(--a)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1.5px dotted var(--muted);cursor:help;position:relative}
+.term::after{content:attr(data-tip);display:none;box-sizing:border-box;position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(280px,70vw);padding:10px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);font:400 14px/1.4 var(--display);text-align:left;opacity:0;visibility:hidden;transition:opacity .24s;z-index:5;white-space:normal}
+@media (hover:hover){.term:hover::after{display:block;opacity:1;visibility:visible}}
+.term:focus-visible::after,.term[aria-expanded=true]::after{display:block;opacity:1;visibility:visible}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.chips button{min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);font:500 14px var(--display);cursor:pointer;transition:background .12s}
+.chips button:hover{background:var(--surface)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font:500 14px/1.3 var(--display)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:10px;height:10px;flex:none}
+.sw.win{background:var(--win)}.sw.loss{border:1.5px solid var(--loss)}.sw.flat{background:var(--flat)}.sw.you{background:var(--you);outline:1px solid var(--ink)}
+.chain{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px;line-height:1.4}
+.chain li{display:grid;grid-template-columns:26px 1fr;gap:8px}
+.chain b{font:700 13px/22px var(--display);width:22px;height:22px;border:1.5px solid var(--ink);border-radius:50%;text-align:center}
+.chain .w{font-family:var(--display);font-weight:700;font-size:14px;white-space:nowrap}
+.chain .w::before{content:"";display:inline-block;width:9px;height:9px;background:var(--win);margin-right:6px}
+.card mark{color:inherit;font-weight:500;background:linear-gradient(to top,var(--mark) 0 .62em,transparent .62em) no-repeat 0 100% / 100% 100%;padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s var(--ease)}
+.step:not(.on):not(.seen) .card mark{background-size:0 100%}
+@media (prefers-reduced-motion:reduce){.card mark{transition:none;background-size:100% 100%}}
+@media (forced-colors:active){.card mark{background:Mark;color:MarkText}}
+::selection{background:var(--mark);color:var(--ink)}
+.flipper{margin-top:14px;font:500 14px/1.4 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.flipbtn{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--you);color:var(--on-you);font:600 14px var(--display);cursor:pointer;transition:transform .12s}
+.flipbtn:hover{transform:translateY(-1px)}.flipbtn:active{transform:translateY(1px)}
+.small{font:500 14px/1.4 var(--display);color:var(--muted)}
+.hero{align-items:flex-start;min-height:100svh}
+.hero-in{pointer-events:auto;padding-top:clamp(72px,14svh,140px);width:min(100%,46vw);color:var(--on-field)}
+.hero h1{margin:0;font-size:clamp(44px,5.4vw,92px);line-height:.95;letter-spacing:-.02em;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.dek{font-size:clamp(18px,1.1rem + .3vw,22px);line-height:1.45;margin:22px 0 0;max-width:30em}
+body:not([data-scene=crowd]) .hero-in{color:var(--ink)}
+.hero-in{transition:color .6s}
+.byline{margin:18px 0 0;font:600 14px/1.3 var(--display)}
+.cue{margin-top:24px;font:600 14px/1.3 var(--display);display:flex;align-items:center;gap:10px}
+.cue::before{content:"";width:10px;height:10px;background:var(--on-field);border-radius:50%}
+@media (max-width:899px){
+  .hero-in{width:100%;padding-top:72px}
+  .hero h1{font-size:clamp(40px,11vw,72px)}
+  .step{align-items:flex-start;min-height:118svh}
+  .step:not(.on) .card{opacity:0}
+  .step .card{margin-top:62svh}
+  .step.tall{min-height:160svh}.step.tall .card{top:60svh;margin-top:62svh}
+  .card{width:100%;padding:20px 20px 22px;z-index:2}
+  .note{left:16px;right:auto;top:calc(58svh + 6px);bottom:auto}
+}
+</style>
+<div id="rail" aria-hidden="true"></div>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="a" style="color:var(--a)"></i><i data-k="b" style="color:var(--b)"></i><i data-k="win" style="color:var(--win)"></i><i data-k="loss" style="color:var(--loss)"></i><i data-k="flat" style="color:var(--flat)"></i><i data-k="warn" style="color:var(--warn)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i data-k="band" style="color:var(--b)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="fielddot" style="color:var(--field-dot)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-mono" style="font-family:var(--mono)"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="dots" aria-hidden="true"></canvas><div id="tip" class="tip" role="status" aria-live="polite" hidden></div><p class="note">4,096 simulated people</p></div>
+  <div class="steps">
+
+    <header class="step hero" data-scene="crowd">
+      <div class="hero-in">
+        <h1>The Impact Measurement Machine</h1>
+        <p class="dek">Hi there! I'm Aaron, and I've been a data scientist at Automattic for <span data-tenure>10+</span> years. I built, maintain, and improve our internal experimentation platform (ExPlat) to help teams measure the impact of their work, and I'm now one of its sole maintainers. Here's what my team and I built, one dot at a time.</p>
+        <p class="byline">Aaron Yan, Data Wrangler at Automattic</p>
+        <p class="cue">Scroll to find your dot</p>
+      </div>
+    </header>
+
+    <section class="step" data-scene="flip"><div class="card">
+      <h2>This dot is you</h2>
+      <p>When this page loaded, a coin flipped. Your browser drew a random ID, hashed it, and put you in group <span class="arm" data-arm>B</span>.</p>
+      <p>Every A/B test starts with a flip like this. At Automattic, my team and I build the machine behind those coins.</p>
+    </div></section>
+
+    <section class="step" data-scene="field"><div class="card">
+      <p class="kicker">The platform</p>
+      <h2>One platform, a lot of products</h2>
+      <p>ExPlat is Automattic's experimentation platform. Teams across WordPress.com, WooCommerce, Pocket Casts and Day One use it to measure the impact of their work with A/B tests.</p>
+      <p>We built its metric side end to end, and we keep every layer running. Here's how it fits together.</p>
+      <p class="small">Hover or tap anything in the graphic for the details.</p>
+      <p class="sr">The graphic shows 4,096 dots grouped into four clusters, one per product.</p>
+    </div></section>
+
+    <section class="step" data-scene="sdk"><div class="card">
+      <p class="kicker">Layer 1: the flip</p>
+      <h2>Wrote the code that flips the coin</h2>
+      <p><mark>The ExPlat <button class="term" data-tip="Software development kit: a small library each app ships with. Ours asks the platform which version a person should see.">SDKs</button></mark> live inside each product: a web app, a store, a podcast player, a journal. Each one asks the platform which version a person should see, so every team gets the same fair coin.</p>
+      <p>Each cluster now splits in two. Discs saw A, squares saw B.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="pipe" data-p0="0" data-p1=".52"><div class="card">
+      <p class="kicker">Layer 2: the count</p>
+      <h2>Defined what counts</h2>
+      <p>Next, something has to count it. We wrote the <mark>metric definitions</mark>, one shared meaning for things like "started a blog" or "kept a subscription", and <mark>the metric <button class="term" data-tip="Extract, transform, load: scheduled SQL jobs that turn raw events into clean daily tables.">ETL</button></mark> in SQL that computes them in the warehouse.</p>
+      <p>Scroll and follow your dot down the pipe.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="pipe" data-p0=".52" data-p1="1"><div class="card">
+      <p class="kicker">Layer 3: the join</p>
+      <h2>Brought everyone into one table</h2>
+      <p><mark>The <button class="term" data-tip="A distributed engine for processing very large tables across many machines at once.">Spark</button> metric layer</mark> joins who saw which version to what they did next, across millions of participants. After the join, we can compare what group A did with what group B did.</p>
+    </div></section>
+
+    <section class="step" data-scene="replays"><div class="card">
+      <p class="kicker">Layer 4: the math</p>
+      <h2>Showed the range of likely outcomes</h2>
+      <p><mark>The Python analysis library</mark> turns those tables into answers a team can act on. It reports a likely range of outcomes, so a team can see how big or small the effect might be. The dots here are simulated replays of one test.</p>
+      <p>If the band crosses zero, we can't tell A and B apart yet, and the results say so.</p>
+    </div></section>
+
+    <section class="step" data-scene="scorecard"><div class="card">
+      <p class="kicker">Layer 5: the answer</p>
+      <h2>Made results readable at a glance</h2>
+      <p>Most people meet ExPlat through <mark>the results UI</mark>. We designed it so business leads can digest a test without the math: what changed, by how much, and whether we can tell yet. Keeping it simple on top doesn't change the math underneath.</p>
+      <p class="small">Example scorecard with simulated numbers.</p>
+    </div></section>
+
+    <section class="step" data-scene="wall"><div class="card">
+      <p class="kicker">Layer 6: the questions</p>
+      <h2>Helped teams bring better questions</h2>
+      <p>We also help teams ask better questions. We wrote <mark>the ExPlat field guide</mark> and review experiment designs with teams: what's the hypothesis, what would change our minds, how long should it run. Every square is one experiment a team ran.</p>
+      <div class="chips" role="group" aria-label="Highlight a product">
+        <button type="button" data-prod="-1" aria-pressed="true">All</button><button type="button" data-prod="0" aria-pressed="false">WordPress.com</button><button type="button" data-prod="1" aria-pressed="false">WooCommerce</button><button type="button" data-prod="2" aria-pressed="false">Pocket Casts</button><button type="button" data-prod="3" aria-pressed="false">Day One</button>
+      </div>
+      <ul class="legend"><li><span class="sw win"></span>Won, <span data-win>12%</span></li><li><span class="sw flat"></span>No clear change, <span data-flat>80%</span></li><li><span class="sw loss"></span>Lost, <span data-loss>8%</span></li><li><span class="sw you"></span>This page</li></ul>
+      <p class="small" style="margin-top:10px">Illustrative counts and shares, not Automattic's real figures.</p>
+    </div></section>
+
+    <section class="step" data-scene="threads"><div class="card">
+      <p class="kicker">Layer 7: the loop</p>
+      <h2>Turned flat results into directions</h2>
+      <p>Most ideas don't move the numbers, and a flat result still teaches something. We build <mark>feedback loops</mark> that help teams write down what they learned and sharpen the next hypothesis, so a gray square still shapes the next decision.</p>
+      <ol class="chain">
+        <li><b>1</b><span>Shorter signup form: no change. Ask for the site's goal first: no change. Suggest a theme by goal: <span class="w">more sites launched</span></span></li>
+        <li><b>2</b><span>Bigger upgrade button: fewer upgrades. Plan features shown in context: no change. Offer the plan when a feature is needed: <span class="w">more upgrades</span></span></li>
+        <li><b>3</b><span>Daily reminders: fewer entries. Weekly digest: no change. A prompt after a streak: <span class="w">more entries written</span></span></li>
+      </ol>
+      <p class="small" style="margin-top:12px">Made-up examples to show the pattern, not real Automattic tests.</p>
+    </div></section>
+
+    <section class="step" data-scene="yours"><div class="card">
+      <h2>Remember your coin flip?</h2>
+      <p>You're in group <span class="arm" data-arm>B</span>. <span data-variant-copy>Group B readers get a thin progress bar along the top of this page. Group A readers don't.</span> We'd love to know whether it helps people finish.</p>
+      <p>But this page sends nothing anywhere. With no pipe, no metric and no join, nothing ever counts the results, so this experiment can never end. That counting is what my team and I do.</p>
+      <p class="flipper">Curious what the other group saw? <button class="flipbtn" type="button" data-flip>Flip my coin to group <span data-other>A</span></button></p>
+    </div></section>
+
+    <section class="step" data-scene="end"><div class="card">
+      <h2><span data-tenure>10+</span> years in</h2>
+      <p>What we care about most is making an idea cheap enough to test that a team can try it, learn whether it works, and move on. When being wrong is cheap, teams make better decisions.</p>
+      <p class="small">Your dot is back in the deck, filed right where it started.</p>
+    </div></section>
+
+  </div>
+</section>
+
+<style>
+.notes{background:var(--surface);padding:clamp(48px,7vw,96px) max(24px,5vw) clamp(40px,6vw,80px)}
+.notes-in{max-width:1180px}
+.notes h2{font-size:clamp(32px,2rem + 1.4vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:750;letter-spacing:-.03em;margin:0 0 10px}
+.notes .lede{max-width:40em;margin:0 0 36px;font-size:18px}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;gap:0;border-top:1.5px solid var(--ink);margin:0}
+.stack div{padding:18px 20px 20px 0;border-bottom:1px solid var(--rule)}
+.stack dt{font:700 17px/1.25 var(--display);margin:0 0 6px}
+.stack dd{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.method{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:44px;max-width:44em}
+.method h3{font:700 17px/1.3 var(--display);margin:0 0 8px}
+.method p{margin:0 0 10px;font-size:16px}
+pre{overflow-x:auto;background:var(--paper);border:1px solid var(--rule);padding:14px 16px;font:500 13px/1.6 var(--mono);margin:8px 0 0}
+pre code{font:inherit}
+@media (max-width:719px){.stack{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(24px,5vw);font:500 13px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
+@media (max-width:719px){.method{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="notes-h">
+  <div class="notes-in">
+    <h2 id="notes-h">What we built, in one place</h2>
+    <p class="lede">The pieces of ExPlat my team and I built and still run, from the code in each app to our conversations with the teams who use it.</p>
+    <dl class="stack">
+      <div><dt>SDKs</dt><dd>Assignment code inside WordPress.com, WooCommerce, Pocket Casts, Day One and more, each asking the platform which version a person sees.</dd></div>
+      <div><dt>Metric definitions</dt><dd>One shared meaning for each thing a team wants to move, reused from test to test.</dd></div>
+      <div><dt>Metric ETL</dt><dd>SQL pipelines in the warehouse that compute experiment metrics.</dd></div>
+      <div><dt>Spark metric layer</dt><dd>The processing layer that joins exposures to outcomes across millions of participants.</dd></div>
+      <div><dt>Python analysis library</dt><dd>The statistics behind the results, which report each effect as a likely range.</dd></div>
+      <div><dt>Results UI</dt><dd>Scorecards that help business leads digest a test and trust it.</dd></div>
+      <div><dt>The field guide</dt><dd>How to run an experiment at Automattic, from hypothesis to decision.</dd></div>
+      <div><dt>Design reviews and feedback loops</dt><dd>Working with teams before a test starts, and making sure what it taught gets used.</dd></div>
+    </dl>
+    <div class="method">
+      <div>
+        <h3>About the numbers</h3>
+        <p>The 4,096 people, the scorecard and the wall of experiments are simulated from simple rates so the story can be told in public. They are not Automattic's real figures.</p>
+        <p>Your coin flip is real. A random ID lives in your browser's local storage, and nothing is sent anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<style>
+.mo{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(40px,6vw,80px) max(24px,5vw) clamp(40px,5vw,64px);font-family:var(--display,"Geist",Arial,sans-serif)}
+.mo-in{max-width:1180px}
+.mo-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.mo h2{margin:0;font:700 clamp(28px,1.6rem + 1vw,40px)/1.05 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.02em;color:var(--ink)}
+.mo-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font:600 15px/1 var(--display,"Geist",Arial,sans-serif);text-decoration:none;background:transparent}
+.mo-home-sq,.mo-sw{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--ink)}
+.mo-meta{display:flex;align-items:center;gap:10px}
+.mo-sw{width:9px;height:9px;outline:0;background:var(--mo-c)}
+.mo-home:hover{background:var(--ink);color:var(--paper)}
+.mo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mo-card{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:var(--paper);min-height:170px}
+.mo-art{min-height:140px}
+.mo-impact .mo-art{background:radial-gradient(circle,var(--impact-bit,#88ccf2) 0 2.2px,transparent 2.6px) 0 0/12px 12px,var(--impact-field,#02384d)}
+.mo-money .mo-art{background:repeating-linear-gradient(90deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),repeating-linear-gradient(0deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),linear-gradient(to top right,var(--money-bit,#66deb9) 50%,var(--money-field,#004533) 50%)}
+/* the movie: a thick ring of bits on its purple field, cut from a dot screen with a ring-shaped mask */
+.mo-movie .mo-art{position:relative;background:var(--movie-field,#3c087e);overflow:hidden}
+.mo-movie .mo-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--movie-bit,#d1c1ff) 0 2.2px,transparent 2.6px) 50% 50%/10px 10px;-webkit-mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%);mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%)}
+.mo-txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.mo-meta{font:600 13px/1.3 var(--display,"Geist",Arial,sans-serif);color:var(--muted)}
+.mo-card h3{margin:0;font:700 22px/1.1 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.01em}
+.mo-card p{margin:0;font:400 16px/1.45 var(--serif,var(--body,Georgia,serif))}
+.mo-go{margin-top:auto;padding-top:6px;font:700 14px/1.3 var(--display,"Geist",Arial,sans-serif)}
+a.mo-card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mo-grid{perspective:900px}
+a.mo-card{position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+a.mo-card:hover,a.mo-card:focus-visible{box-shadow:8px 8px 0 var(--mo-c,var(--ink))}
+a.mo-card:focus-visible{transform:translate(-4px,-4px);outline:3px solid var(--ink);outline-offset:3px}
+a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:3px 3px 0 var(--mo-c,var(--ink));transition-duration:.08s}
+.mo-impact{--mo-c:var(--impact-shade,#24a3e0)}.mo-money{--mo-c:var(--money-shade,#09b585)}.mo-movie{--mo-c:var(--movie-shade,#720eec)}
+@media (prefers-reduced-motion:reduce){a.mo-card{transition:none}}
+body[data-story=impact] .mo-impact,body[data-story=money] .mo-money,body[data-story=movie] .mo-movie{display:none}
+@media (max-width:719px){.mo-grid{grid-template-columns:minmax(0,1fr)}.mo-card{grid-template-columns:96px minmax(0,1fr);min-height:0}}
+</style>
+<section class="mo" aria-labelledby="mo-h">
+  <div class="mo-in">
+    <div class="mo-top"><h2 id="mo-h">More stories</h2><a class="mo-home" href="../"><span class="mo-home-sq" aria-hidden="true"></span>Back to the front page</a></div>
+    <div class="mo-grid">
+      <a class="mo-card mo-impact" href="../impact-machine/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Work, 12 minute read</span><h3>The Impact Measurement Machine</h3><p><span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and one coin flip.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-money" href="../compounding/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Money, 10 minute read</span><h3>The Power of Compounding</h3><p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-movie" href="../your-attention-is-everything/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Film, 11 minute read</span><h3>Your attention is everything</h3><p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p><span class="mo-go">Read the story</span></div></a>
+    </div>
+  </div>
+</section>
+<script>
+/* "More stories" cards lift and tilt toward the pointer, like the homepage cards */
+{ const fine = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('a.mo-card').forEach(c => {
+    c.addEventListener('pointermove', e => { if (!fine.matches || calm.matches) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `translate(-4px,-4px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') c.style.transform = 'translate(-3px,-3px)'; });
+    c.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => { c.style.transform = ''; }, 180); });
+  }); }
+</script>
+
+<footer>The Impact Measurement Machine, by Aaron Yan. Thanks to every team that ever brought us a hypothesis. Happy experimenting!</footer>
+<script>
+{
+const root = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const N = 4096;
+
+/* ---------- your coin flip: the same hashing idea an experiment SDK uses ---------- */
+const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
+let uid = '';
+try { uid = localStorage.getItem('coinflip-id') || ''; if (!uid) { uid = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2); localStorage.setItem('coinflip-id', uid); } }
+catch (e) { uid = Math.random().toString(36).slice(2); }
+let MY_ARM = fnv(uid + ':coinflip-v1') % 2, FLIPPED = false;
+try { const o = localStorage.getItem('coinflip-arm'); if (o === 'a' || o === 'b') MY_ARM = o === 'b' ? 1 : 0; } catch (e) {}
+const ME = fnv(uid + ':seat') % N;
+let ARM = 'A';
+function armText() { root.dataset.variant = MY_ARM ? 'b' : 'a'; ARM = MY_ARM ? 'B' : 'A';
+document.querySelectorAll('[data-arm]').forEach(el => { el.textContent = ARM; });
+document.querySelectorAll('[data-other]').forEach(el => { el.textContent = MY_ARM ? 'A' : 'B'; });
+document.querySelectorAll('[data-variant-copy]').forEach(el => { el.textContent = MY_ARM ? 'Group B readers get a thin progress bar along the top of this page. Group A readers don’t.' : 'Group A readers like you see this page with no progress bar. Group B readers get a thin one along the top.'; }); }
+armText();
+
+/* ---------- a seeded, simulated population ---------- */
+let seed = 20161;
+const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const F = () => new Float32Array(N), U = () => new Uint8Array(N);
+const D = { x: F(), y: F(), r: F(), a: F(), sx: F(), sy: F(), sr: F(), sa: F(), tx: F(), ty: F(), tr: F(), ta: F(),
+  cr: F(), cg: F(), cb: F(), scr: F(), scg: F(), scb: F(), tc: U(), sh: U(), tsh: U(), ho: U(), tho: U(),
+  h: F(), z: F(), arm: U(), prod: U(), out: U(), year: U(), rank: new Uint16Array(N), delay: F() };
+for (let i = 0; i < N; i++) {
+  D.h[i] = rnd(); D.arm[i] = rnd() < .5 ? 0 : 1;
+  const u = rnd(); D.prod[i] = u < .42 ? 0 : u < .68 ? 1 : u < .86 ? 2 : 3;
+  const u1 = Math.max(rnd(), 1e-9), u2 = rnd(); D.z[i] = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  const o = rnd(); D.out[i] = o < .12 ? 1 : o < .20 ? 2 : 0; /* 1 won, 2 lost, 0 flat: illustrative */
+}
+D.arm[ME] = MY_ARM; D.h[ME] = 0;
+const byH = [...Array(N).keys()].sort((a, b) => D.h[a] - D.h[b]);
+byH.forEach((i, k) => { D.rank[i] = k; });
+const nArm = [0, 0]; for (let i = 0; i < N; i++) nArm[D.arm[i]]++;
+const ARANK = new Uint16Array(N); { const c = [0, 0]; for (const i of byH) ARANK[i] = c[D.arm[i]]++; }
+
+/* the wall: one square per experiment, 2016 to 2026, volume growing (illustrative) */
+const YW = [4, 5, 7, 8, 10, 11, 12, 13, 13, 14, 3], YEARS = YW.length;
+{ const tot = YW.reduce((s, v) => s + v, 0); let k = 0; const others = byH.filter(i => i !== ME), cum = [];
+  YW.reduce((s, v, y) => (cum[y] = s + v, s + v), 0);
+  others.forEach((i, j) => { const f = (j + .5) / others.length * tot; while (f > cum[k]) k++; D.year[i] = k; });
+  D.year[ME] = YEARS - 1; D.out[ME] = 3; }
+const yearIds = Array.from({ length: YEARS }, () => []);
+for (const i of byH) if (i !== ME) yearIds[D.year[i]].push(i);
+yearIds[YEARS - 1].push(ME);
+const yearCount = yearIds.map(a => a.length);
+const SHARE = [0, 0, 0]; for (let i = 0; i < N; i++) if (D.out[i] < 3) SHARE[D.out[i]]++;
+const pct = v => (v * 100).toFixed(1).replace(/\.0$/, '');
+const setText = (sel, v) => document.querySelectorAll(sel).forEach(el => { el.textContent = v; });
+setText('[data-win]', pct(SHARE[1] / (N - 1)) + '%'); setText('[data-loss]', pct(SHARE[2] / (N - 1)) + '%'); setText('[data-flat]', pct(SHARE[0] / (N - 1)) + '%');
+
+/* example scorecard, simulated */
+const rel = (pa, pb, na, nb) => { const se = Math.sqrt(pa * (1 - pa) / na + pb * (1 - pb) / nb) / pa, e = (pb - pa) / pa; return { e: e * 100, lo: (e - 1.96 * se) * 100, hi: (e + 1.96 * se) * 100, se: se * 100 }; };
+const ROWS = [
+  { name: 'Started a blog', a: .120, b: .124 },
+  { name: 'Published a post in 7 days', a: .310, b: .355 },
+  { name: 'Upgraded to a paid plan', a: .021, b: .020 }
+].map(r => Object.assign(r, rel(r.a, r.b, nArm[0], nArm[1])));
+const sgn = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+/* simulated replays of the first scorecard row: one column per slice of lift, shared by the drawing and the hover */
+const RC = 72, REPL = (() => { const r0 = ROWS[0], col = new Int16Array(N), cnt = new Array(RC).fill(0);
+  for (const i of byH) { const v = r0.e + r0.se * D.z[i]; if (v < -25 || v >= 25) { col[i] = -1; continue; } const c = Math.floor((v + 25) / 50 * RC); col[i] = c; cnt[c]++; }
+  return { col, cnt, max: Math.max(...cnt) }; })();
+
+/* ---------- canvas + palette ---------- */
+const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+const probe = document.getElementById('probe');
+const KEYS = ['ink', 'muted', 'rule', 'a', 'b', 'win', 'loss', 'flat', 'warn', 'you', 'bg', 'onyou', 'band', 'field', 'onfield', 'fielddot'];
+const CK = Object.fromEntries(KEYS.map((k, i) => [k, i]));
+const PAL = {}, CSS = {};
+let FONT = 'sans-serif', FONT_MONO = 'monospace';
+const ditherCache = new Map();
+function readPalette() {
+  for (const k of KEYS) { const c = getComputedStyle(probe.querySelector('[data-k="' + k + '"]')).color, m = c.match(/[\d.]+/g) || [0, 0, 0];
+    PAL[k] = [+m[0], +m[1], +m[2]]; CSS[k] = 'rgb(' + PAL[k].join(',') + ')'; }
+  FONT = getComputedStyle(probe.querySelector('.p-sans')).fontFamily; FONT_MONO = getComputedStyle(probe.querySelector('.p-mono')).fontFamily; ditherCache.clear();
+}
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function dither(key, density) {
+  const q = Math.round(density * 16) / 16, id = key + q; if (ditherCache.has(id)) return ditherCache.get(id);
+  const cell = 2, t = document.createElement('canvas'); t.width = t.height = 4 * cell; const g = t.getContext('2d'); g.fillStyle = CSS[key];
+  for (let i = 0; i < 16; i++) if (q > (BAYER[i] + .5) / 16) g.fillRect((i % 4) * cell, Math.floor(i / 4) * cell, cell, cell);
+  const p = ctx.createPattern(t, 'repeat'); ditherCache.set(id, p); return p;
+}
+
+let W = 0, H = 0, DPR = 1, ST = null, HERO = null;
+function stages() {
+  const wide = W >= 900, g = Math.max(W * .05, 24);
+  if (wide) { const col = Math.min(512, W * .38), x = g + col + 48; ST = { x, y: H * .1, w: W - x - g, h: H * .8, wide }; HERO = { x: W * .52, y: H * .12, w: W * .48 - g, h: H * .78, wide }; }
+  else { const top = 64, hb = document.querySelector('.hero-in').getBoundingClientRect().bottom + scrollY, hy = Math.max(H * .58, hb + 16); ST = { x: 16, y: top, w: W - 32, h: Math.max(220, H * .57 - top), wide }; HERO = { x: 16, y: hy, w: W - 32, h: Math.max(120, H - hy - 16), wide }; }
+}
+function resize() {
+  DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight;
+  document.querySelectorAll('.step .card').forEach(c => { if (W < 900) { c.style.position = 'sticky'; c.style.top = Math.round(Math.max(H * .58, H - c.offsetHeight - 86)) + 'px'; } else { c.style.position = ''; c.style.top = ''; } });
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  stages(); if (scene) { setTargets(scene, prog); snap(); } dirty = true;
+}
+
+/* ---------- layouts: targets for every dot ---------- */
+const S = { prod: -1 };
+function T(i, x, y, r, a, c, sq = 0, ho = 0) { D.tx[i] = x; D.ty[i] = y; D.tr[i] = r; D.ta[i] = a; D.tc[i] = CK[c]; D.tsh[i] = sq; D.tho[i] = ho; }
+const armC = i => D.arm[i] ? 'b' : 'a';
+function gridPos(st) { const side = Math.min(st.w, st.h), cell = side / 64; return { ox: st.x + (st.w - side) / 2 + cell / 2, oy: st.y + (st.h - side) / 2 + cell / 2, cell }; }
+function clusters(st, split) {
+  const quads = [[.25, .27], [.75, .27], [.25, .75], [.75, .75]], cnt = [0, 0, 0, 0];
+  for (let i = 0; i < N; i++) cnt[D.prod[i]]++;
+  const rad = Math.min(st.w / 2, st.h / 2) * .4, c = rad / Math.sqrt(Math.max(...cnt));
+  for (let p = 0; p < 4; p++) {
+    const ids = byH.filter(i => D.prod[i] === p), cx = st.x + st.w * quads[p][0], cy = st.y + st.h * quads[p][1] - 10;
+    const pos = ids.map((_, n) => { const rr = c * Math.sqrt(n + .5), th = n * 2.39996; return [rr * Math.cos(th), rr * Math.sin(th)]; });
+    let order = ids;
+    if (split) { pos.sort((u, v) => u[0] - v[0]); order = [...ids].sort((u, v) => D.arm[u] - D.arm[v] || D.rank[u] - D.rank[v]);
+      const mi = order.indexOf(ME); if (mi >= 0) { const seg = []; order.forEach((i, n) => { if (D.arm[i] === D.arm[ME]) seg.push(n); }); const md = seg[Math.floor(seg.length / 2)]; order[mi] = order[md]; order[md] = ME; } }
+    order.forEach((i, n) => { const gap = split ? (D.arm[i] ? 1 : -1) * c * .9 : 0;
+      T(i, cx + pos[n][0] + gap, cy + pos[n][1], c * .42, split ? 1 : .8, split ? armC(i) : 'ink', split ? D.arm[i] : 0); });
+  }
+  D.tr[ME] = Math.max(c * .8, 3.5); D.ta[ME] = 1;
+  return { quads, cnt, c };
+}
+let FC = null, CHAINS = [];
+const L = {
+  crowd(st) { L.grid(st, true); },
+  grid(st, hero) { const s = hero ? HERO : st, g = gridPos(s);
+    for (let i = 0; i < N; i++) T(i, g.ox + (i % 64) * g.cell, g.oy + Math.floor(i / 64) * g.cell, Math.max(.9, g.cell * .32), hero ? .9 : .85, hero ? 'fielddot' : 'ink');
+    T(ME, D.tx[ME], D.ty[ME], Math.max(3.5, g.cell * .6), 1, 'you'); },
+  flip(st) { L.grid(st, false); for (let i = 0; i < N; i++) D.ta[i] = 0; T(ME, st.x + st.w / 2, st.y + st.h / 2, Math.max(10, Math.min(st.w, st.h) * .03), 1, armC(ME), D.arm[ME]); },
+  field(st) { FC = clusters(st, false); D.tc[ME] = CK[armC(ME)]; D.tsh[ME] = D.arm[ME]; },
+  sdk(st) { FC = clusters(st, true); },
+  pipe(st, p) {
+    const g = pipeGeom(st), place = (u, cross) => g.vert ? [g.c + cross, g.a0 + u * g.len] : [g.a0 + u * g.len, g.c + cross];
+    const qn = Math.max(2, Math.floor(g.band / g.cell)), qh = Math.max(1, Math.floor(qn / 2));
+    for (const i of byH) {
+      const k = D.rank[i], kk = ARANK[i], s = Math.min(1, Math.max(0, (p - k / N * .6) / .36)); let pos;
+      if (s <= 0) pos = place(Math.max(.005, .19 - Math.floor(kk / qh) * g.cell / g.len), -g.band / 2 + D.arm[i] * qh * g.cell + (kk % qh + .5) * g.cell);
+      else if (s >= 1) pos = place(Math.min(.995, .81 + Math.floor(k / qn) * g.cell / g.len), -g.band / 2 + (k % qn + .5) * g.cell);
+      else pos = place(.2 + s * .6, (D.h[(i * 7) % N] - .5) * g.band * .6 * Math.sin(Math.PI * s));
+      T(i, pos[0], pos[1], g.cell * .38, s >= 1 ? 1 : s > 0 ? .95 : .75, s >= 1 ? 'ink' : armC(i), s >= 1 ? 0 : D.arm[i]);
+    }
+    const pos = place(.17 + Math.min(1, p / .94) * .66, 0); T(ME, pos[0], pos[1], Math.max(6, g.cell * 1.6), 1, armC(ME), D.arm[ME]);
+  },
+  replays(st) { const g = cardGeom(st), r0 = ROWS[0], C = RC, cw = (g.bx1 - g.bx0) / C, { cnt, col } = REPL, seen = new Array(C).fill(0);
+    const sp = g.hh / REPL.max;
+    for (const i of byH) { const c = col[i]; if (c < 0) { T(i, g.bx1, g.hb, 1, 0, 'muted', 1); continue; } const n = seen[c]++, v = -25 + (c + .5) / C * 50, inside = v >= r0.lo && v <= r0.hi;
+      T(i, g.bx0 + (c + .5) * cw, g.hb - (n + .5) * sp, Math.max(.6, Math.min(cw * .4, sp * .5)), inside ? .95 : .4, inside ? 'b' : 'muted', 1); }
+    if (col[ME] >= 0) { D.tr[ME] = Math.max(cw * .8, 4); D.tc[ME] = CK.you; D.ta[ME] = 1; } },
+  scorecard(st) { L.replays(st); },
+  wall(st, p, dim) { const g = wallGeom(st);
+    for (let y = 0; y < YEARS; y++) yearIds[y].forEach((i, j) => {
+      const x = g.x0 + y * (g.bw + g.gap) + (g.bw - g.cols * g.cell) / 2 + (j % g.cols + .5) * g.cell, yy = g.base - (Math.floor(j / g.cols) + .5) * g.cell, o = D.out[i];
+      const off = S.prod >= 0 && D.prod[i] !== S.prod && i !== ME;
+      T(i, x, yy, g.cell * .38, off ? .12 : 1, o === 1 ? 'win' : o === 2 ? 'loss' : o === 3 ? 'you' : 'flat', 1, o === 2 ? 1 : 0); });
+    D.tr[ME] = g.cell * .55; },
+  threads(st) { L.wall(st); const keep = new Set(CHAINS.flat()); for (let i = 0; i < N; i++) if (!keep.has(i) && i !== ME) D.ta[i] = .14; for (const i of keep) D.ta[i] = 1; },
+  yours(st) { const g = gridPos(st), grp = [[], []]; for (const i of byH) if (i !== ME) grp[D.arm[i]].push(i);
+    const mine = grp[D.arm[ME]]; mine.splice(Math.floor(mine.length / 2) + 16, 0, ME);
+    grp.forEach((ids, a) => ids.forEach((i, n) => T(i, g.ox + (n % 32 + a * 32) * g.cell, g.oy + Math.floor(n / 32) * g.cell, Math.max(.9, g.cell * .34), 1, a ? 'b' : 'a', a)));
+    D.tr[ME] = Math.max(6, g.cell * 1.1); },
+  end(st) { L.grid(st, false); for (let i = 0; i < N; i++) { D.tc[i] = CK.fielddot; D.ta[i] = .9; } T(ME, D.tx[ME], D.ty[ME], Math.max(3.5, gridPos(st).cell * .6), 1, 'you'); }
+};
+function pipeGeom(st) { const vert = !st.wide && st.h > st.w * .9, len = vert ? st.h : st.w, band = (vert ? st.w : st.h) * .42;
+  const cell = Math.max(1.6, Math.sqrt(len * .19 * band / N) * .98);
+  return { vert, len, band, cell, a0: vert ? st.y : st.x, c: vert ? st.x + st.w * .24 : st.y + st.h * .6 }; }
+function cardGeom(st) { ctx.font = '600 15px ' + FONT; const nw = Math.max(...ROWS.map(r => ctx.measureText(r.name).width)), ax = st.x + nw + 64, bx = ax + 64, vx = st.x + st.w - 132, wide = st.w >= 560 && vx - bx - 28 >= 150;
+  const bx0 = wide ? bx + 28 : st.x + 4, bx1 = wide ? vx : st.x + st.w - 4, hb = st.y + st.h * (wide ? .44 : .4), hh = st.h * (wide ? .36 : .32);
+  return { wide, ax, bx, bx0, bx1, hb, hh, rh: Math.min(64, (st.y + st.h - hb - 40) / 3), X: v => bx0 + (v + 25) / 50 * (bx1 - bx0) }; }
+function wallGeom(st) { const gap = Math.max(3, st.w * .012), bw = (st.w - gap * (YEARS - 1)) / YEARS, hAvail = st.h - 40, maxC = Math.max(...yearCount);
+  let cell = bw, cols = 1; while (cell > 1.5) { cols = Math.max(1, Math.floor(bw / cell)); if (Math.ceil(maxC / cols) * cell <= hAvail) break; cell -= .2; }
+  return { gap, bw, cell, cols, x0: st.x, base: st.y + hAvail }; }
+CHAINS = [[1, 2, 3], [4, 5, 6], [7, 8, 9]].map(([a, b, c], n) => {
+  const off = [6, 40, 16][n], find = (y, want, from) => yearIds[y].slice(from).find(i => want.includes(D.out[i])) ?? yearIds[y][from];
+  return [find(a, [0, 2], off), find(b, [0], off + 10), find(c, [1], off)]; });
+
+/* ---------- overlays ---------- */
+function label(t, x, y, o = {}) { ctx.font = (o.w || 500) + ' ' + (o.mono ? (o.s || 14) - 1 : (o.s || 14)) + 'px ' + (o.mono ? FONT_MONO : FONT); ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'alphabetic';
+  if (o.halo !== false) { ctx.lineWidth = 4; ctx.strokeStyle = CSS.bg; ctx.lineJoin = 'round'; ctx.strokeText(t, x, y); } ctx.fillStyle = CSS[o.c || 'ink']; ctx.fillText(t, x, y); }
+const PRODS = ['WordPress.com', 'WooCommerce', 'Pocket Casts', 'Day One'];
+const OV = {
+  field(st, a) { if (!FC) return; ctx.globalAlpha = a; PRODS.forEach((n, p) => { const q = p ^ 1, r = FC.c * Math.sqrt(Math.max(FC.cnt[p], FC.cnt[q])); label(n, st.x + st.w * FC.quads[p][0], st.y + st.h * FC.quads[p][1] - 10 + r + 24, { al: 'center', w: 600 }); }); ctx.globalAlpha = 1; },
+  sdk(st, a) { OV.field(st, a); if (!FC) return; ctx.globalAlpha = a; const p = 0, r = FC.c * Math.sqrt(FC.cnt[p]), cx = st.x + st.w * FC.quads[p][0], cy = st.y + st.h * FC.quads[p][1] - 10 - r - 12;
+    const xa = cx - r * .5 - 28, xb = cx + r * .5 - 28; ctx.fillStyle = CSS.a; ctx.beginPath(); ctx.arc(xa + 5, cy - 5, 5, 0, 7); ctx.fill(); label('Saw A', xa + 15, cy, { w: 600 });
+    ctx.fillStyle = CSS.b; ctx.fillRect(xb, cy - 10, 10, 10); label('Saw B', xb + 15, cy, { w: 600 }); ctx.globalAlpha = 1; },
+  pipe(st, a, p) { const g = pipeGeom(st), pt = u => g.vert ? [g.c, g.a0 + u * g.len] : [g.a0 + u * g.len, g.c]; ctx.globalAlpha = a;
+    const [x0, y0] = pt(.2), [x1, y1] = pt(.8); ctx.strokeStyle = CSS.rule; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
+    const T3 = [['Gets its flip', 'SDK in the app'], ['Gets counted', 'metrics + SQL ETL'], ['Meets everyone', 'the Spark join']];
+    const meU = .17 + Math.min(1, p / .94) * .66;
+    [.3, .5, .7].forEach((u, k) => { const [x, y] = pt(u), on = meU >= u - .015, bw = g.vert ? g.band + 18 : 30, bh = g.vert ? 30 : g.band + 18;
+      ctx.fillStyle = CSS.bg; ctx.globalAlpha = a * .6; ctx.fillRect(x - bw / 2, y - bh / 2, bw, bh); ctx.globalAlpha = a;
+      ctx.strokeStyle = on ? CSS.ink : CSS.rule; ctx.lineWidth = on ? 2 : 1; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - bw / 2, y - bh / 2, bw, bh, 4) : ctx.rect(x - bw / 2, y - bh / 2, bw, bh); ctx.stroke();
+      if (g.vert) { label(T3[k][0], x + bw / 2 + 14, y - 2, { w: 700, s: 15, c: on ? 'ink' : 'muted' }); label(T3[k][1], x + bw / 2 + 14, y + 16, { s: 14, c: 'muted' }); }
+      else { const ty = k === 1 && !g.vert && g.len * .2 < 150 ? y + bh / 2 + 24 : y - bh / 2 - 30; label(T3[k][0], x, ty, { al: 'center', w: 700, s: 15, c: on ? 'ink' : 'muted' }); label(T3[k][1], x, ty + 18, { al: 'center', s: 13, c: 'muted' }); } });
+    if (g.vert) { label('Waiting', g.c + g.band / 2 + 14, g.a0 + 16, { s: 14, c: 'muted' }); label('One table', g.c + g.band / 2 + 14, g.a0 + g.len - 4, { s: 14, c: 'muted' }); }
+    else { label('Waiting', g.a0, g.c - g.band / 2 - 14, { s: 14, c: 'muted' }); label('One table', g.a0 + g.len, g.c - g.band / 2 - 14, { al: 'right', s: 13, c: 'muted' }); }
+    ctx.globalAlpha = 1; },
+  replays(st, a) { OV.card(st, a, 1); },
+  scorecard(st, a) { OV.card(st, a, 3); },
+  card(st, a, rows) { const g = cardGeom(st); ctx.globalAlpha = a;
+    label('Simulated replays of one test', g.bx0, g.hb - g.hh - 14, { s: 14, c: 'muted' });
+    ctx.strokeStyle = CSS.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(st.x, g.hb + 6); ctx.lineTo(st.x + st.w, g.hb + 6); ctx.stroke();
+    const hy = g.hb + 28; label('Metric', st.x, hy, { s: 14, c: 'muted' });
+    if (g.wide) { label('A', g.ax, hy, { s: 14, al: 'right', w: 700 }); label('B', g.bx, hy, { s: 14, al: 'right', w: 700 }); label('B vs A, likely range', g.bx0, hy, { s: 14, c: 'muted' }); label('Result', st.x + st.w, hy, { s: 14, c: 'muted', al: 'right' }); }
+    else label('Result', st.x + st.w, hy, { s: 14, c: 'muted', al: 'right' });
+    const verdict = (txt, key, xr, y) => { ctx.font = '700 14px ' + FONT; const tw = ctx.measureText(txt).width; ctx.fillStyle = CSS[key]; ctx.fillRect(xr - tw - 17, y - 10, 10, 10); label(txt, xr, y, { s: 14, w: 700, al: 'right', halo: false }); };
+    ROWS.slice(0, rows).forEach((r, k) => { const y0 = hy + 12 + k * g.rh, cy = y0 + g.rh * (g.wide ? .5 : .66);
+      ctx.strokeStyle = CSS.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(st.x, y0); ctx.lineTo(st.x + st.w, y0); ctx.stroke();
+      label(r.name, st.x, g.wide ? cy + 5 : y0 + 20, { s: 15, w: 600, halo: false });
+      if (g.wide) { label(pct(r.a) + '%', g.ax, cy + 5, { al: 'right', halo: false, mono: 1 }); label(pct(r.b) + '%', g.bx, cy + 5, { al: 'right', halo: false, mono: 1 }); }
+      const win = r.lo > 0, loss = r.hi < 0, key = win ? 'win' : loss ? 'loss' : 'band', l = g.X(Math.max(-25, r.lo)), rr = g.X(Math.min(25, r.hi));
+      ctx.fillStyle = dither(key, .5); ctx.fillRect(l, cy - 8, rr - l, 16);
+      ctx.fillStyle = CSS[win ? 'win' : 'ink']; ctx.fillRect(g.X(r.e) - 1, cy - 11, 2, 22);
+      ctx.strokeStyle = CSS.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(g.X(0) + .5, cy - 15); ctx.lineTo(g.X(0) + .5, cy + 15); ctx.stroke();
+      const txt = win ? 'Win, ' + sgn(r.e) : loss ? 'Loss, ' + sgn(r.e) : 'Can\u2019t tell yet', vk = win ? 'win' : loss ? 'loss' : 'flat';
+      verdict(txt, vk, st.x + st.w, g.wide ? cy + 5 : y0 + 20); });
+    ctx.globalAlpha = 1; },
+  yours(st, a) { const g = gridPos(st), y0 = g.oy - g.cell / 2, xm = g.ox - g.cell / 2 + 32 * g.cell, x1 = g.ox - g.cell / 2 + 64 * g.cell; ctx.globalAlpha = a;
+    ctx.font = '700 14px ' + FONT; const lb = ctx.measureText('Group B, with a progress bar').width < x1 - xm - 8 ? 'Group B, with a progress bar' : 'Group B, progress bar';
+    label('Group A', g.ox - g.cell / 2, y0 - 16, { w: 700 }); label(lb, xm + 4, y0 - 16, { w: 700 });
+    ctx.fillStyle = CSS.ink; ctx.fillRect(xm + 4, y0 - 9, x1 - xm - 4, 4); ctx.globalAlpha = 1; },
+  wall(st, a) { const g = wallGeom(st); ctx.globalAlpha = a;
+    for (let y = 0; y < YEARS; y++) { if (!st.wide && y % 2 && y !== YEARS - 1) continue;
+      label(st.wide ? String(2016 + y) : '’' + String(16 + y), g.x0 + y * (g.bw + g.gap) + g.bw / 2, g.base + 22, { al: 'center', s: 13, mono: 1, c: y === YEARS - 1 ? 'ink' : 'muted', halo: false, w: y === YEARS - 1 ? 700 : 500 }); }
+    const cx = g.x0 + (YEARS - 1) * (g.bw + g.gap) + g.bw, top = g.base - Math.ceil(Math.max(yearCount[YEARS - 1], yearCount[YEARS - 2]) / g.cols) * g.cell, ly = Math.min(top - 16, D.y[ME] - 34);
+    ctx.strokeStyle = CSS.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(D.x[ME], D.y[ME] - g.cell * .6 - 3); ctx.lineTo(D.x[ME], ly + 6); ctx.stroke(); label('This page', cx, ly, { s: 14, w: 700, al: 'right' });
+    ctx.globalAlpha = 1; },
+  threads(st, a) { OV.wall(st, a); ctx.globalAlpha = a; ctx.strokeStyle = CSS.ink; ctx.lineWidth = 1.5;
+    CHAINS.forEach((c, n) => { for (let k = 0; k < 2; k++) { const p = c[k], q = c[k + 1], my = Math.min(D.y[p], D.y[q]) - 36 - n * 8;
+      ctx.beginPath(); ctx.moveTo(D.x[p], D.y[p]); ctx.quadraticCurveTo((D.x[p] + D.x[q]) / 2, my, D.x[q], D.y[q]); ctx.stroke(); }
+      const e = c[2]; ctx.fillStyle = CSS.bg; ctx.beginPath(); ctx.arc(D.x[e], D.y[e] - 22, 11, 0, 7); ctx.fill(); ctx.stroke();
+      label(String(n + 1), D.x[e], D.y[e] - 17.5, { al: 'center', s: 13, w: 700, halo: false }); });
+    ctx.globalAlpha = 1; }
+};
+
+/* ---------- engine ---------- */
+const steps = [...document.querySelectorAll('.step')];
+let scene = null, prog = 0, t0 = -1e9, dur = 900, dirty = true, enterAt = -1e9, bgA = 1;
+const SCRUB = { pipe: 1 };
+const setTargets = (sc, p) => L[sc](ST, p);
+function copyNow() { for (let i = 0; i < N; i++) { D.x[i] = D.tx[i]; D.y[i] = D.ty[i]; D.r[i] = D.tr[i]; D.a[i] = D.ta[i]; D.sh[i] = D.tsh[i]; D.ho[i] = D.tho[i]; const c = PAL[KEYS[D.tc[i]]]; D.cr[i] = c[0]; D.cg[i] = c[1]; D.cb[i] = c[2]; } }
+function snap() { copyNow(); t0 = -1e9; }
+function enter(sc, now) {
+  for (let i = 0; i < N; i++) { D.sx[i] = D.x[i]; D.sy[i] = D.y[i]; D.sr[i] = D.r[i]; D.sa[i] = D.a[i]; D.scr[i] = D.cr[i]; D.scg[i] = D.cg[i]; D.scb[i] = D.cb[i]; }
+  scene = sc; PTR = null; HOV = HOVD = null; HA = 0; hideTip(); setTargets(sc, prog); t0 = now; enterAt = now; dur = RM.matches ? 150 : 950;
+  for (let i = 0; i < N; i++) D.delay[i] = RM.matches ? 0 : D.rank[i] / N * 400;
+  document.body.dataset.scene = sc; dirty = true;
+}
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+function update(now) {
+  const el = now - t0;
+  if (el > dur + 420) { if (SCRUB[scene] && dirty) { setTargets(scene, prog); copyNow(); } return false; }
+  if (SCRUB[scene]) setTargets(scene, prog);
+  for (let i = 0; i < N; i++) { const t = Math.min(1, Math.max(0, (el - D.delay[i]) / dur)), e = ease(t);
+    D.x[i] = D.sx[i] + (D.tx[i] - D.sx[i]) * e; D.y[i] = D.sy[i] + (D.ty[i] - D.sy[i]) * e; D.r[i] = D.sr[i] + (D.tr[i] - D.sr[i]) * e; D.a[i] = D.sa[i] + (D.ta[i] - D.sa[i]) * e;
+    const c = PAL[KEYS[D.tc[i]]]; D.cr[i] = D.scr[i] + (c[0] - D.scr[i]) * e; D.cg[i] = D.scg[i] + (c[1] - D.scg[i]) * e; D.cb[i] = D.scb[i] + (c[2] - D.scb[i]) * e;
+    if (t > .5) { D.sh[i] = D.tsh[i]; D.ho[i] = D.tho[i]; } }
+  return true;
+}
+function draw(now) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (bgA >= .999) { ctx.fillStyle = CSS.field; ctx.fillRect(0, 0, W, H); }
+  else if (bgA > .001) { const cx = D.x[ME], cy = D.y[ME], maxD = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)), E = 96, R = (1 - bgA) * (maxD + E) - E;
+    ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, Math.max(0, R + E), 0, 7); ctx.fillStyle = CSS.field; ctx.fill('evenodd');
+    for (let k = 0; k < 8; k++) { const r0 = R + k * E / 8, r1 = R + (k + 1) * E / 8; if (r1 <= 0) continue; ctx.beginPath(); ctx.arc(cx, cy, r1, 0, 7); ctx.arc(cx, cy, Math.max(0, r0), 0, 7); ctx.fillStyle = dither('field', (k + .5) / 8); ctx.fill('evenodd'); } }
+  const groups = new Map(), HD = HOVD && HA > 0 && (HOVD.sel || HOVD.di != null) ? HOVD : null, dk = 1 - .4 * HA;
+  for (let i = 0; i < N; i++) { if (i === ME) continue; let a = D.a[i]; if (a < .02) continue; if (HD && !(HD.sel ? HD.sel(i) : HD.di === i)) a *= dk; const r = D.r[i], x = D.x[i], y = D.y[i], ho = D.ho[i], sq = D.sh[i] || r < 1.4;
+    const key = ((((D.cr[i] | 0) >> 3) << 10 | ((D.cg[i] | 0) >> 3) << 5 | ((D.cb[i] | 0) >> 3)) * 21 + Math.round(a * 20)) * 4 + (ho ? 2 : 0) + (sq ? 1 : 0);
+    let p = groups.get(key); if (!p) { p = new Path2D(); groups.set(key, p); }
+    if (ho) p.rect(x - r + .6, y - r + .6, 2 * r - 1.2, 2 * r - 1.2); else if (sq) p.rect(x - r, y - r, 2 * r, 2 * r); else { p.moveTo(x + r, y); p.arc(x, y, r, 0, 6.2832); } }
+  for (const [key, p] of groups) { const k = key >> 2, aq = k % 21, q = (k - aq) / 21, col = 'rgba(' + (((q >> 10) & 31) * 8 + 4) + ',' + (((q >> 5) & 31) * 8 + 4) + ',' + ((q & 31) * 8 + 4) + ',' + (aq / 20) + ')';
+    if (key & 2) { ctx.strokeStyle = col; ctx.lineWidth = 1.25; ctx.stroke(p); } else { ctx.fillStyle = col; ctx.fill(p); } }
+  const oa = Math.min(1, Math.max(0, (now - enterAt - 200) / (RM.matches ? 1 : 600))), ov = OV[scene]; if (ov) ov(ST, oa, prog);
+  drawMe(now);
+  drawHover();
+}
+function drawMe(now) {
+  const i = ME, a = D.a[i]; if (a < .05) return; const r = D.r[i], x = D.x[i], y = D.y[i]; let rgb = [D.cr[i], D.cg[i], D.cb[i]], sq = D.sh[i];
+  const el = now - enterAt, flipping = scene === 'flip' && !RM.matches && el < 900;
+  if (flipping) { const bit = Math.floor(el / 120) % 2; rgb = PAL[bit ? 'b' : 'a']; sq = bit; label(String(bit), x, y - r - 18, { al: 'center', s: 22, w: 800 }); }
+  const hero = scene === 'crowd' || scene === 'end', quiet = false;
+  if (!hero && !quiet) { const pad = r + 5; ctx.fillStyle = CSS.you; ctx.globalAlpha = a; ctx.fillRect(x - pad, y - pad, pad * 2, pad * 2); }
+  ctx.globalAlpha = a; ctx.fillStyle = hero ? CSS.field : CSS.bg; if (sq) ctx.fillRect(x - r - 3, y - r - 3, 2 * r + 6, 2 * r + 6); else if (!hero) { ctx.beginPath(); ctx.arc(x, y, r + 3, 0, 7); ctx.fill(); }
+  ctx.fillStyle = 'rgb(' + rgb.map(v => v | 0).join(',') + ')';
+  if (sq && D.ho[i]) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.5; ctx.strokeRect(x - r, y - r, 2 * r, 2 * r); }
+  else if (sq) ctx.fillRect(x - r, y - r, 2 * r, 2 * r); else { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = hero ? CSS.onfield : CSS.ink; ctx.lineWidth = 1.5; ctx.globalAlpha = a * (quiet ? .3 : 1);
+  if (hero) { ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke(); }
+  if (!quiet && scene !== 'wall' && scene !== 'threads') {
+    const ttxt = scene === 'flip' && !flipping ? 'you, group ' + ARM : scene === 'end' ? (FLIPPED ? 'you, now group ' : 'you, still group ') + ARM + ', 1 of 4,096' : 'you'; ctx.font = '700 13px ' + FONT;
+    const flipX = x + r + 30 + ctx.measureText(ttxt).width > W - 8, sx = flipX ? -1 : 1, pad = hero ? r + 5 : r + 5, ax = x + sx * pad * .75, ay = y - pad * .75, lx = x + sx * (pad + 12), ly = y - pad - 12;
+    ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lx, ly); ctx.stroke();
+    const txt = scene === 'flip' && !flipping ? 'you, group ' + ARM : scene === 'end' ? (FLIPPED ? 'you, now group ' : 'you, still group ') + ARM + ', 1 of 4,096' : 'you'; ctx.font = '700 13px ' + FONT; const tw = ctx.measureText(txt).width;
+    const bx = flipX ? lx - tw - 12 : lx, by = ly - 18; ctx.fillStyle = CSS.you; ctx.fillRect(bx, by, tw + 12, 22); ctx.strokeRect(bx + .5, by + .5, tw + 11, 21);
+    ctx.fillStyle = CSS.onyou; ctx.textAlign = 'left'; ctx.fillText(txt, bx + 6, by + 15.5);
+  }
+  ctx.globalAlpha = 1;
+}
+const LINE = () => W >= 900 ? H * .72 : H * .86;
+function measure() {
+  const line = LINE(); let k = 0;
+  for (let j = 0; j < steps.length; j++) { const c = steps[j].querySelector('.card') || steps[j]; if (c.getBoundingClientRect().top <= line) k = j; }
+  const el = steps[k], sc = el.dataset.scene; let p = 0;
+  if (SCRUB[sc]) { const r = el.getBoundingClientRect(), loc = Math.min(1, Math.max(0, ((line - r.top) / r.height - .18) / .7)), p0 = +el.dataset.p0 || 0, p1 = el.dataset.p1 ? +el.dataset.p1 : 1; p = p0 + (p1 - p0) * loc; }
+  return { sc, p, k };
+}
+const bar = document.getElementById('rail');
+let lastK = -1;
+function frame(now) {
+  const m = measure();
+  if (m.sc !== scene) enter(m.sc, now);
+  if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; dirty = true; }
+  if (m.k !== lastK) { lastK = m.k; steps.forEach((s, j) => s.classList.toggle('on', j === m.k)); steps[m.k].classList.add('seen'); }
+  if (bar) bar.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - H)).toFixed(4) + ')';
+  const bgT = scene === 'crowd' || scene === 'end' ? 1 : 0, dt = Math.min(64, now - (frame.last || now)); frame.last = now;
+  if (bgA !== bgT) { bgA = RM.matches ? bgT : bgT > bgA ? Math.min(bgT, bgA + dt / 1100) : Math.max(bgT, bgA - dt / 1100); dirty = true; }
+  const moving = update(now);
+  if (PTR && (moving || dirty)) hover();
+  const hT = HOV ? 1 : 0; if (HA !== hT) { HA = RM.matches ? hT : hT > HA ? Math.min(1, HA + dt / 110) : Math.max(0, HA - dt / 160); dirty = true; } if (!HOV && HA <= 0) HOVD = null;
+  if (moving || dirty || now - enterAt < 1100) { draw(now); dirty = false; }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- hover and tap: every mark explains itself ---------- */
+let PTR = null, HOV = null, HOVD = null, HA = 0;
+const fmtN = v => v.toLocaleString('en-US');
+const WHO = ['A WordPress.com visitor', 'A WooCommerce user', 'A Pocket Casts listener', 'A Day One writer'];
+const armLine = a => a ? 'Group B, the progress bar group.' : 'Group A, the group with no progress bar.';
+const armTag = a => '<span class="v"><i class="k ' + (a ? 'b' : 'a') + '"></i>Saw ' + (a ? 'B' : 'A') + '</span>';
+const CHAIN_TXT = [...document.querySelectorAll('.chain li > span')].map(s => s.textContent.trim().replace(/\.$/, '').split(/\.\s+/).map(t => { const j = t.lastIndexOf(': '); return [t.slice(0, j), t.slice(j + 2)]; }));
+const CHAIN_AT = new Map(); CHAINS.forEach((c, n) => c.forEach((i, k) => CHAIN_AT.set(i, [n, k])));
+const outCls = t => /^no change/i.test(t) ? 'm' : /^fewer/i.test(t) ? 'r' : 'g', cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+/* the nearest visible dot within reach of the pointer; reach grows for tiny marks so a finger can find them */
+function nearest(px, py, ok, reach = 9) { let best = -1, bd = 1e9;
+  for (let i = 0; i < N; i++) { if (i === ME || D.a[i] < .3 || (ok && !ok(i))) continue; const dx = D.x[i] - px, dy = D.y[i] - py, d2 = dx * dx + dy * dy, lim = Math.max(reach, D.r[i] + 3); if (d2 < lim * lim && d2 < bd) { bd = d2; best = i; } }
+  return best; }
+const onMe = (px, py) => D.a[ME] > .3 && Math.hypot(D.x[ME] - px, D.y[ME] - py) < D.r[ME] + 9;
+const meHit = html => ({ id: 'me', di: ME, html });
+const inR = (px, py, x, y, w, h, pad = 0) => px >= x - pad && px <= x + w + pad && py >= y - pad && py <= y + h + pad;
+const youHTML = () => '<b>You</b>' + armLine(MY_ARM) + '<small>Your coin flip is real. Everyone else here is simulated.</small>';
+const pipeStage = (i, p) => { const s = (p - D.rank[i] / N * .6) / .36; return s <= 0 ? 0 : s >= 1 ? 2 : 1; };
+const HIT = {
+  crowd(st, px, py) { if (onMe(px, py)) return meHit('<b>You</b><span class="n">1 of 4,096</span>Your seat came from hashing a random ID in your browser.');
+    const i = nearest(px, py, null, 6); if (i < 0) return null;
+    return { id: 'd' + i, di: i, html: '<b>' + WHO[D.prod[i]].replace(/^An? /, 'A simulated ') + '</b>One of 4,096 on this page.<small>Not a real person.</small>' }; },
+  end(st, px, py) { if (onMe(px, py)) return meHit('<b>You, back in the deck</b>' + armLine(MY_ARM) + '<small>Filed right where you started, 1 of 4,096.</small>'); return HIT.crowd(st, px, py); },
+  flip(st, px, py) { return onMe(px, py) ? meHit('<b>You</b>' + armLine(MY_ARM) + '<small>Your browser drew a random ID and hashed it to pick this.</small>') : null; },
+  field(st, px, py) { if (onMe(px, py)) return meHit(youHTML()); const i = nearest(px, py, null, 7); if (i < 0) return null; const p = D.prod[i];
+    return { id: 'd' + i, di: i, html: '<b>' + WHO[p] + '</b>' + armTag(D.arm[i]) + '<small>Simulated. One of ' + fmtN(FC ? FC.cnt[p] : 0) + ' in the ' + PRODS[p] + ' cluster.</small>' }; },
+  sdk(st, px, py) { return HIT.field(st, px, py); },
+  pipe(st, px, py) { const g = pipeGeom(st), p = prog, pt = u => g.vert ? [g.c, g.a0 + u * g.len] : [g.a0 + u * g.len, g.c];
+    if (onMe(px, py)) return meHit('<b>You</b>' + armLine(MY_ARM) + '<small>' + (p >= .94 ? 'In the one table, joined to what you did next.' : 'On your way down the pipe with everyone else.') + '</small>');
+    const SN = [['Gets its flip', 'The SDK inside each app asks the platform which version this person sees.', 'We wrote the SDKs.'],
+      ['Gets counted', 'Raw events become metrics with one shared meaning, like “started a blog”.', 'We wrote the metric definitions and the SQL ETL that computes them.'],
+      ['Meets everyone', 'Joins who saw which version to what they did next, across millions of participants.', 'We built the Spark metric layer.']];
+    const bw = g.vert ? g.band + 18 : 30, bh = g.vert ? 30 : g.band + 18;
+    for (let k = 0; k < 3; k++) { const [x, y] = pt([.3, .5, .7][k]); if (inR(px, py, x - bw / 2, y - bh / 2, bw, bh, 8))
+      return { id: 'st' + k, rect: [x - bw / 2 - 4, y - bh / 2 - 4, bw + 8, bh + 8], html: '<b>' + SN[k][0] + '</b>' + SN[k][1] + '<span class="v">' + SN[k][2] + '</span>' }; }
+    /* the waiting queue, the moving middle and the table, each boxed by where its dots are right now */
+    const bb = [[1e9, 1e9, -1e9, -1e9, 0], [1e9, 1e9, -1e9, -1e9, 0], [1e9, 1e9, -1e9, -1e9, 0]];
+    for (let i = 0; i < N; i++) { if (i === ME) continue; const b = bb[pipeStage(i, p)]; b[4]++; if (D.a[i] < .3) continue; const x = D.x[i], y = D.y[i]; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }
+    const T3 = [n => '<b>Waiting</b><span class="n">' + fmtN(n) + '</span>people already flipped into A or B, not counted yet. Discs saw A, squares saw B.<small>Simulated</small>',
+      n => '<b>In the pipe</b><span class="n">' + fmtN(n) + '</span>people being counted on their way to the table.<small>Simulated</small>',
+      n => '<b>One table</b><span class="n">' + fmtN(n) + '</span>people joined so far: who saw which version, and what they did next.<small>Simulated</small>'];
+    for (const k of [0, 2, 1]) { const b = bb[k], pad = g.cell + 3; if (b[4] && b[2] >= b[0] && inR(px, py, b[0], b[1], b[2] - b[0], b[3] - b[1], pad))
+      return { id: 'pz' + k, sel: i => pipeStage(i, p) === k, rect: [b[0] - pad, b[1] - pad, b[2] - b[0] + 2 * pad, b[3] - b[1] + 2 * pad], html: T3[k](b[4]) }; }
+    return null; },
+  replays(st, px, py) { return HIT.card(st, px, py, 1); },
+  scorecard(st, px, py) { return HIT.card(st, px, py, 3); },
+  card(st, px, py, rows) { const g = cardGeom(st), r0 = ROWS[0];
+    if (onMe(px, py)) return meHit('<b>You</b>' + armLine(MY_ARM) + '<small>Your dot is standing in for one replay here.</small>');
+    const hy = g.hb + 28;
+    for (let k = 0; k < rows; k++) { const y0 = hy + 12 + k * g.rh; if (!inR(px, py, st.x, y0, st.w, g.rh)) continue; const r = ROWS[k], win = r.lo > 0, loss = r.hi < 0, c = win ? 'g' : loss ? 'r' : 'm';
+      return { id: 'row' + k, rect: [st.x - 6, y0, st.w + 12, g.rh], html: '<b>' + r.name + '</b><span class="ab"><span>A <i>' + pct(r.a) + '%</i></span><span>B <i>' + pct(r.b) + '%</i></span></span><span class="n ' + c + '">' + sgn(r.e) + '</span>B vs A. Likely range ' + sgn(r.lo) + ' to ' + sgn(r.hi) + '.<span class="v"><i class="k ' + (win ? 'win' : loss ? 'loss' : 'flat') + '"></i>' + (win ? 'Win' : loss ? 'Loss' : 'Can’t tell yet') + '</span><small>Simulated numbers</small>' }; }
+    if (px < g.bx0 || px >= g.bx1 || py < g.hb - g.hh - 6 || py > g.hb + 6) return null;
+    const cw = (g.bx1 - g.bx0) / RC, c = Math.floor((px - g.bx0) / cw), n = REPL.cnt[c], v0 = -25 + c / RC * 50, v1 = v0 + 50 / RC, vm = (v0 + v1) / 2, inside = vm >= r0.lo && vm <= r0.hi, hh = Math.max(6, n * g.hh / REPL.max + 4);
+    return { id: 'col' + c, sel: i => REPL.col[i] === c, rect: [g.bx0 + c * cw - 1, g.hb - hh, cw + 2, hh + 2],
+      html: '<b>Lift ' + sgn(v0) + ' to ' + sgn(v1) + '</b><span class="n">' + fmtN(n) + '</span>of 4,096 replays landed here' + (REPL.col[ME] === c ? ', yours among them' : '') + '.<span class="v ' + (inside ? 'bl' : 'm') + '">' + (inside ? 'Inside' : 'Outside') + ' the likely range, ' + sgn(r0.lo) + ' to ' + sgn(r0.hi) + '</span><small>Simulated replays of one test</small>' }; },
+  wall(st, px, py) { const OUT = [['m', 'flat', 'No clear change'], ['g', 'win', 'Won'], ['r', 'loss', 'Lost']];
+    if (onMe(px, py)) return meHit('<b>This page, 2026</b>The experiment you’re in right now. You’re in ' + armLine(MY_ARM).replace(/^G/, 'g') + '<small>No result: nothing here counts it.</small>');
+    const i = nearest(px, py, null, 6); if (i < 0) return null; const o = OUT[D.out[i]];
+    return { id: 'd' + i, di: i, html: '<b>' + PRODS[D.prod[i]] + ', ' + (2016 + D.year[i]) + '</b><span class="v"><i class="k ' + o[1] + '"></i>' + o[2] + '</span>One experiment a team ran.<small>Illustrative, not a real Automattic test.</small>' }; },
+  threads(st, px, py) { if (onMe(px, py)) return HIT.wall(st, px, py);
+    for (let n = 0; n < CHAINS.length; n++) { const e = CHAINS[n][2]; if (Math.hypot(D.x[e] - px, D.y[e] - 22 - py) < 14 && CHAIN_TXT[n]) { const set = new Set(CHAINS[n]);
+      return { id: 'th' + n, sel: i => set.has(i), html: '<b>Thread ' + (n + 1) + '</b><ol class="th">' + CHAIN_TXT[n].map(([h, r]) => '<li>' + h + ': <span class="' + outCls(r) + '">' + r + '</span></li>').join('') + '</ol><small>Made-up example, not a real Automattic test.</small>' }; } }
+    const i = nearest(px, py, j => CHAIN_AT.has(j), 12); if (i < 0) return null; const [n, k] = CHAIN_AT.get(i), t = CHAIN_TXT[n] && CHAIN_TXT[n][k]; if (!t) return null;
+    return { id: 'd' + i, di: i, html: '<b>Thread ' + (n + 1) + ', try ' + (k + 1) + ' of 3</b>' + t[0] + '<span class="v ' + outCls(t[1]) + '">' + cap(t[1]) + '</span><small>Made-up example, not a real Automattic test.</small>' }; },
+  yours(st, px, py) { if (onMe(px, py)) return meHit('<b>You</b>' + armLine(MY_ARM) + '<small>The coin flip on this page is real.</small>');
+    const g = gridPos(st), cnt = [0, 0]; for (let i = 0; i < N; i++) cnt[D.arm[i]]++;
+    for (let a = 0; a < 2; a++) { const x = g.ox - g.cell / 2 + a * 32 * g.cell, y = g.oy - g.cell / 2, w = 32 * g.cell, h = Math.ceil(cnt[a] / 32) * g.cell; if (!inR(px, py, x, y, w, h)) continue;
+      return { id: 'half' + a, sel: i => D.arm[i] === a, rect: [x - 3, y - 3, w + 6, h + 6], html: '<b>Group ' + (a ? 'B' : 'A') + '</b><span class="n">' + fmtN(cnt[a]) + '</span>' + (a ? 'readers. They get a thin progress bar along the top of the page.' : 'readers. They see this page with no progress bar.') + (D.arm[ME] === a ? '<span class="v">You’re in this group.</span>' : '') + '<small>Simulated, apart from you</small>' }; }
+    return null; }
+};
+const tip = document.getElementById('tip');
+let tipOn = false, tipT = 0, tipHTML = '';
+function hideTip() { cv.classList.remove('hov'); if (!tipOn) return; tipOn = false; tip.classList.remove('show'); clearTimeout(tipT); tipT = setTimeout(() => { if (!tipOn) { tip.hidden = true; tipHTML = ''; } }, 200); }
+function hover() { const f = PTR && HIT[scene], h = f ? f(ST, PTR.x, PTR.y) : null; if ((h && h.id) !== (HOV && HOV.id)) dirty = true; HOV = h; if (h) HOVD = h;
+  if (!h) { hideTip(); return; } cv.classList.add('hov');
+  if (h.html !== tipHTML) tip.innerHTML = tipHTML = h.html;
+  const fresh = !tipOn; if (fresh) { clearTimeout(tipT); tip.hidden = false; }
+  const w = tip.offsetWidth, hh = tip.offsetHeight; let x = PTR.x + 16, y = PTR.y - hh - 12; if (x + w > W - 8) x = PTR.x - w - 16; if (y < 8) y = PTR.y + 18; x = Math.max(8, x); y = Math.max(8, Math.min(H - hh - 8, y));
+  const tf = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+  if (fresh) { tip.style.transition = 'none'; tip.style.transform = tf; void tip.offsetWidth; tip.style.transition = ''; tip.classList.add('show'); tipOn = true; } else if (tip.style.transform !== tf) tip.style.transform = tf; }
+/* the hovered mark gets a ring in its own shape (others dim in draw); boxes outline stations, rows, columns and halves */
+function drawHover() { const H0 = HOVD; if (!H0 || HA <= 0) return; const fieldBg = scene === 'crowd' || scene === 'end';
+  ctx.globalAlpha = HA; ctx.strokeStyle = fieldBg ? CSS.onfield : CSS.ink; ctx.lineWidth = 1.5;
+  if (H0.rect) { const [x, y, w, h] = H0.rect; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x + .5, y + .5, w, h, 3) : ctx.rect(x + .5, y + .5, w, h); ctx.stroke(); }
+  if (H0.di != null) { const i = H0.di, x = D.x[i], y = D.y[i];
+    if (i === ME) { const r = D.r[i] + 9; if (fieldBg || !D.sh[i] && scene === 'flip') { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); } else ctx.strokeRect(x - r, y - r, 2 * r, 2 * r); }
+    else { const r = Math.max(2, D.r[i]) + 3.5; if (D.sh[i] || D.r[i] < 1.4) ctx.strokeRect(x - r, y - r, 2 * r, 2 * r); else { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); } } }
+  ctx.globalAlpha = 1; }
+const ptrAt = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; PTR = ptrAt(e); hover(); });
+cv.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; PTR = null; hover(); });
+cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; PTR = ptrAt(e); hover(); });
+cv.addEventListener('pointercancel', () => { if (PTR) { PTR = null; hover(); } });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target !== cv && PTR) { PTR = null; hover(); } });
+
+/* ---------- interactions ---------- */
+document.querySelectorAll('[data-flip]').forEach(b => b.addEventListener('click', () => {
+  MY_ARM = MY_ARM ? 0 : 1; FLIPPED = true; D.arm[ME] = MY_ARM; try { localStorage.setItem('coinflip-arm', MY_ARM ? 'b' : 'a'); } catch (e) {}
+  armText(); enter(scene, performance.now()); b.setAttribute('aria-pressed', 'true');
+}));
+document.querySelectorAll('[data-prod]').forEach(b => b.addEventListener('click', () => {
+  S.prod = +b.dataset.prod; { const c = [0, 0, 0]; let n = 0; for (let i = 0; i < N; i++) if (D.out[i] < 3 && (S.prod < 0 || D.prod[i] === S.prod)) { c[D.out[i]]++; n++; }
+    setText('[data-win]', pct(c[1] / n) + '%'); setText('[data-flat]', pct(c[0] / n) + '%'); setText('[data-loss]', pct(c[2] / n) + '%'); } document.querySelectorAll('[data-prod]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  if (scene === 'wall') enter('wall', performance.now());
+}));
+document.querySelectorAll('.term').forEach(t => t.addEventListener('click', () => { const open = t.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll('.term').forEach(o => o.setAttribute('aria-expanded', 'false')); t.setAttribute('aria-expanded', open ? 'false' : 'true'); }));
+document.addEventListener('click', e => { if (!e.target.closest('.term')) document.querySelectorAll('.term').forEach(o => o.setAttribute('aria-expanded', 'false')); });
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.term').forEach(o => { o.setAttribute('aria-expanded', 'false'); o.blur(); }); });
+
+/* ---------- boot ---------- */
+readPalette(); resize();
+const refresh = () => { readPalette(); if (scene) { setTargets(scene, prog); snap(); } dirty = true; };
+document.addEventListener('themechange', refresh); /* the header toggle or the system: see theme-head.tpl.html */
+addEventListener('resize', resize);
+if (document.fonts) document.fonts.ready.then(() => { FONT = getComputedStyle(probe.querySelector('.p-sans')).fontFamily; FONT_MONO = getComputedStyle(probe.querySelector('.p-mono')).fontFamily; dirty = true; });
+const m0 = measure(); prog = m0.p; scene = m0.sc; setTargets(scene, prog); snap(); document.body.dataset.scene = scene; bgA = scene === 'crowd' || scene === 'end' ? 1 : 0;
+requestAnimationFrame(frame);
+}
+
+</script>
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>
+</body>
+</html>

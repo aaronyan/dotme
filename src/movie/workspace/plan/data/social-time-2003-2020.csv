@@ -1,0 +1,11 @@
+# Who Americans spend their time with, minutes per day, ATUS respondents 15+ (219,368 people, 2003 to 2020).
+# Source: Kannan and Veazie, 'US trends in social isolation, social engagement, and companionship', SSM Population Health 21 (2023) https://pmc.ncbi.nlm.nih.gov/articles/PMC9811250 ; reused in the 2023 Surgeon General advisory, chart https://www.hhs.gov/sites/default/files/sg-social-connection-graphic-trends.pdf
+# Method: values stated in the paper's text. INCOMPLETE as a series: only 2003, 2019 and 2020 are given as numbers (yearly values sit in an online supplement we could not fetch). 2020 is partial (52 day collection gap); authors say it likely understates isolation.
+# Categories overlap (time 'with' people is counted for each companion type), so they do not sum to 24 h. Do not stack them.
+category,min_2003,min_2019,min_2020
+Alone,285,309,333
+Household family,262,243,252
+Companionship (shared leisure),202,182,174
+Friends,60,34,20
+Others (social engagement),54,43,34
+Non-household family,35,28,22

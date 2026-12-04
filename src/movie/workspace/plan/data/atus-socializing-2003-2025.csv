@@ -1,0 +1,28 @@
+# ATUS (BLS) Table A-1, annual averages, all people 15+, average hours per day for the whole population (doers and non-doers).
+# Source: one BLS Table A-1 PDF per year (url column); index of tables https://www.bls.gov/tus/tables.htm
+# Method: 'Socializing and communicating' (mostly face-to-face; phone calls, mail and e-mail are a separate ATUS category), 'Watching TV' and 'Household management' rows, Total column, copied per year. minutes = hours x 60.
+# GAP: 2020 has NO annual estimate. BLS suspended collection mid-March to mid-May 2020 and says annual 2020 estimates cannot be produced (https://www.bls.gov/tus/tables.htm). Otherwise COMPLETE 2003 to 2025. Draw 2020 as a visible break, do not interpolate.
+year,socializing_hours,socializing_minutes,watching_tv_hours,household_management_hours,source
+2003,0.78,46.8,2.58,0.13,https://www.bls.gov/tus/tables/a1_2003.pdf
+2004,0.76,45.6,2.65,0.14,https://www.bls.gov/tus/tables/a1_2004.pdf
+2005,0.75,45.0,2.58,0.15,https://www.bls.gov/tus/tables/a1_2005.pdf
+2006,0.76,45.6,2.58,0.13,https://www.bls.gov/tus/tables/a1_2006.pdf
+2007,0.73,43.8,2.62,0.14,https://www.bls.gov/tus/tables/a1_2007.pdf
+2008,0.71,42.6,2.77,0.13,https://www.bls.gov/tus/tables/a1_2008.pdf
+2009,0.70,42.0,2.82,0.13,https://www.bls.gov/tus/tables/a1_2009.pdf
+2010,0.70,42.0,2.73,0.12,https://www.bls.gov/tus/tables/a1_2010.pdf
+2011,0.70,42.0,2.75,0.12,https://www.bls.gov/tus/tables/a1_2011.pdf
+2012,0.74,44.4,2.83,0.13,https://www.bls.gov/tus/tables/a1_2012.pdf
+2013,0.72,43.2,2.77,0.13,https://www.bls.gov/tus/tables/a1_2013.pdf
+2014,0.71,42.6,2.82,0.12,https://www.bls.gov/tus/tables/a1_2014.pdf
+2015,0.68,40.8,2.78,0.13,https://www.bls.gov/tus/tables/a1_2015.pdf
+2016,0.65,39.0,2.73,0.14,https://www.bls.gov/tus/tables/a1_2016.pdf
+2017,0.65,39.0,2.77,0.13,https://www.bls.gov/tus/tables/a1_2017.pdf
+2018,0.64,38.4,2.84,0.14,https://www.bls.gov/tus/tables/a1-2018.pdf
+2019,0.64,38.4,2.81,0.15,https://www.bls.gov/tus/tables/a1-2019.pdf
+2020,,,,,no annual estimate (pandemic collection gap)
+2021,0.57,34.2,2.86,0.14,https://www.bls.gov/tus/tables/a1-2021.pdf
+2022,0.56,33.6,2.79,0.14,https://www.bls.gov/tus/tables/a1-2022.pdf
+2023,0.57,34.2,2.67,0.13,https://www.bls.gov/tus/tables/a1-2023.pdf
+2024,0.59,35.4,2.60,0.15,https://www.bls.gov/tus/tables/a1-2024.pdf
+2025,0.58,34.8,2.61,0.17,https://www.bls.gov/tus/tables/a1-2025.pdf

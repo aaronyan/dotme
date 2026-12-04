@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" data-story="money">
+<head>
+<meta charset="utf-8">
+<style id="themes">
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}
+</style>
+<style>
+/* Toggle reveal: the new mode grows as a circle from the toggle click (a same-document view transition).
+   Scoped to html.theme-vt, set only while a toggle transition runs, so page-to-page transitions are untouched.
+   Meanwhile only the root is captured (no named parts) and CSS transitions are off, so the new snapshot is final. */
+:root.theme-vt body,:root.theme-vt body *{view-transition-name:none!important}
+:root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
+:root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<script>
+/* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
+   follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
+   [data-theme-toggle] flips the mode. Every change fires 'themechange' on document ({detail:{theme}}),
+   so canvases re-read their probe colours and repaint. A toggle click reveals the new mode as a circle that
+   grows from the click (from the button's centre for Enter or Space); without view transitions, or with
+   reduced motion, it switches at once. */
+/* Every page starts at the top: no remembered scroll position between visits, reloads or Back.
+   A link to a section (#stories) still lands on that section. */
+(() => {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  const top = () => { if (!location.hash) scrollTo(0, 0); };
+  addEventListener('pageshow', top);
+  addEventListener('DOMContentLoaded', top);
+})();
+(() => {
+  const d = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  const want = () => stored() || (sys.matches ? 'dark' : 'light');
+  const sync = () => { const dk = d.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync();
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
+  apply(want(), false);
+  sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
+  addEventListener('storage', e => { if (e.key === 'theme') apply(want(), true); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(want(), true); });
+  document.addEventListener('DOMContentLoaded', sync);
+  let run = null;
+  const reveal = (t, x, y) => {
+    if (!document.startViewTransition || calm.matches || document.hidden) { apply(t, true); return; }
+    d.classList.add('theme-vt');
+    let vt;
+    try { vt = document.startViewTransition(() => apply(t, true)); } catch (err) { d.classList.remove('theme-vt'); apply(t, true); return; }
+    run = vt;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => d.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (run === vt) { run = null; d.classList.remove('theme-vt'); } });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (err) {}
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    reveal(t, x, y); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Power of Compounding</title>
+<meta name="description" content="The Power of Compounding: why the dullest chart in personal finance is my favorite one, told with 98 years of market data and one dollar.">
+<meta name="theme-color" content="#004533" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#005c44" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<style>
+/* VOICE  warm, curious, a little nerdy about money; first person, plain words
+   IDEA   an accountant's ledger: ruled green paper, double rules under totals, one square per ten cents
+   PICTURE a sticky ledger page: your dollar as a yellow bill, then bars, lines and dots that draw themselves
+   COLOUR Celadon from Automattic's Color Studio leads; red only for years that lost money; yellow only means you
+   TYPE   Newsreader (big, italic numbers) for titles and figures, Geist for labels, Geist Mono for chart ticks
+   LAYOUT laptop: ledger chart left, slips of text on the right; phone: chart on top, slips below */
+:root{/* colours, light and dark: the shared theme (themes.css, scope [data-story=money]) is inlined above this by the
+   build. These are this page's names for its roles: slip = surface, green = accent, light = bit, simple = chart-2, red = chart-neg */
+--slip:var(--surface);--green:var(--accent);--light:var(--bit);--simple:var(--chart-2);--red:var(--chart-neg);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{--sn-field-fg:var(--on-field);margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1100px){body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Page to page: the yellow "you" square travels to its place on the next page while the old page
+   fades into the next page's field colour and the new page fades in on top. Reduced motion: no transition. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--vt-ease:cubic-bezier(.45,0,.15,1);--vt-wash:var(--paper,#ffffff)}
+::view-transition{background:var(--vt-wash)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:420ms;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes vt-in{0%,30%{opacity:0}100%{opacity:1}}
+::view-transition-group(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease);z-index:2}
+::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
+</style>
+<script>
+/* Which element carries the square: on the way out, the colour square of the link you used (a card or a
+   menu item), else the wordmark square; on the way in, the wordmark square, else the square on the card of
+   the story you came from (for Back, when the page is restored mid-scroll). Only on-screen squares travel. */
+(() => {
+  const SQ = '.mark-sq,.sn-sq', SW = '.meta i,.mo-sw,.sn-sw,.hn-sw,.mo-home-sq';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const swatchOf = (url, first) => { const k = key(url);
+    for (const a of [first, ...document.querySelectorAll('a[href]')]) { if (!a || key(a.href) !== k) continue; const s = a.querySelector(SW); if (seen(s)) return s; }
+    return null; };
+  const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
+  let last = null, named = null;
+  addEventListener('click', e => { last = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  const assign = el => {
+    if (named) named.style.viewTransitionName = '';
+    document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
+    if (el) el.style.viewTransitionName = 'you-square';
+    named = el;
+  };
+  const reset = () => { if (named) named.style.viewTransitionName = ''; named = null; document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = ''; }); };
+
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!to) return;
+    const mine = last && key(last.href) === key(to) ? last : null;
+    const s = mine && mine.querySelector(SW);
+    assign(seen(s) ? s : (own() || swatchOf(to, null)));
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !document.body) return;
+    const b = document.body, top = scrollY < innerHeight * .6;
+    document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
+    const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+    assign(own() || (from ? swatchOf(from, null) : null));
+    e.viewTransition.finished.finally(reset);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+
+  /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
+     page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
+  if ('CSSViewTransitionRule' in window) return;
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || !document.body) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || key(u) === key(location.href)) return;
+    const home = key(new URL(document.body.dataset.story ? '../' : './', location.href)), p = u.pathname.replace(/index\.html$/, '');
+    /* the next page's colour, in the mode the reader chose (data-theme, set by the theme script) */
+    const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+    const dest = /\/impact-machine\/$/.test(p) ? { c: tok('--impact-field'), x: 18, y: 28 }
+      : /\/compounding\/$/.test(p) ? { c: tok('--money-field'), x: 18, y: 28 }
+      : /\/your-attention-is-everything\/$/.test(p) ? { c: tok('--movie-field'), x: 18, y: 28 }
+      : key(u) === home ? { c: document.documentElement.dataset.theme === 'dark' ? '#101517' : '#ffffff', x: innerWidth < 720 ? 16 : Math.max(24, innerWidth * .05), y: 26 } : null;
+    if (!dest) return;
+    e.preventDefault();
+    let gone = false; const go = () => { if (!gone) { gone = true; location.href = u.href; } };
+    setTimeout(go, 300);
+    try {
+      const ease = 'cubic-bezier(.45,0,.15,1)', tint = document.createElement('div');
+      tint.className = 'vt-tint'; tint.setAttribute('aria-hidden', 'true');
+      tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
+      document.body.appendChild(tint);
+      tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
+      const s = a.querySelector(SW), src = seen(s) ? s : own();
+      if (src) {
+        const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
+        sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
+        sq.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:2147483647;pointer-events:none;transform-origin:0 0;outline:1.5px solid ${cs.outlineColor || '#1d2327'};background:${cs.backgroundColor}`;
+        document.body.appendChild(sq);
+        const k = 12 / r.width;
+        sq.animate([{ transform: 'none' }, { transform: `translate(${dest.x - r.left}px,${dest.y - r.top}px) scale(${k})`, background: '#f2d76b' }], { duration: 300, easing: ease, fill: 'forwards' });
+      }
+    } catch (err) { go(); }
+  });
+})();
+</script>
+</head>
+<body data-story="money">
+<style>
+.sn{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;max-width:calc(100vw - 16px);color:var(--sn-f);font:500 15px/1 var(--display,"Geist","Helvetica Neue",Arial,sans-serif)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn{--sn-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sn-b:var(--sn-field-bg,var(--field,#02384d))}
+body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff))}
+.sn-bar{display:flex;align-items:center;background:var(--sn-b);transition:background-color .3s,color .3s}
+.sn a,.sn button{color:inherit;font:inherit;text-decoration:none}
+.sn-home,.sn-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;transition:opacity .2s}
+.sn-home{min-width:44px;font-weight:800}
+/* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
+.sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
+.sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark] .sn-theme svg{transform:rotate(180deg)}
+.sn-theme:hover svg{scale:1.12}
+.sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
+.sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}
+.sn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.sn a:focus-visible,.sn button:focus-visible{outline:2px solid var(--sn-f);outline-offset:-4px}
+.sn-home:hover .sn-name,.sn-btn:hover{text-decoration:underline;text-underline-offset:4px}
+/* Quiet: only the square stays; label and button fade but stay in the a11y tree */
+.sn.sn-quiet:not(:hover,:focus-within) .sn-bar{background:transparent}
+.sn.sn-quiet:not(:hover,:focus-within) :is(.sn-name,.sn-btn,.sn-theme){opacity:0;pointer-events:none}
+.sn-name{transition:opacity .2s}
+/* the square is the one element that travels between pages (see the shared page-transition snippet) */
+.sn-sq{view-transition-name:you-square}
+.sn-panel{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 16px));background:var(--sn-b);border:1.5px solid var(--sn-f);padding:6px 0}
+.sn-panel[hidden]{display:none}
+.sn-panel ul{list-style:none;margin:0;padding:0}
+.sn-panel li>a,.sn-soon,.sn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
+.sn-panel li>a:hover,.sn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.sn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--sn-f)}
+.sn-panel [aria-current=page]{font-weight:700}
+.sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
+.sn-soon{opacity:.72}
+.sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.sn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
+/* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
+.sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
+.sn-grp{margin:0;padding:10px 14px 2px;font-size:13px;font-weight:600;opacity:.72}
+.sn-grp-w{border-top:1.5px solid var(--sn-f);margin-top:6px;padding-top:12px}
+.sn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--sn-f),var(--sn-f)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 9.5px/60% 1.5px no-repeat}
+.sn-panel [aria-current=page] .sn-gl{background:var(--you,#f2d76b);outline:1px solid var(--sn-f)}
+.sn-wt{flex:1}
+.sn-panel li>a small{flex:none;font-size:13px;opacity:.72}
+@media (prefers-reduced-motion:reduce){.sn *,.sn *::after,.sn-bar{transition:none!important}}
+@media print{.sn{display:none}}
+</style>
+
+<nav class="sn" aria-label="Site">
+  <div class="sn-bar">
+    <a class="sn-home" href="../" aria-label="Aaron Yan, home"><span class="sn-sq" aria-hidden="true"></span><span class="sn-name">Aaron Yan</span></a>
+    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+    <button class="sn-btn" type="button" aria-expanded="false" aria-controls="sn-panel">Stories</button>
+  </div>
+  <div class="sn-panel" id="sn-panel" hidden>
+    <p class="sn-grp">Stories</p>
+    <ul>
+      <li><a href="../impact-machine/" data-story="impact" style="--sw:var(--impact-field,#02384d)"><span class="sn-sw" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
+      <li><a href="../compounding/" data-story="money" style="--sw:var(--money-field,#004533)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding</a></li>
+      <li><a href="../your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field,#3c087e)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+    </ul>
+    <a class="sn-all" href="../">All stories and about me</a>
+    <p class="sn-grp sn-grp-w">Writing</p>
+    <ul><li><a href="../writing/lessons-from-laundry-taxes-and-bagels/" data-w="lessons-from-laundry-taxes-and-bagels"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Lessons from Laundry, Taxes, and Bagels</span><small>2025</small></a></li><li><a href="../writing/working-remotely-qa/" data-w="working-remotely-qa"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Working remotely Q&amp;A</span><small>2020</small></a></li><li><a href="../writing/winning-the-reddit-lottery/" data-w="winning-the-reddit-lottery"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Winning the Reddit Lottery</span><small>2015</small></a></li></ul>
+    <a class="sn-all" href="../writing/" data-w="index">All writing</a>
+  </div>
+</nav>
+
+<script>
+{
+  const nav = document.querySelector('.sn');
+  const btn = nav.querySelector('.sn-btn');
+  const panel = nav.querySelector('.sn-panel');
+  nav.querySelectorAll('.sn-panel li > a').forEach(a => {
+    if (a.dataset.story && a.dataset.story === document.body.dataset.story) a.setAttribute('aria-current', 'page');
+  });
+  // writing pages: mark the post you are on (or All writing on the list page)
+  nav.querySelectorAll('.sn-panel a[data-w]').forEach(a => {
+    if (document.body.dataset.w && a.dataset.w === document.body.dataset.w) a.setAttribute('aria-current', 'page');
+  });
+
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', open);
+    panel.hidden = !open;
+    if (open) nav.classList.remove('sn-quiet');
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) setOpen(false); });
+
+  // Quiet while reading down; full wordmark on the way up, at the top and at the end.
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    const sc = document.querySelector('.scrolly'); nav.classList.toggle('sn-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    const y = scrollY, dy = y - lastY, end = innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || end || document.body.dataset.scene === 'end') nav.classList.remove('sn-quiet');
+    else if (dy > 8 && panel.hidden) nav.classList.add('sn-quiet');
+    else if (dy < -8) nav.classList.remove('sn-quiet');
+    if (Math.abs(dy) > 8) lastY = y;
+    ticking = false;
+  };
+  update();
+  document.addEventListener('themechange', update);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+}
+</script>
+<style>
+/* Story arrow: a round "next section" button at the bottom centre, where a reader expects a scroll cue.
+   Same colours as the nav: light on a story's field (the field scenes), ink on paper. It steps aside over a card. */
+.sa{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));left:50%;translate:-50% 0;display:grid;place-items:center;width:56px;height:56px;margin:0;padding:0;border:0;background:none;color:var(--sa-f);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s,visibility 0s,transform .35s cubic-bezier(.2,.7,.2,1)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sa{--sa-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sa-b:var(--sn-field-bg,var(--field,#02384d))}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .srail{--sr-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sr-a:var(--sn-field-fg,var(--on-field,#ebf4fa))}
+body .srail.sa-paper{--sr-f:var(--sn-fg,var(--ink,#1d2327));--sr-a:var(--shade,var(--ink))}
+body .sa.sa-paper{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff))}
+.sa[hidden]{display:none}
+/* a 48px round button inside the 56px target: filled, edged and lifted, so it reads as something to press */
+.sa-box{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sa-b);box-shadow:inset 0 0 0 1.5px var(--sa-f),0 6px 18px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.12);transition:background-color .3s,box-shadow .3s,color .3s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.sa svg{display:block;width:20px;height:20px;overflow:visible}
+.sa-chev{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.sa:hover .sa-box{background:var(--sa-f);color:var(--sa-b);transform:translateY(-2px)}.sa:hover .sa-chev{transform:translateY(2px)}}
+.sa:active .sa-box{transform:scale(.94)}
+.sa:focus{outline:none}
+.sa:focus-visible .sa-box{outline:2px solid var(--sa-f);outline-offset:4px}
+/* gone at More stories, and for a moment while a card or a tooltip passes under it */
+.sa.sa-gone,.sa.sa-off{opacity:0;pointer-events:none}
+.sa.sa-gone{visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+/* the one-time nudge on load: the chevron dips twice */
+@keyframes sa-chev{0%,46%,100%{transform:none}22%,68%{transform:translateY(4px)}}
+.sa.sa-nudge .sa-chev{animation:sa-chev 1.6s cubic-bezier(.3,.6,.3,1)}
+.sa-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.sa,.sa *{transition:none!important;animation:none!important}}
+@media print{.sa{display:none}}
+/* progress rail: one square per section down the right edge, filled in the story's accent as you pass it.
+   Each square is a button that jumps to its section. */
+.srail{position:fixed;z-index:29;right:max(28px,calc(env(safe-area-inset-right) + 20px));top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:0;margin:0;padding:4px 0;list-style:none;--sr-f:var(--sn-fg,var(--ink,#1d2327));--sr-a:var(--shade,var(--sr-f));transition:opacity .25s,visibility 0s}
+.srail li{margin:0}
+.srail button{display:grid;place-items:center;width:24px;height:24px;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.srail i{display:block;width:8px;height:8px;box-shadow:inset 0 0 0 1.25px var(--sr-f);opacity:.55;transition:background-color .3s,opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.srail .done i{background:var(--sr-a);box-shadow:inset 0 0 0 1.25px var(--sr-a);opacity:.9}
+.srail .now i{background:var(--sr-a);box-shadow:inset 0 0 0 1.25px var(--sr-f);opacity:1;transform:scale(1.35)}
+@media (hover:hover){.srail button:hover i{opacity:1;transform:scale(1.35)}}
+.srail button:focus{outline:none}.srail button:focus-visible{outline:2px solid var(--sr-f);outline-offset:0}.srail button:focus-visible i{opacity:1;transform:scale(1.35)}
+.srail.sa-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+@media (max-width:899px){.srail{gap:0;right:max(2px,env(safe-area-inset-right))}.srail button{width:16px;height:22px}.srail i{width:6px;height:6px}}
+@media print{.srail{display:none}}
+</style>
+<button class="sa" type="button" aria-label="Next section" title="Next section"><span class="sa-box" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path class="sa-chev" d="M10 3.5v12M4.5 10.5 10 16l5.5-5.5"/></svg></span></button>
+<p class="sa-live" aria-live="polite"></p>
+<ol class="srail" aria-label="Sections"></ol>
+<script>
+/* Each press scrolls to the next .step so its card lands just past the line where its scene starts;
+   from the last step it goes to the More stories band, and then the arrow leaves. Instant under reduced motion. */
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.sa'), live = document.querySelector('.sa-live');
+  /* stops: every scene step, plus the full-screen part openers between them (Part 1, Part 2...), in page order */
+  const steps = [...document.querySelectorAll('.step, .part')];
+  const isPart = s => s.classList.contains('part') && !s.classList.contains('step');
+  if (!btn || !steps.length) { if (btn) btn.hidden = true; return; }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const more = document.querySelector('.mo') || document.querySelector('footer');
+  const CARD = '.card,.slip,[data-card]', card = s => s.querySelector(CARD) || s;
+  /* A scene starts when its card's top crosses this line: 72% of the screen at 900px and wider, 86% narrower.
+     The bagel uses 84% everywhere. A story can declare its own on .steps, as data-line="0.84" or "0.72 0.86". */
+  const LINES = { movie: [.84, .84] };
+  const line = () => {
+    const own = ((document.querySelector('.steps') || {}).dataset || {}).line, f = own ? own.trim().split(/\s+/).map(Number) : LINES[document.body.dataset.story] || [.72, .86];
+    return innerHeight * (innerWidth >= 900 ? f[0] : f[f.length - 1]);
+  };
+  const PAST = 10; /* land this far past the line */
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const active = () => {
+    const L = line(), M = innerHeight * .5 + 8; let j = 0;
+    steps.forEach((s, i) => {
+      if (isPart(s)) { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 <= M) j = i; }
+      else if (s.classList.contains('on') || card(s).getBoundingClientRect().top <= L) j = i;
+    });
+    return j;
+  };
+  /* scroll position at which step j's card top sits just past the line, sticky cards included */
+  const yFor = j => {
+    if (isPart(steps[j])) { const r = steps[j].getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; } /* a part opener: centred */
+    const c = card(steps[j]), y = scrollY, L = line() - PAST, r = c.getBoundingClientRect(), cs = getComputedStyle(c);
+    if (cs.position === 'sticky') {
+      const T = parseFloat(cs.top);
+      /* stuck below the line: it only rises when the end of its step pushes it */
+      if (T >= L) { const p = c.parentElement, pb = p.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(p).paddingBottom) || 0) - (parseFloat(cs.marginBottom) || 0); return y + pb - r.height - L; }
+    }
+    /* pull the card up until its bottom clears the arrow's home spot, so the arrow (and your cursor on it) stays below
+       the card, ready for the next press. Never less than the scene line, never so far its top hides under the nav. */
+    const gap = parseFloat(getComputedStyle(btn).bottom) || 18, clear = innerHeight - gap - 56 - 14;
+    return Math.min(Math.max(y + r.top - L, y + r.bottom - clear), y + r.top - 72);
+  };
+  /* More stories, with its heading clear of the nav row */
+  const yMore = () => { const r = more.getBoundingClientRect(); return scrollY + r.top - Math.max(0, 68 - (parseFloat(getComputedStyle(more).paddingTop) || 0)); };
+  const title = j => { const h = steps[j] && steps[j].querySelector('h1,h2,h3'); return h ? h.textContent.trim().replace(/\s+/g, ' ') : ''; };
+
+  let goal = -1, settle = 0;
+  const go = () => {
+    let k = active(); if (goal > k) k = goal;
+    const j = Math.min(k + 1, steps.length), y = j < steps.length ? yFor(j) : yMore();
+    goal = j;
+    scrollTo({ top: Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))), behavior: calm.matches ? 'auto' : 'smooth' });
+    live.textContent = j < steps.length ? title(j) : 'More stories';
+    clearTimeout(settle); settle = setTimeout(check, 400);
+  };
+  btn.addEventListener('click', go);
+  /* the progress rail */
+  const rail = document.querySelector('.srail'), dots = steps.map((s, j) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.title = title(j) || 'Section ' + (j + 1); b.setAttribute('aria-label', 'Section ' + (j + 1) + ' of ' + steps.length + (title(j) ? ': ' + title(j) : ''));
+    b.innerHTML = '<i></i>'; b.addEventListener('click', () => { goal = j; scrollTo({ top: Math.round(Math.max(0, Math.min(maxY(), j ? yFor(j) : 0))), behavior: calm.matches ? 'auto' : 'smooth' }); clearTimeout(settle); settle = setTimeout(check, 400); });
+    li.appendChild(b); rail.appendChild(li); return li; });
+  const paintRail = () => { const k = active(); dots.forEach((d, j) => { d.className = j < k ? 'done' : j === k ? 'now' : ''; const b = d.firstChild; if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
+  /* once the scroll settles: if the scene did not start where expected, creep on until it does */
+  const check = (n = 0) => {
+    settle = 0;
+    if (goal < 0 || goal >= steps.length || active() >= goal || n > 40) { goal = -1; return; }
+    scrollBy(0, 24); requestAnimationFrame(() => requestAnimationFrame(() => check(n + 1)));
+  };
+  addEventListener('scroll', () => { if (goal >= 0 && settle) { clearTimeout(settle); settle = setTimeout(check, 200); } }, { passive: true });
+  /* the reader taking over cancels any queued step */
+  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; };
+  addEventListener('wheel', drop, { passive: true });
+  addEventListener('touchstart', drop, { passive: true });
+  addEventListener('keydown', drop);
+
+  /* colours follow the nav (paper once the story is behind you); leave at More stories */
+  const sc = document.querySelector('.scrolly'), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  let ticking = false;
+  /* never on top of a card you can see or a tooltip: step aside until it has gone (cards fade out as their scene ends) */
+  const cards = steps.map(card).filter(c => c.matches(CARD));
+  let off = false;
+  /* bottom centre, unless a visible card sits there: then it rides just above that card's top edge (sticky cards keep it
+     steady); if that would put it above the middle of the screen, it steps aside instead. Tooltips always win. */
+  const dodge = () => {
+    const W = innerWidth, H = innerHeight, gap = parseFloat(getComputedStyle(btn).bottom) || 18, home = { left: W / 2 - 28, right: W / 2 + 28, top: H - gap - 56, bottom: H - gap };
+    let lift = 0, hide = false;
+    for (const c of cards) { const r = c.getBoundingClientRect(); if (r.width > 0 && r.bottom > 0 && r.top < H && hit(home, r) && +getComputedStyle(c).opacity > .2) lift = Math.max(lift, H - r.top + 10 - gap); }
+    if (lift && H - gap - lift - 56 < H * .45) { hide = true; lift = 0; }
+    btn.style.transform = lift ? 'translateY(' + (-Math.round(lift)) + 'px)' : '';
+    const b = { left: home.left, right: home.right, top: home.top - lift, bottom: home.bottom - lift };
+    if ([...document.querySelectorAll('.tip')].some(el => { const r = el.getBoundingClientRect(); return r.width > 0 && hit(b, r) && +getComputedStyle(el).opacity > .2; })) hide = true;
+    if (hide !== off) { off = hide; btn.classList.toggle('sa-off', off); }
+  };
+  const bar = document.querySelector('.sn-bar');
+  const place = () => {}; /* bottom centre: nothing to dodge in the nav row */
+  const update = () => {
+    ticking = false;
+    btn.classList.toggle('sa-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    /* the rail stays until More stories; the arrow bows out once you reach the story's last section */
+    const atMore = !!more && more.getBoundingClientRect().top < innerHeight * .5, last = active() >= steps.length - 1;
+    const end = atMore;
+    if ((end || last) && !btn.classList.contains('sa-gone') && document.activeElement === btn) { const h = more.querySelector('h2') || more; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    btn.classList.toggle('sa-gone', end || last);
+    rail.classList.toggle('sa-gone', end); rail.classList.toggle('sa-paper', btn.classList.contains('sa-paper'));
+    dodge(); paintRail();
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { place(); queue(); });
+  place();
+  document.addEventListener('themechange', queue);
+  update();
+  addEventListener('pointermove', queue, { passive: true });
+  document.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') queue(); });
+  /* one gentle nudge, only if the reader is still at the top */
+  if (!calm.matches) setTimeout(() => { if (scrollY < 40) { btn.classList.add('sa-nudge'); setTimeout(() => btn.classList.remove('sa-nudge'), 1700); } }, 1800);
+});
+</script>
+<style>
+/* Story texture: one faint tile layer over the story's canvas and under its cards, so scrolling always moves
+   something on screen, even while a scene rests. It lives inside the sticky .graphic (the script puts it right after
+   the canvas), so it never reaches the nav, the More stories band or the footer.
+   Two tones of one tile: --stx-lo shows on paper, --stx-hi shows on a field. Each tone nearly vanishes into the other
+   ground, so the same tile works on paper and on the field, in light and dark mode, with no scene logic. Colours are
+   theme tokens, so a theme change repaints it with nothing to redraw.
+   Per story: --stx-tile (an SVG mask, from tools/texture_tiles.py), its size --stx-w and --stx-h, the two tones and
+   their strengths, and the drift: how far it moves per pixel scrolled (--stx-ry up, --stx-rx across).
+   How to add one: docs/STORY-GUIDE.md, "A texture of its own". */
+.stx{position:absolute;top:0;left:0;width:calc(100% + var(--stx-w,64px));height:calc(100% + var(--stx-h,64px));pointer-events:none;will-change:transform;contain:strict}
+.stx::before,.stx::after{content:"";position:absolute;inset:0;-webkit-mask:var(--stx-tile) 0 0/var(--stx-w,64px) var(--stx-h,64px) repeat;mask:var(--stx-tile) 0 0/var(--stx-w,64px) var(--stx-h,64px) repeat}
+.stx::before{background:var(--stx-lo,var(--ink));opacity:var(--stx-lo-a,.06)}
+/* the light tone sits one pixel down and right, so on a mid ground the marks look pressed into the page */
+.stx::after{background:var(--stx-hi,var(--paper));opacity:var(--stx-hi-a,.08);-webkit-mask-position:1px 1px;mask-position:1px 1px}
+/* Impact: bits. Card cells with dither holes punched in soft waves; the deck feeds up through the reader as you scroll. */
+body[data-story=impact] .stx{--stx-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M2 2h2v2h-2zM8 2h2v2h-2zM14 2h2v2h-2zM20 2h2v2h-2zM26 2h2v2h-2zM32 2h2v2h-2zM38 2h2v2h-2zM50 2h2v2h-2zM8 8h2v2h-2zM20 8h2v2h-2zM26 8h2v2h-2zM32 8h2v2h-2zM44 8h2v2h-2zM2 14h2v2h-2zM14 14h2v2h-2zM20 14h2v2h-2zM26 14h2v2h-2zM38 14h2v2h-2zM50 14h2v2h-2zM62 14h2v2h-2zM86 14h2v2h-2zM8 20h2v2h-2zM20 20h2v2h-2zM32 20h2v2h-2zM44 20h2v2h-2zM92 20h2v2h-2zM2 26h2v2h-2zM14 26h2v2h-2zM26 26h2v2h-2zM38 26h2v2h-2zM50 26h2v2h-2zM62 26h2v2h-2zM74 26h2v2h-2zM86 26h2v2h-2zM8 32h2v2h-2zM56 32h2v2h-2zM68 32h2v2h-2zM80 32h2v2h-2zM92 32h2v2h-2zM2 38h2v2h-2zM14 38h2v2h-2zM38 38h2v2h-2zM50 38h2v2h-2zM62 38h2v2h-2zM68 38h2v2h-2zM74 38h2v2h-2zM80 38h2v2h-2zM86 38h2v2h-2zM92 38h2v2h-2zM56 44h2v2h-2zM68 44h2v2h-2zM80 44h2v2h-2zM92 44h2v2h-2zM2 50h2v2h-2zM50 50h2v2h-2zM56 50h2v2h-2zM62 50h2v2h-2zM68 50h2v2h-2zM74 50h2v2h-2zM80 50h2v2h-2zM86 50h2v2h-2zM56 56h2v2h-2zM68 56h2v2h-2zM74 56h2v2h-2zM80 56h2v2h-2zM92 56h2v2h-2zM2 62h2v2h-2zM14 62h2v2h-2zM38 62h2v2h-2zM50 62h2v2h-2zM62 62h2v2h-2zM68 62h2v2h-2zM74 62h2v2h-2zM86 62h2v2h-2zM44 68h2v2h-2zM56 68h2v2h-2zM68 68h2v2h-2zM80 68h2v2h-2zM92 68h2v2h-2zM2 74h2v2h-2zM14 74h2v2h-2zM26 74h2v2h-2zM38 74h2v2h-2zM50 74h2v2h-2zM62 74h2v2h-2zM74 74h2v2h-2zM86 74h2v2h-2zM8 80h2v2h-2zM20 80h2v2h-2zM32 80h2v2h-2zM44 80h2v2h-2zM56 80h2v2h-2zM2 86h2v2h-2zM14 86h2v2h-2zM20 86h2v2h-2zM26 86h2v2h-2zM32 86h2v2h-2zM38 86h2v2h-2zM44 86h2v2h-2zM50 86h2v2h-2zM62 86h2v2h-2zM86 86h2v2h-2zM8 92h2v2h-2zM20 92h2v2h-2zM32 92h2v2h-2zM44 92h2v2h-2z'/%3E%3Cpath fill-opacity='.5' d='M44 2h1v1h-1zM56 2h1v1h-1zM62 2h1v1h-1zM68 2h1v1h-1zM74 2h1v1h-1zM80 2h1v1h-1zM86 2h1v1h-1zM92 2h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM38 8h1v1h-1zM50 8h1v1h-1zM56 8h1v1h-1zM62 8h1v1h-1zM68 8h1v1h-1zM74 8h1v1h-1zM80 8h1v1h-1zM86 8h1v1h-1zM92 8h1v1h-1zM8 14h1v1h-1zM32 14h1v1h-1zM44 14h1v1h-1zM56 14h1v1h-1zM68 14h1v1h-1zM74 14h1v1h-1zM80 14h1v1h-1zM92 14h1v1h-1zM2 20h1v1h-1zM14 20h1v1h-1zM26 20h1v1h-1zM38 20h1v1h-1zM50 20h1v1h-1zM56 20h1v1h-1zM62 20h1v1h-1zM68 20h1v1h-1zM74 20h1v1h-1zM80 20h1v1h-1zM86 20h1v1h-1zM8 26h1v1h-1zM20 26h1v1h-1zM32 26h1v1h-1zM44 26h1v1h-1zM56 26h1v1h-1zM68 26h1v1h-1zM80 26h1v1h-1zM92 26h1v1h-1zM2 32h1v1h-1zM14 32h1v1h-1zM20 32h1v1h-1zM26 32h1v1h-1zM32 32h1v1h-1zM38 32h1v1h-1zM44 32h1v1h-1zM50 32h1v1h-1zM62 32h1v1h-1zM74 32h1v1h-1zM86 32h1v1h-1zM8 38h1v1h-1zM20 38h1v1h-1zM26 38h1v1h-1zM32 38h1v1h-1zM44 38h1v1h-1zM56 38h1v1h-1zM2 44h1v1h-1zM8 44h1v1h-1zM14 44h1v1h-1zM20 44h1v1h-1zM26 44h1v1h-1zM32 44h1v1h-1zM38 44h1v1h-1zM44 44h1v1h-1zM50 44h1v1h-1zM62 44h1v1h-1zM74 44h1v1h-1zM86 44h1v1h-1zM8 50h1v1h-1zM14 50h1v1h-1zM20 50h1v1h-1zM26 50h1v1h-1zM32 50h1v1h-1zM38 50h1v1h-1zM44 50h1v1h-1zM92 50h1v1h-1zM2 56h1v1h-1zM8 56h1v1h-1zM14 56h1v1h-1zM20 56h1v1h-1zM26 56h1v1h-1zM32 56h1v1h-1zM38 56h1v1h-1zM44 56h1v1h-1zM50 56h1v1h-1zM62 56h1v1h-1zM86 56h1v1h-1zM8 62h1v1h-1zM20 62h1v1h-1zM26 62h1v1h-1zM32 62h1v1h-1zM44 62h1v1h-1zM56 62h1v1h-1zM80 62h1v1h-1zM92 62h1v1h-1zM2 68h1v1h-1zM8 68h1v1h-1zM14 68h1v1h-1zM20 68h1v1h-1zM26 68h1v1h-1zM32 68h1v1h-1zM38 68h1v1h-1zM50 68h1v1h-1zM62 68h1v1h-1zM74 68h1v1h-1zM86 68h1v1h-1zM8 74h1v1h-1zM20 74h1v1h-1zM32 74h1v1h-1zM44 74h1v1h-1zM56 74h1v1h-1zM68 74h1v1h-1zM80 74h1v1h-1zM92 74h1v1h-1zM2 80h1v1h-1zM14 80h1v1h-1zM26 80h1v1h-1zM38 80h1v1h-1zM50 80h1v1h-1zM62 80h1v1h-1zM68 80h1v1h-1zM74 80h1v1h-1zM80 80h1v1h-1zM86 80h1v1h-1zM92 80h1v1h-1zM8 86h1v1h-1zM56 86h1v1h-1zM68 86h1v1h-1zM74 86h1v1h-1zM80 86h1v1h-1zM92 86h1v1h-1zM2 92h1v1h-1zM14 92h1v1h-1zM26 92h1v1h-1zM38 92h1v1h-1zM50 92h1v1h-1zM56 92h1v1h-1zM62 92h1v1h-1zM68 92h1v1h-1zM74 92h1v1h-1zM80 92h1v1h-1zM86 92h1v1h-1zM92 92h1v1h-1z'/%3E%3C/svg%3E");--stx-w:96px;--stx-h:96px;--stx-lo:var(--field);--stx-hi:var(--bit);--stx-lo-a:.065;--stx-hi-a:.1;--stx-ry:.32;--stx-rx:0}
+:root[data-theme=dark] body[data-story=impact] .stx{--stx-lo:var(--bit);--stx-lo-a:.06;--stx-hi-a:.07}
+/* Money: accruing coins. A sparse, staggered field of tiny dots that grow a little along the diagonal, like interest
+   piling up. No lines: the ledger already has plenty of horizontal rules. */
+body[data-story=money] .stx{--stx-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='6.0' cy='12.0' r='0.70'/%3E%3Ccircle cx='30.0' cy='12.0' r='0.97'/%3E%3Ccircle cx='54.0' cy='12.0' r='1.23'/%3E%3Ccircle cx='78.0' cy='12.0' r='1.50'/%3E%3Ccircle cx='18.0' cy='36.0' r='0.97'/%3E%3Ccircle cx='42.0' cy='36.0' r='1.23'/%3E%3Ccircle cx='66.0' cy='36.0' r='1.50'/%3E%3Ccircle cx='90.0' cy='36.0' r='0.70'/%3E%3Ccircle cx='6.0' cy='60.0' r='1.23'/%3E%3Ccircle cx='30.0' cy='60.0' r='1.50'/%3E%3Ccircle cx='54.0' cy='60.0' r='0.70'/%3E%3Ccircle cx='78.0' cy='60.0' r='0.97'/%3E%3Ccircle cx='18.0' cy='84.0' r='1.50'/%3E%3Ccircle cx='42.0' cy='84.0' r='0.70'/%3E%3Ccircle cx='66.0' cy='84.0' r='0.97'/%3E%3Ccircle cx='90.0' cy='84.0' r='1.23'/%3E%3C/svg%3E");--stx-w:96px;--stx-h:96px;--stx-ry:.22;--stx-rx:0;--stx-lo-a:.11;--stx-hi-a:.09}
+:root[data-theme=dark] body[data-story=money] .stx{--stx-lo-a:.12;--stx-hi-a:.08}
+/* Movie: everything seasoning. Sesame seeds, poppy seeds and the odd googly eye, drifting on a slant. */
+body[data-story=movie] .stx{--stx-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176'%3E%3Ccircle cx='30.6' cy='112.8' r='2.8' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Ccircle cx='31.7' cy='113.4' r='1.2'/%3E%3Ccircle cx='66.0' cy='15.4' r='2.9' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Ccircle cx='64.6' cy='15.4' r='1.2'/%3E%3Ccircle cx='20.6' cy='75.6' r='2.6' fill='none' stroke='%23000' stroke-width='.9'/%3E%3Ccircle cx='21.1' cy='74.5' r='1.1'/%3E%3Cellipse cx='25.6' cy='42.1' rx='1.9' ry='.9' transform='rotate%28113 25.6 42.1%29' fill-opacity='.8'/%3E%3Cellipse cx='162.3' cy='100.8' rx='1.9' ry='.9' transform='rotate%2871 162.3 100.8%29' fill-opacity='.8'/%3E%3Cellipse cx='167.1' cy='12.7' rx='1.9' ry='.9' transform='rotate%28155 167.1 12.7%29' fill-opacity='.8'/%3E%3Cellipse cx='53.1' cy='28.9' rx='1.9' ry='.9' transform='rotate%2821 53.1 28.9%29' fill-opacity='.8'/%3E%3Cellipse cx='56.2' cy='140.5' rx='1.9' ry='.9' transform='rotate%2833 56.2 140.5%29' fill-opacity='.8'/%3E%3Cellipse cx='101.5' cy='111.1' rx='1.9' ry='.9' transform='rotate%2867 101.5 111.1%29' fill-opacity='.8'/%3E%3Cellipse cx='95.9' cy='15.4' rx='1.9' ry='.9' transform='rotate%2811 95.9 15.4%29' fill-opacity='.8'/%3E%3Cellipse cx='76.0' cy='57.1' rx='1.9' ry='.9' transform='rotate%28105 76.0 57.1%29' fill-opacity='.8'/%3E%3Cellipse cx='136.9' cy='121.0' rx='1.9' ry='.9' transform='rotate%2844 136.9 121.0%29' fill-opacity='.8'/%3E%3Cellipse cx='100.4' cy='92.2' rx='1.9' ry='.9' transform='rotate%28158 100.4 92.2%29' fill-opacity='.8'/%3E%3Cellipse cx='126.1' cy='52.8' rx='1.9' ry='.9' transform='rotate%28176 126.1 52.8%29' fill-opacity='.8'/%3E%3Cellipse cx='130.7' cy='30.2' rx='1.9' ry='.9' transform='rotate%2888 130.7 30.2%29' fill-opacity='.8'/%3E%3Cellipse cx='11.5' cy='115.9' rx='1.9' ry='.9' transform='rotate%28138 11.5 115.9%29' fill-opacity='.8'/%3E%3Cellipse cx='100.1' cy='150.3' rx='1.9' ry='.9' transform='rotate%2856 100.1 150.3%29' fill-opacity='.8'/%3E%3Cellipse cx='120.4' cy='103.7' rx='1.9' ry='.9' transform='rotate%28104 120.4 103.7%29' fill-opacity='.8'/%3E%3Cellipse cx='80.7' cy='144.4' rx='1.9' ry='.9' transform='rotate%28170 80.7 144.4%29' fill-opacity='.8'/%3E%3Cellipse cx='83.7' cy='115.2' rx='1.9' ry='.9' transform='rotate%2811 83.7 115.2%29' fill-opacity='.8'/%3E%3Cellipse cx='169.9' cy='141.4' rx='1.9' ry='.9' transform='rotate%2851 169.9 141.4%29' fill-opacity='.8'/%3E%3Ccircle cx='68.8' cy='116.3' r='.85'/%3E%3Ccircle cx='7.8' cy='81.6' r='.85'/%3E%3Ccircle cx='32.2' cy='23.7' r='.85'/%3E%3Ccircle cx='13.9' cy='133.1' r='.85'/%3E%3Ccircle cx='69.7' cy='150.4' r='.85'/%3E%3Ccircle cx='141.6' cy='149.1' r='.85'/%3E%3Ccircle cx='50.8' cy='73.8' r='.85'/%3E%3Ccircle cx='164.9' cy='29.4' r='.85'/%3E%3Ccircle cx='43.2' cy='85.5' r='.85'/%3E%3Ccircle cx='103.0' cy='48.1' r='.85'/%3E%3Ccircle cx='66.0' cy='99.1' r='.85'/%3E%3Ccircle cx='164.1' cy='120.0' r='.85'/%3E%3Ccircle cx='90.6' cy='107.8' r='.85'/%3E%3Ccircle cx='117.6' cy='13.1' r='.85'/%3E%3C/svg%3E");--stx-w:176px;--stx-h:176px;--stx-lo:var(--accent);--stx-hi:var(--bit);--stx-lo-a:.1;--stx-hi-a:.13;--stx-ry:.3;--stx-rx:.1}
+:root[data-theme=dark] body[data-story=movie] .stx{--stx-lo-a:.09;--stx-hi-a:.08}
+@media (prefers-reduced-motion:reduce){.stx{transform:none!important;will-change:auto}}
+@media (forced-colors:active),print{.stx{display:none}}
+</style>
+<script>
+/* Story texture drift: one passive scroll listener, at most one write per frame, transform only (no layout, no canvas
+   work). The offset wraps at one tile, so the layer is only one tile bigger than the screen. Still under reduced motion. */
+(() => {
+  const go = () => {
+    const g = document.querySelector('.scrolly .graphic');
+    if (!g || g.querySelector('.stx')) return;
+    const t = document.createElement('div'), cv = g.querySelector('canvas');
+    t.className = 'stx'; t.setAttribute('aria-hidden', 'true');
+    if (cv) cv.after(t); else g.prepend(t);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let w = 64, h = 64, rx = 0, ry = .3, queued = false;
+    const num = (cs, k, d) => { const v = parseFloat(cs.getPropertyValue(k)); return isFinite(v) ? v : d; };
+    const read = () => { const cs = getComputedStyle(t); w = num(cs, '--stx-w', 64) || 64; h = num(cs, '--stx-h', 64) || 64; rx = num(cs, '--stx-rx', 0); ry = num(cs, '--stx-ry', .3); };
+    /* wrap at one tile and snap to whole device pixels, so one-pixel marks stay crisp */
+    const px = (v, m) => { const d = devicePixelRatio || 1; return -Math.round((((v % m) + m) % m) * d) / d; };
+    const paint = () => {
+      queued = false;
+      if (calm.matches) { t.style.transform = ''; return; }
+      const y = Math.max(0, scrollY);
+      t.style.transform = 'translate3d(' + px(y * rx, w) + 'px,' + px(y * ry, h) + 'px,0)';
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    read(); paint();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('pageshow', ask);
+    document.addEventListener('themechange', () => { read(); ask(); });
+    if (calm.addEventListener) calm.addEventListener('change', ask); else if (calm.addListener) calm.addListener(ask);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<style>
+#probe{position:absolute;visibility:hidden;pointer-events:none}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:150px;max-width:240px;background:var(--slip);color:var(--ink);border:1px solid var(--ink);padding:8px 11px 9px;font:500 13.5px/1.4 var(--display);box-shadow:3px 3px 0 var(--rule)}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 14px/1.3 var(--display);margin-bottom:2px}
+.tip .n{font:italic 600 19px/1.2 var(--serif);display:block}
+.tip .g{color:var(--green)}.tip .r{color:var(--red)}.tip .m{color:var(--muted)}
+.graphic canvas.hov{cursor:crosshair}
+.steps{position:relative;margin-top:-100svh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
+.step{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
+.step.tall{min-height:170svh;align-items:flex-start}
+.step.tall .slip{position:sticky;top:30svh;margin-top:30svh}
+.slip{pointer-events:auto;position:relative;width:min(100%,30rem,36vw);background:var(--slip);padding:22px 26px 24px;border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule);transition:opacity .5s var(--ease)}
+.slip::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:7px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.step:not(.on) .slip{opacity:.14}
+.slip h2{font:600 clamp(26px,1.2rem + 1vw,36px)/1.08 var(--serif);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
+.slip p{margin:0 0 12px}
+.slip ul{list-style:none;margin:0 0 12px;padding:0}
+.slip li{position:relative;padding-left:20px;margin:0 0 8px}
+.slip li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--ink)}
+.slip li.a::before{background:var(--green)}.slip p:last-child{margin-bottom:0}
+.kicker{font:600 14px/1.3 var(--display);color:var(--green);margin:6px 0 0}
+.fig{font:italic 600 1.15em var(--serif);white-space:nowrap}
+.small{font:500 14px/1.4 var(--display);color:var(--muted)}
+.memo{font-size:.94em;border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+.slip a{color:inherit;text-underline-offset:3px}
+.ctl{display:grid;gap:6px;margin:14px 0 6px}
+.ctl label{font:600 14px/1.3 var(--display);display:flex;justify-content:space-between;gap:12px}
+.ctl output{font:italic 600 20px/1 var(--serif)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:6px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;background:var(--you);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--you);border:2px solid var(--ink);border-radius:0}
+.big{font:italic 600 clamp(30px,1.4rem + 1.2vw,40px)/1.1 var(--serif);margin:10px 0 4px}
+.hero{min-height:100svh;align-items:flex-start;justify-content:flex-start}
+.hero-in{pointer-events:auto;padding-top:clamp(64px,13svh,132px);width:min(100%,44vw);color:var(--on-field);transition:color .6s}
+body:not([data-scene=hero]) .hero-in{color:var(--ink)}
+.hero h1{margin:0;font:italic 600 clamp(52px,6.4vw,108px)/.95 var(--serif);text-wrap:balance;letter-spacing:-.02em}
+.dek{font-size:clamp(19px,1.1rem + .3vw,23px);line-height:1.45;margin:22px 0 0;max-width:28em}
+.byline{margin:18px 0 0;font:600 14px/1.3 var(--display)}
+.back{color:inherit}
+@media (max-width:899px){
+  .hero-in{width:100%;padding-top:56px}
+  .hero h1{font-size:clamp(46px,13vw,84px)}
+  .step{align-items:flex-start;justify-content:stretch;min-height:118svh}
+  .step .slip{margin-top:62svh;width:100%;padding:18px 20px 20px;z-index:2}
+  .step:not(.on) .slip{opacity:0}
+  .ctlcard .intro.mhide{display:none}
+  .ctlcard .intro{font-size:15px;margin-bottom:6px}
+  .ctlcard .how{display:none}
+  .ctlcard input[type=range]{height:36px}
+  .ctlcard .ctl{margin:8px 0 2px}
+  .ctlcard .big{margin:6px 0 2px}
+  .step.tall{min-height:170svh}.step.tall .slip{top:60svh;margin-top:62svh}
+}
+</style>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="green" style="color:var(--green)"></i><i data-k="shade" style="color:var(--chart-band)"></i><i data-k="light" style="color:var(--light)"></i><i data-k="simple" style="color:var(--simple)"></i><i data-k="red" style="color:var(--red)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="bit" style="color:var(--bit)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="slip" style="color:var(--slip)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-serif" style="font-family:var(--serif)"></i><i class="p-mono" style="font-family:var(--mono)"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+  <div class="steps">
+
+    <header class="step hero" data-scene="hero">
+      <div class="hero-in">
+        <h1>The Power of Compounding</h1>
+        <p class="dek">Why the dullest chart in personal finance is my favorite one, told with ninety-eight years of market data and one dollar.</p>
+        <p class="byline">By Aaron Yan, whose dad jokes compound at roughly 7% a year</p>
+      </div>
+    </header>
+
+    <section class="step" data-scene="one"><div class="slip">
+      <p class="kicker">Start here</p>
+      <h2>This is your dollar</h2>
+      <p>It's yellow because it's yours, like the yellow dot in every story on this site.</p>
+      <p>Let's put it to work at 7% a year, a round number in the neighborhood of what US stocks have returned over long stretches after inflation.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="race" data-p0="0" data-p1="1"><div class="slip">
+      <p class="kicker">Simple vs. compound</p>
+      <h2>Interest on the interest</h2>
+      <p><b>Simple interest</b> pays 7 cents a year on your original dollar, forever. <b>Compound interest</b> pays 7% on whatever the pile has become.</p>
+      <p>Scroll to let fifty years go by. For the first decade they look almost the same, and then compound pulls away.</p>
+      <p class="small">Gray: simple. Green: compound. Yellow: your original dollar. Hover or tap any chart on this page for the numbers.</p>
+    </div></section>
+
+    <section class="step" data-scene="late"><div class="slip">
+      <p class="kicker">The weird part</p>
+      <h2>The good stuff shows up late</h2>
+      <p>After 40 years your dollar is worth <span class="fig">$14.97</span>. The next ten years alone add <span class="fig">$14.48</span>, more growth than the first forty years combined ($13.97).</p>
+      <p>This is why compounding feels so unrewarding for so long. Most of the payoff sits at the end of the chart, where you can't see it yet.</p>
+    </div></section>
+
+    <section class="step" data-scene="double"><div class="slip ctlcard">
+      <p class="kicker">Try it</p>
+      <h2>How long until it doubles?</h2>
+      <p class="intro mhide">A handy shortcut, the rule of 72: divide 72 by the rate, and you get roughly how many years it takes to double.</p>
+      <div class="ctl"><label for="rate">Yearly return <output id="rate-out">7%</output></label><input id="rate" type="range" min="1" max="12" step="1" value="7"></div>
+      <p class="big" id="dbl">Doubles every 10.2 years</p>
+      <p class="small" id="dbl-sub">After 50 years: $29.46 from one dollar</p>
+    </div></section>
+
+    <section class="step" data-scene="market"><div class="slip">
+      <p class="kicker">Real data, 1928 to 2025</p>
+      <h2>Real markets don't pay 7% every year</h2>
+      <p>Here is every year of the S&amp;P 500, dividends included. The average year returned about 12%, but almost no year was average.</p>
+      <p><span class="fig">26 of 98</span> years lost money. The worst, 1931, lost 44%. The best, 1954, gained 53%.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="growth" data-p0="0" data-p1="1"><div class="slip">
+      <p class="kicker">One dollar, 98 years</p>
+      <h2>Put $1 in at the start of 1928 and never touch it</h2>
+      <p>Scroll through the crash of 1929, the 1970s, the dot-com bust and 2008. Every one of them felt like the end at the time.</p>
+      <p>By the end of 2025 that dollar is worth <span class="fig">$11,576</span>. That's about 10% a year, compounded for 98 years.</p>
+      <p class="small">Log scale: each gridline is ten times the one below. Not adjusted for inflation.</p>
+    </div></section>
+
+    <section class="step" data-scene="windows"><div class="slip">
+      <p class="kicker">Time in the market</p>
+      <h2>The longer you hold, the narrower it gets</h2>
+      <p>Each dot is one stretch of history: every 1-year, 5-year, 10-year, 20-year and 30-year window since 1928, plotted by its yearly return.</p>
+      <p>Over one year, 27% of windows lost money. Over 20 years, <span class="fig">none did</span>. The worst 30-year stretch still made 8% a year.</p>
+    </div></section>
+
+    <section class="step" data-scene="savers"><div class="slip">
+      <p class="kicker">Two savers, 7% a year</p>
+      <h2>Starting early beats saving more</h2>
+      <p>Both save the same $200 a month.</p>
+      <ul>
+        <li class="a"><b>Saver A</b> starts at 25 and stops at 35. Contributes a total of <span class="fig">$24,000</span> over ten years.</li>
+        <li class="b"><b>Saver B</b> starts at 35 and keeps going to 65. Contributes a total of <span class="fig">$72,000</span> over thirty years.</li>
+      </ul>
+      <p>B puts in 3x as much money as A. And A still ends up ahead at 65: <span class="fig">$270k</span> to <span class="fig">$243k</span>. That's because A's money, started ten years earlier, had 30+ years to compound.</p>
+      <p>In each chart, the shaded part is what that saver put in. The space above it, up to the line, is growth.</p>
+    </div></section>
+
+    <section class="step" data-scene="buffett"><div class="slip">
+      <p class="kicker">From my favorite personal finance book</p>
+      <h2>Time was on Warren Buffett's side</h2>
+      <p>In The Psychology of Money (2020), Morgan Housel points out that Warren Buffett was worth $84.5 billion as the book was written, when he was about 89. Of that, $81.5 billion came after he qualified for Social Security in his mid-60s. Each square here is a billion dollars.</p>
+      <p>Buffett was a remarkable investor. He also started investing seriously at 10 and kept at it for the rest of his life, so his money had far more time to compound than most people's ever gets.</p>
+      <p class="memo">Warren Buffett passed away on December 1, 2026, at 96. I'm forever grateful for his lessons, and for introducing me and millions of others to investing the boring but effective way: low-cost index funds. <a href="https://www.berkshirehathaway.com/dec0126.pdf">Berkshire's announcement and Greg Abel's tribute</a>.</p>
+    </div></section>
+
+    <section class="step" data-scene="you"><div class="slip ctlcard">
+      <p class="kicker">Your turn</p>
+      <h2>Try it with real history</h2>
+      <p class="intro">Set your age and how much you'd invest each month. We replay that plan in the S&amp;P 500 until you turn 65, starting in every year since 1928 with enough history.</p>
+      <div class="ctl"><label for="age">Your age <output id="age-out">30</output></label><input id="age" type="range" min="18" max="60" step="1" value="30"></div>
+      <div class="ctl"><label for="amt">Monthly <output id="amt-out">$200</output></label><input id="amt" type="range" min="25" max="2000" step="25" value="200"></div>
+      <p class="big" id="you-mid">$877k</p>
+      <p class="small" id="you-sub">Typical outcome. You'd put in $84,000.</p>
+      <p class="small how">On the chart, each dot is one starting year: green ended with more than you put in, red with less. The yellow square marks the typical result.</p>
+      <p class="small">Past returns in future dollars, before fees and taxes. Not financial advice.</p>
+    </div></section>
+
+    <section class="step" data-scene="end"><div class="slip">
+      <h2>Boring, on purpose</h2>
+      <p>None of this needs a clever stock pick. It needs a decent return, like a low-cost index fund that owns the whole market, a long time, and the patience not to interrupt it.</p>
+      <p>That last part is the hard one, and it's why this is my favorite chart: it rewards the thing that feels like doing nothing.</p>
+      <p>Happy compounding!</p>
+      <p class="small">For Warren Buffett, 1930 to 2026.</p>
+    </div></section>
+
+  </div>
+</section>
+
+<style>
+.notes{background:var(--slip);border-top:2px solid var(--ink);padding:clamp(44px,6vw,88px) max(24px,5vw)}
+.notes-in{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.notes h2{grid-column:1 / -1;font:600 clamp(32px,2rem + 1.2vw,48px)/1.05 var(--serif);margin:0}
+.notes h3{font:700 17px/1.3 var(--display);margin:0 0 8px}
+.notes p{margin:0 0 10px;font-size:16px}
+footer{padding:24px max(24px,5vw) 30px;font:500 13px/1.4 var(--display);color:var(--muted);background:var(--slip);border-top:1px solid var(--rule)}
+@media (max-width:719px){.notes-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="n-h">
+  <div class="notes-in">
+    <h2 id="n-h">About the numbers</h2>
+    <div>
+      <h3>Market data</h3>
+      <p>Annual S&amp;P 500 total returns (dividends reinvested), 1928 to 2025, from <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Aswath Damodaran's historical returns table</a> at NYU Stern, updated January 2026. Figures are nominal: not adjusted for inflation, and before fees and taxes.</p>
+      <p>Rolling windows use every start year with enough history after it. The calculator and the two savers add a year of contributions at the start of each year (monthly deposits give slightly lower totals, about $262k vs $235k for the savers). The calculator's "today's money" figure assumes about 3% inflation a year, roughly the long-run US average.</p>
+    </div>
+    <div>
+      <h3>The smooth examples</h3>
+      <p>The dollar, the doubling slider and the two savers use a steady 7% a year, the kind of round number people use for long-run, after-inflation stock returns. Real years are bumpy, which is the point of the second half.</p>
+      <h3 style="margin-top:18px">The book</h3>
+      <p>The Buffett figures are from the chapter on compounding in Morgan Housel's The Psychology of Money (published September 2020), using his net worth as the book was written, when Buffett was about 89. This page is for curiosity, not financial advice.</p>
+    </div>
+  </div>
+</section>
+<style>
+.mo{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(40px,6vw,80px) max(24px,5vw) clamp(40px,5vw,64px);font-family:var(--display,"Geist",Arial,sans-serif)}
+.mo-in{max-width:1180px}
+.mo-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.mo h2{margin:0;font:700 clamp(28px,1.6rem + 1vw,40px)/1.05 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.02em;color:var(--ink)}
+.mo-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font:600 15px/1 var(--display,"Geist",Arial,sans-serif);text-decoration:none;background:transparent}
+.mo-home-sq,.mo-sw{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--ink)}
+.mo-meta{display:flex;align-items:center;gap:10px}
+.mo-sw{width:9px;height:9px;outline:0;background:var(--mo-c)}
+.mo-home:hover{background:var(--ink);color:var(--paper)}
+.mo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mo-card{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:var(--paper);min-height:170px}
+.mo-art{min-height:140px}
+.mo-impact .mo-art{background:radial-gradient(circle,var(--impact-bit,#88ccf2) 0 2.2px,transparent 2.6px) 0 0/12px 12px,var(--impact-field,#02384d)}
+.mo-money .mo-art{background:repeating-linear-gradient(90deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),repeating-linear-gradient(0deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),linear-gradient(to top right,var(--money-bit,#66deb9) 50%,var(--money-field,#004533) 50%)}
+/* the movie: a thick ring of bits on its purple field, cut from a dot screen with a ring-shaped mask */
+.mo-movie .mo-art{position:relative;background:var(--movie-field,#3c087e);overflow:hidden}
+.mo-movie .mo-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--movie-bit,#d1c1ff) 0 2.2px,transparent 2.6px) 50% 50%/10px 10px;-webkit-mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%);mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%)}
+.mo-txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.mo-meta{font:600 13px/1.3 var(--display,"Geist",Arial,sans-serif);color:var(--muted)}
+.mo-card h3{margin:0;font:700 22px/1.1 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.01em}
+.mo-card p{margin:0;font:400 16px/1.45 var(--serif,var(--body,Georgia,serif))}
+.mo-go{margin-top:auto;padding-top:6px;font:700 14px/1.3 var(--display,"Geist",Arial,sans-serif)}
+a.mo-card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mo-grid{perspective:900px}
+a.mo-card{position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+a.mo-card:hover,a.mo-card:focus-visible{box-shadow:8px 8px 0 var(--mo-c,var(--ink))}
+a.mo-card:focus-visible{transform:translate(-4px,-4px);outline:3px solid var(--ink);outline-offset:3px}
+a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:3px 3px 0 var(--mo-c,var(--ink));transition-duration:.08s}
+.mo-impact{--mo-c:var(--impact-shade,#24a3e0)}.mo-money{--mo-c:var(--money-shade,#09b585)}.mo-movie{--mo-c:var(--movie-shade,#720eec)}
+@media (prefers-reduced-motion:reduce){a.mo-card{transition:none}}
+body[data-story=impact] .mo-impact,body[data-story=money] .mo-money,body[data-story=movie] .mo-movie{display:none}
+@media (max-width:719px){.mo-grid{grid-template-columns:minmax(0,1fr)}.mo-card{grid-template-columns:96px minmax(0,1fr);min-height:0}}
+</style>
+<section class="mo" aria-labelledby="mo-h">
+  <div class="mo-in">
+    <div class="mo-top"><h2 id="mo-h">More stories</h2><a class="mo-home" href="../"><span class="mo-home-sq" aria-hidden="true"></span>Back to the front page</a></div>
+    <div class="mo-grid">
+      <a class="mo-card mo-impact" href="../impact-machine/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Work, 12 minute read</span><h3>The Impact Measurement Machine</h3><p><span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and one coin flip.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-money" href="../compounding/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Money, 10 minute read</span><h3>The Power of Compounding</h3><p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-movie" href="../your-attention-is-everything/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Film, 11 minute read</span><h3>Your attention is everything</h3><p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p><span class="mo-go">Read the story</span></div></a>
+    </div>
+  </div>
+</section>
+<script>
+/* "More stories" cards lift and tilt toward the pointer, like the homepage cards */
+{ const fine = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('a.mo-card').forEach(c => {
+    c.addEventListener('pointermove', e => { if (!fine.matches || calm.matches) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `translate(-4px,-4px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') c.style.transform = 'translate(-3px,-3px)'; });
+    c.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => { c.style.transform = ''; }, 180); });
+  }); }
+</script>
+
+<footer>The Power of Compounding, by Aaron Yan. Not financial advice.</footer>
+</main>
+
+<script>
+{
+const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
+/* S&P 500 total returns, 1928 to 2025 (Damodaran, NYU Stern) */
+const RET = [43.81,-8.30,-25.12,-43.84,-8.64,49.98,-1.19,46.74,31.94,-35.34,29.28,-1.10,-10.67,-12.77,19.17,25.06,19.03,35.82,-8.43,5.20,5.70,18.30,30.81,23.68,18.15,-1.21,52.56,32.60,7.44,-10.46,43.72,12.06,0.34,26.64,-8.81,22.61,16.42,12.40,-9.97,23.80,10.81,-8.24,3.56,14.22,18.76,-14.31,-25.90,37.00,23.83,-6.98,6.51,18.52,31.74,-4.70,20.42,22.34,6.15,31.24,18.49,5.81,16.54,31.48,-3.06,30.23,7.49,9.97,1.33,37.20,22.68,33.10,28.34,20.89,-9.03,-11.85,-21.97,28.36,10.74,4.83,15.61,5.48,-36.55,25.94,14.82,2.10,15.89,32.15,13.52,1.38,11.77,21.61,-4.23,31.21,18.02,28.47,-18.04,26.06,24.88,17.78].map(v => v / 100);
+const Y0 = 1928, NY = RET.length, MEAN = RET.reduce((s, v) => s + v, 0) / NY;
+const VAL = [1]; RET.forEach(r => VAL.push(VAL[VAL.length - 1] * (1 + r)));
+const WIN = [1, 5, 10, 20, 30].map(n => { const out = []; for (let i = 0; i + n <= NY; i++) { let g = 1; for (let k = i; k < i + n; k++) g *= 1 + RET[k]; out.push({ s: Y0 + i, r: g ** (1 / n) - 1 }); } return { n, out }; });
+const money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3).toLocaleString('en-US') + 'k' : v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : '$' + v.toFixed(2);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), probe = document.getElementById('probe');
+const KEYS = ['ink', 'muted', 'rule', 'shade', 'green', 'light', 'simple', 'red', 'field', 'onfield', 'bit', 'you', 'onyou', 'bg', 'slip'], C = {};
+let SANS = 'sans-serif', SERIF = 'serif', MONO = 'monospace';
+function pal() { for (const k of KEYS) C[k] = getComputedStyle(probe.querySelector('[data-k="' + k + '"]')).color; SANS = getComputedStyle(probe.querySelector('.p-sans')).fontFamily; SERIF = getComputedStyle(probe.querySelector('.p-serif')).fontFamily; MONO = getComputedStyle(probe.querySelector('.p-mono')).fontFamily; }
+
+/* motion: one easing for movement (cubic in-out), one gentle overshoot for things that appear */
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const seg = (t, s, d) => ease(cl((t - s) / d));
+const pop = (t, s, d) => { const x = cl((t - s) / d), c = 1.3; return x >= 1 ? 1 : 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerpR = (A, B, e) => A.map((v, i) => v + (B[i] - v) * e);
+let EL = 1e9, DT = 16, MOV = false, FA = 1;
+/* frame-rate independent smoothing toward a target; flags MOV so the loop keeps drawing until settled */
+function approach(cur, tgt, tau, eps) { if (RM.matches || cur == null || !isFinite(cur)) return tgt; const v = cur + (tgt - cur) * (1 - Math.exp(-DT / tau)); if (Math.abs(v - tgt) <= eps) return tgt; MOV = true; return v; }
+
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dcache = new Map();
+function dither(col, d) { d = Math.round(cl(d) * 16) / 16; const id = col + d; if (dcache.has(id)) return dcache.get(id); const t = document.createElement('canvas'); t.width = t.height = 8; const g = t.getContext('2d'); g.fillStyle = col;
+  for (let i = 0; i < 16; i++) if (d > (BAYER[i] + .5) / 16) g.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); const p = ctx.createPattern(t, 'repeat'); dcache.set(id, p); return p; }
+function txt(t, x, y, o = {}) { if (o.a !== undefined && o.a <= 0) return; const ga = ctx.globalAlpha; if (o.a !== undefined) ctx.globalAlpha = ga * o.a;
+  ctx.font = (o.it ? 'italic ' : '') + (o.w || 500) + ' ' + (o.s || 14) + 'px ' + (o.serif ? SERIF : o.mono ? MONO : SANS); ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'alphabetic';
+  if (o.halo !== false) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = o.hc || C.bg; ctx.strokeText(t, x, y); } ctx.fillStyle = C[o.c || 'ink']; ctx.fillText(t, x, y); ctx.globalAlpha = ga; }
+const tw = (t, f) => { ctx.font = f; return ctx.measureText(t).width; };
+const line = (x0, y0, x1, y1, c, w = 1, dash) => { ctx.strokeStyle = C[c]; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]); };
+const dbl = (x, y, w, c = 'ink') => { if (w <= 0) return; line(x, y + .5, x + w, y + .5, c, 1); line(x, y + 3.5, x + w, y + 3.5, c, 1); };
+const dot = (x, y, r, c) => { ctx.fillStyle = C[c] || c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 7); ctx.fill(); };
+/* a label on a small paper chip, for notes that sit on top of marks */
+function chip(t, x, y, a) { if (a <= 0) return; const w = tw(t, '700 13px ' + SANS), ga = ctx.globalAlpha; ctx.globalAlpha = ga * a; ctx.fillStyle = C.bg; ctx.fillRect(x - w - 8, y - 10, w + 8, 20); ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.strokeRect(x - w - 7.5, y - 9.5, w + 7, 19); ctx.globalAlpha = ga; txt(t, x - 4, y + 4.5, { al: 'right', s: 13, w: 700, halo: false, a }); }
+/* annotation: a short elbow leader from a mark to a label */
+function callout(x0, y0, x1, y1, label, o = {}) { const a = o.a === undefined ? 1 : o.a; if (a <= 0) return; const ga = ctx.globalAlpha; ctx.globalAlpha = ga * a;
+  ctx.strokeStyle = C[o.lc || 'ink']; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + .5, y0); ctx.lineTo(x0 + .5, y1 + .5); ctx.lineTo(x1, y1 + .5); ctx.stroke(); ctx.globalAlpha = ga;
+  txt(label, x1 + (o.al === 'right' ? -4 : 4), y1 + 4.5, { s: 13, w: 700, al: o.al || 'left', c: o.c, a }); }
+
+let W = 0, H = 0, DPR = 1, ST = null;
+function fitStage() { stage(); if (W >= 900 || lastK < 0) return; const s = steps[lastK].querySelector('.ctlcard'); if (!s) { dirty = true; return; } const top = parseFloat(s.style.top) || H * .58; ST.h = Math.max(150, Math.min(ST.h, top - ST.y - 18)); dirty = true; }
+function stage() { const wide = W >= 900, g = Math.max(W * .05, 24);
+  if (wide) { const col = Math.min(480, W * .36); ST = { x: g + 24, y: H * .1, w: W - 2 * g - col - 72, h: H * .8, wide }; } else ST = { x: 16, y: 64, w: W - 32, h: Math.max(220, H * .57 - 64), wide }; }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); stage();
+  document.querySelectorAll('.step .slip').forEach(c => { if (W < 900) { c.style.position = 'sticky'; c.style.top = Math.round(Math.max(H * .58, H - c.offsetHeight - 86)) + 'px'; } else { c.style.position = ''; c.style.top = ''; } }); fitStage(); }
+
+/* ledger paper: ruled lines and a double margin rule */
+function paper() { ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = .55; for (let y = 32; y < H; y += 32) line(0, y + .5, W, y + .5, 'rule', 1); ctx.globalAlpha = .8;
+  const mx = W >= 900 ? Math.max(W * .05, 24) : 8; line(mx + .5, 0, mx + .5, H, 'rule', 1); line(mx + 4.5, 0, mx + 4.5, H, 'rule', 1); ctx.globalAlpha = 1; }
+
+/* shared geometry, so the yellow dollar can travel between scenes */
+const RATE = .07;
+function stackGeo(st) { const ax = st.x + 46, aw = st.w - 58, base = st.y + st.h - 44, top = st.y + 48, k = (base - top) / 30; return { ax, aw, base, top, one: k, X: y => ax + y / 50 * aw, Y: v => base - v * k }; }
+const billRect = st => { const bw = Math.min(st.w * .7, 420), bh = bw * .44; return [st.x + st.w / 2 - bw / 2, st.y + st.h / 2 - bh / 2, bw, bh]; };
+const baseRect = st => { const g = stackGeo(st); return [g.X(0), g.base - g.one, g.X(1) - g.X(0), g.one]; };
+function heroGeo(box) { const hs = Array.from({ length: 30 }, (_, y) => Math.round(4 * 1.07 ** y)), top = Math.max(...hs), wide = W >= 900,
+    hx = box ? box.x : wide ? W * .52 : 16, hw = box ? box.w : wide ? W * .43 : W - 32, hy = box ? box.y : wide ? H * .14 : H * .6, hh = box ? box.h : wide ? H * .74 : H * .34, cell = Math.min(hw / 30, hh / top);
+  return { hs, hy, cell, ox: hx + (hw - cell * 30) / 2, base: hy + hh }; }
+const heroSq = () => { const g = heroGeo(); return [g.ox + g.cell * .14, g.base - g.cell + g.cell * .14, g.cell * .72, g.cell * .72]; };
+const rr = (px, py, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, py, w, h, Math.max(0, Math.min(r, w / 2, h / 2))) : ctx.rect(px, py, w, h); };
+/* the yellow bill; d = how much of its engraving shows (0 while it travels) */
+function drawBill([x, y, bw, bh], d, rad) { const A = ctx.globalAlpha;
+  if (d > 0) { ctx.globalAlpha = A * d; ctx.fillStyle = C.rule; rr(x + 6, y + 6, bw, bh, rad); ctx.fill(); }
+  ctx.globalAlpha = A; ctx.fillStyle = C.you; rr(x, y, bw, bh, rad); ctx.fill(); ctx.strokeStyle = C.onyou; ctx.lineWidth = 1.5; ctx.globalAlpha = A * Math.max(d, .35); ctx.stroke();
+  if (d > 0) { ctx.globalAlpha = A * d * .55; ctx.lineWidth = 1; rr(x + 10, y + 10, bw - 20, bh - 20, 3); ctx.stroke(); ctx.setLineDash([2, 3]); rr(x + 15, y + 15, bw - 30, bh - 30, 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = A * d;
+    const ox = x + bw / 2, oy = y + bh / 2; ctx.beginPath(); ctx.ellipse(ox, oy, bw * .2, bh * .3, 0, 0, 7); ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = C.onyou; ctx.textAlign = 'center'; ctx.font = 'italic 600 ' + Math.round(bh * .3) + 'px ' + SERIF; ctx.fillText('$1', ox, oy + bh * .1);
+    ctx.font = '700 ' + Math.round(bh * .16) + 'px ' + SERIF; ctx.textAlign = 'left'; ctx.fillText('1', x + 24, y + 26 + bh * .1); ctx.textAlign = 'right'; ctx.fillText('1', x + bw - 24, y + bh - 24);
+    ctx.font = '600 ' + Math.max(11, Math.round(bh * .075)) + 'px ' + SANS; ctx.textAlign = 'right'; ctx.fillText('one dollar', x + bw - 26, y + 30); ctx.textAlign = 'left'; ctx.fillText('yours', x + 26, y + bh - 26); }
+  ctx.globalAlpha = A; }
+
+/* compound vs simple, in three layers: your original $1 (yellow), simple interest (grey wedge), interest on the interest (green) */
+const cmp = y => (1 + RATE) ** y, smp = y => 1 + RATE * y;
+function stacks(st, years, o) { const { ax, aw, base, one, X, Y } = stackGeo(st), a = o.a, la = o.la === undefined ? 1 : o.la, n = cl(years, 0, 50), right = X(50) + 4;
+  ctx.globalAlpha = a;
+  [0, 10, 20, 30].forEach(v => { line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); txt('$' + v, ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+  if (o.shade > 0) { const e = o.shade, bx = X(40) + (1 - e) * (X(50) - X(40)); ctx.fillStyle = C.shade; ctx.fillRect(bx, st.y + 20, X(50) - bx, base - st.y - 20); txt('Years 41 to 50', (X(40) + X(50)) / 2, st.y + 14, { al: 'center', s: 13, w: 700, a: cl((e - .5) * 2) }); }
+  const path = (f, from, to) => { for (let i = 0; i <= 100; i++) { const y = from + (to - from) * i / 100; ctx.lineTo(X(y), Y(f(y))); } };
+  if (n > .02) {
+    ctx.fillStyle = dither(C.green, .3); ctx.beginPath(); ctx.moveTo(X(0), Y(1)); path(cmp, 0, n); ctx.lineTo(X(n), Y(smp(n))); ctx.lineTo(X(0), Y(1)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = dither(C.simple, .45); ctx.beginPath(); ctx.moveTo(X(0), Y(1)); ctx.lineTo(X(n), Y(smp(n))); ctx.lineTo(X(n), Y(1)); ctx.closePath(); ctx.fill(); }
+  if (!o.hideBase) { ctx.fillStyle = C.you; ctx.fillRect(X(0), Y(1), X(Math.max(1, n)) - X(0), one); }
+  if (n > .02) { ctx.lineJoin = 'round'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = C.simple; ctx.beginPath(); ctx.moveTo(X(0), Y(1)); ctx.lineTo(X(n), Y(smp(n))); ctx.stroke();
+    ctx.strokeStyle = C.green; ctx.beginPath(); ctx.moveTo(X(0), Y(1)); path(cmp, 0, n); ctx.stroke(); }
+  ctx.globalAlpha = a; line(ax, base + .5, ax + aw, base + .5, 'ink', 1.5);
+  [0, 10, 20, 30, 40, 50].filter(y => st.w >= 560 || y !== 40).forEach(y => txt(y === 50 ? '50 years' : String(y), X(y) + (y === 0 ? 3 : 0), base + 18, { al: y === 50 ? 'right' : y === 0 ? 'right' : 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }));
+  if (o.you > 0 && !o.hideBase) { const x0 = X(0) + Math.min(7, (X(1) - X(0)) * .8); callout(x0, Y(.5), x0 + 10, base + 32, 'Your original $1', { a: o.you }); }
+  /* scroll-driven notes */
+  { const e = seg(n, 8, 2.5) * (1 - seg(n, 22, 4)) * la; if (e > 0) { const x = X(10), y = Y(cmp(10)) - 5, y1 = y - 86; callout(x, y, x + 10, y1, 'Almost the same', { a: e }); txt('for the first decade', x + 14, y1 + 20.5, { s: 13, w: 700, a: e }); } }
+  { const e = seg(n, 45, 3) * (o.ann2 === undefined ? 1 : o.ann2); if (e > 0) { const x = X(44) - 7, y = Y(cmp(44)); ctx.globalAlpha = a * e; line(x - 22, y + .5, x, y + .5, 'ink', 1); ctx.globalAlpha = a; txt('Then compound runs away', x - 26, y + 4.5, { al: 'right', s: 13, w: 700, a: e }); } }
+  if (o.brk > 0) { const e = o.brk, bx = X(40) - 6, y40 = Y(cmp(40)), y50 = Y(cmp(50)), yt = y40 + (y50 - y40) * e, gain = cmp(50) - cmp(40), first = cmp(40) - 1, my = (y40 + y50) / 2;
+    ctx.globalAlpha = a * .55 * e; line(bx + 4, y50 + .5, X(50), y50 + .5, 'ink', 1, [2, 3]); line(bx + 4, y40 + .5, X(50), y40 + .5, 'ink', 1, [2, 3]);
+    ctx.globalAlpha = a; line(bx + .5, y40, bx + .5, yt, 'ink', 1.5); line(bx, y40 + .5, bx + 5, y40 + .5, 'ink', 1.5); if (e > .98) line(bx, y50 + .5, bx + 5, y50 + .5, 'ink', 1.5);
+    txt('+$' + (gain * e).toFixed(2), bx - 8, my + 2, { al: 'right', s: 22, w: 600, it: 1, serif: 1, c: 'green', a: cl(e * 3) });
+    txt('in years 41 to 50', bx - 8, my + 20, { al: 'right', s: 13, w: 700, a: cl(e * 3) });
+    txt('vs +$' + first.toFixed(2) + ' in years 1 to 40', bx - 8, my + 37, { al: 'right', s: 13, c: 'muted', a: seg(e, .6, .4) }); }
+  /* heads: values ride the ends of the two shapes, then settle as direct labels */
+  if (n > .02 && !o.hideBase) { const hx = X(n), yc = Y(cmp(n)), ys = Y(smp(n)), yy = Math.round(n), la2 = cl(n * 2 - .2);
+    dot(hx, ys, 4, 'simple'); dot(hx, yc, 4.5, 'green');
+    if (yy >= 1) { const lc = 'Compound ' + money(cmp(yy)), ls = 'Simple ' + money(smp(yy)), wc = tw(lc, 'italic 600 20px ' + SERIF), ws = tw(ls, 'italic 600 17px ' + SERIF);
+      const fc = cl((hx + 12 + wc - right) / (wc + 24)), fs = cl((hx + 12 + ws - right) / (ws + 24));
+      txt(lc, hx + 10 - fc * (wc + 20), yc - 8, { s: 20, w: 600, it: 1, serif: 1, c: 'green', a: la2 });
+      txt(ls, hx + 10 - fs * (ws + 20), Math.min(base - 5, ys + 20), { s: 17, w: 600, it: 1, serif: 1, c: 'muted', a: la2 });
+      txt('After ' + yy + (yy === 1 ? ' year' : ' years'), ax + 12, st.y + 30, { s: 14, w: 700, a: la2 }); } }
+  ctx.globalAlpha = 1;
+}
+const S = { rate: .07, rD: .07, age: 30, amt: 200 };
+const YS = { lo: null, hi: null, put: 0, med: 0, r: 0, P: new Map() };
+const youMid = document.getElementById('you-mid');
+function youModel() { const yrs = 65 - S.age, m = S.amt * 12, outs = []; for (let i = 0; i + yrs <= NY; i++) { let v = 0; for (let k = i; k < i + yrs; k++) { v += m; v *= 1 + RET[k]; } outs.push({ s: Y0 + i, v }); }
+  const put = m * yrs, vs = outs.map(o => o.v).sort((p, q) => p - q), med = vs[Math.floor(vs.length / 2)] || 0, below = vs.filter(v => v < put).length; return { yrs, outs, put, vs, med, below, today: med / 1.03 ** yrs }; }
+/* two savers: shared geometry for the drawing and the hover. Balances add $2,400 at the start of each year, then grow 7% */
+const svRun = (s, e) => { const v = [0], p = [0]; let b = 0, q = 0; for (let g = 25; g < 65; g++) { if (g >= s && g < e) { b += 2400; q += 2400; } b *= 1.07; v.push(b); p.push(q); } return [v, p]; };
+const [SVA, SVPA] = svRun(25, 35), [SVB, SVPB] = svRun(35, 65);
+/* two savers, stacked so ages line up: A on top, B below, one shared $ scale */
+function svGeo(st) { const narrow = st.w < 560, ax = st.x + 56, right = st.x + st.w - 8, pw = right - ax, head = 40, mid = 46, foot = 40, ph = Math.max(80, (st.h - head - mid - foot) / 2);
+  const mk = (k, s, p, c, top, sub, at) => { const base = top + ph; return { k, s, p, c, top, base, sub, at, x0: ax, x1: right, X: age => ax + (age - 25) / 40 * pw, Yv: v => base - v / 300000 * ph }; };
+  const A = mk('A', SVA, SVPA, 'green', st.y + head, 'saves from 25 to 35', 'stops at 35'), B = mk('B', SVB, SVPB, 'ink', st.y + head + ph + mid, 'saves from 35 to 65', 'starts at 35');
+  return { narrow, ax, right, pw, P: [A, B] }; }
+const SC = {
+  hero(st, a, t, p, box) { const g = heroGeo(box), { hs, cell, ox, base, hy } = g;
+    ctx.globalAlpha = 1; ctx.fillStyle = FA < 1 ? dither(C.field, FA) : C.field; ctx.fillRect(0, 0, W, H);
+    const shown = 1 + 29 * ease(cl(t)), m = !box && prev === 'one' ? seg(EL, 0, 850) : 1;
+    if (!box) txt('$1 growing at 7% a year for 30 years', ox, hy - 10, { s: 13, w: 600, c: 'onfield', halo: false, a: seg(EL, 300, 500) });
+    for (let y = 0; y < 30; y++) { const k = cl(shown - y); if (!k) break; const n = Math.round(hs[y] * k); for (let j = 0; j < n; j++) { if (y === 0 && j === 0 && m < 1) continue; ctx.fillStyle = y === 0 && j === 0 ? C.you : C.bit; ctx.fillRect(ox + y * cell + cell * .14, base - (j + 1) * cell + cell * .14, cell * .72, cell * .72); } }
+    if (m < 1) drawBill(lerpR(billRect(OST || st), heroSq(), m), cl(1 - m * 3), 6 * (1 - m)); },
+  one(st, a, t) { const B = billRect(st), from = prev === 'hero' ? heroSq() : prev === 'race' || prev === 'late' ? baseRect(OST || st) : null;
+    const m = from ? seg(EL, 0, 850) : 1, e = from ? 1 : seg(EL, 0, 700), R = from ? lerpR(from, B, m) : [B[0], B[1] + (1 - e) * 24, B[2], B[3]], la = from ? seg(EL, 650, 400) : e;
+    ctx.globalAlpha = from ? 1 : a * e; drawBill(R, from ? cl((m - .7) / .3) : 1, 1 + 5 * m); ctx.globalAlpha = 1;
+    txt('$1.00', st.x + st.w / 2, B[1] - 22, { al: 'center', s: 40, w: 600, it: 1, serif: 1, a: la }); txt('Your dollar, ready to go to work', st.x + st.w / 2, B[1] + B[3] + 40, { al: 'center', s: 14, c: 'muted', a: la }); },
+  race(st, a, t, p) { const fromOne = prev === 'one', fromLate = prev === 'late', m = fromOne ? seg(EL, 0, 850) : 1;
+    stacks(st, 50 * p, { a: fromOne || fromLate ? 1 : a, shade: fromLate ? 1 - seg(EL, 0, 600) : 0, hideBase: m < 1, la: fromLate ? 1 : seg(EL, 450, 500), you: fromLate ? 1 : seg(EL, fromOne ? 800 : 300, 450), brk: fromLate ? 1 - seg(EL, 0, 450) : 0 });
+    if (m < 1) drawBill(lerpR(billRect(OST || st), baseRect(st), m), cl(1 - m * 3), 6 * (1 - m)); },
+  late(st, a, t) { const fr = prev === 'race', y0 = fr ? 50 * OP : 50, years = y0 + (50 - y0) * seg(EL, 0, 700);
+    stacks(st, years, { a: fr ? 1 : a, shade: seg(EL, fr ? 100 : 250, 650), la: fr ? 1 : seg(EL, 300, 500), you: fr ? 1 : seg(EL, 300, 450), ann2: fr ? 1 - seg(EL, 0, 450) : 0, brk: seg(EL, 650, 800) }); },
+  double(st, a, t) { S.rD = approach(S.rD, S.rate, 150, 2e-5); const r = S.rD, ax = st.x + 56, aw = st.w - 64, base = st.y + st.h - 26, hh = st.h - 70, X = y => ax + y / 50 * aw, lg = 9, Y = v => base - Math.log2(v) / lg * hh;
+    const e = seg(EL, 100, 1100), head = 50 * e, dt = Math.log(2) / Math.log(1 + r), la = seg(EL, 600, 450); ctx.globalAlpha = a;
+    for (let k = 0; k <= 9; k++) { const v = 2 ** k; line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); if (k % 2 === 0 || st.h > 520) txt('$' + v.toLocaleString('en-US'), ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); }
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); for (let y = 0; y < head; y += .25) ctx.lineTo(X(y), Y((1 + r) ** y)); ctx.lineTo(X(head), Y((1 + r) ** head)); ctx.stroke();
+    for (let k = 1; k * dt <= 50; k++) { const x = X(k * dt), y = Y(2 ** k), q = pop(head, k * dt, 4); if (q <= 0) break; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(x, y, 5 * q, 0, 7); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.stroke();
+      if (k <= 7) txt('×' + 2 ** k, x - 6, y - 10, { al: 'right', s: 13, w: 700, a: cl(q) }); }
+    ctx.fillStyle = C.you; ctx.fillRect(X(0) - 5, Y(1) - 5, 10, 10);
+    if (e > 0 && e < 1) dot(X(head), Y((1 + r) ** head), 4, 'ink');
+    line(ax, base + .5, ax + aw, base + .5, 'ink', 1.5);
+    [0, 10, 20, 30, 40, 50].forEach(y => txt(String(y), X(y), base + 18, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la })); txt('years', ax + aw, base + 34, { al: 'right', s: 13, c: 'muted', halo: false, a: la }); ctx.globalAlpha = 1; },
+  market(st, a, t) { const ax = st.x + 46, aw = st.w - 52, mid = st.y + st.h * .52, hh = st.h * .42, bw = aw / NY, Y = v => mid - v / .6 * hh, la = seg(EL, 700, 450); ctx.globalAlpha = a;
+    [-.4, -.2, .2, .4].forEach(v => { line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); txt((v > 0 ? '+' : '−') + Math.abs(v * 100) + '%', ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    RET.forEach((r, i) => { const k = pop(EL, i * 9, 520), x = ax + i * bw; if (k <= 0) return; ctx.globalAlpha = a * dimA('m' + i); ctx.fillStyle = r < 0 ? C.red : C.green; const y1 = Y(r * k); ctx.fillRect(x + bw * .12, Math.min(mid, y1), Math.max(1, bw * .76), Math.abs(y1 - mid)); });
+    ctx.globalAlpha = a; line(ax, mid + .5, ax + aw, mid + .5, 'ink', 1.5);
+    { const e = seg(EL, 1050, 600), ym = Y(MEAN); if (e > 0) { ctx.globalAlpha = a * .8; line(ax, ym + .5, ax + aw * e, ym + .5, 'ink', 1, [5, 3]); ctx.globalAlpha = a; chip('Average year, about ' + Math.round(MEAN * 100) + '%', ax + aw, ym, seg(EL, 1450, 300)); } }
+    [1930, 1950, 1970, 1990, 2010].forEach(y => txt(String(y), ax + (y - Y0 + .5) * bw, st.y + st.h - 4, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }));
+    { const an = seg(EL, 1100, 400), i1 = 1931 - Y0, i2 = 1954 - Y0, i3 = 2008 - Y0; txt('1931, −44%', ax + (i1 + 1.2) * bw, Y(RET[i1]) + 16, { s: 13, w: 700, c: 'red', a: an }); txt('1954, +53%', ax + (i2 + .5) * bw, Y(RET[i2]) - 10, { al: 'center', s: 13, w: 700, c: 'green', a: an });
+      txt('2008, −37%', ax + (i3 + .5) * bw, Y(RET[i3]) + 18, { al: 'center', s: 13, w: 700, c: 'red', a: an }); }
+    ctx.globalAlpha = 1; },
+  growth(st, a, t, p) { const ax = st.x + 64, aw = st.w - 70, base = st.y + st.h - 26, top = st.y + 30, X = i => ax + i / NY * aw, Y = v => base - (Math.log10(v) + .35) / 4.55 * (base - top), la = seg(EL, 300, 500); ctx.globalAlpha = a;
+    [.5, 1, 10, 100, 1000, 10000].forEach(v => { line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); txt(v < 1 ? '$0.50' : '$' + v.toLocaleString('en-US'), ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    const n = p * NY, full = Math.floor(n);
+    ctx.fillStyle = dither(C.green, .19); ctx.beginPath(); ctx.moveTo(X(0), base); for (let i = 0; i <= full; i++) ctx.lineTo(X(i), Y(VAL[i])); const fv = full < NY ? VAL[full] * (1 + RET[full] * (n - full)) : VAL[NY]; ctx.lineTo(X(n), Y(fv)); ctx.lineTo(X(n), base); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); for (let i = 0; i <= full; i++) ctx.lineTo(X(i), Y(VAL[i])); ctx.lineTo(X(n), Y(fv)); ctx.stroke();
+    /* crash callouts pop in as the line passes them */
+    [[1932, 'Great Depression', 'left', -1], [1974, '1973-74 crash', 'center', 1], [2002, 'Dot-com bust', 'right', 1], [2008, '2008', 'left', 1]].forEach(([yr, lab, al, dir]) => { const i = yr - Y0 + 1, d = n - i; if (d < 0) return;
+      const x = X(i), y = Y(VAL[i]), q = pop(d, 0, 1.6), ln = 14 * seg(d, .3, 1.2), ly = y + dir * (6 + ln); dot(x, y, 4 * q, 'red');
+      if (ln > 0) { ctx.globalAlpha = a; line(x + .5, y + dir * 6, x + .5, ly, 'red', 1); }
+      txt(lab, x + (al === 'left' ? -3 : al === 'right' ? 3 : 0), y + dir * 20 + (dir > 0 ? 10 : 0), { al, s: 13, w: 600, c: 'red', a: seg(d, .6, 1.2) }); });
+    ctx.globalAlpha = a; ctx.fillStyle = C.you; ctx.fillRect(X(0) - 5, Y(1) - 5, 10, 10);
+    callout(X(0), Y(1) - 8, X(0) + 10, Y(1) - 38, 'Your $1 goes in', { a: seg(EL, 350, 450) * (1 - cl(n / 1.2)) });
+    const yr = Math.min(2025, Y0 + Math.max(0, Math.round(n) - 1)), right = X(n) < ax + aw * .7, hx = X(n), hy = Y(fv), ha = cl((n - .6) * 2.5);
+    ctx.globalAlpha = a * .25; dot(hx, hy, 9, 'green'); ctx.globalAlpha = a; dot(hx, hy, 5, 'ink');
+    txt('End of ' + yr, hx + (right ? 12 : -12), hy - 34, { al: right ? 'left' : 'right', s: 13, c: 'muted', a: ha });
+    { const lab = fv >= 1000 ? fmt(fv) : '$' + fv.toFixed(2), w = tw(lab, 'italic 600 24px ' + SERIF); txt(lab, hx + (right ? 12 : -12), hy - 12, { al: right ? 'left' : 'right', s: 24, w: 600, it: 1, serif: 1, c: 'green', a: ha });
+      const u = cl((n - (NY - .6)) / .6); if (u > 0) dbl(right ? hx + 12 : hx - 12 - w, hy - 6, w * u, 'green'); }
+    line(ax, base + .5, ax + aw, base + .5, 'ink', 1.5); [1930, 1960, 1990, 2020].forEach(y => txt(String(y), X(y - Y0 + 1), base + 18, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la })); ctx.globalAlpha = 1; },
+  windows(st, a, t) { const rAll = Math.max(2.4, Math.min(4, (st.h - 50) / 5 / 16));
+    const lw = 64, ax = st.x + lw, aw = st.w - lw - 8, X = v => ax + (v + .5) / 1.05 * aw, rh = (st.h - 50) / 5, la = seg(EL, 900, 450); ctx.globalAlpha = a;
+    [-.4, -.2, 0, .2, .4].forEach(v => { line(X(v) + .5, st.y + 10, X(v) + .5, st.y + st.h - 34, v === 0 ? 'ink' : 'rule', v === 0 ? 1.5 : 1); txt((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100) + '%', X(v), st.y + st.h - 14, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    txt('Yearly return of each window', ax + aw, st.y + st.h + 6, { al: 'right', s: 13, c: 'muted', halo: false, a: la });
+    WIN.forEach((w, k) => { const cy = st.y + 10 + rh * (k + .5), t0 = k * 170, re = seg(EL, t0, 500); if (re <= 0) return; const r = rAll, bins = new Map(); let mx = 0; { const c = new Map(); w.out.forEach(o => { const b = Math.round(X(o.r) / (r * 2.2)), n = (c.get(b) || 0) + 1; c.set(b, n); mx = Math.max(mx, n); }); } const sp = Math.min(r * 2.1, rh * .92 / Math.max(1, mx));
+      txt(w.n + (w.n === 1 ? ' year' : ' years'), st.x, cy + 5, { s: 14, w: 700, halo: false, a: re });
+      const lost = w.out.filter(o => o.r < 0).length, pc = Math.round(lost / w.out.length * 100); txt(Math.round(pc * seg(EL, t0 + 150, 650)) + '% lost money', st.x, cy + 22, { s: 13, c: lost ? 'red' : 'green', w: 600, halo: false, a: re });
+      w.out.forEach(o => { const x = X(o.r), b = Math.round(x / (r * 2.2)), n = bins.get(b) || 0; bins.set(b, n + 1); const off = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * sp, e = pop(EL, t0 + (x - ax) / aw * 240, 480); if (e <= 0) return;
+        ctx.fillStyle = o.r < 0 ? C.red : C.green; ctx.globalAlpha = a * cl(e * 2) * dimA('w' + w.n + o.s); ctx.beginPath(); ctx.arc(b * r * 2.2, cy + off * Math.min(1, e) - (1 - e) * 26, r, 0, 7); ctx.fill(); if (REC) DOTS.push({ x: b * r * 2.2, y: cy + off, r, k: 'w', n: w.n, s: o.s, v: o.r }); }); ctx.globalAlpha = a; });
+    ctx.globalAlpha = 1; },
+  savers(st, a, t) { const g = svGeo(st), { P, narrow } = g, k = 40 * seg(EL, 450, 1300), la = seg(EL, 250, 450), lab = seg(EL, 1500, 500); ctx.globalAlpha = a;
+    const fl = Math.min(39, Math.floor(k)), f = k - fl, at = arr => arr[fl] + (arr[fl + 1] - arr[fl]) * f;
+    P.forEach((q, n) => { const { X, Yv, s, p, c, top, base } = q, cc = c === 'ink' ? undefined : c, fs = narrow ? 16 : 18;
+      (narrow ? [0, 150000, 300000] : [0, 100000, 200000, 300000]).forEach(v => { if (v) line(q.x0, Yv(v) + .5, q.x1, Yv(v) + .5, 'rule', 1); txt(v ? '$' + v / 1000 + 'k' : '$0', q.x0 - 8, Yv(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+      { const tl = 'Saver ' + q.k; txt(tl, q.x0, top - 14, { s: fs, w: 600, it: 1, serif: 1, c: cc, a: la }); txt(q.sub, q.x0 + tw(tl, 'italic 600 ' + fs + 'px ' + SERIF) + 10, top - 14, { s: 13, c: 'muted', w: 600, a: la }); }
+      ctx.globalAlpha = a; line(q.x0, base + .5, q.x1, base + .5, 'ink', 1.5);
+      if (k > 0) { const hx = X(25 + k);
+        /* shaded: money this saver has put in so far */
+        ctx.globalAlpha = a * .28 * dimA('v' + q.k); ctx.fillStyle = C[c]; ctx.beginPath(); ctx.moveTo(X(25), base); for (let i = 0; i <= fl; i++) ctx.lineTo(X(25 + i), Yv(p[i])); ctx.lineTo(hx, Yv(at(p))); ctx.lineTo(hx, base); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = a; ctx.strokeStyle = C[c]; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= fl; i++) ctx.lineTo(X(25 + i), Yv(p[i])); ctx.lineTo(hx, Yv(at(p))); ctx.stroke();
+        /* line: the balance, put in plus growth */
+        ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); for (let i = 0; i <= fl; i++) ctx.lineTo(X(25 + i), Yv(s[i])); ctx.lineTo(hx, Yv(at(s))); ctx.stroke(); dot(hx, Yv(at(s)), 4, c); }
+      /* age 35, lined up across both charts */
+      { const ea = seg(k, 10.5, 3); if (ea > 0) { const x = X(35); ctx.globalAlpha = a * .7 * ea; line(x + .5, top + 18, x + .5, base, 'ink', 1, [2, 3]); ctx.globalAlpha = a; txt(q.at, x + 6, top + 12, { s: 13, w: 700, a: ea }); } }
+      if (lab > 0) { const xr = q.x1 - 4, yt = Yv(s[40]), yp = Yv(p[40]), gr = s[40] - p[40];
+        txt(money(s[40]), xr - 10, yt + 6, { al: 'right', s: fs + 4, w: 600, it: 1, serif: 1, c: cc, a: lab });
+        /* growth label: find the age where the gap between the shading and the line is roomiest */
+        const lines = narrow ? ['growth', money(gr)] : ['growth ' + money(gr)], lw = Math.max(...lines.map(l => tw(l, '700 13px ' + SANS))), span = lw / g.pw * 40 + .5, lh = lines.length * 16,
+          sv = (arr, age) => { const a0 = Math.min(39, Math.floor(age - 25)), fr = age - 25 - a0; return arr[a0] + (arr[a0 + 1] - arr[a0]) * fr; };
+        let best = null; for (let ga = 37; ga + span <= 64.5; ga += .5) { const yh = Yv(sv(s, ga)), yl = Yv(sv(p, ga + span)), room = yl - yh; if (!best || room > best.room) best = { ga, yh, yl, room }; }
+        if (narrow) txt('growth ' + money(gr), xr - 10, yt + 24, { al: 'right', s: 13, w: 700, c: cc, a: lab });
+        else if (best && best.room > lh + 6) { const gy = (best.yh + best.yl) / 2 - lh / 2 + 12; lines.forEach((l, m) => txt(l, X(best.ga) + 2, gy + m * 16, { s: 13, w: 700, c: cc, a: lab })); }
+        txt('put in ' + money(p[40]), xr, base - yp > 22 ? base - 7 : yp - 8, { al: 'right', s: 13, w: 600, c: 'muted', a: lab }); } });
+    { const b = P[1].base; (narrow ? [25, 35, 45, 55, 65] : [25, 35, 45, 55, 65]).forEach(v => txt(String(v), P[1].X(v), b + 18, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la })); txt('age', P[1].x1, b + 34, { al: 'right', s: 13, c: 'muted', halo: false, a: la }); }
+    ctx.globalAlpha = 1; },
+  buffett(st, a, t) { const n = 85, cols = 10, s = Math.min(st.w / (cols + 6), (st.h - 70) / 9), ox = st.x + (st.w - cols * s) / 2, oy = st.y + (st.h - 9 * s) / 2 + 10, gap = 14, g0 = 650; ctx.globalAlpha = a;
+    for (let i = 0; i < n; i++) { const k = pop(EL, i < 3 ? 80 + i * 120 : g0 + (i - 3) * gap, 320); if (k <= 0) continue; const before = i < 3, half = i === 84, c = i % cols, r = Math.floor(i / cols), sz = s * .84 * k, w = sz * (half ? .5 : 1), cx = ox + c * s + s / 2, cy = oy + (8 - r) * s + s / 2;
+      ctx.globalAlpha = a * cl(k * 2) * dimA('b' + i); ctx.fillStyle = before ? C.ink : C.green; ctx.fillRect(half ? cx - s * .42 : cx - w / 2, cy - sz / 2, w, sz); }
+    ctx.globalAlpha = a; const cu = cl((EL - g0) / (81 * gap + 320)), v = cu >= 1 ? '81.5' : String(Math.floor(81.5 * ease(cu)));
+    txt('$3 billion by his mid-60s', ox, oy + 9 * s + 24, { s: 14, w: 700, a: seg(EL, 250, 350) }); txt('$' + v + ' billion more by about age 89', ox, oy - 12, { s: 14, w: 700, c: 'green', a: seg(EL, g0 - 100, 300) });
+    txt('1 square = $1 billion', ox, oy + 9 * s + 44, { s: 13, c: 'muted', a: seg(EL, 1600, 400) }); ctx.globalAlpha = 1; },
+  you(st, a, t) { const M = youModel(), { outs, put, vs, med, yrs } = M; if (!outs.length) return;
+    const lo0 = Math.log10(Math.min(vs[0], put) * .7), hi0 = Math.log10(Math.max(vs[vs.length - 1], put) * 1.3);
+    if (YS.lo === null) { YS.lo = lo0; YS.hi = hi0; YS.put = put; YS.med = med; YS.r = 0; }
+    YS.lo = approach(YS.lo, lo0, 170, 1e-4); YS.hi = approach(YS.hi, hi0, 170, 1e-4); YS.put = approach(YS.put, put, 170, put * 1e-4); YS.med = approach(YS.med, med, 170, med * 1e-4);
+    const lo = YS.lo, hi = YS.hi, ax = st.x + 8, aw = st.w - 16, X = v => ax + (Math.log10(v) - lo) / (hi - lo) * aw, cy = st.y + st.h * .52, la = seg(EL, 500, 450); ctx.globalAlpha = a;
+    ctx.save(); ctx.beginPath(); ctx.rect(st.x - 4, 0, st.w + 8, H); ctx.clip();
+    for (let e = Math.floor(lo); e <= hi; e++) [1, 2, 5].forEach(mlt => { const v = mlt * 10 ** e, x = X(v); if (x < ax - 1 || x > ax + aw + 1) return; line(x + .5, st.y + 20, x + .5, st.y + st.h - 30, 'rule', 1); if (mlt === 1 || aw > 520) txt(money(v), x, st.y + st.h - 10, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    ctx.globalAlpha = a; line(X(YS.put) + .5, st.y + 20, X(YS.put) + .5, st.y + st.h - 30, 'ink', 1.5, [4, 4]); { const fl = X(YS.put) > ax + aw * .6; txt('What you put in', X(YS.put) + (fl ? -6 : 6), st.y + st.h - 40, { s: 13, w: 700, al: fl ? 'right' : 'left', a: la }); }
+    let r0 = Math.max(3, Math.min(7, st.h / 60)); { const c = new Map(); let mx = 0; outs.forEach(o => { const b = Math.round(X(o.v) / (r0 * 2.2)), n = (c.get(b) || 0) + 1; c.set(b, n); mx = Math.max(mx, n); }); const need = mx * r0 * 2.1, room = st.h * .55; if (need > room) r0 = Math.max(1.8, r0 * room / need); }
+    YS.r = YS.r ? approach(YS.r, r0, 170, .02) : r0; const r = YS.r, bins = new Map(), seen = new Set();
+    outs.forEach((o, i) => { const tx0 = X(o.v), b = Math.round(tx0 / (r0 * 2.2)), n = bins.get(b) || 0; bins.set(b, n + 1); const tx = b * r0 * 2.2, ty = cy + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * r0 * 2.1;
+      let P = YS.P.get(o.s); if (!P) { P = { x: tx, y: ty, al: EL > 1200 ? 0 : 1 }; YS.P.set(o.s, P); } seen.add(o.s);
+      P.x = approach(P.x, tx, 150, .15); P.y = approach(P.y, ty, 150, .15); P.al = approach(P.al, 1, 140, .01); P.red = o.v < put;
+      const k = pop(EL, i / outs.length * 450, 520); if (k <= 0) return;
+      ctx.globalAlpha = a * cl(k * 2) * P.al * dimA('y' + o.s); ctx.fillStyle = P.red ? C.red : C.green; ctx.beginPath(); ctx.arc(P.x, P.y + (1 - k) * 18, r, 0, 7); ctx.fill();
+      if (REC) DOTS.push({ x: tx, y: ty, r, k: 'y', s: o.s, e: o.s + yrs - 1, v: o.v, put }); });
+    for (const [s, P] of YS.P) if (!seen.has(s)) { P.al = approach(P.al, 0, 90, .02); if (P.al <= 0) { YS.P.delete(s); continue; } ctx.globalAlpha = a * P.al; ctx.fillStyle = P.red ? C.red : C.green; ctx.beginPath(); ctx.arc(P.x, P.y, r, 0, 7); ctx.fill(); }
+    ctx.restore();
+    const ma = seg(EL, 650, 400); ctx.globalAlpha = a * ma; const x = X(YS.med), my = st.y + 44, q = Math.max(5, r * 1.4); line(x + .5, my + q, x + .5, cy - 4, 'ink', 1);
+    ctx.fillStyle = C.you; ctx.fillRect(x - q, my - q, q * 2, q * 2); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x - q, my - q, q * 2, q * 2);
+    const lab = 'Typical: ' + money(YS.med), fl = x + q + 8 + tw(lab, '700 14px ' + SANS) > st.x + st.w; txt(lab, fl ? x - q - 6 : x + q + 6, my + 5, { s: 14, w: 700, al: fl ? 'right' : 'left' });
+    if (scene === 'you') { const s = money(YS.med); if (youMid.textContent !== s) youMid.textContent = s; }
+    ctx.globalAlpha = 1; },
+  end(st, a, t) { SC.hero(st, a, t, 0, st); }
+};
+
+/* ---------- hover and tap: every chart explains itself ---------- */
+let REC = false, DOTS = [], PTR = null, HOV = null, HOVD = null, HA = 0;
+const dimA = id => HOVD && HOVD.id !== id && HOVD.id[0] === id[0] ? 1 - .55 * HA : 1;
+const pctS = v => (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
+const usd = v => v >= 1000 ? fmt(v) : '$' + v.toFixed(2);
+const nearestDot = (px, py, k) => { let best = null, bd = 14; for (const d of DOTS) { if (d.k !== k) continue; const dd = Math.hypot(d.x - px, d.y - py); if (dd < bd) { bd = dd; best = d; } } return best; };
+const HIT = {
+  race(st, px, py) { return HIT.stack(st, px, py, Math.floor(50 * sp + 1e-6)); },
+  late(st, px, py) { return HIT.stack(st, px, py, 50); },
+  stack(st, px, py, maxY) { const g = stackGeo(st); if (px < g.ax - 6 || px > g.ax + g.aw + 6 || py < st.y || py > g.base + 10) return null;
+    const y = Math.min(maxY, Math.max(0, Math.round((px - g.ax) / g.aw * 50))), vc = cmp(y), vs = smp(y);
+    return { id: 's' + y, ax: g.ax, base: g.base, pts: [[g.X(y), g.Y(vc)], [g.X(y), g.Y(vs)]], html: y ? '<b>After ' + y + (y === 1 ? ' year' : ' years') + '</b><span class="n g">Compound ' + usd(vc) + '</span><span class="n m">Simple ' + usd(vs) + '</span>Compound is ' + (vc / vs).toFixed(2) + '× simple' : '<b>Start</b><span class="n">$1.00</span>Your original dollar' }; },
+  double(st, px, py) { const r = S.rD, ax = st.x + 56, aw = st.w - 64, base = st.y + st.h - 26, hh = st.h - 70; if (px < ax - 8 || px > ax + aw + 8 || py > base + 10) return null;
+    const y = Math.round(cl((px - ax) / aw) * 50), v = (1 + r) ** y;
+    return { id: 'd' + y + r, ax, pt: [ax + y / 50 * aw, base - Math.log2(v) / 9 * hh], html: '<b>Year ' + y + ' at ' + Math.round(r * 100) + '%</b><span class="n g">' + usd(v) + '</span>Doubled ' + (Math.log2(v)).toFixed(1) + ' times' }; },
+  market(st, px, py) { const ax = st.x + 46, aw = st.w - 52, bw = aw / NY; if (px < ax || px > ax + aw || py < st.y || py > st.y + st.h) return null;
+    const i = Math.min(NY - 1, Math.floor((px - ax) / bw)), r = RET[i], mid = st.y + st.h * .52, hh = st.h * .42, y1 = mid - r / .6 * hh;
+    return { id: 'm' + i, rect: [ax + i * bw, Math.min(mid, y1) - 2, bw, Math.abs(y1 - mid) + 4], html: '<b>' + (Y0 + i) + '</b><span class="n ' + (r < 0 ? 'r' : 'g') + '">' + pctS(r) + '</span>S&amp;P 500, dividends included' }; },
+  growth(st, px, py) { const ax = st.x + 64, aw = st.w - 70, base = st.y + st.h - 26, top = st.y + 30, shown = Math.floor(sp * NY); if (px < ax - 8 || px > ax + aw + 8 || py > base + 10 || shown < 1) return null;
+    const i = Math.min(shown, Math.max(0, Math.round((px - ax) / aw * NY))), v = VAL[i], Y = v => base - (Math.log10(v) + .35) / 4.55 * (base - top);
+    return { id: 'g' + i, ax, pt: [ax + i / NY * aw, Y(v)], html: '<b>' + (i ? 'End of ' + (Y0 + i - 1) : 'Start of 1928') + '</b><span class="n g">' + usd(v) + '</span>' + (i ? 'That year: <span class="' + (RET[i - 1] < 0 ? 'r' : 'g') + '">' + pctS(RET[i - 1]) + '</span>' : 'Your dollar goes in') }; },
+  windows(st, px, py) { const d = nearestDot(px, py, 'w'); if (!d) return null; const tot = (1 + d.v) ** d.n;
+    return { id: 'w' + d.n + d.s, dot: d, html: '<b>' + d.n + (d.n === 1 ? ' year: ' + d.s : ' years: ' + d.s + ' to ' + (d.s + d.n - 1)) + '</b><span class="n ' + (d.v < 0 ? 'r' : 'g') + '">' + pctS(d.v) + ' a year</span>$1 became ' + usd(tot) }; },
+  savers(st, px, py) { const g = svGeo(st); if (px < g.ax - 8 || px > g.right + 8) return null; const q = g.P.find(q => py >= q.top - 10 && py <= q.base + 10); if (!q) return null;
+    const i = Math.round(cl((px - q.x0) / g.pw) * 40), x = q.X(25 + i), v = q.s[i], put = q.p[i];
+    return { id: 'v' + q.k, ax: q.x0, top: q.top, base: q.base, pts: [[x, q.Yv(v)]], html: '<b>Saver ' + q.k + ', age ' + (25 + i) + '</b><span class="n' + (q.c === 'green' ? ' g' : '') + '">' + fmt(v) + '</span><span class="m">put in ' + fmt(put) + '<br>growth ' + fmt(v - put) + '</span>' }; },
+  buffett(st, px, py) { const cols = 10, s = Math.min(st.w / (cols + 6), (st.h - 70) / 9), ox = st.x + (st.w - cols * s) / 2, oy = st.y + (st.h - 9 * s) / 2 + 10;
+    const c = Math.floor((px - ox) / s), row = 8 - Math.floor((py - oy) / s), i = row * cols + c; if (c < 0 || c >= cols || row < 0 || row > 8 || i >= 85) return null;
+    return { id: 'b' + i, rect: [ox + c * s, oy + (8 - row) * s, s, s], html: i < 3 ? '<b>Billion number ' + (i + 1) + '</b>Earned before his mid-60s' : '<b>Billion number ' + (i + 1) + '</b><span class="g">Earned after his mid-60s</span>' }; },
+  you(st, px, py) { const d = nearestDot(px, py, 'y'); if (!d) return null;
+    return { id: 'y' + d.s, dot: d, html: '<b>Invest ' + d.s + ' to ' + d.e + '</b><span class="n ' + (d.v < d.put ? 'r' : 'g') + '">' + money(d.v) + '</span>from ' + fmt(d.put) + ' put in' }; }
+};
+const tip = document.getElementById('tip');
+let tipOn = false, tipT = 0, tipHTML = '';
+function hideTip() { cv.classList.remove('hov'); if (!tipOn) return; tipOn = false; tip.classList.remove('show'); clearTimeout(tipT); tipT = setTimeout(() => { if (!tipOn) { tip.hidden = true; tipHTML = ''; } }, 200); }
+function hover() { const f = PTR && HIT[scene]; HOV = f ? HIT[scene](ST, PTR.x, PTR.y) : null; if (HOV) HOVD = HOV;
+  if (!HOV) { hideTip(); return; } cv.classList.add('hov');
+  if (HOV.html !== tipHTML) tip.innerHTML = tipHTML = HOV.html;
+  const fresh = !tipOn; if (fresh) { clearTimeout(tipT); tip.hidden = false; }
+  const w = tip.offsetWidth, h = tip.offsetHeight; let x = PTR.x + 16, y = PTR.y - h - 12; if (x + w > W - 8) x = PTR.x - w - 16; if (y < 8) y = PTR.y + 18; x = Math.max(8, x); y = Math.min(H - h - 8, y);
+  const cb = cv.getBoundingClientRect(), tf = 'translate3d(' + Math.round(x + cb.left) + 'px,' + Math.round(y + cb.top) + 'px,0)';
+  if (fresh) { tip.style.transition = 'none'; tip.style.transform = tf; void tip.offsetWidth; tip.style.transition = ''; tip.classList.add('show'); tipOn = true; } else if (tip.style.transform !== tf) tip.style.transform = tf; }
+/* the hovered mark stays bright while the rest dim; line charts get a soft crosshair */
+function drawHover() { const D = HOVD; if (!D || HA <= 0) return; const A = HA, base = D.base || ST.y + ST.h - 26; ctx.globalAlpha = A; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+  if (D.rect) { const [x, y, w, h] = D.rect; ctx.strokeRect(x + .5, y + .5, Math.max(2, w - 1), h); }
+  const pts = D.pts || (D.pt ? [D.pt] : []);
+  if (pts.length) { const x = pts[0][0]; ctx.globalAlpha = A * .5; line(x + .5, D.top !== undefined ? D.top : ST.y + 12, x + .5, base, 'ink', 1, [2, 3]);
+    ctx.globalAlpha = A * .3; for (const [px, py] of pts) line(D.ax, py + .5, px - 8, py + .5, 'ink', 1, [2, 3]);
+    ctx.globalAlpha = A; for (const [px, py] of pts) { dot(px, py, 6.5, 'bg'); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.stroke(); dot(px, py, 2.2, 'ink'); } }
+  if (D.dot) { ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(D.dot.x, D.dot.y, D.dot.r + 3.5, 0, 7); ctx.stroke(); }
+  ctx.globalAlpha = 1; }
+const ptrAt = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; PTR = ptrAt(e); hover(); dirty = true; });
+cv.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; PTR = null; hover(); dirty = true; });
+cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; PTR = ptrAt(e); hover(); dirty = true; });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target !== cv && PTR) { PTR = null; hover(); dirty = true; } });
+
+const steps = [...document.querySelectorAll('.step')];
+let scene = null, prev = null, OST = null, OP = 0, enterAt = -1e9, prog = 0, sp = 0, dirty = true, moving = false, lastNow = 0;
+const FIELD = { hero: 1, end: 1 };
+/* scene pairs with their own continuous hand-off (no cross-fade) */
+const LINK = new Set(['one>race', 'race>one', 'race>late', 'late>race', 'one>hero', 'hero>one']);
+const DUR = { hero: 1500, one: 1100, race: 1300, late: 1500, double: 1400, market: 1900, growth: 1000, windows: 1700, savers: 2300, buffett: 2300, you: 1400, end: 1500 };
+function measure() { const line = W >= 900 ? H * .72 : H * .86; let k = 0;
+  for (let j = 0; j < steps.length; j++) { const c = steps[j].querySelector('.slip') || steps[j]; if (c.getBoundingClientRect().top <= line) k = j; }
+  const el = steps[k]; let p = 0; if (el.classList.contains('tall')) { const r = el.getBoundingClientRect(); p = cl(((line - r.top) / r.height - .2) / .62); if (p > .996) p = 1; if (p < .004) p = 0; } return { sc: el.dataset.scene, p, k }; }
+let lastK = -1;
+function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now; const m = measure();
+  if (m.sc !== scene) { prev = scene; OP = sp; OST = ST; scene = m.sc; enterAt = now; document.body.dataset.scene = scene; PTR = null; HOV = HOVD = null; HA = 0; hideTip(); prog = sp = m.p; if (scene === 'you') { YS.lo = null; YS.P.clear(); } dirty = true; }
+  if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; dirty = true; }
+  if (m.k !== lastK) { lastK = m.k; steps.forEach((s, j) => s.classList.toggle('on', j === m.k)); fitStage(); }
+  const el = RM.matches ? 1e9 : now - enterAt, link = LINK.has(prev + '>' + scene), lag = link || !prev ? 0 : 160;
+  if (dirty || moving || el < (DUR[scene] || 1200) + lag + 120) { MOV = false; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); paper();
+    sp = approach(sp, prog, 85, 2e-4); HA = approach(HA, HOV ? 1 : 0, 70, .01); if (!HOV && HA <= 0) HOVD = null;
+    if (prev && !link && !RM.matches && el < 420 && SC[prev] && !FIELD[prev]) { const e = ease(cl(el / 400)); EL = 1e9; ctx.save(); ctx.translate(0, 12 * e); SC[prev](OST || ST, 1 - e, 1, OP); ctx.restore(); ctx.globalAlpha = 1; }
+    if (prev && FIELD[prev] && !FIELD[scene]) { const fa = 1 - seg(el, 0, 700); if (fa > 0) { ctx.globalAlpha = 1; ctx.fillStyle = dither(C.field, fa); ctx.fillRect(0, 0, W, H); } }
+    EL = el - lag; FA = FIELD[scene] && prev && !FIELD[prev] ? seg(el, 0, 700) : 1;
+    if (PTR) hover();
+    DOTS = []; REC = true; if (SC[scene]) SC[scene](ST, link ? 1 : seg(EL, 0, 420), cl(EL / DUR[scene]), sp); REC = false; ctx.globalAlpha = 1;
+    drawHover();
+    dirty = false; moving = MOV; }
+  requestAnimationFrame(frame); }
+
+/* controls */
+const rate = document.getElementById('rate'), age = document.getElementById('age'), amt = document.getElementById('amt');
+function setRate() { S.rate = +rate.value / 100; document.getElementById('rate-out').textContent = rate.value + '%'; const d = Math.log(2) / Math.log(1 + S.rate);
+  document.getElementById('dbl').textContent = 'Doubles every ' + d.toFixed(1) + ' years'; document.getElementById('dbl-sub').textContent = 'Rule of 72 guess: ' + (72 / +rate.value).toFixed(1) + ' years. After 50 years: ' + money((1 + S.rate) ** 50) + ' from one dollar.'; if (scene !== 'double') S.rD = S.rate; dirty = true; }
+rate.addEventListener('input', setRate); setRate();
+function setYou() { S.age = +age.value; S.amt = +amt.value; document.getElementById('age-out').textContent = age.value; document.getElementById('amt-out').textContent = '$' + (+amt.value).toLocaleString('en-US');
+  const M = youModel(), n = M.outs.length;
+  if (scene !== 'you' || RM.matches || !n) youMid.textContent = n ? money(M.med) : 'Not enough history';
+  document.getElementById('you-sub').textContent = n ? 'Typical across ' + n + ' starting years, about ' + money(M.today) + ' in today’s money. Range ' + money(M.vs[0]) + ' to ' + money(M.vs[n - 1]) + '. You’d put in ' + fmt(M.put) + '; ' + M.below + ' of ' + n + ' starts ended below that.' : '';
+  dirty = true; }
+age.addEventListener('input', setYou); amt.addEventListener('input', setYou);
+
+pal(); resize(); setYou();
+addEventListener('resize', resize);
+const refresh = () => { pal(); dcache.clear(); dirty = true; };
+document.addEventListener('themechange', refresh); /* the header toggle or the system: see theme-head.tpl.html */
+RM.addEventListener('change', () => { dirty = true; });
+if (document.fonts) document.fonts.ready.then(refresh);
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>
+</body>
+</html>

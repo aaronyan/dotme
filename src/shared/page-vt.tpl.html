@@ -1,0 +1,94 @@
+<style>
+/* Page to page: the yellow "you" square travels to its place on the next page while the old page
+   fades into the next page's field colour and the new page fades in on top. Reduced motion: no transition. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--vt-ease:cubic-bezier(.45,0,.15,1);--vt-wash:var(--paper,#ffffff)}
+::view-transition{background:var(--vt-wash)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:420ms;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes vt-in{0%,30%{opacity:0}100%{opacity:1}}
+::view-transition-group(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease);z-index:2}
+::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
+</style>
+<script>
+/* Which element carries the square: on the way out, the colour square of the link you used (a card or a
+   menu item), else the wordmark square; on the way in, the wordmark square, else the square on the card of
+   the story you came from (for Back, when the page is restored mid-scroll). Only on-screen squares travel. */
+(() => {
+  const SQ = '.mark-sq,.sn-sq', SW = '.meta i,.mo-sw,.sn-sw,.hn-sw,.mo-home-sq';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const swatchOf = (url, first) => { const k = key(url);
+    for (const a of [first, ...document.querySelectorAll('a[href]')]) { if (!a || key(a.href) !== k) continue; const s = a.querySelector(SW); if (seen(s)) return s; }
+    return null; };
+  const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
+  let last = null, named = null;
+  addEventListener('click', e => { last = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  const assign = el => {
+    if (named) named.style.viewTransitionName = '';
+    document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
+    if (el) el.style.viewTransitionName = 'you-square';
+    named = el;
+  };
+  const reset = () => { if (named) named.style.viewTransitionName = ''; named = null; document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = ''; }); };
+
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!to) return;
+    const mine = last && key(last.href) === key(to) ? last : null;
+    const s = mine && mine.querySelector(SW);
+    assign(seen(s) ? s : (own() || swatchOf(to, null)));
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !document.body) return;
+    const b = document.body, top = scrollY < innerHeight * .6;
+    document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
+    const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+    assign(own() || (from ? swatchOf(from, null) : null));
+    e.viewTransition.finished.finally(reset);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+
+  /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
+     page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
+  if ('CSSViewTransitionRule' in window) return;
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || !document.body) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || key(u) === key(location.href)) return;
+    const home = key(new URL(document.body.dataset.story ? '../' : './', location.href)), p = u.pathname.replace(/index\.html$/, '');
+    /* the next page's colour, in the mode the reader chose (data-theme, set by the theme script) */
+    const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+    const dest = /\/impact-machine\/$/.test(p) ? { c: tok('--impact-field'), x: 18, y: 28 }
+      : /\/compounding\/$/.test(p) ? { c: tok('--money-field'), x: 18, y: 28 }
+      : /\/your-attention-is-everything\/$/.test(p) ? { c: tok('--movie-field'), x: 18, y: 28 }
+      : key(u) === home ? { c: document.documentElement.dataset.theme === 'dark' ? '#101517' : '#ffffff', x: innerWidth < 720 ? 16 : Math.max(24, innerWidth * .05), y: 26 } : null;
+    if (!dest) return;
+    e.preventDefault();
+    let gone = false; const go = () => { if (!gone) { gone = true; location.href = u.href; } };
+    setTimeout(go, 300);
+    try {
+      const ease = 'cubic-bezier(.45,0,.15,1)', tint = document.createElement('div');
+      tint.className = 'vt-tint'; tint.setAttribute('aria-hidden', 'true');
+      tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
+      document.body.appendChild(tint);
+      tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
+      const s = a.querySelector(SW), src = seen(s) ? s : own();
+      if (src) {
+        const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
+        sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
+        sq.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:2147483647;pointer-events:none;transform-origin:0 0;outline:1.5px solid ${cs.outlineColor || '#1d2327'};background:${cs.backgroundColor}`;
+        document.body.appendChild(sq);
+        const k = 12 / r.width;
+        sq.animate([{ transform: 'none' }, { transform: `translate(${dest.x - r.left}px,${dest.y - r.top}px) scale(${k})`, background: '#f2d76b' }], { duration: 300, easing: ease, fill: 'forwards' });
+      }
+    } catch (err) { go(); }
+  });
+})();
+</script>

@@ -1,19 +1,14 @@
 {
+  "buildCommand": "",
+  "outputDirectory": "site",
   "rewrites": [
-    { "source": "/", "destination": "/index" }
+    { "source": "/archive/2015", "destination": "/archive/2015/index" },
+    { "source": "/archive/2015/", "destination": "/archive/2015/index" }
   ],
   "headers": [
     {
-      "source": "/",
-      "headers": [
-        { "key": "Content-Type", "value": "text/html; charset=utf-8" }
-      ]
-    },
-    {
-      "source": "/(index|about|work/summary|work/line)",
-      "headers": [
-        { "key": "Content-Type", "value": "text/html; charset=utf-8" }
-      ]
+      "source": "/archive/2015/(index|about|work/summary|work/line)",
+      "headers": [{ "key": "Content-Type", "value": "text/html; charset=utf-8" }]
     }
   ]
 }

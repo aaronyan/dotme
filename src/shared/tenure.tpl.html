@@ -1,0 +1,4 @@
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>

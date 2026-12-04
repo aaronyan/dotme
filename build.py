@@ -1,0 +1,121 @@
+"""Build the static site from src/ into site/.
+
+Usage:  python3 build.py
+Output: site/index.html, site/impact-machine/index.html, site/compounding/index.html,
+        site/your-attention-is-everything/index.html, site/writing/index.html and
+        site/writing/<slug>/index.html for every post in src/writing/posts/
+
+Deploy ONLY the site/ folder. Everything else (docs/, data/, src/, tools/) is the
+working material for you and for future agents, and docs/voice.md is private.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC, OUT = ROOT / "src", ROOT / "site"
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "tools"))
+import writing  # noqa: E402  (tools/writing.py: posts, Markdown and the writing pages)
+
+POSTS = writing.load_posts(SRC / "writing/posts")
+
+# Where each page lives, relative to the page that links to it.
+FROM_HOME = {"HOME": "./", "IMPACT": "impact-machine/", "MONEY": "compounding/", "MOVIE": "your-attention-is-everything/"}
+FROM_STORY = {"HOME": "../", "IMPACT": "../impact-machine/", "MONEY": "../compounding/", "MOVIE": "../your-attention-is-everything/"}
+# writing/<slug>/ is two folders down
+FROM_ARTICLE = {"HOME": "../../", "IMPACT": "../../impact-machine/", "MONEY": "../../compounding/", "MOVIE": "../../your-attention-is-everything/"}
+# {WRITING} and {W_<slug>} for every post
+FROM_HOME.update(writing.urls(POSTS, 0))
+FROM_STORY.update(writing.urls(POSTS, 1))
+FROM_ARTICLE.update(writing.urls(POSTS, 2))
+
+
+def theme(text):
+    """Inline the theme first thing in <head>: the tokens (themes.css) and the no-flash theme script."""
+    css = (SRC / "shared/themes.css").read_text()
+    head = (SRC / "shared/theme-head.tpl.html").read_text().rstrip()
+    mark = '<meta charset="utf-8">'
+    assert text.count(mark) == 1
+    return text.replace(mark, mark + '\n<style id="themes">\n' + css + "</style>\n" + head + "\n", 1)
+
+
+def fill(text, urls):
+    """Fill page links, inline the theme and add the self-updating years-at-Automattic script."""
+    assert text.count("</body>") == 1
+    text = text.replace("</body>", (SRC / "shared/tenure.tpl.html").read_text() + "</body>", 1)
+    assert text.count("</head>") == 1
+    text = text.replace("</head>", (SRC / "shared/page-vt.tpl.html").read_text() + "</head>", 1)
+    for key, value in urls.items():
+        text = text.replace("{" + key + "}", value)
+    text = theme(text)
+    for key in urls:
+        assert "{" + key + "}" not in text, f"unfilled {key}"
+    return text
+
+
+def story(page, key):
+    """Add the shared site nav, the "next section" arrow and the background texture after <body>, and the 'More stories' band before <footer>."""
+    nav, more = shared_nav(), (SRC / "shared/more.tpl.html").read_text()
+    # the arrow comes right after the nav, so it is next in tab order
+    arrows = (SRC / "shared/story-arrows.tpl.html").read_text()
+    # the background texture that drifts as you scroll, one per story (see docs/STORY-GUIDE.md)
+    texture = (SRC / "shared/story-texture.tpl.html").read_text()
+    assert page.count("<body>") == 1 and "<footer" in page
+    page = page.replace("<footer", more + "\n<footer", 1)
+    page = page.replace("<body>", f'<body data-story="{key}">\n' + nav + arrows + texture, 1)
+    # the story key also goes on <html>, so its accent scope in themes.css reaches the root background
+    page, n = re.subn(r'<html lang="en"', f'<html lang="en" data-story="{key}"', page, count=1)
+    assert n == 1
+    return fill(page, FROM_STORY)
+
+
+def shared_nav():
+    """The story nav, with the latest posts in its Writing group."""
+    return writing.nav((SRC / "shared/story-nav.tpl.html").read_text(), POSTS)
+
+
+def writing_pages():
+    """The writing list and one page per post (tools/writing.py does the Markdown)."""
+    tpl = (SRC / "writing/article.tpl.html").read_text()
+    lst = (SRC / "writing/list.tpl.html").read_text()
+    nav, more = shared_nav(), (SRC / "shared/more.tpl.html").read_text()
+    pages = {"writing/index.html": fill(writing.index(tpl, POSTS, lst, nav, more), FROM_STORY)}
+    for p in POSTS:
+        pages[f"writing/{p['slug']}/index.html"] = fill(writing.article(tpl, p, POSTS, lst, nav, more), FROM_ARTICLE)
+    return pages
+
+
+def impact_page():
+    src = (SRC / "impact-machine/index.src.html").read_text()
+    js = (SRC / "impact-machine/script.js").read_text()
+    page = src.replace("/*SCRIPT*/", js)
+    return story(page, "impact")
+
+
+def main():
+    # themes.css must match data/themes.json and pass the contrast floors (see docs/themes.md)
+    subprocess.run([sys.executable, str(ROOT / "tools/themes.py"), "--check"], check=True)
+    pages = {
+        "index.html": fill(writing.home((SRC / "home/index.tpl.html").read_text(), POSTS, (SRC / "writing/list.tpl.html").read_text()), FROM_HOME),
+        "impact-machine/index.html": impact_page(),
+        "compounding/index.html": story((SRC / "compounding/index.tpl.html").read_text(), "money"),
+        "your-attention-is-everything/index.html": story((SRC / "movie/index.tpl.html").read_text(), "movie"),
+        **writing_pages(),
+    }
+    # Images and other assets next to the homepage template (for example aaron.jpg) are copied as-is.
+    for f in (SRC / "home").iterdir():
+        if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"}:
+            (OUT / f.name).parent.mkdir(parents=True, exist_ok=True)
+            (OUT / f.name).write_bytes(f.read_bytes())
+    for rel, html in pages.items():
+        writing.check_dashes(html, rel)  # Aaron's own post text is exempt; nothing else may have em or en dashes
+        path = OUT / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html)
+        print("wrote", path.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

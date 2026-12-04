@@ -1,0 +1,851 @@
+{
+ "_about": "Research for the Everything Everywhere All at Once story. Every figure has a source URL and a confidence: high (primary tracker or two sources agree), medium (one trade source or an interview quote), low (approximate, verify before publishing). Collected 2026-12-03.",
+ "film": {
+  "runtime_min": {
+   "value": 139,
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "high"
+  },
+  "first_cut_min": {
+   "value": 165,
+   "source": "https://movieweb.com/everything-everywhere-all-at-once-movie-shortened/",
+   "confidence": "medium",
+   "quote": "The first cut was two hours and forty-five minutes, I think, so we cut around half an hour of movie out of it.",
+   "note": "Editor Paul Rogers. Replaces the earlier 170 (2h50) reading of Art of the Cut. Aaron's draft said 170 and 18%; 165 to 139 is a 15.8% cut, so copy says 16%.",
+   "also": [
+    "https://blog.frame.io/2022/04/13/art-of-the-cut-everything-everywhere-all-at-once/"
+   ]
+  },
+  "minutes_cut": {
+   "value": 26,
+   "source": "https://movieweb.com/everything-everywhere-all-at-once-movie-shortened/",
+   "confidence": "medium",
+   "note": "165 minus 139. Rogers: 'around half an hour'."
+  },
+  "shooting_days": {
+   "value": 38,
+   "source": "https://filmmakermagazine.com/?p=113871",
+   "confidence": "high",
+   "quote": "Principal photography was eight weeks, I think 38 days.",
+   "note": "Daniel Scheinert in Filmmaker Magazine. Wikipedia agrees; Seiple says 'under 40 days'.",
+   "also": [
+    "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+    "https://digitaltrends.com/movies/larkin-seiple-everything-everywhere-all-at-once-interview"
+   ]
+  },
+  "shoot_dates": {
+   "value": "January to early March 2020",
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "high"
+  },
+  "languages": {
+   "value": [
+    "English",
+    "Mandarin",
+    "Cantonese"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "high",
+   "note": "No per-language minute counts found. Do not chart a split."
+  },
+  "editors_in_premiere_productions": {
+   "value": 12,
+   "source": "https://blog.frame.io/2022/04/13/art-of-the-cut-everything-everywhere-all-at-once/",
+   "confidence": "medium",
+   "note": "People working in the shared edit project, not 12 credited editors. Paul Rogers is the editor."
+  },
+  "lens_types": {
+   "value": "six or seven",
+   "source": "https://digitaltrends.com/movies/larkin-seiple-everything-everywhere-all-at-once-interview",
+   "confidence": "medium"
+  },
+  "aspect_ratios": {
+   "value": [
+    "4:3",
+    "1.85:1",
+    "2:1",
+    "CinemaScope (2.39:1)"
+   ],
+   "source": "https://digitaltrends.com/movies/larkin-seiple-everything-everywhere-all-at-once-interview",
+   "confidence": "medium",
+   "note": "Seiple: 'We also changed aspect ratios from 4:3 to CinemaScope to 1.85 to something as silly as Netflix's 2:1.'",
+   "by_universe": [
+    {
+     "ratio": "4:3",
+     "universe": "Memories and flashbacks",
+     "source": "https://awardsradar.com/2022/10/24/interview-cinematographer-larkin-seiple",
+     "confidence": "high",
+     "quote": "We knew we always wanted the flashbacks to be presented in 4:3 to feel like a memory and not like a perfect image."
+    },
+    {
+     "ratio": "1.85:1",
+     "universe": "Everyday life (laundromat, IRS)",
+     "source": "https://www.soundandvision.com/content/everything-everywhere-all-once",
+     "confidence": "low",
+     "note": "The disc lists 'Aspect Ratio: 1.85:1/2.39:1', so 1.85:1 is the main frame. That the laundromat and IRS scenes use it is an inference, not a quote. Seiple (Awards Radar) calls the base frame 16:9, which he says 'looks just like 1.85'."
+    },
+    {
+     "ratio": "2:1",
+     "universe": "Hot dog fingers",
+     "source": "https://www.cined.com/across-the-multiverse-world-building-cinematography-of-everything-everywhere-all-at-once/",
+     "confidence": "medium",
+     "quote": "with flattering grading, ketchup-mustard tones, and a 2:1 aspect ratio"
+    },
+    {
+     "ratio": "2.39:1",
+     "universe": "The big action moments",
+     "source": "https://awardsradar.com/2022/10/24/interview-cinematographer-larkin-seiple",
+     "confidence": "medium",
+     "note": "Seiple: during Waymond's fight 'the aspect ratio slowly shifts from 16:9 to 2:35:1' (sic). No named universe (such as the movie star universe) is tied to Scope in any source found, so it is labeled generically. IMDb technical specs list 2.39:1 for some scenes.",
+     "also": [
+      "https://www.imdb.com/title/tt6710474/technical"
+     ]
+    }
+   ],
+   "named_universes": {
+    "value": [
+     "Janitor's Closet",
+     "Raccacoonie",
+     "Hot Dog Fingers",
+     "Wong Kar-Wai",
+     "IRS",
+     "Temple"
+    ],
+    "source": "https://ca.news.yahoo.com/coloring-multiverse-eeaao-colorist-creating-213008009.html",
+    "confidence": "medium",
+    "note": "Colorist Alex Bickel to IndieWire (republished by Yahoo). No aspect ratios given."
+   }
+  },
+  "named_universes_in_one_ranking": {
+   "value": 11,
+   "source": "https://collider.com/everything-everywhere-all-at-once-best-alternate-realities-ranked/",
+   "confidence": "low",
+   "note": "Collider ranks 10 entries covering 11 universes. This is one editorial list, not a count of every universe on screen. No reliable total exists."
+  },
+  "total_shot_count": {
+   "value": null,
+   "source": "https://stephenfollows.com/many-shots-average-movie/",
+   "confidence": "low",
+   "note": "NOT FOUND. No published cut count or average shot length for this film. Context only: Stephen Follows reports 1,045 shots in the average film in his Cinemetrics sample (1997 to 2016). Do not state a cut count."
+  },
+  "cut_percent": {
+   "value": 15.8,
+   "source": "https://movieweb.com/everything-everywhere-all-at-once-movie-shortened/",
+   "confidence": "medium",
+   "note": "Derived: (165 - 139) / 165. Shown as 16%."
+  }
+ },
+ "structure": {
+  "parts": {
+   "value": [
+    "Part 1: Everything",
+    "Part 2: Everywhere",
+    "Part 3: All at Once"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "high",
+   "note": "Also the three parts of Aaron's blog post."
+  },
+  "fake_ending_minute": {
+   "value": 86,
+   "source": "https://poddtoppen.se/podcast/1766426146/every-minute-of-everything-everywhere-all-at-once/minute-86-we-put-the-end-on-a-bagel",
+   "confidence": "medium",
+   "note": "Minute-by-minute podcast: a 'The End' card and credits appear in minute 86."
+  },
+  "part2_starts_minute": {
+   "value": 89,
+   "source": "https://trustory.fm/everything-everywhere/minute-89-we-put-everywhere-on-a-bagel/",
+   "confidence": "medium",
+   "note": "Podcast: 'Part Two begins here' in minute 89. Podcast minute numbering may differ by a minute from a disc timecode."
+  },
+  "laundry_and_taxes_minute": {
+   "value": 109,
+   "source": "https://podcasts.apple.com/us/podcast/id1766426146",
+   "confidence": "medium",
+   "note": "Episode title for minute 109 is 'We Put Laundry And Taxes On A Bagel!'"
+  },
+  "part3_starts_minute": {
+   "value": 131,
+   "source": "Aaron's own viewing (2:10:02)",
+   "confidence": "medium",
+   "note": "Confirmed by Aaron; IMDb crazy credits put the Part 3 card about 130 minutes in."
+  },
+  "first_ten_minutes": {
+   "value": 10,
+   "source": "Aaron's blog post",
+   "confidence": "high",
+   "note": "Aaron's own framing: the first ten minutes are a whirlwind of attention."
+  },
+  "title_cards": {
+   "value": [
+    {
+     "card": "Part 1: Everything",
+     "at": "about 12 minutes in"
+    },
+    {
+     "card": "Part 2: Everywhere",
+     "at": "about 88 minutes in"
+    },
+    {
+     "card": "Part 3: All at Once",
+     "at": "about 130 minutes in"
+    }
+   ],
+   "source": "https://www.imdb.com/title/tt6710474/crazycredits",
+   "confidence": "medium",
+   "note": "IMDb crazy credits: the title appears only in three pieces, as part cards. Part 3 lasts about 2 minutes and ends with the full English title run together as one word over the Chinese title, then about 7 minutes of end credits. The first 12 minutes are an untitled opening. (IMDb blocks automated fetching; summary supplied by the coordinator.)"
+  },
+  "segments": {
+   "value": [
+    {
+     "key": "opening",
+     "from": "0:00",
+     "to": "12:09",
+     "minutes": "1 to 12"
+    },
+    {
+     "key": "part1",
+     "from": "12:09",
+     "to": "1:28:11",
+     "minutes": "13 to 88 (76)"
+    },
+    {
+     "key": "part2",
+     "from": "1:28:11",
+     "to": "2:10:02",
+     "minutes": "89 to 130 (42)"
+    },
+    {
+     "key": "part3",
+     "from": "2:10:02",
+     "minutes": "131 to 132 (about 2)",
+     "approximate": true
+    },
+    {
+     "key": "title_card_and_credits",
+     "minutes": "133 to 139 (about 7)",
+     "approximate": true
+    }
+   ],
+   "source": "Aaron's own viewing, with https://www.imdb.com/title/tt6710474/crazycredits",
+   "confidence": "medium",
+   "note": "Timestamps are Aaron's. The Part 3 and credits split is approximate."
+  }
+ },
+ "vfx": {
+  "core_team": {
+   "value": 5,
+   "source": "https://www.thewrap.com/everything-everywhere-all-at-once-vfx-supervisor-zak-stoltz-interview/",
+   "confidence": "high",
+   "note": "Zak Stoltz: five people did a majority of the shots. Wikipedia lists eight artists in total.",
+   "also": [
+    "https://www.buzzfeed.com/williambarrios/bts-facts-about-everything-everywhere-all-at-once",
+    "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   ]
+  },
+  "shots": {
+   "value": 500,
+   "source": "https://www.thewrap.com/everything-everywhere-all-at-once-vfx-supervisor-zak-stoltz-interview/",
+   "confidence": "medium",
+   "note": "'almost 500 shots'. Draw as about 500 and say 'almost'."
+  },
+  "hero_bagel_shots": {
+   "value": "6 or 7",
+   "source": "https://www.thewrap.com/everything-everywhere-all-at-once-vfx-supervisor-zak-stoltz-interview/",
+   "confidence": "medium"
+  },
+  "versions_per_bagel_shot": {
+   "value": 30,
+   "source": "https://www.thewrap.com/everything-everywhere-all-at-once-vfx-supervisor-zak-stoltz-interview/",
+   "confidence": "medium",
+   "note": "'more than 30 versions each'"
+  },
+  "software": {
+   "value": "Adobe After Effects",
+   "source": "https://www.thewrap.com/everything-everywhere-all-at-once-vfx-supervisor-zak-stoltz-interview/",
+   "confidence": "high"
+  },
+  "_note": "No longer used on the page: the team scene was removed in round 3."
+ },
+ "box_office": {
+  "budget_usd": {
+   "value": 25000000,
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "medium",
+   "note": "The Numbers says $25M. Wikipedia gives a range of $14M to $25M. Say 'a reported budget of up to $25 million'.",
+   "range": [
+    14000000,
+    25000000
+   ],
+   "also": [
+    "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   ]
+  },
+  "domestic_usd": {
+   "value": 77169474,
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "high",
+   "note": "Box Office Mojo's last row reads $77,191,785 (one more weekend).",
+   "also": [
+    "https://www.boxofficemojo.com/release/rl3861218049/weekend"
+   ]
+  },
+  "international_usd": {
+   "value": 67816884,
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "medium"
+  },
+  "worldwide_usd": {
+   "value": 144986358,
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "medium",
+   "note": "Wikipedia says $143.4M. Say 'about $143 to $145 million'.",
+   "also": [
+    "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   ]
+  },
+  "opening_weekend_usd": {
+   "value": 501305,
+   "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend",
+   "confidence": "high"
+  },
+  "opening_theaters": {
+   "value": 10,
+   "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend",
+   "confidence": "high"
+  },
+  "widest_theaters": {
+   "value": 2220,
+   "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend",
+   "confidence": "high",
+   "note": "Weekend of 15 April 2022, week 4."
+  },
+  "biggest_weekend_usd": {
+   "value": 6187118,
+   "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend",
+   "confidence": "high",
+   "note": "Weekend 4, not the opening or the first wide weekend."
+  },
+  "legs_multiple": {
+   "value": 12.5,
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "high",
+   "note": "Derived: domestic total divided by biggest weekend."
+  },
+  "week_budget_passed_domestic": {
+   "value": 5,
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "medium",
+   "note": "Derived: cumulative domestic passed $25M in week 5 (ending at $29.9M). Gross is not profit; cinemas keep roughly half."
+  },
+  "milestones": [
+   {
+    "date": "2022-03-11",
+    "label": "SXSW premiere",
+    "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   },
+   {
+    "date": "2022-03-25",
+    "label": "Opened in 10 cinemas",
+    "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend"
+   },
+   {
+    "date": "2022-04-08",
+    "label": "Went wide: 1,250 cinemas",
+    "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend"
+   },
+   {
+    "date": "2022-05-21",
+    "label": "Passed Uncut Gems as A24's top film in the US",
+    "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   },
+   {
+    "date": "2022-06-09",
+    "label": "Passed Hereditary as A24's highest-grossing film worldwide ($80M)",
+    "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   },
+   {
+    "date": "2022-07-29",
+    "label": "Re-release, 1,490 cinemas",
+    "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)"
+   },
+   {
+    "date": "2022-07-31",
+    "label": "Crossed $100M worldwide, A24's first",
+    "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+   },
+   {
+    "date": "2023-01-27",
+    "label": "Re-release after Oscar nominations, 1,400 cinemas",
+    "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)"
+   },
+   {
+    "date": "2023-03-12",
+    "label": "Won 7 Oscars",
+    "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once"
+   },
+   {
+    "date": "2023-03-17",
+    "label": "Post-Oscars return, 1,633 cinemas",
+    "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)"
+   }
+  ],
+  "weekly_domestic": {
+   "source": "https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)",
+   "confidence": "high",
+   "note": "Friday-to-Thursday weeks. Weeks 29 to 44 (October 2022 to January 2023) are not reported by the tracker: draw them as 'no data', not zero.",
+   "rows": [
+    {
+     "week_start": "2022-03-25",
+     "gross_usd": 747080,
+     "theaters": 10,
+     "cumulative_usd": 747080,
+     "week": 1
+    },
+    {
+     "week_start": "2022-04-01",
+     "gross_usd": 1640098,
+     "theaters": 38,
+     "cumulative_usd": 2387178,
+     "week": 2
+    },
+    {
+     "week_start": "2022-04-08",
+     "gross_usd": 9121763,
+     "theaters": 1250,
+     "cumulative_usd": 11508941,
+     "week": 3
+    },
+    {
+     "week_start": "2022-04-15",
+     "gross_usd": 10009949,
+     "theaters": 2220,
+     "cumulative_usd": 21518890,
+     "week": 4
+    },
+    {
+     "week_start": "2022-04-22",
+     "gross_usd": 8430773,
+     "theaters": 2133,
+     "cumulative_usd": 29949663,
+     "week": 5
+    },
+    {
+     "week_start": "2022-04-29",
+     "gross_usd": 8292936,
+     "theaters": 2213,
+     "cumulative_usd": 38242599,
+     "week": 6
+    },
+    {
+     "week_start": "2022-05-06",
+     "gross_usd": 5558261,
+     "theaters": 1542,
+     "cumulative_usd": 43800860,
+     "week": 7
+    },
+    {
+     "week_start": "2022-05-13",
+     "gross_usd": 5326696,
+     "theaters": 1726,
+     "cumulative_usd": 49127556,
+     "week": 8
+    },
+    {
+     "week_start": "2022-05-20",
+     "gross_usd": 5186086,
+     "theaters": 1576,
+     "cumulative_usd": 54313642,
+     "week": 9
+    },
+    {
+     "week_start": "2022-05-27",
+     "gross_usd": 4227401,
+     "theaters": 1187,
+     "cumulative_usd": 58541043,
+     "week": 10
+    },
+    {
+     "week_start": "2022-06-03",
+     "gross_usd": 3219527,
+     "theaters": 1434,
+     "cumulative_usd": 61760570,
+     "week": 11
+    },
+    {
+     "week_start": "2022-06-10",
+     "gross_usd": 2199985,
+     "theaters": 1014,
+     "cumulative_usd": 63960555,
+     "week": 12
+    },
+    {
+     "week_start": "2022-06-17",
+     "gross_usd": 1594545,
+     "theaters": 679,
+     "cumulative_usd": 65555100,
+     "week": 13
+    },
+    {
+     "week_start": "2022-06-24",
+     "gross_usd": 908083,
+     "theaters": 524,
+     "cumulative_usd": 66463183,
+     "week": 14
+    },
+    {
+     "week_start": "2022-07-01",
+     "gross_usd": 928376,
+     "theaters": 607,
+     "cumulative_usd": 67391559,
+     "week": 15
+    },
+    {
+     "week_start": "2022-07-08",
+     "gross_usd": 391951,
+     "theaters": 286,
+     "cumulative_usd": 67783510,
+     "week": 16
+    },
+    {
+     "week_start": "2022-07-15",
+     "gross_usd": 241071,
+     "theaters": 170,
+     "cumulative_usd": 68024581,
+     "week": 17
+    },
+    {
+     "week_start": "2022-07-22",
+     "gross_usd": 173889,
+     "theaters": 170,
+     "cumulative_usd": 68198470,
+     "week": 18
+    },
+    {
+     "week_start": "2022-07-29",
+     "gross_usd": 1165837,
+     "theaters": 1490,
+     "cumulative_usd": 69364307,
+     "week": 19
+    },
+    {
+     "week_start": "2022-08-05",
+     "gross_usd": 250648,
+     "theaters": 347,
+     "cumulative_usd": 69614955,
+     "week": 20
+    },
+    {
+     "week_start": "2022-08-12",
+     "gross_usd": 116882,
+     "theaters": 111,
+     "cumulative_usd": 69731837,
+     "week": 21
+    },
+    {
+     "week_start": "2022-08-19",
+     "gross_usd": 62253,
+     "theaters": 72,
+     "cumulative_usd": 69794090,
+     "week": 22
+    },
+    {
+     "week_start": "2022-08-26",
+     "gross_usd": 45342,
+     "theaters": 39,
+     "cumulative_usd": 69839432,
+     "week": 23
+    },
+    {
+     "week_start": "2022-09-02",
+     "gross_usd": 68757,
+     "theaters": 46,
+     "cumulative_usd": 69908189,
+     "week": 24
+    },
+    {
+     "week_start": "2022-09-09",
+     "gross_usd": 52186,
+     "theaters": 46,
+     "cumulative_usd": 69960375,
+     "week": 25
+    },
+    {
+     "week_start": "2022-09-16",
+     "gross_usd": 24037,
+     "theaters": 43,
+     "cumulative_usd": 69984412,
+     "week": 26
+    },
+    {
+     "week_start": "2022-09-23",
+     "gross_usd": 15972,
+     "theaters": 28,
+     "cumulative_usd": 70000384,
+     "week": 27
+    },
+    {
+     "week_start": "2022-09-30",
+     "gross_usd": 8209,
+     "theaters": 28,
+     "cumulative_usd": 70008593,
+     "week": 28
+    },
+    {
+     "week_start": "2023-01-27",
+     "gross_usd": 1477546,
+     "theaters": 1400,
+     "cumulative_usd": 71486139,
+     "week": 45
+    },
+    {
+     "week_start": "2023-02-03",
+     "gross_usd": 712272,
+     "theaters": 935,
+     "cumulative_usd": 72198411,
+     "week": 46
+    },
+    {
+     "week_start": "2023-02-10",
+     "gross_usd": 479219,
+     "theaters": 636,
+     "cumulative_usd": 72677630,
+     "week": 47
+    },
+    {
+     "week_start": "2023-02-17",
+     "gross_usd": 231528,
+     "theaters": 390,
+     "cumulative_usd": 72909158,
+     "week": 48
+    },
+    {
+     "week_start": "2023-02-24",
+     "gross_usd": 181295,
+     "theaters": 309,
+     "cumulative_usd": 73090453,
+     "week": 49
+    },
+    {
+     "week_start": "2023-03-03",
+     "gross_usd": 345749,
+     "theaters": 636,
+     "cumulative_usd": 73436202,
+     "week": 50
+    },
+    {
+     "week_start": "2023-03-10",
+     "gross_usd": 898092,
+     "theaters": 584,
+     "cumulative_usd": 74334294,
+     "week": 51
+    },
+    {
+     "week_start": "2023-03-17",
+     "gross_usd": 1896779,
+     "theaters": 1633,
+     "cumulative_usd": 76231073,
+     "week": 52
+    },
+    {
+     "week_start": "2023-03-24",
+     "gross_usd": 621316,
+     "theaters": 607,
+     "cumulative_usd": 76852389,
+     "week": 53
+    },
+    {
+     "week_start": "2023-03-31",
+     "gross_usd": 227020,
+     "theaters": 253,
+     "cumulative_usd": 77079409,
+     "week": 54
+    },
+    {
+     "week_start": "2023-04-07",
+     "gross_usd": 90065,
+     "theaters": 129,
+     "cumulative_usd": 77169474,
+     "week": 55
+    }
+   ]
+  },
+  "first_12_weekends": {
+   "source": "https://www.boxofficemojo.com/release/rl3861218049/weekend",
+   "confidence": "high",
+   "rows": [
+    {
+     "date": "2022-03-25",
+     "gross_usd": 501305,
+     "theaters": 10
+    },
+    {
+     "date": "2022-04-01",
+     "gross_usd": 1078529,
+     "theaters": 38
+    },
+    {
+     "date": "2022-04-08",
+     "gross_usd": 6059263,
+     "theaters": 1250
+    },
+    {
+     "date": "2022-04-15",
+     "gross_usd": 6187118,
+     "theaters": 2220
+    },
+    {
+     "date": "2022-04-22",
+     "gross_usd": 5425446,
+     "theaters": 2133
+    },
+    {
+     "date": "2022-04-29",
+     "gross_usd": 5542515,
+     "theaters": 2213
+    },
+    {
+     "date": "2022-05-06",
+     "gross_usd": 3528416,
+     "theaters": 1542
+    },
+    {
+     "date": "2022-05-13",
+     "gross_usd": 3319646,
+     "theaters": 1726
+    },
+    {
+     "date": "2022-05-20",
+     "gross_usd": 3135928,
+     "theaters": 1576
+    },
+    {
+     "date": "2022-05-27",
+     "gross_usd": 2463491,
+     "theaters": 1187
+    },
+    {
+     "date": "2022-06-03",
+     "gross_usd": 2020893,
+     "theaters": 1434
+    },
+    {
+     "date": "2022-06-10",
+     "gross_usd": 1306056,
+     "theaters": 1434
+    }
+   ]
+  }
+ },
+ "reception": {
+  "rotten_tomatoes_pct": {
+   "value": 93,
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "medium",
+   "note": "407 reviews, as quoted on Wikipedia at fetch time."
+  },
+  "metacritic": {
+   "value": 81,
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "medium"
+  },
+  "letterboxd_avg_april_2022": {
+   "value": 4.6,
+   "source": "https://www.gamesradar.com/everything-everywhere-all-at-once-letterboxd-highest-rated/",
+   "confidence": "medium",
+   "note": "Reached number one on Letterboxd's all-time list about three weeks after release, passing Parasite. The rating has drifted since; no time series is available."
+  },
+  "letterboxd_2022": {
+   "value": "Highest rated film of 2022",
+   "source": "https://thewrap.com/letterboxd-2022-in-review-most-watched-film-the-batman",
+   "confidence": "high"
+  }
+ },
+ "awards": {
+  "oscar_nominations": {
+   "value": 11,
+   "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+   "confidence": "high"
+  },
+  "oscar_wins": {
+   "value": 7,
+   "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+   "confidence": "high"
+  },
+  "oscar_categories": {
+   "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+   "confidence": "high",
+   "rows": [
+    [
+     "Best Picture",
+     true
+    ],
+    [
+     "Best Director",
+     true
+    ],
+    [
+     "Best Actress (Michelle Yeoh)",
+     true
+    ],
+    [
+     "Best Supporting Actor (Ke Huy Quan)",
+     true
+    ],
+    [
+     "Best Supporting Actress (Jamie Lee Curtis)",
+     true
+    ],
+    [
+     "Best Supporting Actress (Stephanie Hsu)",
+     false
+    ],
+    [
+     "Best Original Screenplay",
+     true
+    ],
+    [
+     "Best Film Editing (Paul Rogers)",
+     true
+    ],
+    [
+     "Best Original Score",
+     false
+    ],
+    [
+     "Best Original Song",
+     false
+    ],
+    [
+     "Best Costume Design",
+     false
+    ]
+   ]
+  },
+  "all_wins": {
+   "value": 343,
+   "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+   "confidence": "low",
+   "note": "Wikipedia tally at fetch time; such tallies shift. Described there as 'estimated to be the most awarded film of all time' citing IGN, March 2023."
+  },
+  "all_nominations": {
+   "value": 684,
+   "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+   "confidence": "low"
+  },
+  "sag_wins": {
+   "value": 4,
+   "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+   "confidence": "high",
+   "note": "A record for one film."
+  },
+  "oscar_credits": {
+   "source": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+   "confidence": "high",
+   "rows": {
+    "Best Director": "Daniel Kwan and Daniel Scheinert",
+    "Best Original Screenplay": "Daniel Kwan and Daniel Scheinert"
+   }
+  }
+ }
+}

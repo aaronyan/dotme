@@ -1,0 +1,21 @@
+# Named universes in Everything Everywhere All at Once. INCOMPLETE: no reliable source lists every universe; the film shows many more in montages, and no official count exists.
+# Sources: C = Collider ranking https://collider.com/everything-everywhere-all-at-once-best-alternate-realities-ranked/ ; B = colorist Alex Bickel via IndieWire/Yahoo https://ca.news.yahoo.com/coloring-multiverse-eeaao-colorist-creating-213008009.html ; W = Wikipedia https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once ; S = FYC screenplay PDF https://nofilmschool.com/files/54671/eeaao_script.pdf ; P = 'Every Minute of EEAAO' podcast archive https://trustory.fm/every-minute-of-everything-everywhere-all-at-once/4
+# podcast_minute = the minute whose episode title cues this universe (podcast_title_cue shows the words; 'inferred match' = our reading). A rough 'when it is on screen' anchor, NOT a verified first appearance; podcast minutes may be off by one from a disc timecode. Blank = no title cues it. The home universe also runs through most of Part 1.
+# aspect_ratio sources: 4:3 https://awardsradar.com/2022/10/24/interview-cinematographer-larkin-seiple ; 2:1 https://www.cined.com/across-the-multiverse-world-building-cinematography-of-everything-everywhere-all-at-once/ ; 1.85 (low confidence, disc spec) https://www.soundandvision.com/content/everything-everywhere-all-once ; 'unknown' = not sourced.
+universe,also_called,sources,podcast_minute,podcast_title_cue,aspect_ratio,aspect_confidence
+Home universe (laundromat and IRS),Taxes Universe (S),"S,B",,on screen from the opening,1.85:1,low
+Janitor's Closet,,"B,P",20,The Janitor's Closet,unknown,
+Alphaverse,Alpha-Verse,"C,W,P",35,The Alphaverse,unknown,
+Martial arts movie star,Movie Star Universe (S),"C,P",47,The Red Carpet (inferred match),unknown,
+Wong Kar-wai alley (Hong Kong),,"B,P",52,Wong Kar-wai,unknown,
+Hot dog fingers,,"C,B,P",59,Hot Dog Hands,2:1,medium
+Singer (opera),,"C,P",74,Opera (inferred match),unknown,
+Raccacoonie (teppanyaki chef),,"C,B,P",87,Randy Newman (raccoon's voice; inferred match),unknown,
+Pinata,,P,90,Piñatas,unknown,
+Temple (bagel temple),,"B,S,P",93,The Bagel Temple,unknown,
+Rocks (life never existed),Rock Universe (S),"C,S,P",101,A Couple Of Rocks,unknown,
+Sign spinner,,C,,,unknown,
+IRS maid,,C,,,unknown,
+Cat head news anchor,,C,,,unknown,
+Animated (two styles),,C,,,unknown,
+Memories and flashbacks (not a universe),,S,,,4:3,high

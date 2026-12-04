@@ -1,0 +1,23 @@
+# Share of adults worldwide who, in the past month, helped a stranger, donated money, or volunteered time. Gallup World Poll (basis of CAF's World Giving Index).
+# Source: https://news.gallup.com/poll/657200/global-generosity-world-felt-less-charitable-2024.aspx ; CAF index page https://www.cafonline.org/home/world-giving-index
+# Method: copied as published. COMPLETE annual 2006 to 2024. About 1,000 adults 15+ per country, 144 countries in 2024; the country mix varies a little by year. Global, not US (no US figure published on this page).
+year,pct_helped_stranger,pct_donated_money,pct_volunteered
+2006,41,30,22
+2007,42,25,16
+2008,39,27,16
+2009,39,24,15
+2010,45,29,18
+2011,37,25,15
+2012,42,28,18
+2013,45,28,20
+2014,42,27,18
+2015,45,27,19
+2016,44,28,20
+2017,43,27,18
+2018,44,28,19
+2019,49,30,22
+2020,55,31,22
+2021,63,37,28
+2022,61,36,28
+2023,62,37,30
+2024,56,33,26

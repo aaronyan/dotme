@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style id="themes">
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}
+</style>
+<style>
+/* Toggle reveal: the new mode grows as a circle from the toggle click (a same-document view transition).
+   Scoped to html.theme-vt, set only while a toggle transition runs, so page-to-page transitions are untouched.
+   Meanwhile only the root is captured (no named parts) and CSS transitions are off, so the new snapshot is final. */
+:root.theme-vt body,:root.theme-vt body *{view-transition-name:none!important}
+:root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
+:root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<script>
+/* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
+   follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
+   [data-theme-toggle] flips the mode. Every change fires 'themechange' on document ({detail:{theme}}),
+   so canvases re-read their probe colours and repaint. A toggle click reveals the new mode as a circle that
+   grows from the click (from the button's centre for Enter or Space); without view transitions, or with
+   reduced motion, it switches at once. */
+/* Every page starts at the top: no remembered scroll position between visits, reloads or Back.
+   A link to a section (#stories) still lands on that section. */
+(() => {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  const top = () => { if (!location.hash) scrollTo(0, 0); };
+  addEventListener('pageshow', top);
+  addEventListener('DOMContentLoaded', top);
+})();
+(() => {
+  const d = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  const want = () => stored() || (sys.matches ? 'dark' : 'light');
+  const sync = () => { const dk = d.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync();
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
+  apply(want(), false);
+  sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
+  addEventListener('storage', e => { if (e.key === 'theme') apply(want(), true); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(want(), true); });
+  document.addEventListener('DOMContentLoaded', sync);
+  let run = null;
+  const reveal = (t, x, y) => {
+    if (!document.startViewTransition || calm.matches || document.hidden) { apply(t, true); return; }
+    d.classList.add('theme-vt');
+    let vt;
+    try { vt = document.startViewTransition(() => apply(t, true)); } catch (err) { d.classList.remove('theme-vt'); apply(t, true); return; }
+    run = vt;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => d.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (run === vt) { run = null; d.classList.remove('theme-vt'); } });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (err) {}
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    reveal(t, x, y); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaron Yan</title>
+<meta name="description" content="Aaron Yan, data scientist at Automattic since 2016 and co-maintainer of ExPlat. Stories told with data you can scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* VOICE  warm and plain, a practitioner who likes explaining things
+   IDEA   a shelf of punched cards: each story is a card drawn in bits, and the yellow bit is always you
+   PICTURE the story cards themselves, each with a live mini-preview of its own motif
+   COLOUR white paper and ink; each story owns one Automattic Color Studio hue; Yellow 10 only means you
+   TYPE   Geist for titles and labels, Geist Mono for small numbers, Newsreader for prose
+   LAYOUT laptop: dense linked h1 and short bio beside a bit-printed portrait, then a large live card beside two stacked cards; phone: portrait, h1, bio, one column */
+:root{/* colours, light and dark: the shared theme (themes.css), inlined above this by the build */
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,nav,.lab,button{font-family:var(--display)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* one shared content box: 1240px wide, centred; colour bands still run full width */
+.wrap{padding-left:max(24px,5vw,calc((100% - 1240px) / 2));padding-right:max(24px,5vw,calc((100% - 1240px) / 2))}
+@media (max-width:719px){.wrap{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Page to page: the yellow "you" square travels to its place on the next page while the old page
+   fades into the next page's field colour and the new page fades in on top. Reduced motion: no transition. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--vt-ease:cubic-bezier(.45,0,.15,1);--vt-wash:var(--paper,#ffffff)}
+::view-transition{background:var(--vt-wash)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:420ms;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes vt-in{0%,30%{opacity:0}100%{opacity:1}}
+::view-transition-group(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease);z-index:2}
+::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
+</style>
+<script>
+/* Which element carries the square: on the way out, the colour square of the link you used (a card or a
+   menu item), else the wordmark square; on the way in, the wordmark square, else the square on the card of
+   the story you came from (for Back, when the page is restored mid-scroll). Only on-screen squares travel. */
+(() => {
+  const SQ = '.mark-sq,.sn-sq', SW = '.meta i,.mo-sw,.sn-sw,.hn-sw,.mo-home-sq';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const swatchOf = (url, first) => { const k = key(url);
+    for (const a of [first, ...document.querySelectorAll('a[href]')]) { if (!a || key(a.href) !== k) continue; const s = a.querySelector(SW); if (seen(s)) return s; }
+    return null; };
+  const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
+  let last = null, named = null;
+  addEventListener('click', e => { last = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  const assign = el => {
+    if (named) named.style.viewTransitionName = '';
+    document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
+    if (el) el.style.viewTransitionName = 'you-square';
+    named = el;
+  };
+  const reset = () => { if (named) named.style.viewTransitionName = ''; named = null; document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = ''; }); };
+
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!to) return;
+    const mine = last && key(last.href) === key(to) ? last : null;
+    const s = mine && mine.querySelector(SW);
+    assign(seen(s) ? s : (own() || swatchOf(to, null)));
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !document.body) return;
+    const b = document.body, top = scrollY < innerHeight * .6;
+    document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
+    const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+    assign(own() || (from ? swatchOf(from, null) : null));
+    e.viewTransition.finished.finally(reset);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+
+  /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
+     page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
+  if ('CSSViewTransitionRule' in window) return;
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || !document.body) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || key(u) === key(location.href)) return;
+    const home = key(new URL(document.body.dataset.story ? '../' : './', location.href)), p = u.pathname.replace(/index\.html$/, '');
+    /* the next page's colour, in the mode the reader chose (data-theme, set by the theme script) */
+    const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+    const dest = /\/impact-machine\/$/.test(p) ? { c: tok('--impact-field'), x: 18, y: 28 }
+      : /\/compounding\/$/.test(p) ? { c: tok('--money-field'), x: 18, y: 28 }
+      : /\/your-attention-is-everything\/$/.test(p) ? { c: tok('--movie-field'), x: 18, y: 28 }
+      : key(u) === home ? { c: document.documentElement.dataset.theme === 'dark' ? '#101517' : '#ffffff', x: innerWidth < 720 ? 16 : Math.max(24, innerWidth * .05), y: 26 } : null;
+    if (!dest) return;
+    e.preventDefault();
+    let gone = false; const go = () => { if (!gone) { gone = true; location.href = u.href; } };
+    setTimeout(go, 300);
+    try {
+      const ease = 'cubic-bezier(.45,0,.15,1)', tint = document.createElement('div');
+      tint.className = 'vt-tint'; tint.setAttribute('aria-hidden', 'true');
+      tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
+      document.body.appendChild(tint);
+      tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
+      const s = a.querySelector(SW), src = seen(s) ? s : own();
+      if (src) {
+        const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
+        sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
+        sq.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:2147483647;pointer-events:none;transform-origin:0 0;outline:1.5px solid ${cs.outlineColor || '#1d2327'};background:${cs.backgroundColor}`;
+        document.body.appendChild(sq);
+        const k = 12 / r.width;
+        sq.animate([{ transform: 'none' }, { transform: `translate(${dest.x - r.left}px,${dest.y - r.top}px) scale(${k})`, background: '#f2d76b' }], { duration: 300, easing: ease, fill: 'forwards' });
+      }
+    } catch (err) { go(); }
+  });
+})();
+</script>
+</head>
+<body>
+<style>
+header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);position:relative;z-index:20}
+.hd-r{display:flex;align-items:center;gap:4px}
+.hn{position:relative}
+/* light/dark toggle, just left of Stories: a half-filled circle that turns over in dark mode */
+.tt{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:4px}
+.tt:hover{background:var(--surface)}
+.tt svg{width:17px;height:17px;display:block;transition:transform .4s var(--ease)}
+:root[data-theme=dark] .tt svg{transform:rotate(180deg)}
+.hn-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);font:500 15px/1 var(--display);cursor:pointer;border-radius:4px}
+.hn-btn:hover{background:var(--surface)}
+.hn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.hn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.hn-panel{position:absolute;right:0;top:calc(100% + 6px);width:min(320px,calc(100vw - 32px));background:var(--paper);border:1.5px solid var(--ink);padding:6px 0;box-shadow:6px 6px 0 var(--rule)}
+.hn-panel[hidden]{display:none}
+.hn-panel ul{list-style:none;margin:0;padding:0}
+.hn-panel li>a,.hn-soon,.hn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;font:500 15px/1.25 var(--display);color:var(--ink);text-decoration:none}
+.hn-panel li>a:hover,.hn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.hn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--ink)}
+.hn-soon{color:var(--muted)}.hn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.hn-soon .hn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.hn-all{border-top:1px solid var(--rule);margin-top:6px;font-weight:600}
+/* Writing: its own header link on wider screens; on phones it lives in the menu, so the toggle keeps its room */
+.hn-link{display:flex;align-items:center;min-height:44px;padding:0 12px;font:500 15px/1 var(--display);color:var(--ink);text-decoration:none;border-radius:4px}
+.hn-link:hover{background:var(--surface)}
+@media (max-width:539px){.hn-link{display:none}}
+.hn-grp{margin:0;padding:10px 14px 2px;font:600 13px/1.2 var(--display);color:var(--muted)}
+.hn-grp-w{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px}
+.hn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--ink),var(--ink)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 9.5px/60% 1.5px no-repeat}
+.hn-wt{flex:1}
+.hn-panel li>a small{flex:none;font:500 13px/1 var(--mono);color:var(--muted)}
+.hn-panel{max-height:calc(100vh - 90px);overflow-y:auto}
+.mark{font:800 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.mark-sq{flex:none;width:12px;height:12px;background:var(--you);outline:1.5px solid var(--ink);view-transition-name:you-square}
+/* intro: one dense linked sentence (the h1), a short bio under it, the portrait to the right */
+.intro{padding-top:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,25vw,340px);grid-template-areas:"h me" "bio me";gap:clamp(24px,3vw,36px) clamp(32px,5vw,88px);align-items:start}
+.intro .hi{grid-area:h;margin:0}
+.intro h1{margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.intro .dek a{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em;text-decoration-color:var(--muted);border-radius:3px}
+.intro .dek a:hover{text-decoration-color:currentColor;background:var(--surface)}
+.intro h1 cite{font-style:normal}
+.bio{grid-area:bio}
+.bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
+.yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
+.yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
+/* portrait: a clipped-corner card like the story cards. With a photo, the photo shows and hover, focus or tap
+   reprints it as a blue halftone. Without one, a halftone field rises from the top right corner over a crisp monogram. */
+.me{grid-area:me;position:relative;margin:0;aspect-ratio:4/5}
+.me-frame,.me-in{position:absolute;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.me-frame{inset:0;background:var(--ink)}
+.me-in{inset:1.5px;container-type:size;background:var(--impact-field);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.me img,.me canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.me img{z-index:1;opacity:0;transition:opacity .25s var(--ease)}
+.me.no-photo img{display:none}
+.me.has-photo img{opacity:1}
+@media (hover:hover){.me.has-photo:not(.plain):hover img{opacity:0}}
+.me.has-photo:not(.plain):has(.me-flip:focus-visible) img,.me.has-photo.shown:not(.plain) img{opacity:0}
+.me.plain canvas{display:none}
+/* the monogram and caption stand in for the photo; they sit on the same left edge as the dot grid (8% in) */
+.me-mono,.me-cap{position:absolute;left:8cqw;margin:0;color:var(--impact-bit);pointer-events:none}
+.me-mono{bottom:calc(8cqw + 1.15 * clamp(10px,4.4cqw,13px) + 3cqw);font:700 38cqw/.72 var(--display);letter-spacing:-.04em;translate:-.035em 0}
+.me-cap{bottom:8cqw;right:8cqw;font:500 clamp(10px,4.4cqw,13px)/1.15 var(--mono);letter-spacing:.01em;color:#c4e2f5;white-space:nowrap}
+.me.has-photo .me-mono,.me.has-photo .me-cap{display:none}
+.me-flip{position:absolute;inset:0;z-index:2;display:none;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.me.has-photo:not(.plain) .me-flip{display:block}
+.me:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+/* tactile: the portrait and the story cards lift toward you and tilt after the pointer (max 6deg).
+   Depth is a hard offset block underneath (.sh), never a blurred shadow. Lift uses the translate property and tilt uses
+   transform, so each eases on its own curve; at rest there is no transform at all, so text stays crisp. */
+.tilt{--sh:0px;--rx:0deg;--ry:0deg;--spring:cubic-bezier(.25,1.5,.45,1);isolation:isolate;translate:0 0;transition:translate .42s var(--spring),transform .6s var(--spring)}
+.tilt.live{transform:perspective(var(--persp,1100px)) rotateX(var(--rx)) rotateY(var(--ry))}
+.tilt.track{transition:translate .42s var(--spring),transform .16s cubic-bezier(.2,.7,.2,1)}
+.tilt>.sh{position:absolute;inset:0;z-index:-1;background:var(--shade,var(--ink));clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));translate:var(--sh) var(--sh);transition:translate .42s var(--spring)}
+@media (hover:hover){
+  .tilt:hover{translate:-4px -4px;--sh:9px}
+  a.tilt:hover:active,.me.has-photo.tilt:hover:active{translate:1px 1px;--sh:2px;transition-duration:.09s}
+  a.tilt:hover:active>.sh,.me.has-photo.tilt:hover:active>.sh{transition-duration:.09s}
+}
+a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
+@media (hover:none){.tilt:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}.tilt:active>.sh{transition-duration:.12s}}
+.me:has(.me-flip:focus:not(:focus-visible)){outline:none}
+@media (max-width:719px){.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "h" "bio"}.me{width:min(196px,52vw)}}
+</style>
+<header class="wrap">
+  <a class="mark" href="#top" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
+  <div class="hd-r">
+  <button class="tt" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+  <nav class="hn" aria-label="Stories">
+    <button class="hn-btn" type="button" aria-expanded="false" aria-controls="hn-panel">Stories</button>
+    <div class="hn-panel" id="hn-panel" hidden>
+      <p class="hn-grp">Stories</p>
+      <ul>
+        <li><a href="impact-machine/"><span class="hn-sw" style="--sw:var(--impact-field)" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
+        <li><a href="compounding/"><span class="hn-sw" style="--sw:var(--money-field)" aria-hidden="true"></span>The Power of Compounding</a></li>
+        <li><a href="your-attention-is-everything/"><span class="hn-sw" style="--sw:var(--movie-field)" aria-hidden="true"></span>Your attention is everything</a></li>
+      </ul>
+      <a class="hn-all" href="#stories" data-all>All stories</a>
+      <p class="hn-grp hn-grp-w">Writing</p>
+      <ul><li><a href="writing/lessons-from-laundry-taxes-and-bagels/" data-w="lessons-from-laundry-taxes-and-bagels"><span class="hn-gl" aria-hidden="true"></span><span class="hn-wt">Lessons from Laundry, Taxes, and Bagels</span><small>2025</small></a></li><li><a href="writing/working-remotely-qa/" data-w="working-remotely-qa"><span class="hn-gl" aria-hidden="true"></span><span class="hn-wt">Working remotely Q&amp;A</span><small>2020</small></a></li><li><a href="writing/winning-the-reddit-lottery/" data-w="winning-the-reddit-lottery"><span class="hn-gl" aria-hidden="true"></span><span class="hn-wt">Winning the Reddit Lottery</span><small>2015</small></a></li></ul>
+      <a class="hn-all" href="writing/">All writing</a>
+    </div>
+  </nav>
+  </div>
+</header>
+<main id="top">
+<section class="intro wrap" aria-labelledby="hi">
+  <hgroup class="hi">
+    <h1 id="hi">Hi there!</h1>
+    <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/">Automattic</a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/">experimentation platform</a>, and proud dad.</p>
+  </hgroup>
+  <div class="bio">
+    <p>I bring scientific rigor to product decisions and get people excited to use their data. I build data tools that help teams measure the impact of their work, and I've helped product leads turn hunches into experiments that answer real questions. I built MCP servers so colleagues can design experiments, review past work, and understand results with their favorite AI agent. Now I'm building data governance so a metric means the same thing in every conversation and every tool.</p>
+    <p>I work remotely from Hawaii, with teammates around the world. When I'm not wrangling data, you'll find me at the gym or slaying noobs in Dota 2. On here, you'll find data stories and my written thoughts.</p>
+  </div>
+  <!-- PHOTO: put aaron.jpg next to index.html (portrait, ideally 800x1000, face in the middle third).
+       For the single-file artifact, swap src for a data: URI instead (base64 of the same JPEG, keep it under ~150 KB).
+       When it loads, the photo shows; hover, focus or tap reprints it as a blue halftone with one yellow dot for you.
+       If it is missing, the frame shows a halftone field over an "AY" monogram instead (class no-photo). -->
+  <figure class="me tilt">
+    <i class="sh" aria-hidden="true"></i>
+    <div class="me-frame"></div>
+    <div class="me-in">
+      <img src="aaron.jpg" alt="Aaron Yan" width="800" height="1000" decoding="async" onload="this.closest('.me').classList.add('has-photo')" onerror="this.closest('.me').classList.add('no-photo')">
+      <canvas aria-hidden="true"></canvas>
+      <div class="me-mono" aria-hidden="true">AY</div>
+      <figcaption class="me-cap">Aaron Yan, Hawaii</figcaption>
+    </div>
+    <button class="me-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
+  </figure>
+</section>
+
+<style>
+.stories{padding-bottom:clamp(48px,6vw,96px)}
+.shelf-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1.5px solid var(--ink);padding-top:14px;margin-bottom:24px}
+.shelf-h h2{margin:0;font:700 15px/1.3 var(--display)}
+.shelf-h span{font:500 14px/1.3 var(--display);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.st{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;grid-column:span 5}
+.st.big,.st.wide{grid-column:span 7}
+.st::before,.st::after{content:"";position:absolute;z-index:0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));pointer-events:none}
+.st::before{inset:0;background:var(--ink)}
+.st::after{inset:1.5px;background:var(--paper);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.st>*{position:relative;z-index:1}
+.st[data-pv=flip]{--shade:var(--impact-shade)}.st[data-pv=grow]{--shade:var(--money-shade)}.st[data-pv=ring]{--shade:var(--movie-shade)}.st[data-pv=walk]{--shade:var(--learn-shade)}
+/* the preview box is sized by CSS alone; the canvas fills it absolutely, so its backing store can never feed back into layout */
+.pv{display:block;width:calc(100% - 3px);margin:1.5px 1.5px 0;aspect-ratio:16/9;overflow:hidden;clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.big .pv,.wide .pv{aspect-ratio:auto;flex:1 1 0;min-height:300px}
+.big .txt{flex:none}
+.txt{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font:600 14px/1.3 var(--display);color:var(--muted);display:flex;gap:10px;align-items:center}
+.meta i{width:9px;height:9px;display:inline-block}
+.st h3{margin:0;font-size:28px;line-height:1.05;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+.big h3{font-size:clamp(32px,1.6rem + 1vw,44px)}
+.st p{margin:0;font-size:17px;max-width:36em}
+.go{margin-top:auto;padding-top:10px;font:700 15px/1.3 var(--display);display:flex;align-items:center;gap:8px}
+.go::after{content:"";width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
+a.st:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+a.st:hover .go::after{width:34px}
+a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.soon{font:600 13px/1 var(--display);padding:6px 8px;border:1.5px solid var(--muted);color:var(--muted)}
+@media (max-width:1023px){.st,.st.big,.st.wide{grid-column:span 6}.big .pv,.wide .pv{flex:none;aspect-ratio:16/10;min-height:0}}
+@media (max-width:719px){.st,.st.big,.st.wide{grid-column:1 / -1}.pv,.big .pv{aspect-ratio:4/3}.txt{padding:18px 20px 22px}.st h3{font-size:26px}}
+</style>
+<section class="stories wrap" id="stories">
+  <div class="shelf-h"><h2><i class="g-story" aria-hidden="true"></i>Stories</h2><span>Scroll-driven data stories, 3 live</span></div>
+  <div class="grid">
+    <a class="st big tilt" href="impact-machine/" data-pv="flip">
+      <i class="sh" aria-hidden="true"></i>
+      <span class="pv"><canvas aria-hidden="true"></canvas></span>
+      <div class="txt">
+        <p class="meta"><i style="background:var(--impact-shade)"></i>Work, 12 minute read</p>
+        <h3>The Impact Measurement Machine</h3>
+        <p><span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and a coin flip of your own.</p>
+        <span class="go">Read the story</span>
+      </div>
+    </a>
+    <a class="st tilt" href="compounding/" data-pv="grow">
+      <i class="sh" aria-hidden="true"></i>
+      <span class="pv"><canvas aria-hidden="true"></canvas></span>
+      <div class="txt">
+        <p class="meta"><i style="background:var(--money-shade)"></i>Money, 10 minute read</p>
+        <h3>The Power of Compounding</h3>
+        <p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data and a debt to The Psychology of Money.</p>
+        <span class="go">Read the story</span>
+      </div>
+    </a>
+    <a class="st wide tilt" href="your-attention-is-everything/" data-pv="ring">
+      <i class="sh" aria-hidden="true"></i>
+      <span class="pv"><canvas aria-hidden="true"></canvas></span>
+      <div class="txt">
+        <p class="meta"><i style="background:var(--movie-shade)"></i>Film, 11 minute read</p>
+        <h3>Your attention is everything</h3>
+        <p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p>
+        <span class="go">Read the story</span>
+      </div>
+    </a>
+    <div class="st tilt" data-pv="walk" aria-label="What I'm learning, coming soon">
+      <i class="sh" aria-hidden="true"></i>
+      <span class="pv"><canvas aria-hidden="true"></canvas></span>
+      <div class="txt">
+        <p class="meta"><i style="background:var(--learn-shade)"></i>Notes <span class="soon">Coming soon</span></p>
+        <h3>What I'm learning</h3>
+        <p>Short notes on what I'm reading, testing and getting wrong, kept when something sticks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Writing: regular posts as a typographic list (list styles come with the list, from writing-list.tpl.html).
+   No canvas and no card, so a post never reads as a scroll-driven story. */
+.shelf-h h2{display:flex;align-items:center;gap:10px}
+.writing{padding-bottom:clamp(48px,6vw,96px)}
+.writing .shelf-h{margin-bottom:0}
+.writing .wl{border-top:0}
+.w-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;font:700 15px/1.3 var(--display);text-decoration:none}
+.w-all::after{content:"";width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
+.w-all:hover::after{width:34px}
+</style>
+<section class="writing wrap" id="writing" aria-labelledby="w-h">
+  <div class="shelf-h"><h2 id="w-h"><i class="g-writing" aria-hidden="true"></i>Writing</h2><span>Essays and notes, text first, 4 posts</span></div>
+  <style>
+/* Writing list: a typographic list with no pictures, so a post never looks like a scroll-driven story card.
+   Date in Geist Mono, title in Geist, a one-line dek in the serif, section and reading time on the right.
+   Glyphs: .g-story (a 3x3 grid of bits) marks Stories, .g-writing (three lines of text) marks Writing. */
+.g-story,.g-writing{flex:none;display:inline-block;width:12px;height:12px}
+.g-story{background:radial-gradient(circle,var(--ink) 0 1.2px,transparent 1.5px) 0 0/4px 4px}
+.g-writing{background:linear-gradient(var(--ink),var(--ink)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 9.5px/60% 1.5px no-repeat}
+.wl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.wl li{border-bottom:1px solid var(--rule)}
+.wl-row{position:relative;display:grid;grid-template-columns:8em minmax(0,1fr) 9.5em;gap:8px 32px;align-items:baseline;padding:22px 0 24px;color:var(--ink);text-decoration:none}
+.wl-date{font:500 14px/1.4 var(--mono,"Geist Mono",ui-monospace,Menlo,monospace);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wl-main{display:flex;flex-direction:column;gap:6px}
+.wl-t{font:650 clamp(21px,1rem + .45vw,25px)/1.15 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.015em;text-wrap:balance}
+.wl-d{font:400 17px/1.5 var(--body,Georgia,serif);max-width:40em;text-wrap:pretty}
+.wl-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:500 14px/1.4 var(--display,"Geist",Arial,sans-serif);color:var(--muted);text-align:right}
+.wl-meta span:first-child{color:var(--ink);font-weight:600}
+/* hover: a short ink bar slides in at the left, the title underlines */
+.wl-row::before{content:"";position:absolute;left:-16px;top:24px;bottom:26px;width:3px;background:var(--ink);transform:scaleY(0);transform-origin:top;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.wl-row:hover::before,.wl-row:focus-visible::before{transform:scaleY(1)}
+.wl-row:hover .wl-t,.wl-row:focus-visible .wl-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.wl-row:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wl-big .wl-t{font-size:clamp(24px,1rem + 1vw,32px)}
+@media (max-width:719px){
+  .wl-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"date meta" "main main";gap:8px 14px;padding:18px 0 20px}
+  .wl-date{grid-area:date}.wl-main{grid-area:main}
+  .wl-meta{grid-area:meta;flex-direction:row;justify-content:flex-end;gap:0}
+  .wl-meta span+span::before{content:"\00b7";margin:0 6px}
+  .wl-row::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.wl-row::before{transition:none}}
+</style>
+<ol class="wl" reversed><li><a class="wl-row" href="writing/lessons-from-laundry-taxes-and-bagels/"><time class="wl-date" datetime="2025-01-26">Jan 26, 2025</time><span class="wl-main"><span class="wl-t">Lessons from Laundry, Taxes, and Bagels</span><span class="wl-d">What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</span></span><span class="wl-meta"><span>Film</span><span>6 minute read</span></span></a></li><li><a class="wl-row" href="writing/working-remotely-qa/"><time class="wl-date" datetime="2020-05-28">May 28, 2020</time><span class="wl-main"><span class="wl-t">Working remotely Q&amp;A</span><span class="wl-d">An async Q&amp;A with Amazon Merch on how a distributed company writes things down, bonds and onboards.</span></span><span class="wl-meta"><span>Work</span><span>7 minute read</span></span></a></li><li><a class="wl-row" href="writing/winning-the-reddit-lottery/"><time class="wl-date" datetime="2015-07-08">Jul 8, 2015</time><span class="wl-main"><span class="wl-t">Winning the Reddit Lottery</span><span class="wl-d">Which number should you pick in a Reddit giveaway? I mined every comment to find the best one.</span></span><span class="wl-meta"><span>Data</span><span>6 minute read</span></span></a></li><li><a class="wl-row" href="writing/aarontheintern/"><time class="wl-date" datetime="2015-05-15">May 15, 2015</time><span class="wl-main"><span class="wl-t">Interning Indefinitely</span><span class="wl-d">Where the name Aaron the Intern came from, and why I kept it.</span></span><span class="wl-meta"><span>About me</span><span>2 minute read</span></span></a></li></ol>
+  <a class="w-all" href="writing/">All writing</a>
+</section>
+
+<style>
+.contact{background:var(--surface);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.contact-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.contact h2{margin:0 0 10px;font-size:clamp(32px,2rem + 1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:750}
+.contact p{margin:0}
+.verse{min-height:1.6em;font-size:18px}
+.verse span{text-wrap:balance}
+@media (max-width:1180px){.verse{min-height:3.2em}}
+.verse-note{margin:10px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
+.verse-note cite{font-style:normal}
+.verse-note a{color:inherit;text-underline-offset:3px}
+.verse span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.verse span.out{opacity:0;transform:translateY(6px)}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);font:600 15px/1 var(--display);text-decoration:none}
+.links a:hover{background:var(--ink);color:var(--paper)}
+.addr{margin:12px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
+.addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:899px){.addr{text-align:left}}
+.copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+footer{padding-top:22px;padding-bottom:28px;font:500 13px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
+@media (max-width:899px){.contact-in{grid-template-columns:minmax(0,1fr)}.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.verse{font-size:17px}}
+@media (max-width:420px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="contact wrap" aria-labelledby="c-h">
+  <div class="contact-in">
+    <div><h2 id="c-h">Elsewhere</h2><p class="verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="verse-note">Inspired by my favorite movie, <a href="your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div>
+      <div class="links"><a href="#" data-mail>Email</a><a href="https://github.com/aaronyan" rel="me">GitHub</a><a href="https://www.linkedin.com/in/aaronmyan/" rel="me">LinkedIn</a><a href="https://x.com/aaronyan" rel="me">X</a></div>
+      <p class="addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">&copy; <span data-year>2026</span> Aaron Yan. Made with data and curiosity.</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
+let uid = ''; try { uid = localStorage.getItem('coinflip-id') || ''; if (!uid) { uid = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2); localStorage.setItem('coinflip-id', uid); } } catch (e) { uid = Math.random().toString(36).slice(2); }
+const MY_ARM = fnv(uid + ':coinflip-v1') % 2;
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+/* Color Studio steps per story: field (80, dark 70), bit (10), pale (0/5), dim (60/50) */
+/* fields, bits and on-field colours come from the shared theme tokens (themes.css). themes.css sets literal hex per mode
+   (dark under :root[data-theme=dark]), so a field is read from the page as it is now, remembered until the next themechange.
+   f[0] and f[1] both give the current mode's value, so H.f[+dark()] keeps working. */
+const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')';
+  document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+const memo = {}; document.addEventListener('themechange', () => { for (const k in memo) delete memo[k]; });
+const now = v => memo[v] || (memo[v] = tok(v));
+const both = v => ({ get 0() { return now(v); }, get 1() { return now(v); } });
+const HUE = { flip: { f: both('--impact-field'), bit: tok('--impact-bit'), a: tok('--impact-on-field'), b: '#7b90ff' }, grow: { f: both('--money-field'), bit: tok('--money-bit'), dim: ['#007053', '#008763'], pale: tok('--money-on-field') }, ring: { f: both('--movie-field'), bit: tok('--movie-bit'), a: tok('--movie-on-field') }, walk: { f: both('--learn-field'), bit: tok('--learn-bit'), pale: tok('--learn-on-field') } };
+const YOU = '#f2d76b', BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const easeOut = t => 1 - (1 - t) ** 3;
+const pop = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+const prng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const LABEL = '500 12.5px "Geist Mono", ui-monospace, Menlo, monospace';
+const dither = {};
+function field(g, w, h, col, half) {
+  if (!half) { g.fillStyle = col; g.fillRect(0, 0, w, h); return; }
+  if (!dither[col]) { const c = document.createElement('canvas'); c.width = c.height = 8; const q = c.getContext('2d'); q.fillStyle = col;
+    for (let i = 0; i < 16; i++) if (BAYER[i] < 8) q.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); dither[col] = c; }
+  g.fillStyle = g.createPattern(dither[col], 'repeat'); g.fillRect(0, 0, w, h);
+}
+/* Every layout uses one square cell size for x and y, worked out from the box the preview actually has,
+   so dots stay round and grids stay square at any card shape. */
+
+/* The coin-flip machine, about 640 readers. Your coin flips first and the flips ripple out from it (a coin spins, hops,
+   lands on A, a disc, or B, a square); then everyone hops into the A half or the B half, stacked from the floor. */
+function layFlip(w, h) {
+  const pad = Math.max(10, Math.min(w, h) * .08), lb = 22, aw = w - 2 * pad, ah = h - 2 * pad - lb;
+  let best = null;
+  for (let C = 12; C <= 80; C += 2) { const cell = aw / (C + 1), R = Math.floor(ah / cell); if (R < 6) continue; const s = Math.abs(C * (R - 1) - 640); if (!best || s < best.s) best = { C, R, cell, s }; }
+  if (!best) { const C = 12; best = { C, R: 6, cell: Math.max(1, Math.min(aw / (C + 1), ah / 6)) }; } /* very short box: smallest grid that fits */
+  const { C, R, cell } = best, N = C * (R - 1), half = C / 2, ox = pad + cell / 2, oy = pad + (ah - R * cell) / 2 + cell / 2;
+  const r = prng(7), me = fnv(uid + ':seat') % N, arm = new Uint8Array(N), cnt = [0, 0];
+  for (let i = 0; i < N; i++) { arm[i] = i === me ? MY_ARM : r() < .5 ? 0 : 1; cnt[arm[i]]++; }
+  for (const a of [0, 1]) while (cnt[a] > half * R) { const i = Math.floor(r() * N); if (i !== me && arm[i] === a) { arm[i] = 1 - a; cnt[a]--; cnt[1 - a]++; } }
+  const x0 = new Float32Array(N), y0 = new Float32Array(N), x1 = new Float32Array(N), y1 = new Float32Array(N), sp = new Float32Array(N), mv = new Float32Array(N);
+  const mc = me % C, mr = Math.floor(me / C), far = Math.max(Math.hypot(mc, mr), Math.hypot(C - 1 - mc, mr), Math.hypot(mc, R - 2 - mr), Math.hypot(C - 1 - mc, R - 2 - mr)) || 1;
+  for (let i = 0; i < N; i++) { const c = i % C, rr = Math.floor(i / C);
+    x0[i] = ox + c * C / (C - 1) * cell; y0[i] = oy + (rr + .5) * cell;
+    sp[i] = .05 + (i === me ? 0 : Math.hypot(c - mc, rr - mr) / far * .78 + r() * .1); mv[i] = r() * .28; }
+  for (const a of [0, 1]) {
+    const slots = []; for (let n = 0; n < cnt[a]; n++) slots.push([R - 1 - Math.floor(n / half), n % half]);
+    slots.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    let k = 0; for (let i = 0; i < N; i++) if (arm[i] === a) { const [row, col] = slots[k++]; x1[i] = ox + (col + a * (half + 1)) * cell; y1[i] = oy + row * cell; }
+  }
+  const ly = oy + (R - 1) * cell + cell / 2 + 16;
+  return { N, cell, me, arm, x0, y0, x1, y1, sp, mv, lab: [[ox + (half - 1) * cell / 2, ly], [ox + (half + 1 + (half - 1) / 2) * cell, ly]] };
+}
+const FLIP_D = 2.9;
+function drawFlip(g, w, h, p, t, L) {
+  const H = HUE.flip; field(g, w, h, H.f[+dark()], false);
+  const T = p * FLIP_D, rr = L.cell * .32, pN = new Path2D(), pA = new Path2D(), pB = new Path2D();
+  /* at rest one reader's coin spins now and then, a hint of what is coming */
+  const idle = t >= 0 ? Math.floor(t / 1.4) : -1, ic = idle >= 0 ? fnv('i' + idle) % L.N : -1, ik = idle >= 0 ? cl((t % 1.4) / .55) : 0;
+  let you = null;
+  for (let i = 0; i < L.N; i++) {
+    const a = L.arm[i], k = cl((T - L.sp[i]) / .42), m = cl((T - 1.38 - L.mv[i]) / .82), e = ease(m);
+    let x = L.x0[i] + (L.x1[i] - L.x0[i]) * e, y = L.y0[i] + (L.y1[i] - L.y0[i]) * e - Math.sin(Math.PI * m) * L.cell * 1.1;
+    let sx = 1, face = 2; /* 2 = an unflipped bit */
+    if (k > 0) { sx = Math.abs(Math.cos(k * 3 * Math.PI)); face = k < 1 / 6 ? 2 : k < .5 ? a : k < 5 / 6 ? 1 - a : a; y -= Math.sin(Math.PI * k) * L.cell * .45; }
+    else if (i === ic) { sx = Math.abs(Math.cos(ik * 2 * Math.PI)); face = ik > .25 && ik < .75 ? a : 2; y -= Math.sin(Math.PI * ik) * L.cell * .35; }
+    if (i === L.me) { you = [x, y, sx, face]; continue; }
+    const rx = Math.max(.01, rr * sx);
+    if (face === 1) pB.rect(x - rx, y - rr, 2 * rx, 2 * rr);
+    else { const P = face ? pN : pA; P.moveTo(x + rx, y); P.ellipse(x, y, rx, rr, 0, 0, 2 * Math.PI); }
+  }
+  g.fillStyle = H.bit; g.fill(pN); g.fillStyle = H.a; g.fill(pA); g.fillStyle = H.b; g.fill(pB);
+  if (T > 2.25) { g.fillStyle = H.a; g.font = LABEL; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const k = easeOut(cl((T - 2.25) / .3)); L.lab.forEach(([lx, ly], a) => { g.fillText(a ? 'B' : 'A', lx, ly + (1 - k) * 6); }); g.textAlign = 'start'; }
+  const [x, y, sx, face] = you, R = rr, rx = Math.max(.01, R * sx);
+  g.fillStyle = YOU; if (face === 1) g.fillRect(x - rx, y - R, 2 * rx, 2 * R); else { g.beginPath(); g.ellipse(x, y, rx, R, 0, 0, 2 * Math.PI); g.fill(); }
+  g.strokeStyle = H.a; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, R + 3, 0, 2 * Math.PI); g.stroke();
+  const q = cl((T - 2.2) / .6); /* you land with your group: one ring ripples out */
+  if (q > 0 && q < 1) { g.lineWidth = 1.5 * (1 - q) + .5; g.beginPath(); g.arc(x, y, R + 3 + easeOut(q) * L.cell * 2.2, 0, 2 * Math.PI); g.stroke(); }
+}
+
+/* Compounding: your first dollar (two squares, the yellow one at the base), then a column a year at 7%.
+   Columns arrive faster and faster and get taller, which is the whole point; the balance counts up beside them. */
+const GY = 31, GROW_D = 2.7, GB = 2.0;
+const growBreath = t => t >= 0 ? 1 + Math.round(4 * (.5 - .5 * Math.cos(t / 2.8 * 2 * Math.PI))) * .04 : 1; /* four pixel-ish steps, not a smooth glow */
+function layGrow(w, h) {
+  const hs = Array.from({ length: GY }, (_, y) => Math.round(2 * 1.07 ** y)), top = Math.max(...hs), pad = Math.max(12, Math.min(w, h) * .1);
+  const cell = Math.min((w - 2 * pad) / GY, (h - 2 * pad) / top);
+  const fs = Math.round(Math.max(22, Math.min(46, Math.min(w, h) * .12)));
+  return { hs, cell, ox: w - pad - GY * cell, base: h - pad, pad, fs, ty: hs.map((_, y) => y ? GB * (y / (GY - 1)) ** .62 - .15 : -9) };
+}
+function drawGrow(g, w, h, p, t, L) {
+  const H = HUE.grow, dk = +dark(); field(g, w, h, H.f[dk], false);
+  const T = p * GROW_D, s = L.cell * .74, o = (L.cell - s) / 2, ghost = new Path2D(), bits = new Path2D(), gs = Math.max(1.2, L.cell * .16);
+  let yr = 0;
+  for (let y = 0; y < GY; y++) { const n = L.hs[y], t0 = L.ty[y]; if (T >= t0) yr = y;
+    for (let j = 0; j < n; j++) { const x = L.ox + y * L.cell, yy = L.base - (j + 1) * L.cell, k = cl((T - t0 - .3 * j / n) / .16);
+      if (k <= 0) { ghost.rect(x + L.cell / 2 - gs / 2, yy + L.cell / 2 - gs / 2, gs, gs); continue; }
+      if (y === 0 && j === 0) continue;
+      const z = s * pop(k); bits.rect(x + L.cell / 2 - z / 2, yy + L.cell / 2 - z / 2, z, z); } }
+  g.fillStyle = H.dim[dk]; g.fill(ghost); g.fillStyle = H.bit; g.fill(bits);
+  /* your first dollar breathes a little while it waits */
+  const z = s * growBreath(t);
+  g.fillStyle = YOU; g.fillRect(L.ox + L.cell / 2 - z / 2, L.base - L.cell / 2 - z / 2, z, z);
+  const done = T >= GB + .3, v = 1.07 ** yr, k = cl((T - GB - .3) / .3), f = Math.round(L.fs * (done ? 1 + .14 * Math.sin(Math.PI * k) : 1));
+  g.fillStyle = H.pale; g.textBaseline = 'alphabetic'; g.font = `italic 600 ${f}px Newsreader, Georgia, serif`;
+  g.fillText('$' + v.toFixed(2), L.pad, L.pad + L.fs * .8);
+  g.fillStyle = H.bit; g.font = LABEL;
+  g.fillText(T <= 0 ? 'your first dollar' : done ? '30 years at 7%' : `year ${yr} at 7%`, L.pad, L.pad + L.fs * .8 + 22);
+}
+
+/* Your attention is everything: a thick ring of dots, four rows deep, with your dot sitting in the outer row. At rest the rows
+   tick round one notch every RING_TICK seconds, against each other, like a clock, and carry you one seat along. On play
+   the rows turn and fly apart, everything everywhere, while your dot drifts to the empty middle; then the ring comes back
+   together around you. Every turn is a whole number of notches, so the ring always lands back on its own grid. */
+const RING_D = 2.8, RING_TICK = .9;
+function layRing(w, h) {
+  const R = Math.min(w, h) * .4, rows = 4, cell = R * .62 / (rows - .5), rr = cell * .32, r = prng(11);
+  const row = [], ang = [], rad = [], n = [], sp = [], dr = [];
+  for (let k = 0; k < rows; k++) { const rk = R - k * cell, m = Math.max(8, Math.round(2 * Math.PI * rk / cell)); n.push(m);
+    for (let j = 0; j < m; j++) { row.push(k); ang.push((j + (k % 2) * .5) / m * 2 * Math.PI); rad.push(rk); sp.push(.55 + r() * .9); dr.push((r() - .5) * .9); } }
+  return { N: row.length, cx: w / 2, cy: h / 2, R, cell, rr, n, row, ang, rad, sp, dr, seat: fnv(uid + ':bagel') % n[0], lt: null, f: 0, turn: [3, -5, 7, -9] };
+}
+function drawRing(g, w, h, p, t, L) {
+  const H = HUE.ring; field(g, w, h, H.f[+dark()], false);
+  /* idle: count whole ticks (one seat each for you), ease the current one; a gap of more than a tick (a play, a hidden
+     tab) just resyncs. While playing, the idle phase holds where it was, so nothing jumps. */
+  if (t >= 0) { const k = Math.floor(t / RING_TICK); if (L.lt !== null && k === L.lt + 1) L.seat = (L.seat + 1) % L.n[0]; L.lt = k; L.f = easeOut(cl((t % RING_TICK) / .28)); }
+  const T = p * RING_D, spin = ease(cl(T / 2.3)), burst = Math.sin(Math.PI * ease(cl((T - .15) / 2.1)));
+  const dots = new Path2D(); let you = null;
+  for (let i = 0; i < L.N; i++) {
+    const k = L.row[i], dir = k % 2 ? -1 : 1, a = -Math.PI / 2 + L.ang[i] + (dir * L.f + spin * L.turn[k]) * 2 * Math.PI / L.n[k] + burst * L.dr[i];
+    const d = L.rad[i] + burst * L.cell * 2.4 * L.sp[i] * (k % 2 ? -.55 : 1), x = L.cx + Math.cos(a) * d, y = L.cy + Math.sin(a) * d;
+    if (i === L.seat) { you = [x, y]; continue; }
+    dots.moveTo(x + L.rr, y); dots.arc(x, y, L.rr, 0, 2 * Math.PI);
+  }
+  g.fillStyle = H.bit; g.fill(dots);
+  /* your dot, the same size as the rest with a light edge, leaves its seat for the middle on a slow curve */
+  const m = ease(cl((T - .7) / 1.6)), lift = Math.sin(Math.PI * m) * L.R * .35;
+  const x = you[0] + (L.cx - you[0]) * m - lift * .4, y = you[1] + (L.cy - you[1]) * m - lift;
+  g.fillStyle = YOU; g.beginPath(); g.arc(x, y, L.rr, 0, 2 * Math.PI); g.fill();
+  g.strokeStyle = H.a; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, L.rr + .75, 0, 2 * Math.PI); g.stroke();
+  const q = cl((T - 2.3) / .5); /* home: one ring ripples out to meet the bagel */
+  if (q > 0 && q < 1) { g.lineWidth = 1.5 * (1 - q) + .5; g.beginPath(); g.arc(x, y, L.rr + 3 + easeOut(q) * Math.max(0, L.R - 3 * L.cell - 2 * L.rr - 7), 0, 2 * Math.PI); g.stroke(); }
+}
+/* What I'm learning: a random walk that wanders but drifts upward, seeded by today's date.
+   The line draws itself, then the drift appears as a dashed line. At rest your dot blinks like a cursor: still being written. */
+const d = new Date(), wseed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+const walk = (() => { let s = wseed, y = 0; const r = () => { s = s * 16807 % 2147483647; return s / 2147483647; }; return Array.from({ length: 120 }, () => (y += (r() - .42) * .9)); })();
+const WALK_D = 2.7;
+function layWalk(w, h) {
+  const pad = Math.max(14, Math.min(w, h) * .14), lo = Math.min(...walk), hi = Math.max(...walk), sy = (h - 2 * pad) / (hi - lo || 1);
+  return { pts: walk.map((v, i) => [pad + i / 119 * (w - 2 * pad), h - pad - (v - lo) * sy]), r: Math.max(1.6, Math.min(w, h) * .011) };
+}
+function drawWalk(g, w, h, p, t, L) {
+  const H = HUE.walk, P = L.pts; field(g, w, h, H.f[+dark()], true);
+  const T = p * WALK_D, n = 11 + 108 * ease(cl(T / 2.05)), i0 = Math.floor(n), fr = n - i0;
+  const head = i0 < 119 ? [P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * fr, P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * fr] : P[119];
+  const q = easeOut(cl((T - 2.05) / .5));
+  const F = H.f[+dark()], lw = Math.max(1.5, L.r * .9); g.lineJoin = g.lineCap = 'round';
+  /* each line is first cut out of the dither in solid field colour, so it reads like ink on a printed band */
+  if (q > 0) { g.beginPath(); g.moveTo(...P[0]); g.lineTo(P[0][0] + (P[119][0] - P[0][0]) * q, P[0][1] + (P[119][1] - P[0][1]) * q);
+    g.strokeStyle = F; g.lineWidth = 4.5; g.stroke(); g.strokeStyle = H.pale; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.stroke(); g.setLineDash([]); }
+  g.beginPath(); g.moveTo(...P[0]); for (let i = 1; i <= i0; i++) g.lineTo(...P[i]); g.lineTo(...head);
+  g.strokeStyle = F; g.lineWidth = lw + 3; g.stroke(); g.strokeStyle = H.bit; g.lineWidth = lw; g.stroke();
+  const dots = new Path2D(); for (let i = 0; i <= i0; i += 3) { dots.moveTo(P[i][0] + L.r, P[i][1]); dots.arc(P[i][0], P[i][1], L.r, 0, 2 * Math.PI); }
+  g.fillStyle = H.bit; g.fill(dots);
+  if (t >= 0 && t % 1.1 > .72) return;
+  g.fillStyle = YOU; g.strokeStyle = H.f[+dark()]; g.lineWidth = 2; g.beginPath(); g.arc(head[0], head[1], L.r * 2.6, 0, 2 * Math.PI); g.fill(); g.stroke();
+}
+const KIND = { flip: [layFlip, drawFlip, FLIP_D], grow: [layGrow, drawGrow, GROW_D], ring: [layRing, drawRing, RING_D], walk: [layWalk, drawWalk, WALK_D] };
+/* what the idle frame depends on: repaint only when it changes, so a resting card costs almost nothing */
+const IDLE = { flip: t => t % 1.4 < .58 ? t : 'still', grow: growBreath, ring: t => t % RING_TICK < .3 ? t : Math.floor(t / RING_TICK), walk: t => t % 1.1 > .72 };
+
+/* Each preview: at rest a gentle idle (30fps, only while on screen); on hover or focus the story plays (about 2.7s),
+   holds, rewinds quickly and plays again; on leave it rewinds. On touch it plays once when 60% in view.
+   Reduced motion: the end frame, still. */
+const cards = [...document.querySelectorAll('[data-pv]')].map(el => ({ el, box: el.querySelector('.pv'), cv: el.querySelector('canvas'), kind: el.dataset.pv, p: RM.matches ? 1 : 0, on: false, loop: false, rew: false, hold: 0, vis: false, last: 0, idle: 0, w: 0, h: 0, L: null }));
+function paint(c, t) {
+  const w = c.box.clientWidth, h = c.box.clientHeight; if (!w || !h) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+  if (c.cv.width !== bw || c.cv.height !== bh || c.w !== w || c.h !== h) { c.cv.width = bw; c.cv.height = bh; c.w = w; c.h = h; c.L = null; }
+  const [lay, draw] = KIND[c.kind]; if (!c.L) c.L = lay(w, h);
+  const g = c.cv.getContext('2d'); g.setTransform(bw / w, 0, 0, bh / h, 0, 0); g.clearRect(0, 0, w, h);
+  draw(g, w, h, c.p, c.p === 0 && !RM.matches && t != null ? t : -1, c.L);
+}
+let running = false;
+function frame(now) {
+  running = false;
+  for (const c of cards) {
+    if (!c.vis || RM.matches) { c.last = 0; continue; }
+    const dt = Math.min(.064, (now - (c.last || now)) / 1000), D = KIND[c.kind][2]; c.last = now;
+    let moved = false;
+    if (c.on && c.rew) { c.p = Math.max(0, c.p - dt / .5); moved = true; if (!c.p) c.rew = false; }
+    else if (c.on && c.p < 1) { c.p = Math.min(1, c.p + dt / D); moved = true; if (c.p === 1) c.hold = now; }
+    else if (c.on && c.loop) { if (now - c.hold > 1600) c.rew = true; }
+    else if (!c.on && c.p > 0) { c.p = Math.max(0, c.p - dt / .55); moved = true; }
+    if (moved) { paint(c, now / 1000); c.ik = null; }
+    else if (!c.p && now - c.idle > 33) { const k = IDLE[c.kind](now / 1000); c.idle = now; if (k !== c.ik) { c.ik = k; paint(c, now / 1000); } }
+    if (moved || !c.p || (c.on && c.loop)) running = true;
+  }
+  if (running) requestAnimationFrame(frame);
+}
+const kick = () => { if (!running && !RM.matches) { running = true; requestAnimationFrame(frame); } };
+function play(c, on, loop) { c.on = on; c.loop = loop; if (!on) c.rew = false; if (RM.matches) { c.p = 1; paint(c); } else kick(); }
+const touch = matchMedia('(hover: none)');
+for (const c of cards) {
+  c.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(c, true, true); });
+  c.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !c.el.contains(document.activeElement)) play(c, false, false); });
+  c.el.addEventListener('focusin', () => play(c, true, true));
+  c.el.addEventListener('focusout', () => { if (!c.el.matches(':hover')) play(c, false, false); });
+}
+const io = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(k => k.el === e.target); c.vis = e.isIntersecting;
+  if (touch.matches && e.intersectionRatio >= .6 && !c.on) play(c, true, false);
+  else if (touch.matches && !e.isIntersecting && c.on) { c.on = false; c.p = RM.matches ? 1 : 0; }
+  if (c.vis) { paint(c); kick(); } }), { threshold: [0, .6] });
+cards.forEach(c => io.observe(c.el));
+const rerun = () => cards.forEach(c => paint(c));
+const ro = new ResizeObserver(rerun); cards.forEach(c => ro.observe(c.box));
+document.addEventListener('themechange', rerun); /* the header toggle or the system: see theme-head.tpl.html */
+RM.addEventListener('change', () => { cards.forEach(c => { c.p = RM.matches ? 1 : c.on ? c.p : 0; }); rerun(); kick(); });
+if (document.fonts) Promise.all([document.fonts.load('italic 600 40px Newsreader'), document.fonts.load(LABEL)]).then(rerun, () => {});
+
+/* tactile cards: the tilt follows a mouse pointer (max 6deg, less on the tall card so its far edge stays calm).
+   Keyboard focus lifts without tilting (CSS), touch lifts a little on press (CSS). */
+function tactile(el) {
+  let raf = 0, off = 0, nx = 0, ny = 0;
+  const set = (x, y) => { el.style.setProperty('--ry', x.toFixed(2) + 'deg'); el.style.setProperty('--rx', y.toFixed(2) + 'deg'); };
+  el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || RM.matches) return; clearTimeout(off);
+    el.style.setProperty('--persp', Math.round(Math.max(el.offsetWidth, el.offsetHeight) * 2.4) + 'px'); el.classList.add('live'); });
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || RM.matches) return;
+    const r = el.getBoundingClientRect(); nx = cl(.5 + (e.clientX - r.left - r.width / 2) / el.offsetWidth) * 2 - 1; ny = cl(.5 + (e.clientY - r.top - r.height / 2) / el.offsetHeight) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; const m = Math.min(6, 3000 / Math.max(el.offsetWidth, el.offsetHeight)); el.classList.add('live', 'track'); set(nx * m, -ny * m); }); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = 0;
+    el.classList.remove('track'); set(0, 0); off = setTimeout(() => el.classList.remove('live'), 650); });
+}
+document.querySelectorAll('.tilt').forEach(tactile);
+document.addEventListener('touchstart', () => {}, { passive: true }); /* lets :active show on iOS */
+
+/* portrait: a print halftone in Automattic Blue, round dots on an even grid whose size follows the tone, plus one
+   yellow dot for you. With a photo, the dots reprint it (shown on hover, focus or tap). Without one, the dots form a
+   smooth field rising from the top right corner. The backing store matches the device pixels exactly and redraws on
+   resize, zoom and theme change. On file:// the browser blocks reading the pixels, so the plain photo stays (class plain). */
+const me = document.querySelector('.me');
+if (me) {
+  const img = me.querySelector('img'), pc = me.querySelector('canvas'), flip = me.querySelector('.me-flip');
+  const youAt = fnv(uid + ':portrait');
+  const photoOK = () => me.classList.contains('has-photo') && img.naturalWidth > 0;
+  let devW = 0, devH = 0;
+  const RING = HUE.flip.a;
+  function you(g, x, y, r, field) {
+    g.fillStyle = field; g.beginPath(); g.arc(x, y, r + 3.5, 0, 7); g.fill();
+    g.strokeStyle = RING; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.stroke();
+    g.fillStyle = YOU; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  /* tone per grid cell from the photo, auto-levelled; null when the pixels cannot be read */
+  function photoTone(c, r) {
+    const o = document.createElement('canvas'); o.width = c * 2; o.height = r * 2;
+    const q = o.getContext('2d', { willReadFrequently: true }); q.imageSmoothingQuality = 'high';
+    const s = Math.max(o.width / img.naturalWidth, o.height / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+    q.drawImage(img, (o.width - iw) / 2, (o.height - ih) / 2, iw, ih);
+    let d; try { d = q.getImageData(0, 0, o.width, o.height).data; } catch (e) { return null; }
+    const L = new Float32Array(c * r), lum = k => (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255;
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { const k = (y * 2 * o.width + x * 2) * 4, k2 = k + o.width * 4;
+      L[y * c + x] = (lum(k) + lum(k + 4) + lum(k2) + lum(k2 + 4)) / 4; }
+    const srt = Float32Array.from(L).sort(); let lo = srt[Math.floor(srt.length * .03)], hi = srt[Math.floor(srt.length * .97)];
+    if (hi - lo < .05) { lo = 0; hi = 1; }
+    for (let i = 0; i < L.length; i++) L[i] = cl((L[i] - lo) / (hi - lo));
+    /* local contrast: push each cell away from its neighbourhood mean (an unsharp mask), so eyes, brows and the smile
+       read in the dots even against a bright background; then a gentle gamma keeps skin mid-tones from washing out */
+    const B = new Float32Array(L.length), rad = Math.max(2, Math.round(c / 9));
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { let s = 0, n = 0;
+      for (let j = Math.max(0, y - rad); j <= Math.min(r - 1, y + rad); j++) for (let i = Math.max(0, x - rad); i <= Math.min(c - 1, x + rad); i++) { s += L[j * c + i]; n++; }
+      B[y * c + x] = s / n; }
+    for (let i = 0; i < L.length; i++) L[i] = cl(L[i] + 1.1 * (L[i] - B[i])) ** 1.35;
+    return L;
+  }
+  function paintMe() {
+    const w = pc.clientWidth ? pc.getBoundingClientRect().width : 0, h = pc.getBoundingClientRect().height; if (!w || !h) return;
+    const dpr = devicePixelRatio || 1;
+    pc.width = devW || Math.round(w * dpr); pc.height = devH || Math.round(h * dpr);
+    const sx = pc.width / w, sy = pc.height / h, g = pc.getContext('2d'); g.setTransform(sx, 0, 0, sy, 0, 0);
+    const field = HUE.flip.f[+dark()], snap = v => Math.round(v * sx) / sx;
+    g.fillStyle = field; g.fillRect(0, 0, w, h);
+    g.fillStyle = HUE.flip.bit; g.beginPath();
+    if (photoOK()) {
+      /* the photo: a fine full-bleed screen, dot area proportional to lightness */
+      const c = Math.max(32, Math.min(60, Math.round(w / 5.5))), p = w / c, r = Math.ceil(h / p), L = photoTone(c, r);
+      if (!L) { me.classList.add('plain'); return; }
+      for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
+        const rad = .5 * p * Math.sqrt(L[y * c + x]); if (rad < .35) continue;
+        const cx = snap((x + .5) * p), cy = snap((y + .5) * p); g.moveTo(cx + rad, cy); g.arc(cx, cy, rad, 0, 7);
+      }
+      g.fill();
+      /* your dot: in the top right, where a portrait's background usually is */
+      const yx = Math.floor(c * (.68 + (youAt % 97) / 97 * .2)), yy = Math.max(2, Math.floor(r * (.06 + (youAt >>> 8) % 89 / 89 * .08)));
+      you(g, snap((yx + .5) * p), snap((yy + .5) * p), p * .9, field);
+      return;
+    }
+    /* no photo: a coarser screen inside the same 8% margin as the monogram, the tone a smooth radial falloff from
+       the top right corner that has faded to nothing before it reaches the letters */
+    const pad = w * .08, inner = w - 2 * pad, c = Math.max(11, Math.round(inner / (w < 260 ? 12 : 15.5))), p = inner / c;
+    const r = Math.floor((h - 2 * pad) / p), rmax = p * .4, ox = w - pad, oy = pad * .4, R = w * .9, cells = [];
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
+      const cx = pad + (x + .5) * p, cy = pad + (y + .5) * p, d = cl(Math.hypot(cx - ox, cy - oy) / R), s = 1 - d * d * (3 - 2 * d);
+      if (s > .5 && s < .8 && x > 0 && x < c - 1 && y > 0) cells.push([cx, cy]);
+      const rad = rmax * Math.sqrt(s); if (rad < .8) continue;
+      g.moveTo(snap(cx) + rad, snap(cy)); g.arc(snap(cx), snap(cy), rad, 0, 7);
+    }
+    g.fill();
+    if (cells.length) { const [cx, cy] = cells[youAt % cells.length]; you(g, snap(cx), snap(cy), rmax, field); }
+  }
+  img.addEventListener('load', () => { me.classList.add('has-photo'); paintMe(); });
+  img.addEventListener('error', () => { me.classList.add('no-photo'); paintMe(); });
+  if (img.complete && img.naturalWidth === 0) me.classList.add('no-photo');
+  if (img.complete && img.naturalWidth > 0) me.classList.add('has-photo');
+  flip.addEventListener('click', () => { const on = me.classList.toggle('shown'); flip.setAttribute('aria-pressed', on);
+    flip.setAttribute('aria-label', on ? 'Show the original photo' : 'Show the photo as blue dots'); });
+  /* exact device pixels where the browser reports them, so the dots stay sharp at any zoom */
+  new ResizeObserver(es => { const e = es[es.length - 1], b = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
+    const k = devicePixelRatio || 1, ok = b && Math.abs(b.inlineSize - e.contentRect.width * k) < 2 && Math.abs(b.blockSize - e.contentRect.height * k) < 2;
+    devW = ok ? b.inlineSize : 0; devH = ok ? b.blockSize : 0; paintMe(); }).observe(pc);
+  document.addEventListener('themechange', paintMe);
+}
+/* header Stories menu */
+{ const btn = document.querySelector('.hn-btn'), panel = document.getElementById('hn-panel'), nav = document.querySelector('.hn');
+  const set = o => { btn.setAttribute('aria-expanded', o); panel.hidden = !o; };
+  btn.addEventListener('click', () => set(panel.hidden));
+  nav.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) set(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) set(false); });
+  panel.querySelector('[data-all]').addEventListener('click', e => { e.preventDefault(); set(false); document.getElementById('stories').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }); }
+/* multiverse lines for the contact band (original lines, a nod to Everything Everywhere All at Once) */
+{ const lines = ['In another universe I answer email instantly. In this one, give me a day or two.', 'Somewhere in the multiverse I\u2019m a kung fu master. In this one, I\u2019m happy to talk data.', 'Every version of me likes hearing from you. This one actually replies.', 'In one universe we have hot dog fingers. In this one, we have email. Say hi.'];
+  const el = document.querySelector('[data-verse]'); let i = Math.floor(Math.random() * lines.length); el.textContent = lines[i];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let timer = null; const next = () => { el.classList.add('out'); setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.remove('out'); }, 450); };
+    const io2 = new IntersectionObserver(es => es.forEach(e => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 6000); })); io2.observe(el); el.parentElement.addEventListener('click', next); } }
+/* the address is assembled here, not written in the HTML, so simple spam scrapers miss it */
+{ const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); }
+/* local time in Hawaii, so people know when a reply is likely; and the footer year */
+{ const t = document.querySelector('[data-hst]'); const tick = () => { try { t.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' }).format(new Date()).replace(/[\u202f\u00a0]/g, ' '); t.setAttribute('datetime', new Date().toISOString()); } catch (e) {} };
+  if (t) { tick(); setInterval(tick, 30000); }
+  document.querySelectorAll('[data-year]').forEach(y => { y.textContent = new Date().getFullYear(); }); }
+}
+</script>
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>
+</body>
+</html>

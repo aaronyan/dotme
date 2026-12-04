@@ -1,0 +1,35 @@
+# Share of US adults who felt loneliness 'a lot of the day yesterday', Gallup National Health and Well-Being Index (Gallup Panel, web).
+# Source: https://news.gallup.com/poll/651881/loneliness-america-rising-particularly-young-people.aspx (fetched 2026-12-03). Latest wave Aug 27 to Sep 4 2024, n=6,289, +/-1.6 pts.
+# Method: every wave Gallup lists, copied as published. COMPLETE for Gallup's waves but IRREGULARLY spaced: monthly 2020 to 2021, then roughly quarterly. Plot on a true time axis, not evenly spaced bars. Samples were 100,000+ in Mar to Aug 2020, 3,000 to 6,000 later.
+wave,pct_lonely
+2020-03,24
+2020-04,25
+2020-05,24
+2020-06,21
+2020-07,23
+2020-08,23
+2020-09,22
+2020-10,22
+2020-11,22
+2020-12,25
+2021-01,22
+2021-02,23
+2021-03,25
+2021-04,20
+2021-05,20
+2021-06,19
+2021-07,18
+2021-08,18
+2021-09,20
+2021-10,17
+2021-11/12,20
+2022-02,19
+2022-04,17
+2022-07,18
+2022-10,20
+2023-02,17
+2023-09,18
+2023-12,18
+2024-02,17
+2024-05,18
+2024-08,20

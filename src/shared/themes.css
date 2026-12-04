@@ -1,0 +1,30 @@
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}

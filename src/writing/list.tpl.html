@@ -1,0 +1,31 @@
+<style>
+/* Writing list: a typographic list with no pictures, so a post never looks like a scroll-driven story card.
+   Date in Geist Mono, title in Geist, a one-line dek in the serif, section and reading time on the right.
+   Glyphs: .g-story (a 3x3 grid of bits) marks Stories, .g-writing (three lines of text) marks Writing. */
+.g-story,.g-writing{flex:none;display:inline-block;width:12px;height:12px}
+.g-story{background:radial-gradient(circle,var(--ink) 0 1.2px,transparent 1.5px) 0 0/4px 4px}
+.g-writing{background:linear-gradient(var(--ink),var(--ink)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 9.5px/60% 1.5px no-repeat}
+.wl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.wl li{border-bottom:1px solid var(--rule)}
+.wl-row{position:relative;display:grid;grid-template-columns:8em minmax(0,1fr) 9.5em;gap:8px 32px;align-items:baseline;padding:22px 0 24px;color:var(--ink);text-decoration:none}
+.wl-date{font:500 14px/1.4 var(--mono,"Geist Mono",ui-monospace,Menlo,monospace);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wl-main{display:flex;flex-direction:column;gap:6px}
+.wl-t{font:650 clamp(21px,1rem + .45vw,25px)/1.15 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.015em;text-wrap:balance}
+.wl-d{font:400 17px/1.5 var(--body,Georgia,serif);max-width:40em;text-wrap:pretty}
+.wl-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:500 14px/1.4 var(--display,"Geist",Arial,sans-serif);color:var(--muted);text-align:right}
+.wl-meta span:first-child{color:var(--ink);font-weight:600}
+/* hover: a short ink bar slides in at the left, the title underlines */
+.wl-row::before{content:"";position:absolute;left:-16px;top:24px;bottom:26px;width:3px;background:var(--ink);transform:scaleY(0);transform-origin:top;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.wl-row:hover::before,.wl-row:focus-visible::before{transform:scaleY(1)}
+.wl-row:hover .wl-t,.wl-row:focus-visible .wl-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.wl-row:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wl-big .wl-t{font-size:clamp(24px,1rem + 1vw,32px)}
+@media (max-width:719px){
+  .wl-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"date meta" "main main";gap:8px 14px;padding:18px 0 20px}
+  .wl-date{grid-area:date}.wl-main{grid-area:main}
+  .wl-meta{grid-area:meta;flex-direction:row;justify-content:flex-end;gap:0}
+  .wl-meta span+span::before{content:"\00b7";margin:0 6px}
+  .wl-row::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.wl-row::before{transition:none}}
+</style>

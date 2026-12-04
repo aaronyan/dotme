@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your attention is everything</title>
+<meta name="description" content="What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness. A scrolling story told in dots, by Aaron Yan.">
+<meta name="theme-color" content="#3c087e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<style>
+/* VOICE  warm, plain, first person; a little absurd, never cynical
+   IDEA   we choose where our attention goes; the yellow dot is yours, and the ring is a day
+   PICTURE one sticky canvas; dots gather, scatter and jump, and every beat starts or ends on a ring
+   COLOR  WooCommerce Purple from Automattic's Color Studio leads; yellow only means you
+   TYPE   Geist for headings, labels and UI, Geist Mono for small numbers, Newsreader for body and quotes
+   LAYOUT graphic on top, a round sticker card below it with room underneath; quotes stand alone with no box */
+:root{/* colours come from the shared theme (themes.css, scope [data-story=movie]), inlined above this by the build.
+   These are this page's names for its roles: work = accent, open = chart-flat, p1..p3 = chart-1..3, quiet = chart-quiet, shadow = shade */
+--work:var(--accent);--open:var(--chart-flat);--p1:var(--chart-1);--p2:var(--chart-2);--p3:var(--chart-3);--quiet:var(--chart-quiet);--shadow:var(--shade);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1);
+/* Site rules (round 3): every sticky card and quote keeps the bottom 86px clear for the shared 56px "next" arrow at
+   bottom centre, and text keeps clear of the section rail on the right (--rail: 26px phones, 50px desktop).
+   Gutter, graphic to card: 28 phone, 34 middle, 40 desktop. The engine reads these through #probe .p-under, .p-gut, .p-rail. */
+--under:calc(86px + env(safe-area-inset-bottom,0px));--gut:28px;--solo:35svh;--rail:26px}
+@media (min-width:600px) and (max-width:899px){:root{--gut:34px}}
+@media (min-width:900px){:root{--gut:40px;--rail:50px}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+@media (min-width:900px){body{font-size:18px}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* the shared nav and arrow know only some field scenes (crowd, hero, end, bagel, here); this page adds all and letgo */
+body:is([data-scene=all],[data-scene=letgo]) .sn{--sn-f:var(--on-field);--sn-b:var(--field)}
+body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-field);--sa-b:var(--field)}
+#probe{position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:0;overflow:hidden}
+#probe .p-under{display:block;height:var(--under)}#probe .p-gut{display:block;height:var(--gut)}#probe .p-rail{display:block;height:var(--rail)}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.graphic canvas.hov{cursor:pointer}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:150px;max-width:250px;background:var(--tooltip);color:var(--tooltip-ink);border:2px solid var(--tooltip-edge);border-radius:12px;padding:9px 12px 10px;font:500 14px/1.4 var(--display);box-shadow:4px 4px 0 var(--shadow)}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 15px/1.3 var(--display);margin-bottom:2px}
+.tip .n{font:600 14px/1.4 var(--mono);display:block}
+.tip .m{color:var(--muted);display:block}
+
+/* ---------- steps (MOTION section 4) ----------
+   step 150svh phone, 140svh desktop; scrub steps 300 / 280; quote steps 100. Each card waits --solo plus the space
+   under a card before it comes on screen, so the picture always gets 35svh alone between two cards. */
+.steps{position:relative;margin-top:-100svh;padding:0 16px 60svh;pointer-events:none}
+.step{min-height:150svh;pointer-events:none;position:relative}
+.step.tall{min-height:300svh}
+.step.tall.t200{min-height:200svh}
+.step.quote{min-height:100svh}
+@media (min-width:900px){.steps{padding-bottom:50svh}.step{min-height:140svh}.step.tall{min-height:280svh}.step.tall.t200{min-height:200svh}.step.quote{min-height:100svh}}
+.card,.q{pointer-events:auto;position:sticky;top:calc(100svh - var(--under) - 12rem);margin:calc(var(--solo) + var(--under) + 16px) auto 0;z-index:2;transition:opacity .4s var(--ease)}
+.step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
+.card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 26px 14px;font-size:17px}
+@media (max-width:899px){.card{max-height:34svh;padding:16px 18px;font-size:16px;box-shadow:5px 5px 0 var(--shadow)}}
+@media (max-width:599px){.card{width:100%}}
+.card h2{font:700 26px/1.1 var(--display);letter-spacing:-.025em;margin:0 0 8px;padding-right:34px;text-wrap:balance}
+@media (max-width:899px){.card h2{font-size:22px;margin-bottom:8px}}
+.card p{margin:0 0 10px}
+@media (max-width:899px){.card p{margin-bottom:8px}}
+.card p:last-child,.card .last{margin-bottom:0}
+.card a{color:inherit;text-underline-offset:3px}
+.card i{font-style:italic}
+.small{font:500 14px/1.45 var(--display);color:var(--muted)}
+.fig{font:600 .92em var(--mono);white-space:nowrap}
+/* the section rail: on phones the card's right padding (18px) plus the 16px page margin already keeps text 34px from the
+   edge, past the 26px rail clearance; desktop cards are centred 34rem wide */
+
+/* the googly eye on every sticker: literal white with a #15171a pupil in both themes */
+.eye{position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.eye::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#15171a;transform:translate(var(--ex,0px),var(--ey,4px));transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+.card > .eye{position:absolute}
+
+/* buttons: real buttons, 44px, left aligned; the yellow dot means you act here */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;margin:6px 0 0;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:600 15px/1.1 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation;text-align:left}
+.btn::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--you);outline:1.5px solid var(--on-you)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn[aria-pressed=true]{background:var(--mark);color:var(--on-you)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* the six tabs: two rows of 44px chips; on phones the second row keeps clear of the reserved zone */
+.chips{display:grid;gap:6px;margin:6px 0 0}
+.chips .row{display:flex;gap:6px}
+.chips .btn{flex:1 1 auto;margin:0;padding:3px 12px;justify-content:center;text-align:center;font-size:14px;line-height:1.1;box-shadow:2px 2px 0 var(--shadow);gap:0}
+.chips .btn::before{display:none}
+@media (max-width:599px){.chips .btn{font-size:13px;padding:3px 8px}}
+
+/* short phones (360x640 and the like): the card gets at most 34svh, so the box tightens and optional words drop.
+   Body type stays 16px; only the heading steps down. .opt is cut there; .opt-alt replaces it where grammar needs it. */
+.opt-alt{display:none}
+.ph{display:none}
+@media (max-width:599px){.dt{display:none}.ph{display:inline}}
+@media (max-width:599px) and (max-height:700px){
+  .card{padding:8px 16px 9px}
+  .card h2{font-size:20px;line-height:1.05;margin-bottom:6px}
+  .card p{margin-bottom:6px;line-height:1.42}
+  .card .btn{margin-top:2px}
+  .opt,.v-calm.opt{display:none!important}.opt-alt{display:inline}
+  .eye{width:24px;height:24px;top:9px;right:10px}.eye::after{width:10px;height:10px;margin:-5px 0 0 -5px}
+}
+/* body flag the here scene sets while you hold */
+.card > *{transition:opacity .3s var(--ease)}
+body[data-hold="1"] .step.on[data-scene=here] .card{background:transparent;border-color:transparent;box-shadow:none;transition:background-color .6s,border-color .6s,box-shadow .6s}
+body[data-hold="1"] .step.on[data-scene=here] .card > :not(.btn){opacity:0;transition:opacity .6s var(--ease)}
+.step[data-scene=here] .card{transition:opacity .4s var(--ease),background-color .4s,border-color .4s,box-shadow .4s}
+
+/* wording that depends on the reader: touch or pointer, full or reduced motion */
+.v-calm,.v-tch{display:none}
+@media (hover:none){.v-ptr{display:none}.v-tch{display:inline}}
+@media (prefers-reduced-motion:reduce){.v-full{display:none!important}.v-calm{display:inline}}
+
+/* ---------- quote steps (MOTION section 5): no box, no shadow ---------- */
+.q{margin-left:auto;margin-right:auto;width:min(100%,34rem);padding:0 2px;font:italic 500 32px/1.3 var(--serif);color:var(--ink)}
+.q p:first-child{margin:0;max-width:30ch;text-wrap:balance}
+.q .by{margin-top:12px;max-width:none;font:600 14px/1.3 var(--display);font-style:normal;color:var(--muted)}
+.q .by cite{font-style:italic;font-weight:600}
+@media (max-width:899px){.q{font-size:24px}.q p:first-child{max-width:22ch}}
+@media (max-width:599px){.q{padding-right:calc(var(--rail) - 16px)}}
+body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo],[data-scene=here],[data-scene=end]) .q{color:var(--on-field)}
+body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo],[data-scene=here],[data-scene=end]) .q .by{color:var(--on-field)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;text-align:center}
+.hero-in{pointer-events:none;padding:calc(58svh - 22px) calc(var(--rail) - 16px) 10px;margin:0 auto;max-width:64rem;color:var(--on-field)}
+@media (max-width:899px){.hero-in{padding-top:calc(56svh + 4px)}}
+/* the hero text sits on a soft panel in the field colour, so the ring never draws through it, and it fades out over the
+   first 30% of the hero's scroll (page script below), so it never hangs half over the next scene */
+.hero-pan{display:inline-block;pointer-events:auto;padding:22px clamp(18px,3vw,40px) 20px;border-radius:32px;background:var(--field);color:var(--on-field);box-shadow:0 0 0 14px var(--field)}
+@media (max-width:599px){.hero-pan{padding:16px 14px 14px;border-radius:24px;box-shadow:0 0 0 8px var(--field)}}
+@media (max-width:899px) and (max-height:700px){.hero-in{padding-top:48svh}}
+.hero h1{margin:0;font:800 clamp(36px,10.5vw,88px)/.95 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.dek{font-size:clamp(18px,1rem + .4vw,23px);line-height:1.45;margin:16px auto 0;max-width:30em;text-wrap:balance}
+.byline{margin:14px 0 0;font:600 15px/1.3 var(--display)}
+@media (max-height:740px){.hero .dek{margin-top:10px}.hero .byline{margin-top:8px}}
+
+
+/* ---------- the end: the closing lines, then the sign-off on the field ---------- */
+.card.bare{background:transparent;border-color:transparent;box-shadow:none;color:var(--on-field);text-align:left;overflow:visible}
+.card.bare a{color:var(--on-field)}
+.card.bare :focus-visible{outline-color:var(--on-field)}
+.sign{margin:6px 0 0!important;font:800 clamp(34px,9.4vw,72px)/.98 var(--display);letter-spacing:-.04em;text-wrap:balance}
+</style>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="card" style="color:var(--card)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="bit" style="color:var(--bit)"></i><i data-k="mark" style="color:var(--mark)"></i><i data-k="work" style="color:var(--work)"></i><i data-k="deep" style="color:var(--deep)"></i><i data-k="open" style="color:var(--open)"></i><i data-k="p1" style="color:var(--p1)"></i><i data-k="p2" style="color:var(--p2)"></i><i data-k="p3" style="color:var(--p3)"></i><i data-k="quiet" style="color:var(--quiet)"></i><i data-k="shadow" style="color:var(--shadow)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-serif" style="font-family:var(--serif)"></i><i class="p-mono" style="font-family:var(--mono)"></i><i class="p-under"></i><i class="p-gut"></i><i class="p-rail"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="cv" aria-hidden="true"></canvas><div id="tip" class="tip" role="status" aria-live="polite" hidden></div></div>
+  <div class="steps">
+<!-- steps -->
+
+    <header class="step hero" data-scene="hero" data-sub="0">
+      <div class="hero-in">
+        <div class="hero-pan">
+        <h1>Your attention is everything</h1>
+        <p class="dek">What <i>Everything Everywhere All at Once</i> taught me about attention, absurdity and choosing kindness.</p>
+        <p class="byline">By Aaron Yan</p>
+        </div>
+        <p class="sr">This story is told with dots in one picture that changes as you scroll. Every section below says in words what the picture shows. The picture: a ring of 144 dots turns slowly on a purple field, with a yellow dot in the middle.</p>
+      </div>
+    </header>
+
+    <section class="step" data-scene="all" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>This movie does it all</h2>
+      <p class="last"><i>Everything Everywhere All at Once</i> is a kung fu comedy, a sci-fi epic, a family drama and a tax audit, sometimes in one scene. It's my favorite movie, so let's walk through a few of my favorite themes.</p>
+      <p class="sr">The picture: the ring breaks into eleven genre labels, each with a small cluster of dots sized by how many of four sites (Rotten Tomatoes, AllMovie, FilmAffinity and Wikipedia) use it. Comedy, Science fiction and Fantasy appear on all four. Adventure, Action, Martial arts and Drama appear on two. Family relationships, Time travel, Absurdist and Animation appear on one. The clusters drift, bump into each other and settle loosely across the picture. A yellow dot sits among them. That dot is you, or more exactly, your attention, and it follows you through the story.</p>
+    </div></section>
+
+
+
+    <section class="step" data-scene="tabs" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Our attention is a resource</h2>
+      <p><span class="opt">The movie opens with Evelyn's attention pulled in six directions at once<span class="v-calm">, though here they hold still</span>. That's a lot like real life! <span class="dt">Research shows that on a computer, </span><span class="ph">On a computer, </span>we switch screens about every 47&nbsp;seconds.</span><span class="opt-alt">Evelyn gets pulled six ways. On a computer, we switch screens about every 47&nbsp;seconds.</span></p>
+      <div class="chips" id="tabs-tasks" role="group" aria-label="Pick one of Evelyn's tasks">
+        <div class="row"><button type="button" class="btn" data-task="0">Taxes</button><button type="button" class="btn" data-task="1">Dad's breakfast</button><button type="button" class="btn" data-task="2">A customer's laundry</button></div>
+        <div class="row"><button type="button" class="btn" data-task="3">The party</button><button type="button" class="btn" data-task="4">Joy</button><button type="button" class="btn" data-task="5">Waymond</button></div>
+      </div>
+      <p class="sr" id="tabs-out" aria-live="polite"></p>
+      <p class="sr">The picture: six labeled dots sit around the yellow dot, one for each of Evelyn's tasks: taxes, her dad's breakfast, a customer's laundry, the party, Joy and Waymond. They take turns tugging the yellow dot toward them on springs, so it never settles. A quiet ring of 144 dots waits in the background. A readout shows the longest it has stayed on one thing, which is never more than a few seconds. Press a task's button, or point at a task, and that one wins the pull while you stay on it.</p>
+    </div></section>
+
+
+    <section class="step" data-scene="jump" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Our attention can drift, too</h2>
+      <p>Evelyn learns to hop into other lives by &ldquo;verse-jumping.&rdquo; To me, it's a metaphor for our attention drifting off into other universes<span class="opt">, and the film gives each one its own aspect ratio</span>. Our minds are somewhere else about 47% of the time we're awake.</p>
+      <button type="button" class="btn last" id="jump-btn">Jump to another universe</button>
+      <p class="sr" id="jump-out" aria-live="polite"></p>
+      <p class="sr">The picture: four frame shapes from the film sit side by side, each named: Memories at 4:3, Everyday life at 1.85:1, Hot dog fingers at 2:1 and Big action at 2.39:1. The yellow dot hops from frame to frame every few seconds, or when you tap a frame or press the button. Along the bottom, a strip of 100 dots has 47 hollow ones, for the 46.9% of moments when people's minds were somewhere else (Killingsworth and Gilbert, 2010).</p>
+    </div></section>
+
+    <section class="step quote" data-scene="jump" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;He needs to know how good my life could have been.&rdquo;</p><p class="by">Evelyn, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <section class="step" data-scene="rocks" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Life is absurd</h2>
+      <p>The movie embraces absurdism: hot dogs for fingers, a raccoon steering a chef Ratatouille-style, and Evelyn and Joy as two silent rocks.<span class="opt"> Look closely, and life is just weird.</span> Nothing really matters, and that can be freeing.</p>
+      <button type="button" class="btn last" id="rocks-btn">Make a rock hop</button>
+      <p class="sr" id="rocks-out" aria-live="polite"></p>
+      <p class="sr">The picture: all the dots drain down into two lumpy rocks on a horizon, with the yellow dot small beside them. Each rock has two googly eyes, and a speech bubble over one of them says hahaha. Tap a rock, or press the button, and it hops.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="rocks" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;We're all small and stupid.&rdquo;</p><p class="by">Evelyn, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+      <p class="sr">The picture pulls back until the two rocks are specks in a crowd of 200 dots.</p>
+    </section>
+
+    <section class="step tall" data-scene="find" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Connection is the meaning</h2>
+      <p class="last">Jobu Tupaki has all the power in the multiverse, and all she wants is a person who gets her. I think we all do.<span data-real="loneliness"> On any given day, about one in five US adults feels lonely.</span></p>
+      <p class="sr">The picture: a restless crowd of 200 dots slowly calms down.<span data-real="loneliness"> Each dot stands for 0.5% of US adults, and 40 of them turn hollow: the 20% who felt lonely for a lot of the day before (Gallup, August 2024).</span> A second dot appears across from the yellow one. The two curve toward each other and settle into a slow orbit as a pair.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="find" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;I was just looking for someone who could see what I see.&rdquo;</p><p class="by">Jobu Tupaki, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+
+    <section class="step tall" data-scene="cycle" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Most of life is full of the ordinary</h2>
+      <p class="last">Life is filled with ordinary tasks that keep coming back, like laundry and taxes. Finding connection and meaning in the mundane makes life more beautiful. The movie uses circles throughout to remind us of life's cycles.</p>
+      <p class="sr" id="day-desc">The picture: the two dots walk into a strip of 144 dots, one for every ten minutes of an average day in 2025 (American Time Use Survey, people 15 and older), colored by activity. The strip bends into a ring, a round porthole closes over it, and it turns like a washing machine drum as you scroll. Two dots glow: laundry, and bills and household admin, one slot each. The whole day is in the table that follows.</p>
+<!--DAYTABLE-->
+    </div></section>
+
+    <section class="step quote" data-scene="cycle" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;I would have really liked just doing laundry and taxes with you.&rdquo;</p><p class="by">Waymond, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <section class="step tall" data-scene="bagel" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Perspective is a choice</h2>
+      <p><span class="opt">The everything bagel is a black hole. It stands for nihilism, and it says, &ldquo;Nothing matters, so why care!&rdquo; The googly eye stands for hope and kindness, and it says the exact same thing: &ldquo;Nothing matters, so why care?&rdquo;<span class="dt"> Same words, totally different feeling.</span> Perspective can change everything.</span><span class="opt-alt">The everything bagel stands for nihilism and says, &ldquo;Nothing matters, so why care!&rdquo; The googly eye stands for hope and kindness and says, &ldquo;Nothing matters, so why care?&rdquo; Perspective can change everything.</span></p>
+      <button type="button" class="btn last" id="flip-btn" aria-pressed="false">Flip it</button>
+      <p class="sr" id="flip-out" aria-live="polite"></p>
+      <p class="sr" id="flip-help">The slider under the picture goes from bagel to googly eye. Drag it, or use the arrow keys, and the page scrolls along with it.</p>
+      <p class="sr">The picture: the drum turns into the everything bagel, a black ring with a white center, on the purple field. As you scroll, or when you tap it or press Flip it, the colors swap and it becomes a googly eye: a white circle with a black center.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="kind" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Fight with kindness</h2>
+      <p class="last">Waymond is my favorite. He fights with kindness, and people mistake that for weakness.<span data-real="kindness"> In 2024, 56% of adults worldwide had helped a stranger in the past month, up from 41% in 2006.</span></p>
+      <p class="sr">The picture: eleven dark dots charge at the yellow dot in hard straight lines. As each one gets close, it gains a googly eye, turns soft purple and bends into a gentle orbit around you and the second dot.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="kind" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;When I choose to see the good side of things, I'm not being naive.&rdquo;</p><p class="by">Waymond, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <section class="step" data-scene="oscars" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Kindness wins, metaphorically</h2>
+      <p class="last">The movie was nominated for eleven Oscars and won seven, including Best Picture. Ke Huy Quan had been away from acting for about twenty years. He came back to play Waymond and won Best Supporting Actor.</p>
+      <p class="sr" id="oscar-desc">The picture: the eleven dots line up in a row, one per Oscar nomination at the 2023 Academy Awards. Seven are filled for the wins and four are hollow. Best Supporting Actor, for Ke Huy Quan, keeps its googly eye. The eleven are listed below.</p>
+<!--OSCARLIST-->
+    </div></section>
+
+    <section class="step" data-scene="letgo" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Letting go is not giving up</h2>
+      <p>Evelyn holds on tight<span class="opt"> to keep Joy out of the bagel</span>, then learns she can't fight Joy's battle for her.<span class="opt"> The change has to come from Joy.</span> When someone I love is struggling, I want to fix everything. Sometimes the best I can do is stay close and trust them to find their way back.</p>
+      <button type="button" class="btn last" id="letgo-btn" aria-pressed="false">Let go</button>
+      <p class="sr" id="letgo-out" aria-live="polite"></p>
+      <p class="sr">The picture: an everything bagel sits in the middle of the purple field with a slow pull toward its hole. The yellow dot follows your pointer. The second dot starts out tethered to you at the rim of the bagel, straining toward the hole. Press Let go, or tap her, and she falls in, circles once and comes back by herself to settle beside you. Press again to hold on again. If you don't touch anything, scrolling lets go once.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="letgo" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;Just stop. Just let me go.&rdquo;</p><p class="by">Joy, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+      <p class="sr">The two dots sit side by side, still.</p>
+    </section>
+
+    <section class="step" data-scene="here" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Be in the moment</h2>
+      <p>By the end, Evelyn is still experiencing everything, everywhere, all at once. <span class="opt">The world still demands her attention, but she</span><span class="opt-alt">She</span> chooses to just be in the moment with her daughter and husband. Be in the moment; the world can wait.</p>
+      <button type="button" class="btn last" id="hold-btn" aria-pressed="false">Hold to stay here</button>
+      <p class="sr" id="hold-out" aria-live="polite"></p>
+      <p class="sr">The picture: the six tasks from the start swirl back around you and the second dot. While you hold the picture or the button, with a pointer, a finger, or the Space or Enter key, the swirl slows to a stop and this card fades away. With reduced motion, the button is called Stay here and works as an on and off switch. After 3 seconds the ring of 144 dots closes around the two of you, and a timer counts how long you've stayed.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="here" data-sub="1">
+      <blockquote class="q" data-card><p>&ldquo;I just want to be here with you.&rdquo;</p><p class="by">Evelyn, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+      <p class="sr">The two dots stay together inside the closed ring.</p>
+    </section>
+
+    <section class="step" data-scene="end" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h2>Tomorrow isn't promised</h2>
+      <p class="last">So take time for the things that really matter to you. Don't take life too seriously. Accept your loved ones for who they are. Be compassionate.</p>
+      <p class="sr">The picture: the googly eye blinks once, then the 144 dots return to the slowly turning ring from the start, with the two dots together in the middle.</p>
+    </div></section>
+
+    <section class="step" data-scene="end" data-sub="1"><div class="card bare">
+      <p>I wrote more about all of this in <a href="{W_lessons-from-laundry-taxes-and-bagels}">Lessons from Laundry, Taxes, and Bagels</a>. Thanks for reading!</p>
+      <p class="sign last">Happy laundry and taxes!</p>
+    </div></section>
+
+<!-- /steps -->
+  </div>
+</section>
+
+<style>
+.notes{background:var(--surface);color:var(--ink);border-top:2px solid var(--ink);padding:clamp(44px,6vw,88px) max(var(--rail),5vw)}
+.notes-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px}
+.notes h2{grid-column:1 / -1;font:800 clamp(32px,2rem + 1.2vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 12px}
+.notes .lede{grid-column:1 / -1;max-width:46em;margin:0 0 18px}
+.notes h3{font:700 17px/1.3 var(--display);margin:22px 0 8px}
+.notes p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.notes a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+.notes a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer.site{padding:24px max(var(--rail),5vw) 30px;font:500 14px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
+@media (max-width:719px){.notes-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="n-h">
+  <div class="notes-in">
+    <h2 id="n-h">About the numbers</h2>
+    <p class="lede">Everything on this page is drawn with dots, and every number comes from somewhere you can check. Here's where each one is from, and what it can't tell you.</p>
+    <div>
+      <h3>An average day, in 144 slots</h3>
+      <p>The ring is an average day from the <a href="https://www.bls.gov/tus/tables/a1-2025.pdf">American Time Use Survey</a>, run by the US Bureau of Labor Statistics: 2025 annual averages for people 15 and older (<a href="https://www.bls.gov/news.release/atus.t01.htm">Table 1</a>). I rounded each activity to ten-minute slots, giving the leftover slots to the biggest remainders so the day adds up to exactly 144. The survey doesn't say what time of day things happen, so the slots are grouped by activity, starting with sleep, instead of laid out like a clock.</p>
+      <p>Laundry averages about 10 minutes a day. That's an average over everyone, including the many people who did no laundry that day.</p>
+      <p>The other glowing slot is what the survey calls household management: paying bills, budgeting, mail and other household admin, also about 10 minutes. Doing your own taxes is logged there, under financial management, next to paying bills and balancing a checkbook. The survey doesn't split taxes out, and financial management as a whole is about 2 of those minutes (<a href="https://www.bls.gov/tus/lexicons/lexiconwex2024.pdf">activity lexicon</a>). For a sense of scale from a different source, the IRS estimates an average Form 1040 takes about 12 hours a year (<a href="https://www.irs.gov/instructions/i1040gi">IRS instructions for Form 1040</a>). That figure isn't drawn on the ring.</p>
+      <p>In the same survey, socializing fell from about 47 minutes a day in 2003 (<a href="https://www.bls.gov/tus/tables/a1_2003.pdf">2003 table</a>) to about 35 in 2025. There's no annual figure for 2020, because the survey paused for two months that spring.</p>
+
+
+      <h3>Attention</h3>
+      <p>The 150, 75 and 47 seconds are Gloria Mark's averages for how long people stayed on one screen before switching, from her studies in 2003 to 2004, in 2012 and in recent years (<a href="https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone">University of California</a>). The periods are approximate.</p>
+      <p>The 46.9% (about 47%) is a different study. Matthew Killingsworth and Daniel Gilbert pinged 2,250 adults at random moments and asked what they were doing and whether they were thinking about something else (<a href="https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/">Harvard Gazette</a>, published in Science in 2010). Each chart on the page uses one study. The two 47s are a coincidence.</p>
+    </div>
+    <div>
+      <h3>Loneliness</h3>
+      <p>Gallup asks US adults whether they felt loneliness "a lot of the day yesterday." In the latest wave, August 27 to September 4, 2024, 20% said yes (<a href="https://news.gallup.com/poll/651881/loneliness-america-rising-particularly-young-people.aspx">Gallup</a>). In the crowd each dot is 0.5% of US adults, so 40 of the 200 are hollow. Since 2020 the share has moved between 17% and 25%; only the latest wave is drawn.</p>
+
+      <h3>Kindness</h3>
+      <p>The 41% (2006) and 56% (2024) are from the Gallup World Poll, which asks about 1,000 adults in each of about 140 countries whether they helped a stranger in the past month (<a href="https://news.gallup.com/poll/657200/global-generosity-world-felt-less-charitable-2024.aspx">Gallup</a>). It's a global poll, so these are people worldwide, not just in the US.</p>
+
+      <h3>Frames, genres and Oscars</h3>
+      <p>Cinematographer Larkin Seiple names the frame shapes in <a href="https://digitaltrends.com/movies/larkin-seiple-everything-everywhere-all-at-once-interview">Digital Trends</a> and puts the flashbacks in 4:3 "to feel like a memory" in <a href="https://awardsradar.com/2022/10/24/interview-cinematographer-larkin-seiple">Awards Radar</a>, where he also says the frame widens during Waymond's fight. <a href="https://www.cined.com/across-the-multiverse-world-building-cinematography-of-everything-everywhere-all-at-once/">CineD</a> gives the hot dog universe its 2:1. <a href="https://www.soundandvision.com/content/everything-everywhere-all-once">Sound &amp; Vision</a> lists the disc as 1.85:1 with 2.39:1 scenes; that everyday life is the 1.85:1 part is my own inference.</p>
+      <p>The eleven genres come from four sources: <a href="https://www.rottentomatoes.com/m/everything_everywhere_all_at_once">Rotten Tomatoes</a>, <a href="https://www.allmovie.com/movie/v730099">AllMovie</a>, <a href="https://m.filmaffinity.com/us/film506901.html">FilmAffinity</a> and <a href="https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once">Wikipedia</a> (its opening line and the influences it lists). Only comedy, science fiction and fantasy appear on all four. IMDb, TMDb and Letterboxd couldn't be read when I checked, so they aren't counted.</p>
+      <p>The 11 nominations and 7 wins at the 2023 Academy Awards are from <a href="https://www.oscars.org/oscars/ceremonies/2023">the Academy</a> and <a href="https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once">Wikipedia's list of accolades</a>. Ke Huy Quan's roughly twenty years away from acting, when he worked behind the camera, are from <a href="https://www.slashfilm.com/1237181/ke-huy-quan-choreographed-a-huge-fight-in-the-original-x-men-movie">Slashfilm</a> and Wikipedia.</p>
+
+      <h3>The film, the quotes and the play</h3>
+      <p>That the rock scene plays with no dialogue, only on-screen captions, is widely reported (<a href="https://www.yahoo.com/entertainment/27-behind-scenes-facts-everything-012444251.html">Yahoo</a>, Wikipedia) and easy to check by watching it. The quotes are from the film as I remember them and wrote them in my essay. A few are shortened.</p>
+      <p>Some things here are play, not data: the six tasks pulling at your dot, the hold timer (it only counts your own hold), the tether when you let go, and every googly eye.</p>
+      <p>Not affiliated with A24 or the filmmakers. No images from the film are used; everything is drawn with dots.</p>
+    </div>
+  </div>
+</section>
+<footer class="site">Your attention is everything, by Aaron Yan.</footer>
+</main>
+
+<script>
+/* hero: the text fades out early in the scroll and never slides under the nav */
+{ const pan = document.querySelector('.hero-pan'), kids = pan ? [...pan.children] : []; let raf = 0;
+  /* the text fades over the first 22% of a screen of scroll; the panel behind it stays solid until the text is nearly gone,
+     then fades by 30%, so the ring never draws through half-faded letters */
+  const cl = v => Math.max(0, Math.min(1, v));
+  const fade = () => { raf = 0; if (!pan) return; const s = scrollY / innerHeight, t = pan.getBoundingClientRect().top;
+    const tx = cl(Math.min(1 - s / .22, (t - 60) / 50)), pb = cl(1 - (s - .2) / .1);
+    pan.style.opacity = pb.toFixed(2); pan.style.pointerEvents = tx <= 0 ? 'none' : '';
+    const k = pb > 0 ? cl(tx / pb) : 0; for (const c of kids) c.style.opacity = k.toFixed(2); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(fade); }, { passive: true }); fade(); }
+</script>
+<script>
+{
+/*DATA*/
+/* page (Builder C): a real-world sentence leaves the page when its DATA.real entry is null, so copy and picture agree */
+document.querySelectorAll('[data-real]').forEach(e => { if (!DATA.real || !DATA.real[e.dataset.real]) e.remove(); });
+/* page (Builder C): a card that has come unstuck and is sliding up fades at once, so it never crosses the picture */
+{ const qs = [...document.querySelectorAll('.step .card, .step .q')]; let raf = 0;
+  const chk = () => { raf = 0; for (const c of qs) { const T = parseFloat(c.style.top); if (!isFinite(T)) continue; const t = c.getBoundingClientRect().top; c.classList.toggle('gone', t < T - 2); } };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(chk); }, { passive: true }); addEventListener('resize', chk); }
+/*ENGINE*/
+/*SCENES_A*/
+/*SCENES_B*/
+boot();
+}
+</script>
+</body>
+</html>

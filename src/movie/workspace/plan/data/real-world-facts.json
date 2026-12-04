@@ -1,0 +1,31 @@
+{
+ "_about": "Headline stats (not series) for v2 themes. Each has a URL and a strength rating: strong (government, peer review, or large probability survey), medium (company data or single study), weak (marketing survey or vendor estimate; do not use as a hero number). Collected 2026-12-03.",
+ "attention": [
+  {"stat": "53% of US adults say they spend too much time on their smartphone (70% of 18 to 29). 45% tried to cut back in the past year.", "source": "https://www.pewresearch.org/short-reads/2026/09/01/about-half-of-americans-say-they-spend-too-much-time-on-their-smartphone/", "detail": "n=9,750, May 26 to Jun 1 2026", "strength": "strong"},
+  {"stat": "Share of US adults online almost constantly: 21% (2015), 31% (2021), 41% (2025).", "source": ["https://www.pewresearch.org/short-reads/2021/03/26/about-three-in-ten-u-s-adults-say-they-are-almost-constantly-online/", "https://www.pewresearch.org/short-reads/2026/01/08/internet-use-smartphone-ownership-digital-divides-in-u-s/"], "detail": "Three points only; survey modes may differ across years.", "strength": "strong"},
+  {"stat": "Heavy Microsoft 365 users get about 275 pings a day (meetings, email, chat), about one every 2 minutes in an 8 hour day.", "source": "https://microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday", "detail": "Telemetry ending Feb 15 2025; methodology says the top 20% of users by ping volume, not the average worker.", "strength": "medium"},
+  {"stat": "Average time on one screen before switching: about 150 s (2003 to 2004), 75 s (2012), 47 s (recent). About 25.5 min to return to an interrupted project.", "source": "https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone", "strength": "strong"},
+  {"stat": "Phone checks per day (e.g., 205 a day).", "source": "https://www.thestar.com.my/tech/tech-news/2024/12/30/on-your-phone-right-now-a-2024-report-shows-that-americans-check-their-phones-205-times-a-day", "detail": "Reviews.org marketing survey, self-reported.", "strength": "weak, do not use"}
+ ],
+ "connection": [
+  {"stat": "About half of US adults report experiencing loneliness; its mortality risk is likened to smoking up to 15 cigarettes a day.", "source": ["https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf", "https://www.pbs.org/newshour/health/loneliness-poses-health-risks-as-deadly-as-smoking-u-s-surgeon-general-says"], "strength": "strong (advisory summarizing studies)"},
+  {"stat": "US daily loneliness, 2023 to 2024: 18% of adults overall, 25% of men 15 to 34 (OECD median for young men 15%).", "source": "https://news.gallup.com/poll/690788/younger-men-among-loneliest-west.aspx", "detail": "Gallup World Poll, about 1,000 US adults per year, +/-3.1 pts", "strength": "strong"},
+  {"stat": "Cigna 2025: 67% of Gen Z and 65% of Millennials score as lonely (Gen X 60%, Boomers 44%).", "source": "https://filecache.mediaroom.com/mr5mr_thecignagroup/183661/2025-loneliness-in-america-report-the-cigna-group.pdf", "detail": "Insurer survey of 5,000+ adults, May to Jun 2024; threshold not stated in the fetched report.", "strength": "medium"}
+ ],
+ "mindfulness": [
+  {"stat": "Meditation app downloads fell: Calm down 61% and Headspace down 74% from 2018 to April 2024; category at an all-time low in Apr 2024.", "source": "https://appfigures.com/resources/insights/20240510?f=3", "detail": "Vendor estimates; scope (global or US) not stated. Useful only as a contrast: practice rose while app installs fell.", "strength": "weak"}
+ ],
+ "laughter": [
+  {"stat": "People laugh about 30 times more with others than alone; only 10 to 15% of remarks before a laugh were even mildly funny.", "source": "https://www.apa.org/monitor/jun06/laughing", "detail": "Robert Provine, naturalistic observation of several thousand laughs; summarized in Current Directions in Psychological Science 2004.", "strength": "medium"}
+ ],
+ "kindness": [
+  {"stat": "28% of Americans 16+ formally volunteered in Sep 2022 to Sep 2023 (75.7 million people, about 4.99 billion hours); 54% informally helped neighbors (137.5 million).", "source": "https://americorps.gov/sites/default/files/document/2025-01/CEV2023_HeadlineReport_12192024_508.pdf", "detail": "Census CPS Civic Engagement and Volunteering Supplement. Earlier waves: 30% in 2017 (may be inflated by a question-order change) and a low of about 23% in 2021, so the series is not clean.", "strength": "strong"}
+ ],
+ "acceptance": [
+  {"stat": "About 4 in 10 US parents (40%) are extremely or very worried their children might struggle with anxiety or depression, their top worry (bullying next, 35%).", "source": "https://www.pewresearch.org/social-trends/2023/01/24/parenting-in-america-today/", "detail": "n=3,757 parents, Sep 20 to Oct 2 2022. Fits Evelyn and Joy; it is about worry, not about letting go, so use as context only.", "strength": "strong"}
+ ],
+ "being_in_the_moment": [
+  {"stat": "Minds wander in 46.9% of waking moments, and people are less happy when their minds wander than when focused.", "source": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/", "strength": "strong"},
+  {"stat": "Time with household family fell from 262 to 243 min a day (2003 to 2019); time alone rose from 285 to 309.", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9811250", "strength": "strong"}
+ ]
+}

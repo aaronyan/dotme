@@ -1,0 +1,110 @@
+<style>
+.sn{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;max-width:calc(100vw - 16px);color:var(--sn-f);font:500 15px/1 var(--display,"Geist","Helvetica Neue",Arial,sans-serif)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn{--sn-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sn-b:var(--sn-field-bg,var(--field,#02384d))}
+body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff))}
+.sn-bar{display:flex;align-items:center;background:var(--sn-b);transition:background-color .3s,color .3s}
+.sn a,.sn button{color:inherit;font:inherit;text-decoration:none}
+.sn-home,.sn-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;transition:opacity .2s}
+.sn-home{min-width:44px;font-weight:800}
+/* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
+.sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
+.sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark] .sn-theme svg{transform:rotate(180deg)}
+.sn-theme:hover svg{scale:1.12}
+.sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
+.sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}
+.sn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.sn a:focus-visible,.sn button:focus-visible{outline:2px solid var(--sn-f);outline-offset:-4px}
+.sn-home:hover .sn-name,.sn-btn:hover{text-decoration:underline;text-underline-offset:4px}
+/* Quiet: only the square stays; label and button fade but stay in the a11y tree */
+.sn.sn-quiet:not(:hover,:focus-within) .sn-bar{background:transparent}
+.sn.sn-quiet:not(:hover,:focus-within) :is(.sn-name,.sn-btn,.sn-theme){opacity:0;pointer-events:none}
+.sn-name{transition:opacity .2s}
+/* the square is the one element that travels between pages (see the shared page-transition snippet) */
+.sn-sq{view-transition-name:you-square}
+.sn-panel{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 16px));background:var(--sn-b);border:1.5px solid var(--sn-f);padding:6px 0}
+.sn-panel[hidden]{display:none}
+.sn-panel ul{list-style:none;margin:0;padding:0}
+.sn-panel li>a,.sn-soon,.sn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
+.sn-panel li>a:hover,.sn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.sn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--sn-f)}
+.sn-panel [aria-current=page]{font-weight:700}
+.sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
+.sn-soon{opacity:.72}
+.sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.sn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
+/* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
+.sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
+.sn-grp{margin:0;padding:10px 14px 2px;font-size:13px;font-weight:600;opacity:.72}
+.sn-grp-w{border-top:1.5px solid var(--sn-f);margin-top:6px;padding-top:12px}
+.sn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--sn-f),var(--sn-f)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 9.5px/60% 1.5px no-repeat}
+.sn-panel [aria-current=page] .sn-gl{background:var(--you,#f2d76b);outline:1px solid var(--sn-f)}
+.sn-wt{flex:1}
+.sn-panel li>a small{flex:none;font-size:13px;opacity:.72}
+@media (prefers-reduced-motion:reduce){.sn *,.sn *::after,.sn-bar{transition:none!important}}
+@media print{.sn{display:none}}
+</style>
+
+<nav class="sn" aria-label="Site">
+  <div class="sn-bar">
+    <a class="sn-home" href="{HOME}" aria-label="Aaron Yan, home"><span class="sn-sq" aria-hidden="true"></span><span class="sn-name">Aaron Yan</span></a>
+    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+    <button class="sn-btn" type="button" aria-expanded="false" aria-controls="sn-panel">Stories</button>
+  </div>
+  <div class="sn-panel" id="sn-panel" hidden>
+    <p class="sn-grp">Stories</p>
+    <ul>
+      <li><a href="{IMPACT}" data-story="impact" style="--sw:var(--impact-field,#02384d)"><span class="sn-sw" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
+      <li><a href="{MONEY}" data-story="money" style="--sw:var(--money-field,#004533)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding</a></li>
+      <li><a href="{MOVIE}" data-story="movie" style="--sw:var(--movie-field,#3c087e)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+    </ul>
+    <a class="sn-all" href="{HOME}">All stories and about me</a>
+    <p class="sn-grp sn-grp-w">Writing</p>
+    <ul><!--WRITING-MENU--></ul>
+    <a class="sn-all" href="{WRITING}" data-w="index">All writing</a>
+  </div>
+</nav>
+
+<script>
+{
+  const nav = document.querySelector('.sn');
+  const btn = nav.querySelector('.sn-btn');
+  const panel = nav.querySelector('.sn-panel');
+  nav.querySelectorAll('.sn-panel li > a').forEach(a => {
+    if (a.dataset.story && a.dataset.story === document.body.dataset.story) a.setAttribute('aria-current', 'page');
+  });
+  // writing pages: mark the post you are on (or All writing on the list page)
+  nav.querySelectorAll('.sn-panel a[data-w]').forEach(a => {
+    if (document.body.dataset.w && a.dataset.w === document.body.dataset.w) a.setAttribute('aria-current', 'page');
+  });
+
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', open);
+    panel.hidden = !open;
+    if (open) nav.classList.remove('sn-quiet');
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) setOpen(false); });
+
+  // Quiet while reading down; full wordmark on the way up, at the top and at the end.
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    const sc = document.querySelector('.scrolly'); nav.classList.toggle('sn-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    const y = scrollY, dy = y - lastY, end = innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || end || document.body.dataset.scene === 'end') nav.classList.remove('sn-quiet');
+    else if (dy > 8 && panel.hidden) nav.classList.add('sn-quiet');
+    else if (dy < -8) nav.classList.remove('sn-quiet');
+    if (Math.abs(dy) > 8) lastY = y;
+    ticking = false;
+  };
+  update();
+  document.addEventListener('themechange', update);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+}
+</script>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style id="themes">
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}
+</style>
+<style>
+/* Toggle reveal: the new mode grows as a circle from the toggle click (a same-document view transition).
+   Scoped to html.theme-vt, set only while a toggle transition runs, so page-to-page transitions are untouched.
+   Meanwhile only the root is captured (no named parts) and CSS transitions are off, so the new snapshot is final. */
+:root.theme-vt body,:root.theme-vt body *{view-transition-name:none!important}
+:root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
+:root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<script>
+/* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
+   follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
+   [data-theme-toggle] flips the mode. Every change fires 'themechange' on document ({detail:{theme}}),
+   so canvases re-read their probe colours and repaint. A toggle click reveals the new mode as a circle that
+   grows from the click (from the button's centre for Enter or Space); without view transitions, or with
+   reduced motion, it switches at once. */
+/* Every page starts at the top: no remembered scroll position between visits, reloads or Back.
+   A link to a section (#stories) still lands on that section. */
+(() => {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  const top = () => { if (!location.hash) scrollTo(0, 0); };
+  addEventListener('pageshow', top);
+  addEventListener('DOMContentLoaded', top);
+})();
+(() => {
+  const d = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  const want = () => stored() || (sys.matches ? 'dark' : 'light');
+  const sync = () => { const dk = d.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync();
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
+  apply(want(), false);
+  sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
+  addEventListener('storage', e => { if (e.key === 'theme') apply(want(), true); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(want(), true); });
+  document.addEventListener('DOMContentLoaded', sync);
+  let run = null;
+  const reveal = (t, x, y) => {
+    if (!document.startViewTransition || calm.matches || document.hidden) { apply(t, true); return; }
+    d.classList.add('theme-vt');
+    let vt;
+    try { vt = document.startViewTransition(() => apply(t, true)); } catch (err) { d.classList.remove('theme-vt'); apply(t, true); return; }
+    run = vt;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => d.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (run === vt) { run = null; d.classList.remove('theme-vt'); } });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (err) {}
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    reveal(t, x, y); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing | Aaron Yan</title>
+<meta name="description" content="Essays and notes by Aaron Yan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* WRITING  regular posts and the writing list. Same family as the stories (paper and ink tokens, Geist,
+   the yellow square for you, the same nav, toggle and More stories band) but text first: no canvas,
+   a ~65ch serif column, Geist headings, pull quotes, and a reading rail where the yellow square is you.
+   Colours are theme tokens only (themes.css, inlined above by the build). */
+:root{--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* reading rail: a hairline across the top that fills as you read, with the yellow square (you) at its head */
+.rp{position:fixed;left:0;right:0;top:0;height:2px;z-index:29;pointer-events:none;background:var(--rule)}
+.rp-bar{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.rp-you{position:absolute;top:0;left:calc(var(--p,0) * (100% - 9px));width:9px;height:9px;background:var(--you);outline:1.5px solid var(--ink);outline-offset:-1.5px}
+body[data-w=index] .rp{display:none}
+
+/* one readable column */
+.col{width:min(100% - 40px,65ch);margin-inline:auto;font:400 19px/1.65 var(--body)}
+@media (max-width:719px){.col{width:calc(100% - 32px);font-size:18px}}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 18px;font:600 14px/1.3 var(--display);color:var(--muted)}
+.kick a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-height:32px}
+.kick a:hover{text-decoration:underline;text-underline-offset:4px}
+.art-h{padding-top:clamp(88px,10vw,128px)}
+.art-h h1,.wi-h h1{margin:0;font:700 clamp(36px,1rem + 3vw,58px)/1.04 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.art-dek{margin:16px 0 0;font:500 clamp(19px,.9rem + .5vw,23px)/1.35 var(--display);letter-spacing:-.01em;text-wrap:pretty}
+.art-meta{display:flex;flex-wrap:wrap;margin:18px 0 0;padding-bottom:28px;border-bottom:1.5px solid var(--ink);font:500 14px/1.4 var(--mono);color:var(--muted)}
+.art-meta span::before{content:"\00b7";margin:0 10px}
+
+/* the post */
+.prose{padding-top:32px}
+.prose>:first-child{margin-top:0}
+.prose p{margin:0 0 1.05em}
+.prose a{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.18em;text-decoration-color:var(--muted);border-radius:2px;overflow-wrap:anywhere}
+.prose a:hover{text-decoration-color:currentColor;background:var(--surface)}
+.prose h2,.prose h3,.prose h4{font-family:var(--display);letter-spacing:-.015em;text-wrap:balance;scroll-margin-top:72px}
+.prose h2{margin:2.1em 0 .6em;font-size:clamp(25px,1rem + .9vw,30px);line-height:1.12;font-weight:700}
+.prose h3{margin:1.7em 0 .45em;font-size:21px;line-height:1.2;font-weight:650}
+.prose h4{margin:1.5em 0 .4em;font-size:17px;line-height:1.3;font-weight:650}
+.prose h2+h3{margin-top:.9em}
+.prose ul,.prose ol{margin:0 0 1.1em;padding-left:1.3em}
+.prose li{margin:.3em 0;padding-left:.2em}
+.prose li::marker{color:var(--muted);font-family:var(--display);font-size:.85em}
+.prose sup{font:600 .62em/0 var(--display)}
+.prose hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+/* pull quotes: Aaron's blockquotes are lines worth stopping on */
+.pull{margin:1.6em 0;padding:2px 0 2px 22px;border-left:3px solid var(--ink)}
+.pull p{margin:0 0 .5em;font:italic 500 clamp(22px,1rem + .7vw,26px)/1.36 var(--body);letter-spacing:-.005em;text-wrap:balance}
+.pull p:last-child{margin-bottom:0}
+/* pictures sit in the same clipped-corner frame as the story cards; the box holds its shape before the image loads */
+.fig,.tbl{margin:1.8em 0}
+.ph{position:relative;width:100%;background:var(--ink);padding:1.5px;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;background:var(--surface);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.fig figcaption,.tbl figcaption{margin-top:10px;font:500 14px/1.45 var(--display);color:var(--muted);text-wrap:pretty}
+.fig figcaption a,.tbl figcaption a{color:inherit}
+.tbl-in{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tbl th{font:600 14px/1.3 var(--display);border-bottom:1.5px solid var(--ink)}
+.tbl .c{text-align:center}
+.code{margin:1.4em 0;padding:16px 18px;background:var(--surface);border-left:3px solid var(--rule);overflow-x:auto;font:400 14px/1.6 var(--mono);tab-size:4;-moz-tab-size:4}
+.code code{font:inherit;white-space:pre}
+.code-more{margin:1.4em 0}
+.code-more summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;font:600 15px/1 var(--display);cursor:pointer;list-style:none}
+.code-more summary::-webkit-details-marker{display:none}
+.code-more summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.code-more[open] summary::before{transform:translateY(2px) rotate(-135deg)}
+.code-more summary:hover{background:var(--surface)}
+.code-more .code{margin-top:12px}
+
+/* end of the post: the companion story, where it first ran, and what it was filed under */
+.art-f{margin-top:44px;padding:22px 0 clamp(48px,7vw,88px);border-top:1.5px solid var(--ink);font:500 15px/1.5 var(--display);color:var(--muted)}
+.art-f p{margin:0 0 8px}
+.orig-k{color:var(--ink);font-weight:600}
+.orig a{font:500 13px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;text-underline-offset:3px}
+.orig a:hover{color:var(--ink)}
+.art-story{position:relative;display:grid;gap:4px;margin:0 0 24px;padding:18px 104px 20px 20px;background:var(--sf);color:var(--so);text-decoration:none;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.art-story::after{content:"";position:absolute;right:18px;top:50%;width:68px;height:68px;margin-top:-34px;background:radial-gradient(circle,var(--sb) 0 1.8px,transparent 2.2px) 50% 50%/8px 8px;-webkit-mask:radial-gradient(circle closest-side,transparent 0 42%,#000 44% 96%,transparent 98%);mask:radial-gradient(circle closest-side,transparent 0 42%,#000 44% 96%,transparent 98%)}
+.art-story-k{font:600 13px/1.3 var(--display);opacity:.85}
+.art-story-t{font:700 22px/1.15 var(--display);letter-spacing:-.01em}
+.art-story-d{font:400 16px/1.45 var(--body)}
+.art-story:hover .art-story-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.art-story:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:479px){.art-story{padding-right:20px}.art-story::after{display:none}}
+
+/* More writing band, above the More stories band */
+.mw{background:var(--surface);padding:clamp(40px,6vw,72px) max(24px,5vw) clamp(40px,5vw,64px)}
+.mw-in{max-width:1180px}
+.mw-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.mw h2{display:flex;align-items:center;gap:12px;margin:0;font:700 clamp(28px,1.6rem + 1vw,40px)/1.05 var(--display);letter-spacing:-.02em}
+.mw-all{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);font:600 15px/1 var(--display);text-decoration:none;background:var(--paper)}
+.mw-all:hover{background:var(--ink);color:var(--paper)}
+
+/* the writing list page */
+.wi{padding:clamp(88px,10vw,128px) max(24px,5vw,calc((100% - 1180px) / 2)) clamp(56px,7vw,96px)}
+.wi-h{max-width:46rem;margin-bottom:clamp(32px,4vw,48px)}
+.legend{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px;font:500 15px/1.4 var(--display);color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend b{color:var(--ink);font-weight:650}
+.legend a{color:var(--ink);text-underline-offset:3px}
+@media (max-width:719px){.wi{padding-left:16px;padding-right:16px}.mw{padding-left:16px;padding-right:16px}}
+
+.ft{padding:22px max(24px,5vw) 28px;font:500 13px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
+@media print{.rp,.mw,.mo{display:none}}
+</style>
+<style>
+/* Page to page: the yellow "you" square travels to its place on the next page while the old page
+   fades into the next page's field colour and the new page fades in on top. Reduced motion: no transition. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--vt-ease:cubic-bezier(.45,0,.15,1);--vt-wash:var(--paper,#ffffff)}
+::view-transition{background:var(--vt-wash)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:420ms;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes vt-in{0%,30%{opacity:0}100%{opacity:1}}
+::view-transition-group(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease);z-index:2}
+::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
+</style>
+<script>
+/* Which element carries the square: on the way out, the colour square of the link you used (a card or a
+   menu item), else the wordmark square; on the way in, the wordmark square, else the square on the card of
+   the story you came from (for Back, when the page is restored mid-scroll). Only on-screen squares travel. */
+(() => {
+  const SQ = '.mark-sq,.sn-sq', SW = '.meta i,.mo-sw,.sn-sw,.hn-sw,.mo-home-sq';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const swatchOf = (url, first) => { const k = key(url);
+    for (const a of [first, ...document.querySelectorAll('a[href]')]) { if (!a || key(a.href) !== k) continue; const s = a.querySelector(SW); if (seen(s)) return s; }
+    return null; };
+  const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
+  let last = null, named = null;
+  addEventListener('click', e => { last = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  const assign = el => {
+    if (named) named.style.viewTransitionName = '';
+    document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
+    if (el) el.style.viewTransitionName = 'you-square';
+    named = el;
+  };
+  const reset = () => { if (named) named.style.viewTransitionName = ''; named = null; document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = ''; }); };
+
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!to) return;
+    const mine = last && key(last.href) === key(to) ? last : null;
+    const s = mine && mine.querySelector(SW);
+    assign(seen(s) ? s : (own() || swatchOf(to, null)));
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !document.body) return;
+    const b = document.body, top = scrollY < innerHeight * .6;
+    document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
+    const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+    assign(own() || (from ? swatchOf(from, null) : null));
+    e.viewTransition.finished.finally(reset);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+
+  /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
+     page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
+  if ('CSSViewTransitionRule' in window) return;
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || !document.body) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || key(u) === key(location.href)) return;
+    const home = key(new URL(document.body.dataset.story ? '../' : './', location.href)), p = u.pathname.replace(/index\.html$/, '');
+    /* the next page's colour, in the mode the reader chose (data-theme, set by the theme script) */
+    const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+    const dest = /\/impact-machine\/$/.test(p) ? { c: tok('--impact-field'), x: 18, y: 28 }
+      : /\/compounding\/$/.test(p) ? { c: tok('--money-field'), x: 18, y: 28 }
+      : /\/your-attention-is-everything\/$/.test(p) ? { c: tok('--movie-field'), x: 18, y: 28 }
+      : key(u) === home ? { c: document.documentElement.dataset.theme === 'dark' ? '#101517' : '#ffffff', x: innerWidth < 720 ? 16 : Math.max(24, innerWidth * .05), y: 26 } : null;
+    if (!dest) return;
+    e.preventDefault();
+    let gone = false; const go = () => { if (!gone) { gone = true; location.href = u.href; } };
+    setTimeout(go, 300);
+    try {
+      const ease = 'cubic-bezier(.45,0,.15,1)', tint = document.createElement('div');
+      tint.className = 'vt-tint'; tint.setAttribute('aria-hidden', 'true');
+      tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
+      document.body.appendChild(tint);
+      tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
+      const s = a.querySelector(SW), src = seen(s) ? s : own();
+      if (src) {
+        const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
+        sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
+        sq.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:2147483647;pointer-events:none;transform-origin:0 0;outline:1.5px solid ${cs.outlineColor || '#1d2327'};background:${cs.backgroundColor}`;
+        document.body.appendChild(sq);
+        const k = 12 / r.width;
+        sq.animate([{ transform: 'none' }, { transform: `translate(${dest.x - r.left}px,${dest.y - r.top}px) scale(${k})`, background: '#f2d76b' }], { duration: 300, easing: ease, fill: 'forwards' });
+      }
+    } catch (err) { go(); }
+  });
+})();
+</script>
+</head>
+<body data-w="index">
+<style>
+.sn{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;max-width:calc(100vw - 16px);color:var(--sn-f);font:500 15px/1 var(--display,"Geist","Helvetica Neue",Arial,sans-serif)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn{--sn-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sn-b:var(--sn-field-bg,var(--field,#02384d))}
+body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff))}
+.sn-bar{display:flex;align-items:center;background:var(--sn-b);transition:background-color .3s,color .3s}
+.sn a,.sn button{color:inherit;font:inherit;text-decoration:none}
+.sn-home,.sn-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;transition:opacity .2s}
+.sn-home{min-width:44px;font-weight:800}
+/* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
+.sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
+.sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark] .sn-theme svg{transform:rotate(180deg)}
+.sn-theme:hover svg{scale:1.12}
+.sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
+.sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}
+.sn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.sn a:focus-visible,.sn button:focus-visible{outline:2px solid var(--sn-f);outline-offset:-4px}
+.sn-home:hover .sn-name,.sn-btn:hover{text-decoration:underline;text-underline-offset:4px}
+/* Quiet: only the square stays; label and button fade but stay in the a11y tree */
+.sn.sn-quiet:not(:hover,:focus-within) .sn-bar{background:transparent}
+.sn.sn-quiet:not(:hover,:focus-within) :is(.sn-name,.sn-btn,.sn-theme){opacity:0;pointer-events:none}
+.sn-name{transition:opacity .2s}
+/* the square is the one element that travels between pages (see the shared page-transition snippet) */
+.sn-sq{view-transition-name:you-square}
+.sn-panel{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 16px));background:var(--sn-b);border:1.5px solid var(--sn-f);padding:6px 0}
+.sn-panel[hidden]{display:none}
+.sn-panel ul{list-style:none;margin:0;padding:0}
+.sn-panel li>a,.sn-soon,.sn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
+.sn-panel li>a:hover,.sn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.sn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--sn-f)}
+.sn-panel [aria-current=page]{font-weight:700}
+.sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
+.sn-soon{opacity:.72}
+.sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.sn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
+/* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
+.sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
+.sn-grp{margin:0;padding:10px 14px 2px;font-size:13px;font-weight:600;opacity:.72}
+.sn-grp-w{border-top:1.5px solid var(--sn-f);margin-top:6px;padding-top:12px}
+.sn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--sn-f),var(--sn-f)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 9.5px/60% 1.5px no-repeat}
+.sn-panel [aria-current=page] .sn-gl{background:var(--you,#f2d76b);outline:1px solid var(--sn-f)}
+.sn-wt{flex:1}
+.sn-panel li>a small{flex:none;font-size:13px;opacity:.72}
+@media (prefers-reduced-motion:reduce){.sn *,.sn *::after,.sn-bar{transition:none!important}}
+@media print{.sn{display:none}}
+</style>
+
+<nav class="sn" aria-label="Site">
+  <div class="sn-bar">
+    <a class="sn-home" href="../" aria-label="Aaron Yan, home"><span class="sn-sq" aria-hidden="true"></span><span class="sn-name">Aaron Yan</span></a>
+    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+    <button class="sn-btn" type="button" aria-expanded="false" aria-controls="sn-panel">Stories</button>
+  </div>
+  <div class="sn-panel" id="sn-panel" hidden>
+    <p class="sn-grp">Stories</p>
+    <ul>
+      <li><a href="../impact-machine/" data-story="impact" style="--sw:var(--impact-field,#02384d)"><span class="sn-sw" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
+      <li><a href="../compounding/" data-story="money" style="--sw:var(--money-field,#004533)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding</a></li>
+      <li><a href="../your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field,#3c087e)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+    </ul>
+    <a class="sn-all" href="../">All stories and about me</a>
+    <p class="sn-grp sn-grp-w">Writing</p>
+    <ul><li><a href="../writing/lessons-from-laundry-taxes-and-bagels/" data-w="lessons-from-laundry-taxes-and-bagels"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Lessons from Laundry, Taxes, and Bagels</span><small>2025</small></a></li><li><a href="../writing/working-remotely-qa/" data-w="working-remotely-qa"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Working remotely Q&amp;A</span><small>2020</small></a></li><li><a href="../writing/winning-the-reddit-lottery/" data-w="winning-the-reddit-lottery"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Winning the Reddit Lottery</span><small>2015</small></a></li></ul>
+    <a class="sn-all" href="../writing/" data-w="index">All writing</a>
+  </div>
+</nav>
+
+<script>
+{
+  const nav = document.querySelector('.sn');
+  const btn = nav.querySelector('.sn-btn');
+  const panel = nav.querySelector('.sn-panel');
+  nav.querySelectorAll('.sn-panel li > a').forEach(a => {
+    if (a.dataset.story && a.dataset.story === document.body.dataset.story) a.setAttribute('aria-current', 'page');
+  });
+  // writing pages: mark the post you are on (or All writing on the list page)
+  nav.querySelectorAll('.sn-panel a[data-w]').forEach(a => {
+    if (document.body.dataset.w && a.dataset.w === document.body.dataset.w) a.setAttribute('aria-current', 'page');
+  });
+
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', open);
+    panel.hidden = !open;
+    if (open) nav.classList.remove('sn-quiet');
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) setOpen(false); });
+
+  // Quiet while reading down; full wordmark on the way up, at the top and at the end.
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    const sc = document.querySelector('.scrolly'); nav.classList.toggle('sn-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    const y = scrollY, dy = y - lastY, end = innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || end || document.body.dataset.scene === 'end') nav.classList.remove('sn-quiet');
+    else if (dy > 8 && panel.hidden) nav.classList.add('sn-quiet');
+    else if (dy < -8) nav.classList.remove('sn-quiet');
+    if (Math.abs(dy) > 8) lastY = y;
+    ticking = false;
+  };
+  update();
+  document.addEventListener('themechange', update);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+}
+</script>
+
+<div class="rp" aria-hidden="true"><i class="rp-bar"></i><i class="rp-you"></i></div>
+<main id="top" class="wi">
+  <header class="wi-h">
+    <p class="kick"><i class="g-writing" aria-hidden="true"></i>Writing</p>
+    <h1>Essays and notes</h1>
+    <p class="art-dek">Regular posts: words first, with the odd picture or table. Most of them first ran on my old blog, Aaron the Intern.</p>
+    <ul class="legend" aria-label="Two kinds of pages on this site">
+      <li><i class="g-story" aria-hidden="true"></i><span><b>Stories</b> are scroll-driven data stories, on the <a href="../">front page</a>.</span></li>
+      <li><i class="g-writing" aria-hidden="true"></i><span><b>Writing</b> is essays and notes, read top to bottom.</span></li>
+    </ul>
+  </header>
+  <style>
+/* Writing list: a typographic list with no pictures, so a post never looks like a scroll-driven story card.
+   Date in Geist Mono, title in Geist, a one-line dek in the serif, section and reading time on the right.
+   Glyphs: .g-story (a 3x3 grid of bits) marks Stories, .g-writing (three lines of text) marks Writing. */
+.g-story,.g-writing{flex:none;display:inline-block;width:12px;height:12px}
+.g-story{background:radial-gradient(circle,var(--ink) 0 1.2px,transparent 1.5px) 0 0/4px 4px}
+.g-writing{background:linear-gradient(var(--ink),var(--ink)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 9.5px/60% 1.5px no-repeat}
+.wl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.wl li{border-bottom:1px solid var(--rule)}
+.wl-row{position:relative;display:grid;grid-template-columns:8em minmax(0,1fr) 9.5em;gap:8px 32px;align-items:baseline;padding:22px 0 24px;color:var(--ink);text-decoration:none}
+.wl-date{font:500 14px/1.4 var(--mono,"Geist Mono",ui-monospace,Menlo,monospace);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wl-main{display:flex;flex-direction:column;gap:6px}
+.wl-t{font:650 clamp(21px,1rem + .45vw,25px)/1.15 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.015em;text-wrap:balance}
+.wl-d{font:400 17px/1.5 var(--body,Georgia,serif);max-width:40em;text-wrap:pretty}
+.wl-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:500 14px/1.4 var(--display,"Geist",Arial,sans-serif);color:var(--muted);text-align:right}
+.wl-meta span:first-child{color:var(--ink);font-weight:600}
+/* hover: a short ink bar slides in at the left, the title underlines */
+.wl-row::before{content:"";position:absolute;left:-16px;top:24px;bottom:26px;width:3px;background:var(--ink);transform:scaleY(0);transform-origin:top;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.wl-row:hover::before,.wl-row:focus-visible::before{transform:scaleY(1)}
+.wl-row:hover .wl-t,.wl-row:focus-visible .wl-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.wl-row:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wl-big .wl-t{font-size:clamp(24px,1rem + 1vw,32px)}
+@media (max-width:719px){
+  .wl-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"date meta" "main main";gap:8px 14px;padding:18px 0 20px}
+  .wl-date{grid-area:date}.wl-main{grid-area:main}
+  .wl-meta{grid-area:meta;flex-direction:row;justify-content:flex-end;gap:0}
+  .wl-meta span+span::before{content:"\00b7";margin:0 6px}
+  .wl-row::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.wl-row::before{transition:none}}
+</style>
+<ol class="wl wl-big" reversed><li><a class="wl-row" href="../writing/lessons-from-laundry-taxes-and-bagels/"><time class="wl-date" datetime="2025-01-26">Jan 26, 2025</time><span class="wl-main"><span class="wl-t">Lessons from Laundry, Taxes, and Bagels</span><span class="wl-d">What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</span></span><span class="wl-meta"><span>Film</span><span>6 minute read</span></span></a></li><li><a class="wl-row" href="../writing/working-remotely-qa/"><time class="wl-date" datetime="2020-05-28">May 28, 2020</time><span class="wl-main"><span class="wl-t">Working remotely Q&amp;A</span><span class="wl-d">An async Q&amp;A with Amazon Merch on how a distributed company writes things down, bonds and onboards.</span></span><span class="wl-meta"><span>Work</span><span>7 minute read</span></span></a></li><li><a class="wl-row" href="../writing/winning-the-reddit-lottery/"><time class="wl-date" datetime="2015-07-08">Jul 8, 2015</time><span class="wl-main"><span class="wl-t">Winning the Reddit Lottery</span><span class="wl-d">Which number should you pick in a Reddit giveaway? I mined every comment to find the best one.</span></span><span class="wl-meta"><span>Data</span><span>6 minute read</span></span></a></li><li><a class="wl-row" href="../writing/aarontheintern/"><time class="wl-date" datetime="2015-05-15">May 15, 2015</time><span class="wl-main"><span class="wl-t">Interning Indefinitely</span><span class="wl-d">Where the name Aaron the Intern came from, and why I kept it.</span></span><span class="wl-meta"><span>About me</span><span>2 minute read</span></span></a></li></ol>
+</main>
+<style>
+.mo{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(40px,6vw,80px) max(24px,5vw) clamp(40px,5vw,64px);font-family:var(--display,"Geist",Arial,sans-serif)}
+.mo-in{max-width:1180px}
+.mo-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.mo h2{margin:0;font:700 clamp(28px,1.6rem + 1vw,40px)/1.05 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.02em;color:var(--ink)}
+.mo-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font:600 15px/1 var(--display,"Geist",Arial,sans-serif);text-decoration:none;background:transparent}
+.mo-home-sq,.mo-sw{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--ink)}
+.mo-meta{display:flex;align-items:center;gap:10px}
+.mo-sw{width:9px;height:9px;outline:0;background:var(--mo-c)}
+.mo-home:hover{background:var(--ink);color:var(--paper)}
+.mo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mo-card{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:var(--paper);min-height:170px}
+.mo-art{min-height:140px}
+.mo-impact .mo-art{background:radial-gradient(circle,var(--impact-bit,#88ccf2) 0 2.2px,transparent 2.6px) 0 0/12px 12px,var(--impact-field,#02384d)}
+.mo-money .mo-art{background:repeating-linear-gradient(90deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),repeating-linear-gradient(0deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),linear-gradient(to top right,var(--money-bit,#66deb9) 50%,var(--money-field,#004533) 50%)}
+/* the movie: a thick ring of bits on its purple field, cut from a dot screen with a ring-shaped mask */
+.mo-movie .mo-art{position:relative;background:var(--movie-field,#3c087e);overflow:hidden}
+.mo-movie .mo-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--movie-bit,#d1c1ff) 0 2.2px,transparent 2.6px) 50% 50%/10px 10px;-webkit-mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%);mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%)}
+.mo-txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.mo-meta{font:600 13px/1.3 var(--display,"Geist",Arial,sans-serif);color:var(--muted)}
+.mo-card h3{margin:0;font:700 22px/1.1 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.01em}
+.mo-card p{margin:0;font:400 16px/1.45 var(--serif,var(--body,Georgia,serif))}
+.mo-go{margin-top:auto;padding-top:6px;font:700 14px/1.3 var(--display,"Geist",Arial,sans-serif)}
+a.mo-card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mo-grid{perspective:900px}
+a.mo-card{position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+a.mo-card:hover,a.mo-card:focus-visible{box-shadow:8px 8px 0 var(--mo-c,var(--ink))}
+a.mo-card:focus-visible{transform:translate(-4px,-4px);outline:3px solid var(--ink);outline-offset:3px}
+a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:3px 3px 0 var(--mo-c,var(--ink));transition-duration:.08s}
+.mo-impact{--mo-c:var(--impact-shade,#24a3e0)}.mo-money{--mo-c:var(--money-shade,#09b585)}.mo-movie{--mo-c:var(--movie-shade,#720eec)}
+@media (prefers-reduced-motion:reduce){a.mo-card{transition:none}}
+body[data-story=impact] .mo-impact,body[data-story=money] .mo-money,body[data-story=movie] .mo-movie{display:none}
+@media (max-width:719px){.mo-grid{grid-template-columns:minmax(0,1fr)}.mo-card{grid-template-columns:96px minmax(0,1fr);min-height:0}}
+</style>
+<section class="mo" aria-labelledby="mo-h">
+  <div class="mo-in">
+    <div class="mo-top"><h2 id="mo-h">More stories</h2><a class="mo-home" href="../"><span class="mo-home-sq" aria-hidden="true"></span>Back to the front page</a></div>
+    <div class="mo-grid">
+      <a class="mo-card mo-impact" href="../impact-machine/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Work, 12 minute read</span><h3>The Impact Measurement Machine</h3><p><span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and one coin flip.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-money" href="../compounding/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Money, 10 minute read</span><h3>The Power of Compounding</h3><p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-movie" href="../your-attention-is-everything/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Film, 11 minute read</span><h3>Your attention is everything</h3><p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p><span class="mo-go">Read the story</span></div></a>
+    </div>
+  </div>
+</section>
+<script>
+/* "More stories" cards lift and tilt toward the pointer, like the homepage cards */
+{ const fine = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('a.mo-card').forEach(c => {
+    c.addEventListener('pointermove', e => { if (!fine.matches || calm.matches) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `translate(-4px,-4px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') c.style.transform = 'translate(-3px,-3px)'; });
+    c.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => { c.style.transform = ''; }, 180); });
+  }); }
+</script>
+
+<footer class="ft">Thank you for reading. I'll see you around.</footer>
+<script>
+/* reading rail: progress through the post itself (header to the end of the text), not the whole page */
+{ const rp = document.querySelector('.rp'), prose = document.querySelector('.prose');
+  if (rp && prose) { let ticking = false;
+    const set = () => { ticking = false; const r = prose.getBoundingClientRect(), span = r.height - innerHeight * .6;
+      const p = span > 0 ? Math.min(1, Math.max(0, (innerHeight * .4 - r.top) / span)) : 1; rp.style.setProperty('--p', p.toFixed(4)); };
+    set(); addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true }); addEventListener('resize', set); } }
+</script>
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>
+</body>
+</html>

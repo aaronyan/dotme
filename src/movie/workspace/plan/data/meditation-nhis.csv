@@ -1,0 +1,8 @@
+# Share of US adults who used meditation in the past 12 months, National Health Interview Survey (CDC/NCHS with NIH NCCIH).
+# Sources: series A (CDC Data Brief 325, age-adjusted): https://www.cdc.gov/nchs/products/databriefs/db325.htm ; series B (Nahin, Rhee, Stussman, JAMA 2024): https://www.nih.gov/news-events/news-releases/nih-analysis-reveals-significant-rise-use-complementary-health-approaches-especially-pain-management and graph https://www.nccih.nih.gov/research/national-health-interview-survey-2022/graph-titled-meditation-use-20-year-trends
+# Method: copied as published. TWO SERIES WITH DIFFERENT DEFINITIONS: do NOT join them into one line (series A gives 4.1% for 2012, series B gives 7.5% for 2002, because the definitions differ). NIH notes survey wording changed across years. INCOMPLETE: NHIS asks every 5 years; 2007 and 2012 not published in series B. Another analysis (Davies et al., Sci Rep 2024, https://pmc.ncbi.nlm.nih.gov/articles/PMC11217305/) gives 18.3% for 2022 with its own definition.
+series,year,pct_meditation,pct_yoga,note
+A_cdc_db325,2012,4.1,9.5,age-adjusted
+A_cdc_db325,2017,14.2,14.3,age-adjusted; women 16.3 men 11.8
+B_nahin_jama2024,2002,7.5,5.0,
+B_nahin_jama2024,2022,17.3,15.8,meditation most-used approach in 2022

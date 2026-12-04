@@ -1,0 +1,7 @@
+{
+ "_about": "Laundry vs taxes as yearly time. Sources: ATUS 2025 Table A-1 https://www.bls.gov/tus/tables/a1-2025.pdf ; IRS Instructions for Form 1040 (2025), Estimates of Taxpayer Burden https://www.irs.gov/instructions/i1040gi . Hours per year are DERIVED (daily average x 365) and are averages over all people 15+, including those who never do laundry.",
+ "laundry": {"hours_per_day": {"all": 0.17, "men": 0.07, "women": 0.26}, "pct_doing_it_on_an_average_day": 16.3, "hours_per_year_derived": {"all": 62.1, "men": 25.6, "women": 94.9}},
+ "taxes": {"avg_hours_per_1040_return": 12, "nonbusiness_filers_hours": 8, "business_filers_hours": 21, "note": "IRS says most taxpayers spend less than the average."},
+ "financial_management_atus": {"hours_per_day": 0.03, "pct_on_average_day": 3.2, "source": "https://www.bls.gov/tus/tables/a1-2025.pdf"},
+ "ratio_laundry_to_taxes_derived": 5.2
+}

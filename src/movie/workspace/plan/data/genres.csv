@@ -1,0 +1,15 @@
+# Genre labels for Everything Everywhere All at Once across four sources (fetched 2026-12-03). COMPLETE for these four sources.
+# Sources: RT https://www.rottentomatoes.com/m/everything_everywhere_all_at_once ; AllMovie https://www.allmovie.com/movie/v730099 ; FilmAffinity https://m.filmaffinity.com/us/film506901.html ; Wikipedia https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once (lead calls it an absurdist comedy-drama; article lists sci-fi, fantasy, martial arts, animation and immigrant narrative among its influences).
+# Method: 1 = the source's genre field (or Wikipedia text) uses that label; 0 = it does not. IMDb, TMDb and Letterboxd blocked automated fetching, so they are NOT included.
+genre,rotten_tomatoes,allmovie,filmaffinity,wikipedia,sources_using
+Comedy,1,1,1,1,4
+Science fiction,1,1,1,1,4
+Fantasy,1,1,1,1,4
+Adventure,1,1,0,0,2
+Action,0,1,1,0,2
+Martial arts,0,0,1,1,2
+Drama,0,1,0,1,2
+Family relationships,0,0,1,0,1
+Time travel,0,0,1,0,1
+Absurdist,0,0,0,1,1
+Animation,0,0,0,1,1

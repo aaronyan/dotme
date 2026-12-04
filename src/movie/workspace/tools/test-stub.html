@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" data-story="movie">
+<head>
+<meta charset="utf-8">
+<style id="themes">
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}
+</style>
+<style>
+/* Toggle reveal: the new mode grows as a circle from the toggle click (a same-document view transition).
+   Scoped to html.theme-vt, set only while a toggle transition runs, so page-to-page transitions are untouched.
+   Meanwhile only the root is captured (no named parts) and CSS transitions are off, so the new snapshot is final. */
+:root.theme-vt body,:root.theme-vt body *{view-transition-name:none!important}
+:root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
+:root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<script>
+/* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
+   follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
+   [data-theme-toggle] flips the mode. Every change fires 'themechange' on document ({detail:{theme}}),
+   so canvases re-read their probe colours and repaint. A toggle click reveals the new mode as a circle that
+   grows from the click (from the button's centre for Enter or Space); without view transitions, or with
+   reduced motion, it switches at once. */
+(() => {
+  const d = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  const want = () => stored() || (sys.matches ? 'dark' : 'light');
+  const sync = () => { const dk = d.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync();
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
+  apply(want(), false);
+  sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
+  addEventListener('storage', e => { if (e.key === 'theme') apply(want(), true); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(want(), true); });
+  document.addEventListener('DOMContentLoaded', sync);
+  let run = null;
+  const reveal = (t, x, y) => {
+    if (!document.startViewTransition || calm.matches || document.hidden) { apply(t, true); return; }
+    d.classList.add('theme-vt');
+    let vt;
+    try { vt = document.startViewTransition(() => apply(t, true)); } catch (err) { d.classList.remove('theme-vt'); apply(t, true); return; }
+    run = vt;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => d.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (run === vt) { run = null; d.classList.remove('theme-vt'); } });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (err) {}
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    reveal(t, x, y); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everything on a bagel</title>
+<meta name="description" content="Why my favorite movie, Everything Everywhere All at Once, is really about attention. A scrolling story told in dots, by Aaron Yan.">
+<meta name="theme-color" content="#3c087e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<style>
+/* VOICE  warm, plain, first person; a little absurd, never cynical
+   IDEA   we choose where our attention goes; the yellow dot is yours, and the ring is a day
+   PICTURE one sticky canvas; dots gather, scatter and jump, and every beat starts or ends on a ring
+   COLOR  WooCommerce Purple from Automattic's Color Studio leads; yellow only means you
+   TYPE   Geist for headings, labels and UI, Geist Mono for small numbers, Newsreader for body and quotes
+   LAYOUT graphic on top, a round sticker card below it with room underneath; quotes stand alone with no box */
+:root{/* colours come from the shared theme (themes.css, scope [data-story=movie]), inlined above this by the build.
+   These are this page's names for its roles: work = accent, open = chart-flat, p1..p3 = chart-1..3, quiet = chart-quiet, shadow = shade */
+--work:var(--accent);--open:var(--chart-flat);--p1:var(--chart-1);--p2:var(--chart-2);--p3:var(--chart-3);--quiet:var(--chart-quiet);--shadow:var(--shade);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1);
+/* MOTION section 4: phone under 600 wide, a middle step from 600 to 899, desktop at 900 and up (same numbers as engine LAY()).
+   The engine can read these through #probe .p-under and .p-gut so CSS and JS agree on one set of numbers. */
+--under:calc(max(32px,5svh) + env(safe-area-inset-bottom,0px));--gut:28px;--solo:35svh;--ctl:64px}
+@media (min-width:600px) and (max-width:899px){:root{--under:calc(max(44px,6svh) + env(safe-area-inset-bottom,0px));--gut:34px}}
+@media (min-width:900px){:root{--under:max(56px,7svh);--gut:40px}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+@media (min-width:900px){body{font-size:18px}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-story="movie">
+<style>
+.sn{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;max-width:calc(100vw - 16px);color:var(--sn-f);font:500 15px/1 var(--display,"Geist","Helvetica Neue",Arial,sans-serif)}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn{--sn-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sn-b:var(--sn-field-bg,var(--field,#02384d))}
+body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(--paper,#ffffff))}
+.sn-bar{display:flex;align-items:center;background:var(--sn-b);transition:background-color .3s,color .3s}
+.sn a,.sn button{color:inherit;font:inherit;text-decoration:none}
+.sn-home,.sn-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;transition:opacity .2s}
+.sn-home{min-width:44px;font-weight:800}
+/* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
+.sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
+.sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark] .sn-theme svg{transform:rotate(180deg)}
+.sn-theme:hover svg{scale:1.12}
+.sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
+.sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}
+.sn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.sn a:focus-visible,.sn button:focus-visible{outline:2px solid var(--sn-f);outline-offset:-4px}
+.sn-home:hover .sn-name,.sn-btn:hover{text-decoration:underline;text-underline-offset:4px}
+/* Quiet: only the square stays; label and button fade but stay in the a11y tree */
+.sn.sn-quiet:not(:hover,:focus-within) .sn-bar{background:transparent}
+.sn.sn-quiet:not(:hover,:focus-within) :is(.sn-name,.sn-btn,.sn-theme){opacity:0;pointer-events:none}
+.sn-name{transition:opacity .2s}
+/* the square is the one element that travels between pages (see the shared page-transition snippet) */
+.sn-sq{view-transition-name:you-square}
+.sn-panel{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 16px));background:var(--sn-b);border:1.5px solid var(--sn-f);padding:6px 0}
+.sn-panel[hidden]{display:none}
+.sn-panel ul{list-style:none;margin:0;padding:0}
+.sn-panel li>a,.sn-soon,.sn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
+.sn-panel li>a:hover,.sn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.sn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--sn-f)}
+.sn-panel [aria-current=page]{font-weight:700}
+.sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
+.sn-soon{opacity:.72}
+.sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.sn-soon small{margin-left:auto;font-size:13px;white-space:nowrap}
+.sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
+/* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
+.sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
+.sn-grp{margin:0;padding:10px 14px 2px;font-size:13px;font-weight:600;opacity:.72}
+.sn-grp-w{border-top:1.5px solid var(--sn-f);margin-top:6px;padding-top:12px}
+.sn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--sn-f),var(--sn-f)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--sn-f),var(--sn-f)) 0 9.5px/60% 1.5px no-repeat}
+.sn-panel [aria-current=page] .sn-gl{background:var(--you,#f2d76b);outline:1px solid var(--sn-f)}
+.sn-wt{flex:1}
+.sn-panel li>a small{flex:none;font-size:13px;opacity:.72}
+@media (prefers-reduced-motion:reduce){.sn *,.sn *::after,.sn-bar{transition:none!important}}
+@media print{.sn{display:none}}
+</style>
+
+<nav class="sn" aria-label="Site">
+  <div class="sn-bar">
+    <a class="sn-home" href="#" aria-label="Aaron Yan, home"><span class="sn-sq" aria-hidden="true"></span><span class="sn-name">Aaron Yan</span></a>
+    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+    <button class="sn-btn" type="button" aria-expanded="false" aria-controls="sn-panel">Stories</button>
+  </div>
+  <div class="sn-panel" id="sn-panel" hidden>
+    <p class="sn-grp">Stories</p>
+    <ul>
+      <li><a href="#" data-story="impact" style="--sw:var(--impact-field,#02384d)"><span class="sn-sw" aria-hidden="true"></span>The Impact Measurement Machine</a></li>
+      <li><a href="#" data-story="money" style="--sw:var(--money-field,#004533)"><span class="sn-sw" aria-hidden="true"></span>The Power of Compounding</a></li>
+      <li><a href="#" data-story="movie" style="--sw:var(--movie-field,#3c087e)"><span class="sn-sw" aria-hidden="true"></span>Everything on a bagel</a></li>
+    </ul>
+    <a class="sn-all" href="#">All stories and about me</a>
+    <p class="sn-grp sn-grp-w">Writing</p>
+    <ul><!--WRITING-MENU--></ul>
+    <a class="sn-all" href="#" data-w="index">All writing</a>
+  </div>
+</nav>
+
+<script>
+{
+  const nav = document.querySelector('.sn');
+  const btn = nav.querySelector('.sn-btn');
+  const panel = nav.querySelector('.sn-panel');
+  nav.querySelectorAll('.sn-panel li > a').forEach(a => {
+    if (a.dataset.story && a.dataset.story === document.body.dataset.story) a.setAttribute('aria-current', 'page');
+  });
+  // writing pages: mark the post you are on (or All writing on the list page)
+  nav.querySelectorAll('.sn-panel a[data-w]').forEach(a => {
+    if (document.body.dataset.w && a.dataset.w === document.body.dataset.w) a.setAttribute('aria-current', 'page');
+  });
+
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', open);
+    panel.hidden = !open;
+    if (open) nav.classList.remove('sn-quiet');
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) setOpen(false); });
+
+  // Quiet while reading down; full wordmark on the way up, at the top and at the end.
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    const sc = document.querySelector('.scrolly'); nav.classList.toggle('sn-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    const y = scrollY, dy = y - lastY, end = innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || end || document.body.dataset.scene === 'end') nav.classList.remove('sn-quiet');
+    else if (dy > 8 && panel.hidden) nav.classList.add('sn-quiet');
+    else if (dy < -8) nav.classList.remove('sn-quiet');
+    if (Math.abs(dy) > 8) lastY = y;
+    ticking = false;
+  };
+  update();
+  document.addEventListener('themechange', update);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+}
+</script>
+<style>
+/* Story arrow: "next section" at the right end of the nav row, the one strip every story keeps clear.
+   Same colours as the nav: light on a story's field (the field scenes), ink on paper. */
+.sa{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--sa-f);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s,visibility 0s}
+body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sa{--sa-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sa-b:var(--sn-field-bg,var(--field,#02384d))}
+body .sa.sa-paper{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff))}
+.sa[hidden]{display:none}
+/* a 36px square inside the 44px target, edged like the site's other square buttons */
+.sa-box{display:grid;place-items:center;width:36px;height:36px;background:var(--sa-b);box-shadow:inset 0 0 0 1.5px var(--sa-f);transition:background-color .3s,box-shadow .3s,color .3s}
+.sa svg{display:block;width:16px;height:20px;overflow:visible}
+/* the yellow square is you, about to move down a section; it keeps its ink edge on paper and on the field */
+.sa-you{fill:var(--you,#f2d76b);stroke:currentColor;stroke-width:1.5px;transform-box:fill-box;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.sa-chev{fill:none;stroke:currentColor;stroke-width:1.5px;stroke-linecap:square;transform-box:fill-box}
+@media (hover:hover){.sa:hover .sa-box{background:var(--sa-f);color:var(--sa-b)}.sa:hover .sa-you{transform:translateY(2px)}}
+.sa:active .sa-box{transform:scale(.94)}
+.sa:focus{outline:none}
+.sa:focus-visible .sa-box{outline:2px solid var(--sa-f);outline-offset:3px}
+/* gone at More stories, and for a moment while a card or a tooltip passes under it */
+.sa.sa-gone,.sa.sa-off{opacity:0;pointer-events:none}
+.sa.sa-gone{visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+/* the one-time nudge on load: you drop into the chevron twice */
+@keyframes sa-drop{0%,46%,100%{transform:none}20%,66%{transform:translateY(5px)}}
+@keyframes sa-chev{0%,46%,100%{transform:none}24%,70%{transform:translateY(2px)}}
+.sa.sa-nudge .sa-you{animation:sa-drop 1.6s cubic-bezier(.3,.6,.3,1)}
+.sa.sa-nudge .sa-chev{animation:sa-chev 1.6s cubic-bezier(.3,.6,.3,1)}
+.sa-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.sa,.sa *{transition:none!important;animation:none!important}}
+@media print{.sa{display:none}}
+</style>
+<button class="sa" type="button" aria-label="Next section" title="Next section"><span class="sa-box" aria-hidden="true"><svg viewBox="0 0 16 20" focusable="false"><rect class="sa-you" x="4.5" y="1" width="7" height="7"/><path class="sa-chev" d="M2.75 12.25 8 17.5l5.25-5.25"/></svg></span></button>
+<p class="sa-live" aria-live="polite"></p>
+<script>
+/* Each press scrolls to the next .step so its card lands just past the line where its scene starts;
+   from the last step it goes to the More stories band, and then the arrow leaves. Instant under reduced motion. */
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.sa'), live = document.querySelector('.sa-live');
+  const steps = [...document.querySelectorAll('.step')];
+  if (!btn || !steps.length) { if (btn) btn.hidden = true; return; }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const more = document.querySelector('.mo') || document.querySelector('footer');
+  const CARD = '.card,.slip,[data-card]', card = s => s.querySelector(CARD) || s;
+  /* A scene starts when its card's top crosses this line: 72% of the screen at 900px and wider, 86% narrower.
+     The bagel uses 84% everywhere. A story can declare its own on .steps, as data-line="0.84" or "0.72 0.86". */
+  const LINES = { movie: [.84, .84] };
+  const line = () => {
+    const own = ((document.querySelector('.steps') || {}).dataset || {}).line, f = own ? own.trim().split(/\s+/).map(Number) : LINES[document.body.dataset.story] || [.72, .86];
+    return innerHeight * (innerWidth >= 900 ? f[0] : f[f.length - 1]);
+  };
+  const PAST = 10; /* land this far past the line */
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const active = () => {
+    const k = steps.findIndex(s => s.classList.contains('on'));
+    if (k >= 0) return k;
+    const L = line(); let j = 0; steps.forEach((s, i) => { if (card(s).getBoundingClientRect().top <= L) j = i; }); return j;
+  };
+  /* scroll position at which step j's card top sits just past the line, sticky cards included */
+  const yFor = j => {
+    const c = card(steps[j]), y = scrollY, L = line() - PAST, r = c.getBoundingClientRect(), cs = getComputedStyle(c);
+    if (cs.position === 'sticky') {
+      const T = parseFloat(cs.top);
+      /* stuck below the line: it only rises when the end of its step pushes it */
+      if (T >= L) { const p = c.parentElement, pb = p.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(p).paddingBottom) || 0) - (parseFloat(cs.marginBottom) || 0); return y + pb - r.height - L; }
+    }
+    return y + r.top - L;
+  };
+  /* More stories, with its heading clear of the nav row */
+  const yMore = () => { const r = more.getBoundingClientRect(); return scrollY + r.top - Math.max(0, 68 - (parseFloat(getComputedStyle(more).paddingTop) || 0)); };
+  const title = j => { const h = steps[j] && steps[j].querySelector('h1,h2,h3'); return h ? h.textContent.trim().replace(/\s+/g, ' ') : ''; };
+
+  let goal = -1, settle = 0;
+  const go = () => {
+    let k = active(); if (goal > k) k = goal;
+    const j = Math.min(k + 1, steps.length), y = j < steps.length ? yFor(j) : yMore();
+    goal = j;
+    scrollTo({ top: Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))), behavior: calm.matches ? 'auto' : 'smooth' });
+    live.textContent = j < steps.length ? title(j) : 'More stories';
+    clearTimeout(settle); settle = setTimeout(check, 400);
+  };
+  btn.addEventListener('click', go);
+  /* once the scroll settles: if the scene did not start where expected, creep on until it does */
+  const check = (n = 0) => {
+    settle = 0;
+    if (goal < 0 || goal >= steps.length || active() >= goal || n > 40) { goal = -1; return; }
+    scrollBy(0, 24); requestAnimationFrame(() => requestAnimationFrame(() => check(n + 1)));
+  };
+  addEventListener('scroll', () => { if (goal >= 0 && settle) { clearTimeout(settle); settle = setTimeout(check, 200); } }, { passive: true });
+  /* the reader taking over cancels any queued step */
+  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; };
+  addEventListener('wheel', drop, { passive: true });
+  addEventListener('touchstart', drop, { passive: true });
+  addEventListener('keydown', drop);
+
+  /* colours follow the nav (paper once the story is behind you); leave at More stories */
+  const sc = document.querySelector('.scrolly'), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  let ticking = false;
+  /* never on top of a card you can see or a tooltip: step aside until it has gone (cards fade out as their scene ends) */
+  const cards = steps.map(card).filter(c => c.matches(CARD));
+  let off = false;
+  const dodge = () => {
+    const b = btn.getBoundingClientRect(), seen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && hit(b, r) && +getComputedStyle(el).opacity > .2; };
+    const now = cards.some(seen) || [...document.querySelectorAll('.tip')].some(seen);
+    if (now !== off) { off = now; btn.classList.toggle('sa-off', off); }
+  };
+  const bar = document.querySelector('.sn-bar');
+  /* on a very narrow screen the full nav reaches the right edge: then the arrow sits just under it */
+  const place = () => { btn.style.top = ''; if (!bar) return; const a = bar.getBoundingClientRect(), b = btn.getBoundingClientRect(); if (a.right > b.left - 6 && a.bottom > b.top) btn.style.top = Math.round(a.bottom + 8) + 'px'; };
+  const update = () => {
+    ticking = false;
+    btn.classList.toggle('sa-paper', !!sc && sc.getBoundingClientRect().bottom < 72);
+    const end = !!more && more.getBoundingClientRect().top < innerHeight * .5;
+    if (end && !btn.classList.contains('sa-gone') && document.activeElement === btn) { const h = more.querySelector('h2') || more; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    btn.classList.toggle('sa-gone', end);
+    dodge();
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { place(); queue(); });
+  place();
+  document.addEventListener('themechange', queue);
+  update();
+  addEventListener('pointermove', queue, { passive: true });
+  document.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') queue(); });
+  /* one gentle nudge, only if the reader is still at the top */
+  if (!calm.matches) setTimeout(() => { if (scrollY < 40) { btn.classList.add('sa-nudge'); setTimeout(() => btn.classList.remove('sa-nudge'), 1700); } }, 1800);
+});
+</script>
+
+<style>
+/* the shared nav and arrow know only some field scenes (crowd, hero, end, bagel, here); this page adds all and letgo */
+body:is([data-scene=all],[data-scene=letgo]) .sn{--sn-f:var(--on-field);--sn-b:var(--field)}
+body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-field);--sa-b:var(--field)}
+#probe{position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:0;overflow:hidden}
+#probe .p-under{display:block;height:var(--under)}#probe .p-gut{display:block;height:var(--gut)}#probe .p-ctl{display:block;height:var(--ctl)}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.graphic canvas.hov{cursor:pointer}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:150px;max-width:250px;background:var(--tooltip);color:var(--tooltip-ink);border:2px solid var(--tooltip-edge);border-radius:12px;padding:9px 12px 10px;font:500 14px/1.4 var(--display);box-shadow:4px 4px 0 var(--shadow)}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 15px/1.3 var(--display);margin-bottom:2px}
+.tip .n{font:600 14px/1.4 var(--mono);display:block}
+.tip .m{color:var(--muted);display:block}
+
+/* ---------- steps (MOTION section 4) ----------
+   step 150svh phone, 140svh desktop; scrub steps 300 / 280; quote steps 100. Each card waits --solo plus the space
+   under a card before it comes on screen, so the picture always gets 35svh alone between two cards. */
+.steps{position:relative;margin-top:-100svh;padding:0 16px 60svh;pointer-events:none}
+.step{min-height:150svh;pointer-events:none;position:relative}
+.step.tall{min-height:300svh}
+.step.quote{min-height:100svh}
+@media (min-width:900px){.steps{padding-bottom:50svh}.step{min-height:140svh}.step.tall{min-height:280svh}.step.quote{min-height:100svh}}
+.card,.q{pointer-events:auto;position:sticky;top:calc(100svh - var(--under) - 12rem);margin:calc(var(--solo) + var(--under) + 16px) auto 0;z-index:2;transition:opacity .4s var(--ease)}
+.step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
+.card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:20px 26px 22px;font-size:17px}
+@media (max-width:899px){.card{max-height:34svh;padding:16px 18px;font-size:16px;box-shadow:5px 5px 0 var(--shadow)}}
+@media (max-width:599px){.card{width:100%}}
+.card h3{font:700 26px/1.1 var(--display);letter-spacing:-.025em;margin:0 0 8px;padding-right:34px;text-wrap:balance}
+@media (max-width:899px){.card h3{font-size:22px;margin-bottom:8px}}
+.card p{margin:0 0 10px}
+@media (max-width:899px){.card p{margin-bottom:8px}}
+.card p:last-child,.card .last{margin-bottom:0}
+.card a{color:inherit;text-underline-offset:3px}
+.card i{font-style:italic}
+.small{font:500 14px/1.45 var(--display);color:var(--muted)}
+.fig{font:600 .92em var(--mono);white-space:nowrap}
+/* reserved zone: the bottom right --ctl square belongs to the site-wide arrow. A full-width phone card reaches into it,
+   so its last visible line ends in an invisible 48px spacer that keeps the line clear of the right edge. Buttons are left aligned. */
+@media (max-width:599px){.card p.last::after{content:"";display:inline-block;width:calc(var(--ctl) - 16px);height:1px}}
+
+/* the googly eye on every sticker: literal white with a #15171a pupil in both themes */
+.eye{position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.eye::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#15171a;transform:translate(var(--ex,0px),var(--ey,4px));transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+.card > .eye{position:absolute}
+
+/* buttons: real buttons, 44px, left aligned; the yellow dot means you act here */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;margin:6px 0 0;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:600 15px/1.1 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation;text-align:left}
+.btn::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--you);outline:1.5px solid var(--on-you)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn[aria-pressed=true]{background:var(--mark);color:var(--on-you)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* the six tabs: two rows of 44px chips; on phones the second row keeps clear of the reserved zone */
+.chips{display:grid;gap:6px;margin:6px 0 0}
+.chips .row{display:flex;gap:6px}
+.chips .btn{flex:1 1 auto;margin:0;padding:3px 12px;justify-content:center;text-align:center;font-size:14px;line-height:1.1;box-shadow:2px 2px 0 var(--shadow);gap:0}
+.chips .btn::before{display:none}
+@media (max-width:599px){.chips .btn{font-size:13px;padding:3px 8px}.chips .row:last-child{padding-right:calc(var(--ctl) - 16px)}}
+
+/* short phones (360x640 and the like): the card gets at most 34svh, so the box tightens and optional words drop.
+   Body type stays 16px; only the heading steps down. .opt is cut there; .opt-alt replaces it where grammar needs it. */
+.opt-alt{display:none}
+@media (max-width:599px) and (max-height:700px){
+  .card{padding:10px 16px 12px}
+  .card h3{font-size:20px;line-height:1.05;margin-bottom:6px}
+  .card p{margin-bottom:6px;line-height:1.42}
+  .card .btn{margin-top:2px}
+  .opt{display:none}.opt-alt{display:inline}
+  .eye{width:24px;height:24px;top:9px;right:10px}.eye::after{width:10px;height:10px;margin:-5px 0 0 -5px}
+}
+/* body flags the scenes set: lost (jump, 300ms) and hold (here) */
+.card > *{transition:opacity .3s var(--ease)}
+body[data-lost="1"] .step.on .card > :not(.eye){opacity:.45;transition:opacity .06s linear}
+body[data-lost="1"] .step.on .card .eye::after{transform:translate(-8px,1px);transition:transform .12s ease-out}
+body[data-hold="1"] .step.on[data-scene=here] .card{background:transparent;border-color:transparent;box-shadow:none;transition:background-color .6s,border-color .6s,box-shadow .6s}
+body[data-hold="1"] .step.on[data-scene=here] .card > :not(.btn){opacity:0;transition:opacity .6s var(--ease)}
+.step[data-scene=here] .card{transition:opacity .4s var(--ease),background-color .4s,border-color .4s,box-shadow .4s}
+
+/* wording that depends on the reader: touch or pointer, full or reduced motion */
+.v-calm,.v-tch{display:none}
+@media (hover:none){.v-ptr{display:none}.v-tch{display:inline}}
+@media (prefers-reduced-motion:reduce){.v-full{display:none!important}.v-calm{display:inline}}
+
+/* ---------- quote steps (MOTION section 5): no box, no shadow ---------- */
+.q{margin-left:auto;margin-right:auto;width:min(100%,34rem);padding:0 2px;font:italic 500 32px/1.3 var(--serif);color:var(--ink)}
+.q p:first-child{margin:0;max-width:30ch;text-wrap:balance}
+.q .by{margin-top:12px;max-width:none;font:600 14px/1.3 var(--display);font-style:normal;color:var(--muted)}
+.q .by cite{font-style:italic;font-weight:600}
+@media (max-width:899px){.q{font-size:24px}.q p:first-child{max-width:22ch}}
+@media (max-width:599px){.q .by{padding-right:calc(var(--ctl) - 16px)}}
+body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo],[data-scene=here],[data-scene=end]) .q{color:var(--on-field)}
+body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo],[data-scene=here],[data-scene=end]) .q .by{color:var(--on-field)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;text-align:center}
+.hero-in{pointer-events:none;padding:calc(58svh - 22px) 0 10px;margin:0 auto;max-width:50rem;color:var(--on-field);transition:color .6s}
+@media (max-width:899px){.hero-in{padding-top:calc(56svh + 4px)}}
+body:not([data-scene=hero]):not([data-scene=all]) .hero-in{color:var(--ink)}
+.hero-in>*{pointer-events:auto;transition:opacity .25s linear}
+.hero h1{margin:0;font:800 clamp(46px,7.2vw,104px)/.95 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.dek{font-size:clamp(18px,1rem + .4vw,23px);line-height:1.45;margin:16px auto 0;max-width:30em;text-wrap:balance}
+.byline{margin:14px 0 0;font:600 15px/1.3 var(--display)}
+@media (max-height:740px){.hero .dek{margin-top:10px}.hero .byline{margin-top:8px}}
+
+/* ---------- part openers: full-width title cards on the field, like the film's own ---------- */
+.part{position:relative;z-index:1;min-height:86svh;margin:0 -16px;display:grid;place-content:center;text-align:center;background:var(--field);color:var(--on-field);padding:12svh 24px;pointer-events:none}
+.part .pn{margin:0;font:600 15px/1 var(--mono);display:flex;align-items:center;justify-content:center;gap:8px}
+.part .pd{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--bit)}
+.part .pd.on{background:var(--bit)}
+.part .pn span:last-child{margin-left:6px}
+.part h2{margin:14px 0 0;font:800 clamp(60px,12vw,176px)/.9 var(--display);letter-spacing:-.05em}
+
+/* ---------- the end: the closing lines, then the sign-off on the field ---------- */
+.card.bare{background:transparent;border-color:transparent;box-shadow:none;color:var(--on-field);text-align:left;overflow:visible}
+.card.bare a{color:var(--on-field)}
+.card.bare :focus-visible{outline-color:var(--on-field)}
+.sign{margin:6px 0 0!important;font:800 clamp(34px,9.4vw,72px)/.98 var(--display);letter-spacing:-.04em;text-wrap:balance}
+</style>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="card" style="color:var(--card)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="bit" style="color:var(--bit)"></i><i data-k="mark" style="color:var(--mark)"></i><i data-k="work" style="color:var(--work)"></i><i data-k="deep" style="color:var(--deep)"></i><i data-k="open" style="color:var(--open)"></i><i data-k="p1" style="color:var(--p1)"></i><i data-k="p2" style="color:var(--p2)"></i><i data-k="p3" style="color:var(--p3)"></i><i data-k="quiet" style="color:var(--quiet)"></i><i data-k="shadow" style="color:var(--shadow)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-serif" style="font-family:var(--serif)"></i><i class="p-mono" style="font-family:var(--mono)"></i><i class="p-under"></i><i class="p-gut"></i><i class="p-ctl"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="cv" aria-hidden="true"></canvas><div id="tip" class="tip" role="status" aria-live="polite" hidden></div></div>
+  <div class="steps">
+<!-- steps -->
+
+    <header class="step hero" data-scene="hero" data-sub="0">
+      <div class="hero-in">
+        <h1>Everything on a bagel</h1>
+        <p class="dek">Why my favorite movie is really about attention.</p>
+        <p class="byline">By Aaron Yan</p>
+        <p class="sr">This story is told with dots in one picture that changes as you scroll. Every section below says in words what the picture shows. The picture: a ring of 144 dots turns slowly on a purple field, with a yellow dot in the middle.</p>
+      </div>
+    </header>
+
+    <section class="step" data-scene="all" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>This movie does it all</h3>
+      <p class="last">Hi there! <i>Everything Everywhere All at Once</i> is a kung fu comedy, a sci-fi epic, a family drama and a tax audit, sometimes in one scene. Four sites I checked give it eleven genres between them.</p>
+      <p class="sr">The picture: the ring breaks into eleven genre labels, each with a small cluster of dots sized by how many of four sites (Rotten Tomatoes, AllMovie, FilmAffinity and Wikipedia) use it. Comedy, Science fiction and Fantasy appear on all four. Adventure, Action, Martial arts and Drama appear on two. Family relationships, Time travel, Absurdist and Animation appear on one. The clusters drift, bump into each other and fuse into one ring of 100 dots, one arc per genre.</p>
+    </div></section>
+
+    <section class="step" data-scene="all" data-sub="1"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>My favorite way to read it</h3>
+      <p>It's about attention. I've practiced Vipassana meditation for years, which is mostly noticing where mine went.</p>
+      <p class="last"><span data-real="meditation">I'm not alone: about 1&nbsp;in&nbsp;6 US adults meditated in 2022, up from 1&nbsp;in&nbsp;13 in 2002. </span>That yellow dot is yours.</p>
+      <p class="sr">The picture: the genre colors drain out of the ring. <span data-real="meditation">Then 8 of its 100 dots light up, for the 7.5% of US adults who meditated in 2002, and the lit arc grows to 17 dots, for 17.3% in 2022 (an NIH analysis of the National Health Interview Survey). </span>A yellow dot drops into the middle of the ring. That dot stands for you, or more exactly, your attention.</p>
+    </div></section>
+
+    <div class="part"><p class="pn" aria-hidden="true"><i class="pd on"></i><i class="pd"></i><i class="pd"></i><span>Part 1</span></p><h2><span class="sr">Part 1: </span>Everything</h2></div>
+
+    <section class="step" data-scene="tabs" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Evelyn has six tabs open</h3>
+      <p><span class="opt">In the first ten minutes, all six of these</span><span class="opt-alt">All six</span> want Evelyn at once. On a computer, we <span class="opt">now </span>switch screens about every 47&nbsp;seconds.</p>
+      <div class="chips" id="tabs-tasks" role="group" aria-label="Pick one of Evelyn's tasks">
+        <div class="row"><button type="button" class="btn" data-task="0">Taxes</button><button type="button" class="btn" data-task="1">Dad's breakfast</button><button type="button" class="btn" data-task="2">A customer's laundry</button></div>
+        <div class="row"><button type="button" class="btn" data-task="3">The party</button><button type="button" class="btn" data-task="4">Joy</button><button type="button" class="btn" data-task="5">Waymond</button></div>
+      </div>
+      <p class="sr" id="tabs-out" aria-live="polite"></p>
+      <p class="sr">The picture: a ring around the yellow dot shrinks three times, for the average time people stayed on one screen before switching: about 150 seconds in 2003 to 2004, 75 in 2012 and 47 in recent years (Gloria Mark, UC Irvine). Then the yellow dot splits into six slivers, each tied to one of Evelyn's tasks. Pick a task, on the picture or with the buttons above, and the slivers join into one dot on it while a timer counts how long you stay, with a mark at 47 seconds.</p>
+    </div></section>
+
+    <div class="part"><p class="pn" aria-hidden="true"><i class="pd on"></i><i class="pd on"></i><i class="pd"></i><span>Part 2</span></p><h2><span class="sr">Part 2: </span>Everywhere</h2></div>
+
+    <section class="step tall" data-scene="jump" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Verse-jumping is daydreaming with a budget</h3>
+      <p>I've never seen getting lost in thought pictured like this<span class="opt">, and it's brilliant</span>. Our minds are somewhere else about 47% of the time we're awake.</p>
+      <button type="button" class="btn last" id="jump-btn">Jump to another universe</button>
+      <p class="sr" id="jump-out" aria-live="polite"></p>
+      <p class="sr">The picture: the page itself jumps between four frame shapes from the film: Memories at 4:3, Everyday life at 1.85:1, Hot dog fingers at 2:1 and Big action at 2.39:1. This card's text dims for a moment at each jump, the way you lose your train of thought. Along the bottom, a strip of 100 dots has 47 hollow ones, for the 46.9% of moments when people's minds were somewhere else (Killingsworth and Gilbert, 2010). Left alone for a few seconds, the yellow dot wanders off by itself.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="jump" data-sub="1">
+      <blockquote class="q"><p>&ldquo;He needs to know how good my life could have been.&rdquo;</p><p class="by">Evelyn, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <section class="step" data-scene="rocks" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Nothing matters, and that's kind of funny</h3>
+      <p>This movie has hot dog fingers, a raccoon chef and, yes, a fight over butt plugs. In one universe, Evelyn and Joy are two silent rocks with captions. Feeling small can be freeing.</p>
+      <button type="button" class="btn last" id="rocks-btn">Add googly eyes</button>
+      <p class="sr" id="rocks-out" aria-live="polite"></p>
+      <p class="sr">The picture: all the dots drain down into two lumpy rocks on a horizon, with the yellow dot small beside them. Then nothing moves. Tap a rock, or use the button, to give it googly eyes.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="rocks" data-sub="1">
+      <blockquote class="q"><p>&ldquo;We're all small and stupid.&rdquo;</p><p class="by">Evelyn, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+      <p class="sr">The picture pulls back until the two rocks are specks in a crowd of 200 dots.</p>
+    </section>
+
+    <section class="step tall" data-scene="find" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>All the power in the multiverse, and she wants a friend</h3>
+      <p class="last">Jobu Tupaki can be anywhere, and she still goes looking for one person who gets her. I think we all do.<span data-real="loneliness"> On any given day, about one in five US adults feels lonely.</span></p>
+      <p class="sr">The picture: a restless crowd of 200 dots slowly calms down.<span data-real="loneliness"> Each dot stands for 0.5% of US adults, and 40 of them turn hollow: the 20% who felt lonely for a lot of the day before (Gallup, August 2024).</span> A second dot appears across from the yellow one. The two curve toward each other and settle into a slow orbit as a pair. From here on, the second dot stays with you.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="find" data-sub="1">
+      <blockquote class="q"><p>&ldquo;I was just looking for someone who could see what I see.&rdquo;</p><p class="by">Jobu Tupaki, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <div class="part"><p class="pn" aria-hidden="true"><i class="pd on"></i><i class="pd on"></i><i class="pd on"></i><span>Part 3</span></p><h2><span class="sr">Part 3: </span>All at Once</h2></div>
+
+    <section class="step tall" data-scene="cycle" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>It keeps coming back, like laundry</h3>
+      <p class="last">Cut an average American day into 144 ten-minute slots. Laundry gets one. Bills, mail and the rest of household admin, taxes included, get one. <span class="opt">Then the day comes around again. </span>Most of life is this ordinary stuff.</p>
+      <p class="sr" id="day-desc">The picture: the two dots walk into a strip of 144 dots, one for every ten minutes of an average day in 2025 (American Time Use Survey, people 15 and older), colored by activity. The strip bends into a ring, a round porthole closes over it, and it turns like a washing machine drum as you scroll. Two dots glow: laundry, and bills and household admin, one slot each. The whole day is in the table that follows.</p>
+      <div class="sr"><table aria-describedby="day-desc"><caption>An average day in 2025, American Time Use Survey, people 15 and older, grouped by activity. Minutes are the survey's averages; slots are ten minutes each, rounded so the day has 144.</caption><thead><tr><th scope="col">Activity</th><th scope="col">Minutes a day</th><th scope="col">Slots</th></tr></thead><tbody><tr><th scope="row">Sleep</th><td>541.8</td><td>54</td></tr><tr><th scope="row">Getting ready and other personal care</th><td>46.2</td><td>5</td></tr><tr><th scope="row">Eating and drinking</th><td>72.6</td><td>7</td></tr><tr><th scope="row">Work</th><td>199.2</td><td>20</td></tr><tr><th scope="row">School and classes</th><td>26.4</td><td>3</td></tr><tr><th scope="row">Cooking, cleaning and other housework</th><td>99</td><td>10</td></tr><tr><th scope="row">Laundry</th><td>10.2</td><td>1</td></tr><tr><th scope="row">Bills and household admin (taxes are logged here)</th><td>10.2</td><td>1</td></tr><tr><th scope="row">Shopping and errands</th><td>41.4</td><td>4</td></tr><tr><th scope="row">Caring for people at home</th><td>29.4</td><td>3</td></tr><tr><th scope="row">Helping people outside the home</th><td>9</td><td>1</td></tr><tr><th scope="row">Volunteering, civic and religious activities</th><td>16.8</td><td>2</td></tr><tr><th scope="row">Watching TV</th><td>156.6</td><td>16</td></tr><tr><th scope="row">Socializing</th><td>34.8</td><td>3</td></tr><tr><th scope="row">Phone calls, mail and email</th><td>11.4</td><td>1</td></tr><tr><th scope="row">Playing games</th><td>24</td><td>2</td></tr><tr><th scope="row">Relaxing and thinking</th><td>21</td><td>2</td></tr><tr><th scope="row">Sports and exercise</th><td>20.4</td><td>2</td></tr><tr><th scope="row">Computer time for fun</th><td>13.2</td><td>1</td></tr><tr><th scope="row">Other leisure</th><td>39.6</td><td>4</td></tr><tr><th scope="row">Everything else</th><td>16.2</td><td>2</td></tr><tr><th scope="row">Total</th><td>1439.4</td><td>144</td></tr></tbody></table></div>
+    </div></section>
+
+    <section class="step quote" data-scene="cycle" data-sub="1">
+      <blockquote class="q"><p>&ldquo;I would have really liked just doing laundry and taxes with you.&rdquo;</p><p class="by">Waymond, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <section class="step tall" data-scene="bagel" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Flip the colors, flip the meaning</h3>
+      <p>The everything bagel<span class="opt">, a black ring with a white center,</span> says nothing matters. The googly eye<span class="opt">, a white circle with a black center,</span> means kindness. Same shape, colors flipped, so which one you see is up to you.</p>
+      <button type="button" class="btn last" id="flip-btn" aria-pressed="false">Flip it</button>
+      <p class="sr" id="flip-out" aria-live="polite"></p>
+      <p class="sr">The picture: the drum turns into the everything bagel, a black ring with a white center, on the purple field. As you scroll, or when you tap it or press Flip it, the colors swap and it becomes a googly eye: a white circle with a black center.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="kind" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>He fights with kindness</h3>
+      <p class="last">Waymond is my favorite. He fights with kindness and a fanny pack, and people mistake that for weakness.<span data-real="kindness"> It's catching on: in 2024, 56% of adults worldwide had helped a stranger in the past month, up from 41% in 2006.</span></p>
+      <p class="sr">The picture: eleven dark dots charge at the yellow dot in hard straight lines. As each one gets close, it gains a googly eye, turns soft purple and bends into a gentle orbit around you and the second dot.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="kind" data-sub="1">
+      <blockquote class="q"><p>&ldquo;When I choose to see the good side of things, I'm not being naive.&rdquo;</p><p class="by">Waymond, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+    </section>
+
+    <section class="step" data-scene="oscars" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Seven Oscars, one for kindness</h3>
+      <p class="last">The movie got eleven Oscar nominations and won seven, Best Picture included. Ke Huy Quan spent about twenty years away from acting, came back to play Waymond and won Best Supporting Actor.</p>
+      <p class="sr" id="oscar-desc">The picture: the eleven dots line up in a row, one per Oscar nomination at the 2023 Academy Awards. Seven are filled for the wins and four are hollow. Best Supporting Actor, for Ke Huy Quan, keeps its googly eye. The eleven are listed below.</p>
+      <div class="sr"><ul aria-describedby="oscar-desc"><li>Best Picture: Daniel Kwan, Daniel Scheinert and Jonathan Wang. Won.</li><li>Best Director: Daniel Kwan and Daniel Scheinert. Won.</li><li>Best Actress: Michelle Yeoh. Won.</li><li>Best Supporting Actor: Ke Huy Quan. Won.</li><li>Best Supporting Actress: Jamie Lee Curtis. Won.</li><li>Best Supporting Actress: Stephanie Hsu. Nominated.</li><li>Best Original Screenplay: Daniel Kwan and Daniel Scheinert. Won.</li><li>Best Film Editing: Paul Rogers. Won.</li><li>Best Original Score: Son Lux. Nominated.</li><li>Best Original Song: &quot;This Is a Life&quot; (Ryan Lott, David Byrne and Mitski). Nominated.</li><li>Best Costume Design: Shirley Kurata. Nominated.</li></ul></div>
+    </div></section>
+
+    <section class="step" data-scene="letgo" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>The hardest move is letting go</h3>
+      <p>Evelyn fights to save Joy, then learns she can't. That has to come from Joy.<span class="opt"> When someone I love is struggling, I want to fix everything.</span> Sometimes the best I can do is stay close and give them room.</p>
+      <button type="button" class="btn last" id="letgo-btn" aria-pressed="false">Hold on</button>
+      <p class="sr" id="letgo-out" aria-live="polite"></p>
+      <p class="sr">The picture: an everything bagel sits in the middle of the purple field with a slow pull toward its hole. The second dot drifts toward it, and the yellow dot follows your pointer. Grab the second dot, or press Hold on, and a tether appears; it strains and shakes but goes nowhere. Let go, and the second dot falls toward the hole, circles once and comes back by itself to settle beside you.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="letgo" data-sub="1">
+      <blockquote class="q"><p>&ldquo;Just stop. Just let me go.&rdquo;</p><p class="by">Joy, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+      <p class="sr">The two dots sit side by side, still.</p>
+    </section>
+
+    <section class="step" data-scene="here" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3><span class="v-full">Hold still. That's it.</span><span class="v-calm">Tap to stay. That's it.</span></h3>
+      <p>By the end, Evelyn is still experiencing everything, everywhere, all at once. She just picks one place to be. <span class="v-full">Press and hold, and the six tabs can wait.</span><span class="v-calm">Tap the button, and the six tabs can wait.</span></p>
+      <button type="button" class="btn last" id="hold-btn" aria-pressed="false">Hold to stay here</button>
+      <p class="sr" id="hold-out" aria-live="polite"></p>
+      <p class="sr">The picture: the six tasks from the start swirl back around you and the second dot. While you hold the picture or the button, with a pointer, a finger, or the Space or Enter key, the swirl slows to a stop and this card fades away. After 3 seconds the ring of 144 dots closes around the two of you, and a timer counts how long you've stayed, with the same 47 second mark as before.</p>
+    </div></section>
+
+    <section class="step quote" data-scene="here" data-sub="1">
+      <blockquote class="q"><p>&ldquo;I just want to be here with you.&rdquo;</p><p class="by">Evelyn, <cite>Everything Everywhere All at Once</cite> (2022)</p></blockquote>
+      <p class="sr">The two dots stay together inside the closed ring.</p>
+    </section>
+
+    <section class="step" data-scene="end" data-sub="0"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Tomorrow isn't promised</h3>
+      <p class="last">So take time for the things that really matter to you. Don't take life too seriously. Accept your loved ones for who they are. Be compassionate.</p>
+      <p class="sr">The picture: the googly eye blinks once, then the 144 dots return to the slowly turning ring from the start, with the two dots together in the middle.</p>
+    </div></section>
+
+    <section class="step" data-scene="end" data-sub="1"><div class="card bare">
+      <p>I wrote more about all of this in <a href="#">Lessons from Laundry, Taxes, and Bagels</a>. Thanks for reading!</p>
+      <p class="sign last">Happy laundry and taxes!</p>
+    </div></section>
+
+<!-- /steps -->
+  </div>
+</section>
+
+<style>
+.notes{background:var(--surface);color:var(--ink);border-top:2px solid var(--ink);padding:clamp(44px,6vw,88px) max(20px,5vw)}
+.notes-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px}
+.notes h2{grid-column:1 / -1;font:800 clamp(32px,2rem + 1.2vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 12px}
+.notes .lede{grid-column:1 / -1;max-width:46em;margin:0 0 18px}
+.notes h3{font:700 17px/1.3 var(--display);margin:22px 0 8px}
+.notes p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.notes a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+.notes a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer.site{padding:24px max(20px,5vw) 30px;font:500 14px/1.4 var(--display);color:var(--muted);background:var(--surface);border-top:1px solid var(--rule)}
+@media (max-width:719px){.notes-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="n-h">
+  <div class="notes-in">
+    <h2 id="n-h">About the numbers</h2>
+    <p class="lede">Everything on this page is drawn with dots, and every number comes from somewhere you can check. Here's where each one is from, and what it can't tell you.</p>
+    <div>
+      <h3>An average day, in 144 slots</h3>
+      <p>The ring is an average day from the <a href="https://www.bls.gov/tus/tables/a1-2025.pdf">American Time Use Survey</a>, run by the US Bureau of Labor Statistics: 2025 annual averages for people 15 and older (<a href="https://www.bls.gov/news.release/atus.t01.htm">Table 1</a>). I rounded each activity to ten-minute slots, giving the leftover slots to the biggest remainders so the day adds up to exactly 144. The survey doesn't say what time of day things happen, so the slots are grouped by activity, starting with sleep. They aren't a clock.</p>
+      <p>Laundry averages about 10 minutes a day. That's an average over everyone, including the many people who did no laundry that day.</p>
+      <p>The other glowing slot is what the survey calls household management: paying bills, budgeting, mail and other household admin, also about 10 minutes. Doing your own taxes is logged there, under financial management, next to paying bills and balancing a checkbook. The survey doesn't split taxes out, and financial management as a whole is about 2 of those minutes (<a href="https://www.bls.gov/tus/lexicons/lexiconwex2024.pdf">activity lexicon</a>). For a sense of scale from a different source, the IRS estimates an average Form 1040 takes about 12 hours a year (<a href="https://www.irs.gov/instructions/i1040gi">IRS instructions for Form 1040</a>). That figure isn't drawn on the ring.</p>
+      <p>In the same survey, socializing fell from about 47 minutes a day in 2003 (<a href="https://www.bls.gov/tus/tables/a1_2003.pdf">2003 table</a>) to about 35 in 2025. There's no annual figure for 2020, because the survey paused for two months that spring.</p>
+
+      <h3>Meditation</h3>
+      <p>About 1 in 13 US adults (7.5%) meditated in the past year in 2002, and about 1 in 6 (17.3%) in 2022. Both numbers come from one <a href="https://www.nih.gov/news-events/news-releases/nih-analysis-reveals-significant-rise-use-complementary-health-approaches-especially-pain-management">NIH analysis</a> of the National Health Interview Survey (Nahin and others, JAMA, 2024). The survey only asks about meditation every five years, and its wording has changed over time. An older CDC count uses a different definition, so I left it out rather than mix the two.</p>
+
+      <h3>Attention</h3>
+      <p>The 150, 75 and 47 seconds are Gloria Mark's averages for how long people stayed on one screen before switching, from her studies in 2003 to 2004, in 2012 and in recent years (<a href="https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone">University of California</a>). The periods are approximate.</p>
+      <p>The 46.9% (about 47%) is a different study. Matthew Killingsworth and Daniel Gilbert pinged 2,250 adults at random moments and asked what they were doing and whether they were thinking about something else (<a href="https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/">Harvard Gazette</a>, published in Science in 2010). Each chart on the page uses one study. The two 47s are a coincidence.</p>
+    </div>
+    <div>
+      <h3>Loneliness</h3>
+      <p>Gallup asks US adults whether they felt loneliness "a lot of the day yesterday." In the latest wave, August 27 to September 4, 2024, 20% said yes (<a href="https://news.gallup.com/poll/651881/loneliness-america-rising-particularly-young-people.aspx">Gallup</a>). In the crowd each dot is 0.5% of US adults, so 40 of the 200 are hollow. Since 2020 the share has moved between 17% and 25%; only the latest wave is drawn.</p>
+
+      <h3>Kindness</h3>
+      <p>The 41% (2006) and 56% (2024) are from the Gallup World Poll, which asks about 1,000 adults in each of about 140 countries whether they helped a stranger in the past month (<a href="https://news.gallup.com/poll/657200/global-generosity-world-felt-less-charitable-2024.aspx">Gallup</a>). It's a global poll, so these are people worldwide, not just in the US.</p>
+
+      <h3>Frames, genres and Oscars</h3>
+      <p>Cinematographer Larkin Seiple names the frame shapes in <a href="https://digitaltrends.com/movies/larkin-seiple-everything-everywhere-all-at-once-interview">Digital Trends</a> and puts the flashbacks in 4:3 "to feel like a memory" in <a href="https://awardsradar.com/2022/10/24/interview-cinematographer-larkin-seiple">Awards Radar</a>, where he also says the frame widens during Waymond's fight. <a href="https://www.cined.com/across-the-multiverse-world-building-cinematography-of-everything-everywhere-all-at-once/">CineD</a> gives the hot dog universe its 2:1. <a href="https://www.soundandvision.com/content/everything-everywhere-all-once">Sound &amp; Vision</a> lists the disc as 1.85:1 with 2.39:1 scenes; that everyday life is the 1.85:1 part is my own inference.</p>
+      <p>The eleven genres come from four sources: <a href="https://www.rottentomatoes.com/m/everything_everywhere_all_at_once">Rotten Tomatoes</a>, <a href="https://www.allmovie.com/movie/v730099">AllMovie</a>, <a href="https://m.filmaffinity.com/us/film506901.html">FilmAffinity</a> and <a href="https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once">Wikipedia</a> (its opening line and the influences it lists). Only comedy, science fiction and fantasy appear on all four. IMDb, TMDb and Letterboxd couldn't be read when I checked, so they aren't counted.</p>
+      <p>The 11 nominations and 7 wins at the 2023 Academy Awards are from <a href="https://www.oscars.org/oscars/ceremonies/2023">the Academy</a> and <a href="https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once">Wikipedia's list of accolades</a>. Ke Huy Quan's roughly twenty years away from acting, when he worked behind the camera, are from <a href="https://www.slashfilm.com/1237181/ke-huy-quan-choreographed-a-huge-fight-in-the-original-x-men-movie">Slashfilm</a> and Wikipedia.</p>
+
+      <h3>The film, the quotes and the play</h3>
+      <p>That the rock scene plays with no dialogue, only on-screen captions, is widely reported (<a href="https://www.yahoo.com/entertainment/27-behind-scenes-facts-everything-012444251.html">Yahoo</a>, Wikipedia) and easy to check by watching it. The quotes are from the film as I remember them and wrote them in my essay. A few are shortened.</p>
+      <p>Some things here are play, not data: the six tasks pulling at your dot, the hold timer (it only counts your own hold), the tether when you let go, and every googly eye.</p>
+      <p>Not affiliated with A24 or the filmmakers. No images from the film are used; everything is drawn with dots.</p>
+    </div>
+  </div>
+</section>
+<style>
+.mo{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(40px,6vw,80px) max(24px,5vw) clamp(40px,5vw,64px);font-family:var(--display,"Geist",Arial,sans-serif)}
+.mo-in{max-width:1180px}
+.mo-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.mo h2{margin:0;font:700 clamp(28px,1.6rem + 1vw,40px)/1.05 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.02em;color:var(--ink)}
+.mo-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font:600 15px/1 var(--display,"Geist",Arial,sans-serif);text-decoration:none;background:transparent}
+.mo-home-sq,.mo-sw{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--ink)}
+.mo-meta{display:flex;align-items:center;gap:10px}
+.mo-sw{width:9px;height:9px;outline:0;background:var(--mo-c)}
+.mo-home:hover{background:var(--ink);color:var(--paper)}
+.mo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mo-card{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:var(--paper);min-height:170px}
+.mo-art{min-height:140px}
+.mo-impact .mo-art{background:radial-gradient(circle,var(--impact-bit,#88ccf2) 0 2.2px,transparent 2.6px) 0 0/12px 12px,var(--impact-field,#02384d)}
+.mo-money .mo-art{background:repeating-linear-gradient(90deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),repeating-linear-gradient(0deg,var(--money-field,#004533) 0 2px,transparent 2px 12px),linear-gradient(to top right,var(--money-bit,#66deb9) 50%,var(--money-field,#004533) 50%)}
+/* the movie: a thick ring of bits on its purple field, cut from a dot screen with a ring-shaped mask */
+.mo-movie .mo-art{position:relative;background:var(--movie-field,#3c087e);overflow:hidden}
+.mo-movie .mo-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--movie-bit,#d1c1ff) 0 2.2px,transparent 2.6px) 50% 50%/10px 10px;-webkit-mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%);mask:radial-gradient(circle closest-side,transparent 0 44%,#000 46% 82%,transparent 84%)}
+.mo-txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.mo-meta{font:600 13px/1.3 var(--display,"Geist",Arial,sans-serif);color:var(--muted)}
+.mo-card h3{margin:0;font:700 22px/1.1 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.01em}
+.mo-card p{margin:0;font:400 16px/1.45 var(--serif,var(--body,Georgia,serif))}
+.mo-go{margin-top:auto;padding-top:6px;font:700 14px/1.3 var(--display,"Geist",Arial,sans-serif)}
+a.mo-card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mo-grid{perspective:900px}
+a.mo-card{position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+a.mo-card:hover,a.mo-card:focus-visible{box-shadow:8px 8px 0 var(--mo-c,var(--ink))}
+a.mo-card:focus-visible{transform:translate(-4px,-4px);outline:3px solid var(--ink);outline-offset:3px}
+a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:3px 3px 0 var(--mo-c,var(--ink));transition-duration:.08s}
+.mo-impact{--mo-c:var(--impact-shade,#24a3e0)}.mo-money{--mo-c:var(--money-shade,#09b585)}.mo-movie{--mo-c:var(--movie-shade,#720eec)}
+@media (prefers-reduced-motion:reduce){a.mo-card{transition:none}}
+body[data-story=impact] .mo-impact,body[data-story=money] .mo-money,body[data-story=movie] .mo-movie{display:none}
+@media (max-width:719px){.mo-grid{grid-template-columns:minmax(0,1fr)}.mo-card{grid-template-columns:96px minmax(0,1fr);min-height:0}}
+</style>
+<section class="mo" aria-labelledby="mo-h">
+  <div class="mo-in">
+    <div class="mo-top"><h2 id="mo-h">More stories</h2><a class="mo-home" href="#"><span class="mo-home-sq" aria-hidden="true"></span>Back to the front page</a></div>
+    <div class="mo-grid">
+      <a class="mo-card mo-impact" href="#"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Work, 12 minute read</span><h3>The Impact Measurement Machine</h3><p><span data-tenure>10+</span> years building Automattic's experimentation platform, told with 4,096 readers and one coin flip.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-money" href="#"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Money, 10 minute read</span><h3>The Power of Compounding</h3><p>Why the dullest chart in personal finance is my favorite one, with 98 years of market data.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-movie" href="#"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Film, 11 minute read</span><h3>Everything on a bagel</h3><p>A few fun stats on my favorite film, with flavors of its themes sprinkled throughout.</p><span class="mo-go">Read the story</span></div></a>
+    </div>
+  </div>
+</section>
+<script>
+/* "More stories" cards lift and tilt toward the pointer, like the homepage cards */
+{ const fine = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('a.mo-card').forEach(c => {
+    c.addEventListener('pointermove', e => { if (!fine.matches || calm.matches) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `translate(-4px,-4px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') c.style.transform = 'translate(-3px,-3px)'; });
+    c.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => { c.style.transform = ''; }, 180); });
+  }); }
+</script>
+
+<footer class="site">Everything on a bagel, by Aaron Yan.</footer>
+</main>
+
+<script>
+/* hero lines fade as they reach the nav, so they never slide under it */
+{ const kids = [...document.querySelectorAll('.hero-in > :not(.sr)')]; let raf = 0;
+  const fade = () => { raf = 0; for (const k of kids) { const t = k.getBoundingClientRect().top; k.style.opacity = Math.max(0, Math.min(1, (t - 60) / 50)).toFixed(2); } };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(fade); }, { passive: true }); fade(); }
+</script>
+<script>
+{
+/* =====================================================================
+   data.js  (Builder C)  Everything on a bagel v2
+   The one DATA global. Inlined by build.py before the engine, at the DATA marker.
+   Every number here traces to a file in plan/data/ (named per block) or to
+   plan/REAL-WORLD.md. No money, box office, runtime or cut length.
+   ===================================================================== */
+const DATA = {
+  /* plan/data/genres.csv: genre labels across four sources (fetched 2026-12-03).
+     sources = how many of the four use the label. IMDb, TMDb and Letterboxd blocked fetching. */
+  genreSources: ['Rotten Tomatoes', 'AllMovie', 'FilmAffinity', 'Wikipedia'],
+  genres: [
+    { label: 'Comedy', sources: 4, sourceNames: ['Rotten Tomatoes', 'AllMovie', 'FilmAffinity', 'Wikipedia'] },
+    { label: 'Science fiction', sources: 4, sourceNames: ['Rotten Tomatoes', 'AllMovie', 'FilmAffinity', 'Wikipedia'] },
+    { label: 'Fantasy', sources: 4, sourceNames: ['Rotten Tomatoes', 'AllMovie', 'FilmAffinity', 'Wikipedia'] },
+    { label: 'Adventure', sources: 2, sourceNames: ['Rotten Tomatoes', 'AllMovie'] },
+    { label: 'Action', sources: 2, sourceNames: ['AllMovie', 'FilmAffinity'] },
+    { label: 'Martial arts', sources: 2, sourceNames: ['FilmAffinity', 'Wikipedia'] },
+    { label: 'Drama', sources: 2, sourceNames: ['AllMovie', 'Wikipedia'] },
+    { label: 'Family relationships', sources: 1, sourceNames: ['FilmAffinity'] },
+    { label: 'Time travel', sources: 1, sourceNames: ['FilmAffinity'] },
+    { label: 'Absurdist', sources: 1, sourceNames: ['Wikipedia'] },
+    { label: 'Animation', sources: 1, sourceNames: ['Wikipedia'] }
+  ],
+
+  /* The six things pulling at Evelyn in the first ten minutes (Aaron's essay, "Our attention, split a dozen ways"). */
+  tasks: ['Taxes', "Dad's breakfast", "A customer's laundry", 'The party', 'Joy', 'Waymond'],
+
+  /* plan/data/attention.json. screen: Gloria Mark (UC Irvine), average seconds on one screen before
+     switching; three published study periods, approximate. wanderPct: Killingsworth and Gilbert (2010). */
+  attention: {
+    screen: [['2003 to 2004', 150], ['2012', 75], ['about 2016 to 2021', 47]],
+    wanderPct: 46.9,
+    screenSource: 'Gloria Mark, UC Irvine',
+    screenUrl: 'https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone',
+    wanderSource: 'Killingsworth and Gilbert, Science, 2010',
+    wanderUrl: 'https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/'
+  },
+
+  /* v1's four sourced frame shapes (data/research.json film.aspect_ratios; sources in About the numbers).
+     1.85:1 as everyday life is an inference from the disc spec. icon is kept for v1's dotted icons. */
+  frames: [
+    { name: 'Memories and flashbacks', short: 'Memories', label: '4:3', r: 4 / 3, icon: 'rewind', note: 'Cinematographer Larkin Seiple shot the flashbacks in 4:3 to feel like a memory.' },
+    { name: 'Everyday life: the laundromat and the tax office', short: 'Everyday life', label: '1.85:1', r: 1.85, icon: 'washer', note: 'The film\'s main frame. The disc is 1.85:1 with some 2.39:1 scenes.' },
+    { name: 'The hot dog fingers universe', short: 'Hot dog fingers', label: '2:1', r: 2, icon: 'hotdog', note: 'Shot in a 2:1 frame in ketchup and mustard tones.' },
+    { name: 'The big action moments', short: 'Big action', label: '2.39:1', r: 2.39, icon: 'film', note: 'The frame widens for Waymond\'s fight. 2.39:1 is the classic widescreen shape.' }
+  ],
+
+  /* Rock captions: left empty on purpose (no film text on the page). */
+  rocks: { captions: [] },
+
+  /* plan/data/atus-day-ring-2025.csv: American Time Use Survey 2025 annual averages, people 15 and older.
+     slots = ten-minute slots by largest remainder on minutes / 10, summing to exactly 144.
+     order groups slots by activity, starting with sleep. ATUS has no time of day, so this is a grouping, not a schedule.
+     adminNote: plan/data/taxes-in-atus.json (financial management 0.03 h a day, about 2 minutes).
+     socialNote: plan/data/atus-socializing-2003-2025.csv (0.78 h in 2003, 0.58 h in 2025). */
+  day: {
+    slots: 144,
+    rows: [
+      { key: 'sleep', label: 'Sleep', minutes: 541.8, slots: 54, group: 'personal care' },
+      { key: 'care', label: 'Getting ready and other personal care', minutes: 46.2, slots: 5, group: 'personal care' },
+      { key: 'eat', label: 'Eating and drinking', minutes: 72.6, slots: 7, group: 'eating' },
+      { key: 'work', label: 'Work', minutes: 199.2, slots: 20, group: 'work' },
+      { key: 'school', label: 'School and classes', minutes: 26.4, slots: 3, group: 'education' },
+      { key: 'chores', label: 'Cooking, cleaning and other housework', minutes: 99.0, slots: 10, group: 'household' },
+      { key: 'laundry', label: 'Laundry', minutes: 10.2, slots: 1, group: 'household' },
+      { key: 'admin', label: 'Bills and household admin', minutes: 10.2, slots: 1, group: 'household' },
+      { key: 'shop', label: 'Shopping and errands', minutes: 41.4, slots: 4, group: 'purchasing' },
+      { key: 'family', label: 'Caring for people at home', minutes: 29.4, slots: 3, group: 'caring' },
+      { key: 'helping', label: 'Helping people outside the home', minutes: 9.0, slots: 1, group: 'caring' },
+      { key: 'civic', label: 'Volunteering, civic and religious activities', minutes: 16.8, slots: 2, group: 'civic' },
+      { key: 'tv', label: 'Watching TV', minutes: 156.6, slots: 16, group: 'leisure' },
+      { key: 'social', label: 'Socializing', minutes: 34.8, slots: 3, group: 'leisure' },
+      { key: 'calls', label: 'Phone calls, mail and email', minutes: 11.4, slots: 1, group: 'communication' },
+      { key: 'games', label: 'Playing games', minutes: 24.0, slots: 2, group: 'leisure' },
+      { key: 'relax', label: 'Relaxing and thinking', minutes: 21.0, slots: 2, group: 'leisure' },
+      { key: 'sport', label: 'Sports and exercise', minutes: 20.4, slots: 2, group: 'leisure' },
+      { key: 'computer', label: 'Computer time for fun', minutes: 13.2, slots: 1, group: 'leisure' },
+      { key: 'leisure', label: 'Other leisure', minutes: 39.6, slots: 4, group: 'leisure' },
+      { key: 'other', label: 'Everything else', minutes: 16.2, slots: 2, group: 'other' }
+    ],
+    order: ['sleep', 'care', 'eat', 'work', 'school', 'chores', 'laundry', 'admin', 'shop', 'family', 'helping', 'civic', 'tv', 'social', 'calls', 'games', 'relax', 'sport', 'computer', 'leisure', 'other'],
+    laundryKey: 'laundry',
+    adminKey: 'admin',
+    adminLabel: 'Bills and household admin',
+    adminNote: 'The survey logs doing your own taxes here, with paying bills and budgeting. It can\'t split taxes out. The money part is about 2 minutes a day.',
+    socialKey: 'social',
+    socialNote: 'Same survey: about 47 minutes a day in 2003, about 35 in 2025.',
+    source: 'American Time Use Survey 2025, US Bureau of Labor Statistics',
+    url: 'https://www.bls.gov/tus/tables/a1-2025.pdf'
+  },
+
+  /* plan/data/oscars-2023.csv: 95th Academy Awards, 11 nominations, 7 wins, in Wikipedia's ceremony order. */
+  oscars: [
+    { cat: 'Best Picture', short: 'Picture', who: 'Daniel Kwan, Daniel Scheinert and Jonathan Wang', won: true },
+    { cat: 'Best Director', short: 'Director', who: 'Daniel Kwan and Daniel Scheinert', won: true },
+    { cat: 'Best Actress', short: 'Actress', who: 'Michelle Yeoh', won: true },
+    { cat: 'Best Supporting Actor', short: 'Supp. actor', who: 'Ke Huy Quan', won: true },
+    { cat: 'Best Supporting Actress', short: 'Supp. actress', who: 'Jamie Lee Curtis', won: true },
+    { cat: 'Best Supporting Actress', short: 'Supp. actress', who: 'Stephanie Hsu', won: false },
+    { cat: 'Best Original Screenplay', short: 'Screenplay', who: 'Daniel Kwan and Daniel Scheinert', won: true },
+    { cat: 'Best Film Editing', short: 'Editing', who: 'Paul Rogers', won: true },
+    { cat: 'Best Original Score', short: 'Score', who: 'Son Lux', won: false },
+    { cat: 'Best Original Song', short: 'Song', who: '"This Is a Life" (Ryan Lott, David Byrne and Mitski)', won: false },
+    { cat: 'Best Costume Design', short: 'Costume', who: 'Shirley Kurata', won: false }
+  ],
+
+  /* Real-world stats (PLAN decision 0.6). One study each. Scenes treat null as "leave the layer out". */
+  real: {
+    /* plan/data/meditation-nhis.csv, series B only (Nahin, Rhee and Stussman, JAMA 2024). Never series A. */
+    meditation: {
+      then: { pct: 7.5, year: 2002 }, now: { pct: 17.3, year: 2022 },
+      label: 'US adults who meditated in the past year',
+      source: 'NIH analysis of the National Health Interview Survey',
+      url: 'https://www.nih.gov/news-events/news-releases/nih-analysis-reveals-significant-rise-use-complementary-health-approaches-especially-pain-management'
+    },
+    /* plan/data/gallup-loneliness-us.csv, latest wave (2024-08: Aug 27 to Sep 4 2024, n=6,289). */
+    loneliness: {
+      pct: 20, year: 2024,
+      label: 'US adults who felt lonely a lot of the day yesterday',
+      source: 'Gallup, August 2024',
+      url: 'https://news.gallup.com/poll/651881/loneliness-america-rising-particularly-young-people.aspx'
+    },
+    /* plan/data/gallup-helped-stranger-2006-2024.csv: global, not US. */
+    kindness: {
+      then: { pct: 41, year: 2006 }, now: { pct: 56, year: 2024 },
+      label: 'Adults worldwide who helped a stranger in the past month',
+      source: 'Gallup World Poll',
+      url: 'https://news.gallup.com/poll/657200/global-generosity-world-felt-less-charitable-2024.aspx'
+    }
+  }
+};
+
+/* page (Builder C): a real-world sentence leaves the page when its DATA.real entry is null, so copy and picture agree */
+document.querySelectorAll('[data-real]').forEach(e => { if (!DATA.real || !DATA.real[e.dataset.real]) e.remove(); });
+/* page (Builder C): a card that has come unstuck and is sliding up fades at once, so it never crosses the picture */
+{ const qs = [...document.querySelectorAll('.step .card, .step .q')]; let raf = 0;
+  const chk = () => { raf = 0; for (const c of qs) { const T = parseFloat(c.style.top); if (!isFinite(T)) continue; const t = c.getBoundingClientRect().top; c.classList.toggle('gone', t < T - 2); } };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(chk); }, { passive: true }); addEventListener('resize', chk); }
+/* =====================================================================
+   engine.js  (Builder A)  Everything on a bagel v2
+   ---------------------------------------------------------------------
+   One sticky canvas, one pool of dots with stable ids, one yellow dot.
+   Scenes only say where dots should be; the engine moves them there.
+   DATA is a global from src/data.js (Builder C), inlined before this file.
+
+   API FOR SCENE AUTHORS
+   registerScene(name, def)   name = the step's data-scene. def fields:
+     field   bool   purple field behind the canvas (nav goes light). Paper otherwise.
+     scrub   bool   documentation only: tall steps (.step.tall) get p in 0..1 from scroll.
+     live    bool   redraw every frame while active. Otherwise the engine redraws only
+                    while something moves (tweens, spring(), approach(), MOV = true).
+     polar   bool   dots travel around the stage center (ring to ring) instead of in straight lines.
+     td      ms     how long dots take to travel in on enter (default 900; plus up to STAG stagger).
+     dur     ms     intro length: t = el / dur, and the engine keeps drawing until it ends.
+     stagger(d, f)  optional per-dot delay in ms (f = the dot's angle round the stage, 0..1).
+     layout(st, p, t, el, sub)  REQUIRED. Called every drawn frame. Place things:
+                            put(id, x, y, r, colour, opts) for each visible pool dot.
+                              colour: a key of C (see below) or an [r, g, b] array.
+                              opts: a (alpha 0..1), h (1 = hollow ring), z (Bayer dither
+                              density 0..1, 1 = solid), from: [x, y] spawn point if the dot
+                              was hidden, eye (0..1, over 1 allowed for a pop: a googly eye
+                              of radius r * eye drawn over the dot), look: [dx, dy] pupil
+                              direction (unit vector or shorter; default [0, .6], resting low).
+                              Every property tweens. Any dot not put this frame fades out where it is.
+                            you(x, y, r, a) for the yellow dot (not calling it hides it),
+                              or set YOU.free = true and move YOU.x / YOU.y yourself.
+                            crop(rect | null, k, opts) to letterbox the canvas this frame (see CROP).
+     tick(st, dt, el, p, sub)        optional physics before layout (dt in ms, capped at 50).
+     under(st, a, t, p, el, sub)     optional drawing behind the dots.
+     draw(st, a, t, p, el, sub)      optional drawing above the dots (labels, axes). a = fade-in
+                            0..1; multiply everything you draw by it. Also called for the
+                            previous scene, with a fading 1 to 0 and el = 1e9.
+     over(st, a, t, p, el, sub)      optional drawing above the yellow dot.
+       NOTE on sub: layout and tick get sub as their 5th argument; under, draw and over
+       already had five (el is 5th), so sub is their 6th. The global SUB is the same number.
+     hit(st, x, y)          optional. Return null or { id, html, dot: poolId | at: [x, y, r] |
+                            rect: [x, y, w, h], keep: id => bool, below: bool (tip under the pointer) }.
+                            The tooltip shows html; the hovered mark gets an ink ring; dots where
+                            keep() is false dim. Default keep for dot: only that dot stays bright.
+     tap(st, x, y)          optional click / tap on the canvas.
+     drag(st, phase, x, y)  optional. phase 'start' | 'move' | 'end'. Return true from 'start' to
+                            capture the pointer. Mouse: captured at once (the wheel still scrolls).
+                            Touch: the page keeps scrolling unless 'start' returned true; then the
+                            drag is captured after a mostly sideways move of 6px or a 220ms hold.
+                            A vertical move of more than 12px before capture cancels the drag
+                            ('end' is called) and the page scrolls. A tap after a real drag is
+                            swallowed, so tap() does not fire at the end of a drag.
+     enter(prev), leave(next)  optional hooks. Only called when the scene NAME changes.
+
+   SUB-STEPS
+     Consecutive .step elements with the same data-scene are one visit: no leave, no enter, no
+     snapshot. SUB = data-sub of the current step (default 0), PSUB = the previous sub in this
+     visit (-1 right after enter), SUBEL = ms since SUB changed (1e9 under reduced motion).
+     p is the scrub progress of the current step when it is .tall, else 0 (it eases, so a
+     scene that holds its end state on a following quote step should use sub >= 1 ? 1 : p).
+     The stage eases between the sub-steps' card positions instead of jumping.
+
+   LAYOUT (MOTION section 4)
+     Space under a card: max(32px, 5svh) + safe-area inset under 600px wide, max(56px, 7svh)
+     at 900px and wider (read from the page's --under / --gut through #probe when present). Gutter between stage and card: 28 / 40px (44px and 6svh, 34px gutter between 600 and 899 wide).
+     Stage minimum height: 300px at 360x640, 430px at 390x844, 470px at 1440x900; the card
+     yields (its sticky top is clamped) before the stage shrinks below it. Quote steps
+     (.step.quote) are placed by their blockquote, the same way. Nothing a scene draws may
+     fall outside ST, labels included: use fits(x, y, w, h) to check a box.
+     ?debug=stage draws ST (dashed) and the reserved zone CTL.
+   CTL = {x, y, w, h}: the bottom right 64 x 64 px of the viewport (plus safe-area insets),
+     reserved for the site-wide scroll arrow. hit, tap and drag ignore pointers inside it.
+
+   MOTION HELPERS
+     ease, seg(t, start, dur), pop(t, start, dur), approach(cur, tgt, tauMs, eps).
+     spring(s, target, k = 170, c = 12): a damped spring on a state object {x, v} (create it
+       as {x: start, v: 0}; add eps to change the rest threshold, default .001). Steps by DT, sets
+       MOV while moving, snaps to target under reduced motion, returns s.x. Call it once per
+       drawn frame per state (from tick or layout). k 170, c 12 is the shared "googly" feel:
+       about 10% overshoot, settles in about 0.6s. Kick it with s.v += impulse.
+     googly(x, y, R, look, a): draw a googly eye anywhere (white disc, #15171a pupil, ink edge
+       on paper). Same drawing as the eye option on put.
+
+   CROP
+     crop(rect | null, k = 1, opts): call every frame you want it (it resets each frame).
+       rect = {x, y, w, h}. Bars outside rect are painted in paper (field once the field shows).
+       k: without opts.from, the bars' Bayer density (0 none, 1 solid), for dithering bars in
+       or out. With opts.from = the previous rect, k is a left-to-right wipe from the old cut
+       to the new one with a dithered seam (use 120ms). opts.inside = colour key to fill the
+       inside of the cut behind everything (opts.ik = its density, default 1).
+
+   GLOBALS
+     ctx, W, H, ST (stage {x, y, w, h, wide, narrow}), CTL, C (CSS colour strings by key),
+     RGB (arrays), DARK (bool), DATA, DOTS (pool, NDOT = 720; d.x d.y d.r d.a d.e are the
+     drawn values), YOU, PTR (pointer {x, y, type} or null), EL, DT, SUB, PSUB, SUBEL, scene,
+     prev, RM (reduced motion media query), FF (0..1 how much field is showing), kick().
+   HELPERS
+     cl, lerp, mix(c1, c2, k) -> [r, g, b], quiet() -> {c, a} (quiet dots: rule in light,
+     p1 at 42% in dark), txt(text, x, y, {s, w, c, al, a, mono, serif, it, halo, hc}),
+     tw(text, font), line(), dot(), dither(colour, density), ringGeo(st, pad), ringA,
+     ringXY(g, i, n, rot, R), ringDotR(R, n), nearDot(x, y, pred, max), num(v), FONT(size, weight, kind),
+     fits(x, y, w, h), inCTL(x, y).
+   Colour keys: every [data-k] in #probe (C's page): ink muted rule bg card field onfield bit
+     mark work deep open p1 p2 p3 quiet shadow you onyou, plus any C adds. Literal colours
+     allowed only for the bagel and googly eyes: white and #15171a.
+   Pool ids: 0..143 are the ten-minute slots of the day (the hero ring, the cycle ring,
+     the ending). 200..399 are the find crowd (rocks hands them over). The rest are free.
+   ===================================================================== */
+const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
+const DEBUG = /[?&]debug=stage\b/.test(location.search);
+
+/* ---------- canvas, palette and fonts (read from CSS through #probe, so the theme flows in) ---------- */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), probe = document.getElementById('probe'), tip = document.getElementById('tip');
+const C = {}, RGB = {};
+let SANS = 'sans-serif', SERIF = 'serif', MONO = 'monospace', DARK = false;
+const parseRGB = s => { const m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; };
+function pal() { for (const el of probe.querySelectorAll('[data-k]')) { const s = getComputedStyle(el).color; C[el.dataset.k] = s; RGB[el.dataset.k] = parseRGB(s); }
+  const f = (sel, d) => { const el = probe.querySelector(sel); return el ? getComputedStyle(el).fontFamily : d; };
+  SANS = f('.p-sans', SANS); SERIF = f('.p-serif', SERIF); MONO = f('.p-mono', MONO);
+  const b = RGB.bg || [255, 255, 255]; DARK = (b[0] * .299 + b[1] * .587 + b[2] * .114) < 128; }
+const FONT = (s, w = 500, kind) => (kind === 'it' ? 'italic ' : '') + w + ' ' + s + 'px ' + (kind === 'mono' ? MONO : kind === 'serif' || kind === 'it' ? SERIF : SANS);
+const EYE_WHITE = '#ffffff', EYE_INK = '#15171a';
+
+/* ---------- motion: one cubic ease, one gentle overshoot, one spring ---------- */
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const seg = (t, s, d) => ease(cl((t - s) / d));
+const pop = (t, s, d) => { const x = cl((t - s) / d), c = 1.3; return x >= 1 ? 1 : 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const mix = (a, b, k) => { a = typeof a === 'string' ? RGB[a] : a; b = typeof b === 'string' ? RGB[b] : b; return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; };
+const quiet = () => DARK ? { c: 'p1', a: .42 } : { c: 'rule', a: 1 };
+let EL = 0, DT = 16, MOV = false;
+function approach(cur, tgt, tau, eps) { if (RM.matches || cur == null || !isFinite(cur)) return tgt; const v = cur + (tgt - cur) * (1 - Math.exp(-DT / tau)); if (Math.abs(v - tgt) <= eps) return tgt; MOV = true; return v; }
+function spring(s, target, k = 170, c = 12) {
+  if (RM.matches || s.x == null || !isFinite(s.x)) { s.x = target; s.v = 0; return s.x; }
+  if (!isFinite(s.v)) s.v = 0;
+  let t = Math.min(DT, 64) / 1000; while (t > 1e-6) { const h = Math.min(t, 1 / 120), acc = -k * (s.x - target) - c * s.v; s.v += acc * h; s.x += s.v * h; t -= h; }
+  const eps = s.eps || 1e-3; if (Math.abs(s.x - target) < eps && Math.abs(s.v) < eps * 10) { s.x = target; s.v = 0; } else MOV = true;
+  return s.x; }
+
+/* ---------- drawing helpers ---------- */
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dcache = new Map();
+function dither(col, d) { d = Math.round(cl(d) * 16) / 16; const id = col + d; if (dcache.has(id)) return dcache.get(id); const t = document.createElement('canvas'); t.width = t.height = 8; const g = t.getContext('2d'); g.fillStyle = col;
+  for (let i = 0; i < 16; i++) if (d > (BAYER[i] + .5) / 16) g.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); const p = ctx.createPattern(t, 'repeat'); dcache.set(id, p); return p; }
+const HALO = () => FF > .5 ? C.field : C.bg;
+function txt(t, x, y, o = {}) { const ga = ctx.globalAlpha, a = o.a === undefined ? 1 : o.a; if (a <= 0) return; ctx.globalAlpha = ga * a;
+  ctx.font = (o.it ? 'italic ' : '') + (o.w || 500) + ' ' + (o.s || 14) + 'px ' + (o.serif || o.it ? SERIF : o.mono ? MONO : SANS); ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'alphabetic';
+  if (o.halo !== false) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = o.hc ? (C[o.hc] || o.hc) : HALO(); ctx.strokeText(t, x, y); } ctx.fillStyle = C[o.c || (FF > .5 ? 'onfield' : 'ink')] || o.c; ctx.fillText(t, x, y); ctx.globalAlpha = ga; }
+const tw = (t, f) => { ctx.font = f; return ctx.measureText(t).width; };
+const line = (x0, y0, x1, y1, c, w = 1, dash) => { ctx.strokeStyle = C[c] || c; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]); };
+const dot = (x, y, r, c) => { ctx.fillStyle = C[c] || c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 7); ctx.fill(); };
+const num = v => Math.round(v).toLocaleString('en-US');
+/* a googly eye: white disc, ink pupil that sits toward look (resting low), ink edge on paper */
+function googly(x, y, R, look, a = 1) { if (R < .4 || a <= 0) return; const ga = ctx.globalAlpha; ctx.globalAlpha = ga * a;
+  ctx.fillStyle = EYE_WHITE; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
+  if (FF < .5) { ctx.strokeStyle = C.ink; ctx.lineWidth = cl(R * .12, 1, 2); ctx.stroke(); }
+  const lx = look ? look[0] : 0, ly = look ? look[1] : .6, m = Math.hypot(lx, ly), k = m > 1 ? 1 / m : 1, pr = R * .52, off = R - pr - Math.max(.8, R * .1);
+  ctx.fillStyle = EYE_INK; ctx.beginPath(); ctx.arc(x + lx * k * off, y + ly * k * off, pr, 0, 7); ctx.fill(); ctx.globalAlpha = ga; }
+
+/* ---------- stage and card placement (MOTION section 4) ---------- */
+let W = 0, H = 0, DPR = 1, ST = { x: 0, y: 0, w: 100, h: 100, wide: true, narrow: false }, STT = ST, CTL = { x: 0, y: 0, w: 64, h: 64 };
+const steps = [...document.querySelectorAll('.step')];
+const cardOf = s => s.querySelector('.card') || s.querySelector('blockquote.q') || s.querySelector('blockquote');
+let lastK = -1;
+/* safe-area insets, measured from a fixed probe (env() only resolves in CSS) */
+const SAFE = document.createElement('div'); SAFE.setAttribute('aria-hidden', 'true');
+SAFE.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0';
+document.body.appendChild(SAFE);
+function insets() { const s = getComputedStyle(SAFE); return { b: parseFloat(s.paddingBottom) || 0, r: parseFloat(s.paddingRight) || 0 }; }
+/* the numbers every placement uses: space under a card, gutter, stage top and minimum height */
+/* the page CSS owns --under, --gut and --ctl and exposes them through #probe (.p-under, .p-gut, .p-ctl), so the measure tool,
+   the CSS and this placement agree; the JS fallbacks are the same numbers */
+const probePx = sel => { const el = probe.querySelector(sel); return el ? el.offsetHeight : 0; };
+function LAY() { const ph = W < 600, dk = W >= 900, sa = insets();
+  const under = probePx('.p-under') || (dk ? Math.max(56, H * .07) : ph ? Math.max(32, H * .05) + sa.b : Math.max(44, H * .06) + sa.b);
+  const gut = probePx('.p-gut') || (dk ? 40 : ph ? 28 : 34), top = dk ? 76 : 62;
+  const minSt = dk ? H * .522 : ph ? cl(300 + (H - 640) * .637, Math.min(300, H * .46), H * .56) : H * .5;
+  return { under, gut, top, minSt, sa }; }
+function placeCards() { const L = LAY();
+  for (const s of steps) { const c = cardOf(s); if (!c) continue; const ch = c.offsetHeight;
+    c.style.top = Math.round(Math.max(H - L.under - ch, L.top + L.minSt + L.gut)) + 'px'; }
+  const z = probePx('.p-ctl') || 64; CTL = { x: W - z - L.sa.r, y: H - z - L.sa.b, w: z + L.sa.r, h: z + L.sa.b }; }
+function stageFor(k) { const L = LAY(), wide = W >= 900, c = k >= 0 && steps[k] ? cardOf(steps[k]) : null;
+  const T = c ? (parseFloat(c.style.top) || H * .6) : H * (wide ? .58 : .56), gx = wide ? Math.max(24, W * .05) : 16, w = Math.min(W - 2 * gx, 1120);
+  return { x: (W - w) / 2, y: L.top, w, h: Math.max(120, T - L.gut - L.top), wide, narrow: W < 560 }; }
+function stage(snap) { STT = stageFor(lastK); if (snap || !ST || ST.w !== STT.w) ST = Object.assign({}, STT); }
+/* the stage eases between sub-steps whose cards differ in height, so nothing jumps */
+function easeStage() { if (ST.y === STT.y && ST.h === STT.h) return; ST = Object.assign({}, STT, { y: approach(ST.y, STT.y, 120, .3), h: approach(ST.h, STT.h, 120, .3) }); }
+const fits = (x, y, w, h) => x >= ST.x - .5 && y >= ST.y - .5 && x + w <= ST.x + ST.w + .5 && y + h <= ST.y + ST.h + .5;
+const inCTL = (x, y) => x >= CTL.x && y >= CTL.y;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); placeCards(); stage(true); dirty = true; }
+
+/* ring geometry shared by many scenes */
+function ringGeo(st, pad) { pad = pad === undefined ? (st.wide ? 30 : 22) : pad; const cx = st.x + st.w / 2, cy = st.y + st.h / 2; return { cx, cy, R: Math.max(40, Math.min(st.w, st.h) / 2 - pad) }; }
+const ringA = (i, n, rot = 0) => -Math.PI / 2 + (i / n) * Math.PI * 2 + rot;
+const ringXY = (g, i, n, rot = 0, R = g.R) => { const a = ringA(i, n, rot); return [g.cx + Math.cos(a) * R, g.cy + Math.sin(a) * R]; };
+const ringDotR = (R, n) => cl(Math.PI * 2 * R / n * .34, 1.7, 6);
+
+/* ---------- the dot pool ---------- */
+const NDOT = 720, DOTS = [], TD_DEFAULT = 900, STAG = 280;
+for (let i = 0; i < NDOT; i++) DOTS.push({ i, x: 0, y: 0, r: 0, cr: 0, cg: 0, cb: 0, a: 0, h: 0, z: 1, e: 0, lx: 0, ly: .6,
+  sx: 0, sy: 0, sr: 0, sc: [0, 0, 0], sa: 0, sh: 0, sz: 1, se: 0, slx: 0, sly: .6,
+  tx: 0, ty: 0, tr: 0, tc: [0, 0, 0], ta: 0, th: 0, tz: 1, te: 0, tlx: 0, tly: .6, fx: null, fy: null, del: 0 });
+const YOU = { x: 0, y: 0, r: 7, a: 0, sx: 0, sy: 0, sr: 7, sa: 0, tx: 0, ty: 0, tr: 7, ta: 0, free: false };
+function put(i, x, y, r, c, o) { const d = DOTS[i]; if (!d) return; d.tx = x; d.ty = y; d.tr = r; d.tc = typeof c === 'string' ? (RGB[c] || RGB.ink) : c;
+  if (o) { d.ta = o.a !== undefined ? o.a : 1; d.th = o.h || 0; d.tz = o.z !== undefined ? o.z : 1; d.te = o.eye || 0; if (o.look) { d.tlx = o.look[0]; d.tly = o.look[1]; } else { d.tlx = 0; d.tly = .6; } if (o.from) { d.fx = o.from[0]; d.fy = o.from[1]; } }
+  else { d.ta = 1; d.th = 0; d.tz = 1; d.te = 0; d.tlx = 0; d.tly = .6; } }
+function you(x, y, r = 7, a = 1) { YOU.tx = x; YOU.ty = y; YOU.tr = r; YOU.ta = a; }
+function snapshot() { for (const d of DOTS) { d.sx = d.x; d.sy = d.y; d.sr = d.r; d.sc = [d.cr, d.cg, d.cb]; d.sa = d.a; d.sh = d.h; d.sz = d.z; d.se = d.e; d.slx = d.lx; d.sly = d.ly; }
+  YOU.sx = YOU.x; YOU.sy = YOU.y; YOU.sr = YOU.r; YOU.sa = YOU.a; YOU.free = false; }
+function delays() { const S = SC[scene], cx = ST.x + ST.w / 2, cy = ST.y + ST.h / 2;
+  for (const d of DOTS) { const vis = d.sa > .02, x = vis ? d.sx : d.tx, y = vis ? d.sy : d.ty, f = ((Math.atan2(y - cy, x - cx) + Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2); d.del = S.stagger ? S.stagger(d, f) : f * STAG; } }
+function updateDots(el, td, pol) { let busy = false; const pcx = ST.x + ST.w / 2, pcy = ST.y + ST.h / 2;
+  for (const d of DOTS) { const k = RM.matches ? 1 : ease(cl((el - d.del) / td)); if (k < 1 && (d.ta > 0 || d.sa > 0)) busy = true;
+    let sx = d.sx, sy = d.sy, sr = d.sr, sc = d.sc, sh = d.sh, sz = d.sz, se = d.se, slx = d.slx, sly = d.sly;
+    if (d.sa < .02) { if (d.fx !== null) { sx = d.fx; sy = d.fy; sr = d.tr * .6; } else { sx = d.tx; sy = d.ty; sr = 0; } sc = d.tc; sh = d.th; sz = d.tz; se = 0; slx = d.tlx; sly = d.tly; }
+    if (pol && d.sa >= .02 && k < 1) { const r0 = Math.hypot(sx - pcx, sy - pcy), r1 = Math.hypot(d.tx - pcx, d.ty - pcy), a0 = Math.atan2(sy - pcy, sx - pcx), a1 = Math.atan2(d.ty - pcy, d.tx - pcx), da = ((a1 - a0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI, an = a0 + da * k, rr = r0 + (r1 - r0) * k;
+      d.x = pcx + Math.cos(an) * rr; d.y = pcy + Math.sin(an) * rr; } else { d.x = sx + (d.tx - sx) * k; d.y = sy + (d.ty - sy) * k; }
+    d.r = sr + (d.tr - sr) * k; d.a = d.sa + (d.ta - d.sa) * k; d.h = sh + (d.th - sh) * k; d.z = sz + (d.tz - sz) * k;
+    d.e = se + (d.te - se) * k; d.lx = slx + (d.tlx - slx) * k; d.ly = sly + (d.tly - sly) * k;
+    d.cr = sc[0] + (d.tc[0] - sc[0]) * k; d.cg = sc[1] + (d.tc[1] - sc[1]) * k; d.cb = sc[2] + (d.tc[2] - sc[2]) * k; }
+  return busy; }
+function updateYou(el, td) { if (YOU.free) return false; const k = RM.matches ? 1 : ease(cl(el / td)); let sx = YOU.sx, sy = YOU.sy, sr = YOU.sr;
+  if (YOU.sa < .02) { sx = YOU.tx; sy = YOU.ty; sr = 0; }
+  YOU.x = sx + (YOU.tx - sx) * k; YOU.y = sy + (YOU.ty - sy) * k; YOU.r = sr + (YOU.tr - sr) * k; YOU.a = YOU.sa + (YOU.ta - YOU.sa) * k; return k < 1; }
+function drawDots() { const keep = HOVD && HA > 0 ? HOVD.keep : null, dk = keep ? .62 * HA : 0;
+  for (const d of DOTS) { if (d.a < .004 || d.r < .15) continue; let al = d.a; if (dk && !keep(d.i)) al *= 1 - dk;
+    const col = 'rgb(' + (d.cr | 0) + ',' + (d.cg | 0) + ',' + (d.cb | 0) + ')';
+    if (d.h < .999) { ctx.globalAlpha = al * (1 - d.h); ctx.fillStyle = d.z < .97 ? dither(col, d.z) : col; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill(); }
+    if (d.h > .001) { ctx.globalAlpha = al * d.h; ctx.strokeStyle = col; ctx.lineWidth = Math.min(1.5, d.r * .6); ctx.beginPath(); ctx.arc(d.x, d.y, Math.max(.5, d.r - .7), 0, 7); ctx.stroke(); }
+    if (d.e > .02) { ctx.globalAlpha = 1; googly(d.x, d.y, d.r * d.e, [d.lx, d.ly], al); } }
+  ctx.globalAlpha = 1; }
+function drawYou() { if (YOU.a < .01 || YOU.r < .2) return; ctx.globalAlpha = YOU.a; dot(YOU.x, YOU.y, YOU.r, 'you'); ctx.strokeStyle = C.onyou; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; }
+function nearDot(px, py, pred, max = 16) { let best = -1, bd = max; for (const d of DOTS) { if (d.a < .3 || (pred && !pred(d))) continue; const dd = Math.hypot(d.x - px, d.y - py) - d.r; if (dd < bd) { bd = dd; best = d.i; } } return best; }
+
+/* ---------- crop: letterbox the canvas (jump), with a dithered wipe between cuts ---------- */
+let CROP = null;
+function crop(rect, k = 1, o) { CROP = rect ? { r: rect, k: cl(k), from: o && o.from || null, inside: o && o.inside || null, ik: o && o.ik !== undefined ? o.ik : 1 } : null; }
+const WIPE_BAND = 48;
+function cropSplit(fn) { const c = CROP; if (!c.from || c.k >= 1) { fn(c.r); return; } if (c.k <= 0) { fn(c.from); return; }
+  const fx = lerp(-WIPE_BAND, W + WIPE_BAND, c.k);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, fx), H); ctx.clip(); fn(c.r); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(fx, 0, W - fx, H); ctx.clip(); fn(c.from); ctx.restore(); }
+function cropInside() { if (!CROP || !CROP.inside) return; const col = C[CROP.inside] || CROP.inside;
+  cropSplit(r => { ctx.fillStyle = CROP.ik >= .97 ? col : dither(col, CROP.ik); ctx.fillRect(r.x, r.y, r.w, r.h); }); }
+function cropBars() { if (!CROP) return; const col = FF > .5 ? C.field : C.bg, dens = CROP.from ? 1 : CROP.k; if (dens <= .01) return;
+  ctx.globalAlpha = 1; const fill = dens >= .97 ? col : dither(col, dens);
+  cropSplit(r => { ctx.fillStyle = fill; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(r.x + r.w, r.y, -r.w, r.h); ctx.fill('evenodd'); });
+  if (CROP.from && CROP.k > 0 && CROP.k < 1) { const fx = lerp(-WIPE_BAND, W + WIPE_BAND, CROP.k); /* the seam: a dithered band, no flash */
+    ctx.fillStyle = dither(col, .5); ctx.fillRect(fx - WIPE_BAND / 2, 0, WIPE_BAND / 2, H); ctx.fillStyle = dither(col, .25); ctx.fillRect(fx, 0, WIPE_BAND / 2, H); } }
+
+/* ---------- scenes ---------- */
+const SC = {};
+function registerScene(name, def) { SC[name] = Object.assign({ td: TD_DEFAULT, dur: 0, field: false, live: false }, def); }
+
+/* ---------- hover and tap: every chart explains itself ---------- */
+let PTR = null, HOV = null, HOVD = null, HA = 0, tipOn = false, tipT = 0, tipHTML = '', DRAG = null, SWALLOW = false;
+function hideTip() { cv.classList.remove('hov'); if (!tipOn) return; tipOn = false; tip.classList.remove('show'); clearTimeout(tipT); tipT = setTimeout(() => { if (!tipOn) { tip.hidden = true; tipHTML = ''; } }, 200); }
+function hover() { const S = SC[scene]; HOV = PTR && !(DRAG && DRAG.cap) && !inCTL(PTR.x, PTR.y) && S && S.hit ? S.hit(ST, PTR.x, PTR.y) : null;
+  if (HOV) { if (!HOV.keep && HOV.dot !== undefined) { const k = HOV.dot; HOV.keep = i => i === k; } HOVD = HOV; }
+  if (!HOV) { hideTip(); return; } cv.classList.add('hov');
+  if (HOV.html !== tipHTML) tip.innerHTML = tipHTML = HOV.html;
+  const fresh = !tipOn; if (fresh) { clearTimeout(tipT); tip.hidden = false; }
+  const w = tip.offsetWidth, h = tip.offsetHeight; let x = PTR.x + 16, y = HOV.below ? PTR.y + 22 : PTR.y - h - 14; if (x + w > W - 8) x = PTR.x - w - 16; if (y < 8) y = PTR.y + 20;
+  x = cl(x, 8, Math.max(8, W - w - 8)); y = Math.min(H - h - 8, y);
+  const tf = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+  if (fresh) { tip.style.transition = 'none'; tip.style.transform = tf; void tip.offsetWidth; tip.style.transition = ''; tip.classList.add('show'); tipOn = true; } else if (tip.style.transform !== tf) tip.style.transform = tf; }
+function drawHover() { const D = HOVD; if (!D || HA <= 0) return; ctx.globalAlpha = HA; ctx.strokeStyle = FF > .5 ? C.onfield : C.ink; ctx.lineWidth = 1.5;
+  let ring = null; if (D.dot !== undefined && DOTS[D.dot]) { const d = DOTS[D.dot]; ring = [d.x, d.y, d.r]; } else if (D.at) ring = D.at;
+  if (ring) { ctx.beginPath(); ctx.arc(ring[0], ring[1], ring[2] + 4, 0, 7); ctx.stroke(); }
+  if (D.rect) { const [x, y, w, h] = D.rect; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x + .5, y + .5, w, h, 4); else ctx.rect(x + .5, y + .5, w, h); ctx.stroke(); }
+  ctx.globalAlpha = 1; }
+const ptrAt = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top, type: e.pointerType }; };
+function dragCapture() { if (!DRAG || DRAG.cap) return; DRAG.cap = true; try { cv.setPointerCapture(DRAG.id); } catch (err) { /* pointer already gone */ } HOV = null; hideTip(); dirty = true; }
+function dragEnd(p) { if (!DRAG) return; const S = SC[DRAG.scene], d = DRAG; DRAG = null; if (d.cap && d.moved) SWALLOW = true;
+  try { if (cv.hasPointerCapture && cv.hasPointerCapture(d.id)) cv.releasePointerCapture(d.id); } catch (err) { /* ignore */ }
+  if (S && S.drag) S.drag(ST, 'end', p ? p.x : d.lx, p ? p.y : d.ly); dirty = true; }
+cv.addEventListener('pointerdown', e => { const p = ptrAt(e), S = SC[scene]; SWALLOW = false;
+  if (!inCTL(p.x, p.y) && S && S.drag && !DRAG && (e.button === 0 || e.pointerType !== 'mouse') && S.drag(ST, 'start', p.x, p.y)) {
+    DRAG = { id: e.pointerId, type: e.pointerType, scene, x0: p.x, y0: p.y, lx: p.x, ly: p.y, t0: performance.now(), cap: false, moved: false };
+    if (e.pointerType === 'mouse') dragCapture(); }
+  if (e.pointerType !== 'mouse') { PTR = p; hover(); } dirty = true; });
+cv.addEventListener('pointermove', e => { const p = ptrAt(e);
+  if (DRAG && e.pointerId === DRAG.id) { const dx = p.x - DRAG.x0, dy = p.y - DRAG.y0;
+    if (!DRAG.cap) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { dragEnd(p); return; } if (Math.hypot(dx, dy) > 6 && Math.abs(dx) >= Math.abs(dy)) dragCapture(); }
+    if (DRAG && DRAG.cap) { DRAG.lx = p.x; DRAG.ly = p.y; if (Math.hypot(dx, dy) > 3) DRAG.moved = true; const S = SC[DRAG.scene]; if (S && S.drag) S.drag(ST, 'move', p.x, p.y); PTR = p; dirty = true; return; } }
+  if (e.pointerType !== 'mouse') return; PTR = p; hover(); dirty = true; });
+cv.addEventListener('pointerup', e => { if (DRAG && e.pointerId === DRAG.id) dragEnd(ptrAt(e)); });
+cv.addEventListener('pointercancel', e => { if (DRAG && e.pointerId === DRAG.id) dragEnd(null); });
+cv.addEventListener('lostpointercapture', e => { if (DRAG && e.pointerId === DRAG.id && DRAG.cap) dragEnd(null); });
+/* a captured touch drag stops the page from scrolling; nothing else ever does */
+cv.addEventListener('touchmove', e => { if (DRAG && DRAG.cap && e.cancelable) e.preventDefault(); }, { passive: false });
+cv.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse' || (DRAG && DRAG.cap)) return; PTR = null; hover(); dirty = true; });
+cv.addEventListener('click', e => { if (SWALLOW) { SWALLOW = false; return; } const S = SC[scene], p = ptrAt(e); if (inCTL(p.x, p.y)) return; if (S && S.tap) { S.tap(ST, p.x, p.y); dirty = true; } });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target !== cv && PTR) { PTR = null; hover(); dirty = true; } });
+
+/* ---------- scroll: which step is on, and how far through a tall one ---------- */
+let scene = null, prev = null, OST = null, OP = 0, enterAt = 0, prog = 0, sp = 0, dirty = true, moving = false, lastNow = 0, needDel = false, FF = 0, FF0 = 0;
+let SUB = 0, PSUB = -1, SUBEL = 0, subAt = 0;
+const kick = () => { dirty = true; };
+const PARTS = [...document.querySelectorAll('.part')].map(el => [el, steps.findIndex(s => el.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)]).filter(x => x[1] >= 0);
+function measure() { const ln = H * .84; let k = 0;
+  /* a card is on once it crosses 84% of the screen, or reaches its stuck place if that sits lower (short quote cards) */
+  for (let j = 0; j < steps.length; j++) { const c = cardOf(steps[j]), T = c ? parseFloat(c.style.top) || 0 : 0; if ((c || steps[j]).getBoundingClientRect().top <= Math.max(ln, T + 1)) k = j; }
+  /* a part opener hides the swap: once its middle passes the middle of the screen, the next scene starts arriving behind it */
+  for (const [el, nk] of PARTS) { if (nk > k) { const r = el.getBoundingClientRect(); if (r.top + r.height / 2 < H * .5) k = nk; } }
+  const el = steps[k]; let p = 0;
+  if (el.classList.contains('tall')) { const r = el.getBoundingClientRect(), c = cardOf(el), T = c ? parseFloat(c.style.top) || H * .6 : H * .6, ch = c ? c.offsetHeight : 0;
+    p = cl((-r.top + H * .04) / Math.max(1, r.height - T - ch - H * .12)); if (p > .996) p = 1; if (p < .004) p = 0; }
+  return { sc: el.dataset.scene, p, k, sub: +(el.dataset.sub || 0) || 0 }; }
+function switchScene(name, now, p, ost) { const old = scene && SC[scene]; if (old && old.leave) old.leave(name);
+  if (DRAG) dragEnd(null);
+  if (PTR && PTR.type !== 'mouse') PTR = null; /* a finger's last tap does not follow you into the next scene */
+  prev = scene; OST = ost || ST; OP = sp; scene = name; enterAt = now; document.body.dataset.scene = name; snapshot(); FF0 = FF; needDel = true;
+  HOV = HOVD = null; HA = 0; hideTip(); prog = sp = p; const S = SC[name]; if (S && S.enter) S.enter(prev); dirty = true; }
+
+function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matches ? 1e9 : now - enterAt; EL = el; SUBEL = RM.matches ? 1e9 : now - subAt; MOV = false;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); sp = approach(sp, prog, 85, 2e-4); easeStage();
+  const ft = S.field ? 1 : 0; FF = RM.matches ? ft : FF0 + (ft - FF0) * seg(el, 0, 700);
+  ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (FF > .004) { ctx.fillStyle = FF > .996 ? C.field : dither(C.field, FF); ctx.fillRect(0, 0, W, H); }
+  const t = cl(el / (S.dur || 1200)), dt = Math.min(DT, 50); CROP = null;
+  if (S.tick) S.tick(ST, dt, el, sp, SUB);
+  for (const d of DOTS) { d.ta = 0; d.fx = null; } YOU.ta = 0;
+  S.layout(ST, sp, t, el, SUB);
+  if (needDel) { delays(); needDel = false; }
+  const b1 = updateDots(el, S.td, S.polar), b2 = updateYou(el, S.td);
+  const P = prev && SC[prev], fo = P && !RM.matches && el < 440 ? 1 - ease(cl(el / 420)) : 0, a = RM.matches ? 1 : seg(el, 120, 420);
+  cropInside();
+  if (fo > 0 && P.under) { ctx.save(); P.under(OST || ST, fo, 1, OP, 1e9, -1); ctx.restore(); }
+  if (S.under) { ctx.save(); S.under(ST, a, t, sp, el, SUB); ctx.restore(); }
+  drawDots();
+  if (fo > 0 && P.draw) { ctx.save(); P.draw(OST || ST, fo, 1, OP, 1e9, -1); ctx.restore(); }
+  if (S.draw) { ctx.save(); S.draw(ST, a, t, sp, el, SUB); ctx.restore(); }
+  drawYou();
+  if (S.over) { ctx.save(); S.over(ST, a, t, sp, el, SUB); ctx.restore(); }
+  ctx.globalAlpha = 1; cropBars();
+  if (PTR) hover(); HA = approach(HA, HOV ? 1 : 0, 70, .01); if (!HOV && HA <= 0) HOVD = null;
+  drawHover();
+  if (DEBUG) debugStage();
+  moving = MOV || b1 || b2 || el < Math.max(S.dur || 0, S.td + STAG, 760) + 80; }
+function debugStage() { ctx.save(); ctx.globalAlpha = 1; ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.strokeStyle = C.work; ctx.strokeRect(ST.x + 1, ST.y + 1, ST.w - 2, ST.h - 2); ctx.setLineDash([]);
+  ctx.fillStyle = dither(C.work, .5); ctx.fillRect(CTL.x, CTL.y, CTL.w, CTL.h); ctx.strokeStyle = C.ink; ctx.strokeRect(CTL.x + .5, CTL.y + .5, CTL.w - 1, CTL.h - 1);
+  txt('ST ' + Math.round(ST.w) + 'x' + Math.round(ST.h) + ' sub ' + SUB, ST.x + 6, ST.y + 16, { s: 13, mono: 1, c: 'work' }); ctx.restore(); }
+
+function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now; const m = measure();
+  if (DRAG && !DRAG.cap && DRAG.type !== 'mouse' && now - DRAG.t0 > 220) dragCapture();
+  const ost = ST; let switched = false;
+  if (m.sc !== scene) { lastK = m.k; steps.forEach((s, j) => s.classList.toggle('on', j === m.k)); stage(true); SUB = m.sub; PSUB = -1; subAt = now; switchScene(m.sc, now, m.p, ost); switched = true; }
+  else if (m.k !== lastK) { lastK = m.k; steps.forEach((s, j) => s.classList.toggle('on', j === m.k)); stage(false); if (m.sub !== SUB) { PSUB = SUB; SUB = m.sub; subAt = now; if (PTR && PTR.type !== 'mouse') { PTR = null; hover(); } } dirty = true; }
+  if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; if (switched) sp = prog; dirty = true; }
+  const S = SC[scene];
+  if (dirty || moving || (S && S.live && !RM.matches)) { dirty = false; const t0 = performance.now(); render(now); if (DBG) { DBG.cost.push(performance.now() - t0); DBG.dts.push(DT); if (DBG.cost.length > 2000) { DBG.cost.shift(); DBG.dts.shift(); } } }
+  requestAnimationFrame(frame); }
+/* window.EEAAO (alias __eng): a read-only handle for the test tools (stage, reserved zone, scene, sub, render cost per frame) */
+const DBG = (window.EEAAO = window.__eng = { get ST() { return ST; }, get CTL() { return CTL; }, get scene() { return scene; }, get SUB() { return SUB; }, get p() { return sp; }, get YOU() { return { x: YOU.x, y: YOU.y, r: YOU.r, a: YOU.a }; }, cost: [], dts: [] });
+
+/* the googly eyes on the cards look at the cursor; they settle back to rest when it leaves, on touch, and stay still for reduced motion */
+{ const eyes = [...document.querySelectorAll('.card .eye')], rest = e => { e.style.removeProperty('--ex'); e.style.removeProperty('--ey'); }; let raf = 0, last = null;
+  const look = () => { raf = 0; if (!last || RM.matches) return; for (const e of eyes) { const b = e.getBoundingClientRect(); if (b.bottom < -40 || b.top > H + 40) continue;
+      const dx = last.x - (b.left + b.width / 2), dy = last.y - (b.top + b.height / 2), m = Math.hypot(dx, dy) || 1, k = Math.min(4.5, m / 18) / m;
+      e.style.setProperty('--ex', (dx * k).toFixed(1) + 'px'); e.style.setProperty('--ey', (dy * k).toFixed(1) + 'px'); } };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; last = { x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+  addEventListener('scroll', () => { if (last && !raf) raf = requestAnimationFrame(look); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { last = null; eyes.forEach(rest); });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { last = null; eyes.forEach(rest); } }, { passive: true });
+  RM.addEventListener('change', () => eyes.forEach(rest)); }
+
+function boot() { pal(); resize(); addEventListener('resize', resize);
+  const refresh = () => { pal(); dcache.clear(); placeCards(); stage(true); dirty = true; };
+  new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('themechange', refresh);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
+  RM.addEventListener('change', () => { dirty = true; });
+  if (document.fonts) document.fonts.ready.then(refresh);
+  /* cards change height when fonts or copy settle; re-place them */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { placeCards(); stage(false); dirty = true; }); steps.forEach(s => { const c = cardOf(s); if (c) ro.observe(c); }); }
+  requestAnimationFrame(frame); }
+
+/* stub scenes-a */
+registerScene('hero', { field: true, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('all', { field: true, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('tabs', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('jump', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('rocks', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+
+/* stub scenes-b */
+registerScene('find', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('cycle', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('bagel', { field: true, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('kind', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('oscars', { field: false, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('letgo', { field: true, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('here', { field: true, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+registerScene('end', { field: true, layout(st) { const g = ringGeo(st); for (let i = 0; i < 144; i++) { const [x, y] = ringXY(g, i, 144); put(i, x, y, ringDotR(g.R, 144), 'p1'); } you(g.cx, g.cy, 7); }, draw(st, a) { ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.strokeRect(st.x + .5, st.y + .5, st.w - 1, st.h - 1); ctx.setLineDash([]); ctx.globalAlpha = 1; } });
+
+boot();
+}
+</script>
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>
+</body>
+</html>

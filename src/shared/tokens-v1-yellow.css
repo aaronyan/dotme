@@ -1,0 +1,161 @@
+/* You Were a Coin Flip: design tokens
+   Idea: a tabulating card. White paper, highlighter yellow means "you",
+   ink is control (A, disc), cobalt is treatment (B, square),
+   signal red is only for peeking and false positives (tick marks).
+
+   Fonts (Google Fonts only). Either paste the @import below or use:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+*/
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap");
+
+:root {
+  /* light-dark() follows color-scheme; the data-theme rules below flip it */
+  color-scheme: light dark;
+
+  /* ---------- colour: surfaces and text ---------- */
+  --c-paper:      light-dark(#FFFFFF, #18231F); /* ground; dark is night slate */
+  --c-card:       light-dark(#EEF1F4, #22302B); /* raised field: colophon, hover, track */
+  --c-ink:        light-dark(#172026, #E9EEEA); /* text, strong rules */
+  --c-ink-muted:  light-dark(#56616B, #A3B0AA); /* secondary text, axes (6.3:1 / 7.2:1) */
+  --c-rule:       light-dark(#C9D0D6, #3A4A44); /* hairlines, gridlines */
+
+  /* ---------- colour: brand roles ---------- */
+  --c-you:        light-dark(#FFD83D, #E8C93F); /* dominant: "you" fields + reader patch */
+  --c-on-you:     light-dark(#172026, #18231F); /* text/marks on yellow, always dark */
+
+  /* ---------- colour: data semantics ---------- */
+  --c-arm-a:      light-dark(#172026, #E9EEEA); /* control, disc */
+  --c-arm-b:      light-dark(#2148D0, #7A93FF); /* treatment, square; support colour */
+  --c-win:        light-dark(#00896B, #22A985); /* Wall win, solid square */
+  --c-loss:       light-dark(#B36200, #C4862C); /* Wall loss, outline + 25% dither */
+  --c-flat:       light-dark(#8A949C, #6B7A74); /* Wall flat, solid square */
+  --c-warn:       light-dark(#D42A2A, #F0605A); /* peeking / false positive ticks only */
+
+  --c-focus:      var(--c-ink);
+
+  /* ---------- type ---------- */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Newsreader", Georgia, "Times New Roman", serif;
+
+  --fs-hero:  clamp(52px, 13vw, 160px);        /* poster name only */
+  --fs-title: clamp(32px, 2rem + 1.4vw, 52px); /* size 1 */
+  --fs-lead:  22px;                            /* size 2 */
+  --fs-body:  17px;                            /* size 3 (16px under 720px) */
+  --fs-label: 14px;                            /* size 4, the floor */
+
+  --lh-title: 1.05;
+  --lh-body:  1.55;
+  --lh-label: 1.3;
+  --tracking-title: -0.02em;
+
+  --wdth-hero: 125;  --wght-hero: 800;
+  --wdth-title: 112; --wght-title: 750;
+  --wght-lead: 600;  --wght-label: 500;
+  --measure: 62ch;
+
+  /* ---------- spacing (4px base) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+
+  /* ---------- layout ---------- */
+  --page-margin: max(24px, 5vw);
+  --gutter: 24px;
+  --card-max: 34rem;
+  --phone-margin: 16px;
+  --tap: 44px;
+
+  /* ---------- shape ---------- */
+  --r-0: 0;
+  --r-1: 2px;   /* chips, ticks */
+  --r-2: 4px;   /* cards, buttons */
+  --cut: 14px;  /* clipped top-left corner of record cards */
+  --bw-hair: 1px;
+  --bw-control: 1.5px;
+  --bw-data: 2px;
+  --focus-ring: 3px;
+  --focus-offset: 2px;
+
+  /* ---------- motion ---------- */
+  --dur-press: 120ms;
+  --dur-ui: 240ms;
+  --dur-step: 600ms;
+  --dur-field: 1200ms;
+  --dur-flip: 480ms;
+  --dur-wipe: 900ms;
+  --ease-settle: cubic-bezier(.2, .7, .2, 1);
+  --stagger-max: 400ms;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (max-width: 719px) {
+  :root { --fs-body: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-step: 120ms; --dur-field: 120ms; --dur-flip: 0ms; --dur-wipe: 0ms;
+    --stagger-max: 0ms;
+  }
+}
+
+/* Fallback for browsers without light-dark(): light values, plus dark by OS or toggle */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --c-paper: #FFFFFF; --c-card: #EEF1F4; --c-ink: #172026; --c-ink-muted: #56616B;
+    --c-rule: #C9D0D6; --c-you: #FFD83D; --c-on-you: #172026; --c-arm-a: #172026;
+    --c-arm-b: #2148D0; --c-win: #00896B; --c-loss: #B36200; --c-flat: #8A949C;
+    --c-warn: #D42A2A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      --c-paper: #18231F; --c-card: #22302B; --c-ink: #E9EEEA; --c-ink-muted: #A3B0AA;
+      --c-rule: #3A4A44; --c-you: #E8C93F; --c-on-you: #18231F; --c-arm-a: #E9EEEA;
+      --c-arm-b: #7A93FF; --c-win: #22A985; --c-loss: #C4862C; --c-flat: #6B7A74;
+      --c-warn: #F0605A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --c-paper: #18231F; --c-card: #22302B; --c-ink: #E9EEEA; --c-ink-muted: #A3B0AA;
+    --c-rule: #3A4A44; --c-you: #E8C93F; --c-on-you: #18231F; --c-arm-a: #E9EEEA;
+    --c-arm-b: #7A93FF; --c-win: #22A985; --c-loss: #C4862C; --c-flat: #6B7A74;
+    --c-warn: #F0605A;
+  }
+}
+
+/* Base hooks the builder can keep or drop */
+html { background: var(--c-paper); color: var(--c-ink); }
+body { font: 400 var(--fs-body)/var(--lh-body) var(--font-body); }
+:focus-visible { outline: var(--focus-ring) solid var(--c-focus); outline-offset: var(--focus-offset); }
+
+/* ---------- canvas colours (JS) ----------
+   Gotcha: getPropertyValue("--c-ink") returns the unresolved "light-dark(...)"
+   string. Either use this map keyed by the resolved scheme, or resolve by
+   setting a probe element's `color` to var(--token) and reading
+   getComputedStyle(probe).color. Re-read on data-theme change and on
+   matchMedia("(prefers-color-scheme: dark)") change.
+
+   export const CANVAS = {
+     light: {
+       paper: "#FFFFFF", card: "#EEF1F4", ink: "#172026", inkMuted: "#56616B",
+       rule: "#C9D0D6", you: "#FFD83D", onYou: "#172026",
+       armA: "#172026", armB: "#2148D0",
+       win: "#00896B", loss: "#B36200", flat: "#8A949C", warn: "#D42A2A",
+     },
+     dark: {
+       paper: "#18231F", card: "#22302B", ink: "#E9EEEA", inkMuted: "#A3B0AA",
+       rule: "#3A4A44", you: "#E8C93F", onYou: "#18231F",
+       armA: "#E9EEEA", armB: "#7A93FF",
+       win: "#22A985", loss: "#C4862C", flat: "#6B7A74", warn: "#F0605A",
+     },
+   };
+
+   Marks: armA = disc, armB = square, win = solid square, loss = 1.5px outline
+   + 25% Bayer fill, flat = solid square, warn = 2px x 10px vertical tick.
+   Dither: Bayer 4x4 [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],
+   cell = max(2, round(2 * devicePixelRatio)) device px; set when
+   density > (m + 0.5) / 16.
+*/

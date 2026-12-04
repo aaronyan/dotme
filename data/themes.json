@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "about": "Light and dark theme for every page of the site. Every hex is an Automattic Color Studio value (data/automattic-color-studio-colors.json) unless it has a 'mix' recipe. Edit this file, then run python3 tools/themes.py to regenerate src/shared/themes.css and check contrast. See docs/themes.md.",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "base": {
+    "paper": {
+      "light": "#ffffff",
+      "dark": "#101517",
+      "role": "page background"
+    },
+    "surface": {
+      "light": "#ebf4fa",
+      "dark": "#1d2327",
+      "role": "full-width bands on paper: contact, notes, footers, hover fills"
+    },
+    "raised": {
+      "light": "#ffffff",
+      "dark": "#1d2327",
+      "role": "cards, stickers and slips that sit on paper or a field"
+    },
+    "ink": {
+      "light": "#1d2327",
+      "dark": "#f6f7f7",
+      "role": "text, outlines, axes, the edge around every yellow mark on paper"
+    },
+    "muted": {
+      "light": "#50575e",
+      "dark": "#a7aaad",
+      "role": "secondary text, tick labels, captions"
+    },
+    "rule": {
+      "light": "#c3c4c7",
+      "dark": "#3c434a",
+      "role": "hairlines and gridlines (decorative, no contrast floor)"
+    },
+    "focus": {
+      "light": "#1d2327",
+      "dark": "#f6f7f7",
+      "role": "focus ring on paper; on a field use on-field"
+    },
+    "you": {
+      "light": "#f2d76b",
+      "dark": "#f2d76b",
+      "role": "the reader, and nothing else. Needs an ink edge on paper (1.4:1 on white)"
+    },
+    "on-you": {
+      "light": "#1d2327",
+      "dark": "#1d2327",
+      "role": "text and outlines drawn on yellow"
+    },
+    "tooltip": {
+      "light": "#ffffff",
+      "dark": "#1d2327",
+      "role": "tooltip background"
+    },
+    "tooltip-ink": {
+      "light": "#1d2327",
+      "dark": "#f6f7f7",
+      "role": "tooltip text"
+    },
+    "tooltip-edge": {
+      "light": "#1d2327",
+      "dark": "#f6f7f7",
+      "role": "tooltip border"
+    },
+    "chart-band": {
+      "light": "#dcdcde",
+      "dark": "#2c3338",
+      "role": "highlight band behind a chart region"
+    },
+    "chart-flat": {
+      "light": "#8c8f94",
+      "dark": "#787c82",
+      "role": "neutral series: no change, baseline, the 'simple' line"
+    },
+    "chart-neg": {
+      "light": "#b32d2e",
+      "dark": "#f86368",
+      "role": "losses and bad news (also used as text)"
+    },
+    "card": {
+      "alias": "surface",
+      "role": "compatibility name used by older page CSS"
+    }
+  },
+  "stories": {
+    "impact": {
+      "title": "The Impact Measurement Machine",
+      "hue": "Automattic Blue",
+      "tokens": {
+        "field": {
+          "light": "#02384d",
+          "dark": "#02506e",
+          "role": "the story's deep band (80, 70 in dark)"
+        },
+        "on-field": {
+          "light": "#ebf4fa",
+          "dark": "#ebf4fa",
+          "role": "text on the field"
+        },
+        "bit": {
+          "light": "#88ccf2",
+          "dark": "#88ccf2",
+          "role": "dots and squares on the field (10)"
+        },
+        "mark": {
+          "light": "#c4e2f5",
+          "dark": "#02506e",
+          "role": "highlight fill behind marks on paper"
+        },
+        "accent": {
+          "light": "#036085",
+          "dark": "#5ab7e8",
+          "role": "links, kickers and emphasis on paper"
+        },
+        "shade": {
+          "light": "#24a3e0",
+          "dark": "#24a3e0",
+          "role": "hard offset block under a lifted card (30)"
+        },
+        "chart-1": {
+          "light": "#1d2327",
+          "dark": "#f6f7f7",
+          "role": "arm A (ink disc)"
+        },
+        "chart-2": {
+          "light": "#2a46ce",
+          "dark": "#7b90ff",
+          "role": "arm B (blue square)"
+        },
+        "chart-pos": {
+          "light": "#008763",
+          "dark": "#09b585",
+          "role": "a metric won"
+        },
+        "chart-neg": {
+          "light": "#b26200",
+          "dark": "#d67709",
+          "role": "a metric lost"
+        },
+        "chart-flat": {
+          "light": "#8c8f94",
+          "dark": "#787c82",
+          "role": "can't tell yet"
+        },
+        "chart-alert": {
+          "light": "#d63638",
+          "dark": "#f86368",
+          "role": "a broken test (sample ratio mismatch)"
+        }
+      }
+    },
+    "money": {
+      "title": "The Power of Compounding",
+      "hue": "Celadon",
+      "tokens": {
+        "paper": {
+          "light": "#f2f9f6",
+          "dark": "#001c15",
+          "role": "ledger paper",
+          "mix": {
+            "light": "Celadon 0 50% with White"
+          }
+        },
+        "surface": {
+          "light": "#ffffff",
+          "dark": "#003024",
+          "role": "slips and the notes band"
+        },
+        "raised": {
+          "light": "#ffffff",
+          "dark": "#003024",
+          "role": "slips"
+        },
+        "tooltip": {
+          "light": "#ffffff",
+          "dark": "#003024",
+          "role": "tooltip background"
+        },
+        "rule": {
+          "light": "#a7e8d3",
+          "dark": "#005c44",
+          "role": "ledger lines"
+        },
+        "field": {
+          "light": "#004533",
+          "dark": "#005c44",
+          "role": "the story's deep band (80, 70 in dark)"
+        },
+        "on-field": {
+          "light": "#e4f2ed",
+          "dark": "#e4f2ed",
+          "role": "text on the field"
+        },
+        "bit": {
+          "light": "#66deb9",
+          "dark": "#66deb9",
+          "role": "squares on the field (10)"
+        },
+        "mark": {
+          "light": "#a7e8d3",
+          "dark": "#005c44",
+          "role": "highlight fill"
+        },
+        "accent": {
+          "light": "#007053",
+          "dark": "#31cc9f",
+          "role": "kickers, compound line, gains"
+        },
+        "shade": {
+          "light": "#09b585",
+          "dark": "#09b585",
+          "role": "hard offset block under a lifted card (30)"
+        },
+        "chart-1": {
+          "light": "#007053",
+          "dark": "#31cc9f",
+          "role": "compound growth, gains"
+        },
+        "chart-2": {
+          "light": "#8c8f94",
+          "dark": "#787c82",
+          "role": "simple interest"
+        },
+        "chart-pos": {
+          "light": "#007053",
+          "dark": "#31cc9f",
+          "role": "years that made money"
+        },
+        "chart-neg": {
+          "light": "#b32d2e",
+          "dark": "#f86368",
+          "role": "years that lost money"
+        }
+      }
+    },
+    "movie": {
+      "title": "Everything on a bagel",
+      "hue": "WooCommerce Purple",
+      "tokens": {
+        "card": {
+          "alias": "raised",
+          "role": "round stickers (white in light mode)"
+        },
+        "field": {
+          "light": "#3c087e",
+          "dark": "#5007aa",
+          "role": "the story's deep band (80, 70 in dark)"
+        },
+        "on-field": {
+          "light": "#f2edff",
+          "dark": "#f2edff",
+          "role": "text on the field"
+        },
+        "bit": {
+          "light": "#d1c1ff",
+          "dark": "#d1c1ff",
+          "role": "dots on the field (10)"
+        },
+        "mark": {
+          "light": "#e1d7ff",
+          "dark": "#e1d7ff",
+          "role": "highlight fill"
+        },
+        "accent": {
+          "light": "#720eec",
+          "dark": "#a77eff",
+          "role": "work dots, links, emphasis"
+        },
+        "shade": {
+          "light": "#720eec",
+          "dark": "#873eff",
+          "role": "hard offset shadow under stickers"
+        },
+        "chart-1": {
+          "light": "#873eff",
+          "dark": "#873eff",
+          "role": "part 1 (was 30 in light, 2.97:1 on white)"
+        },
+        "chart-2": {
+          "light": "#720eec",
+          "dark": "#b999ff",
+          "role": "part 2"
+        },
+        "chart-3": {
+          "light": "#3c087e",
+          "dark": "#e1d7ff",
+          "role": "part 3"
+        },
+        "chart-quiet": {
+          "light": "#e1d7ff",
+          "dark": "#3c087e",
+          "role": "background dots, decorative"
+        },
+        "chart-flat": {
+          "light": "#8c8f94",
+          "dark": "#787c82",
+          "role": "open, unassigned"
+        },
+        "deep": {
+          "light": "#1f0342",
+          "dark": "#1f0342",
+          "role": "the darkest purple, for the googly eye and the void"
+        }
+      }
+    },
+    "learn": {
+      "title": "What I'm learning (coming soon)",
+      "hue": "Pink",
+      "tokens": {
+        "field": {
+          "light": "#700f3b",
+          "dark": "#8c1749",
+          "role": "the story's deep band (80, 70 in dark)"
+        },
+        "on-field": {
+          "light": "#f5e9ed",
+          "dark": "#f5e9ed",
+          "role": "text on the field"
+        },
+        "bit": {
+          "light": "#f7a8c3",
+          "dark": "#f7a8c3",
+          "role": "the walk on the field (10)"
+        },
+        "accent": {
+          "light": "#ab235a",
+          "dark": "#f283aa",
+          "role": "emphasis on paper"
+        },
+        "shade": {
+          "light": "#e34c84",
+          "dark": "#e34c84",
+          "role": "hard offset block under a lifted card"
+        }
+      }
+    }
+  },
+  "swatches": [
+    "field",
+    "on-field",
+    "bit",
+    "shade"
+  ],
+  "contrast": {
+    "text": [
+      [
+        "ink",
+        "paper"
+      ],
+      [
+        "ink",
+        "surface"
+      ],
+      [
+        "ink",
+        "raised"
+      ],
+      [
+        "muted",
+        "paper"
+      ],
+      [
+        "muted",
+        "surface"
+      ],
+      [
+        "muted",
+        "raised"
+      ],
+      [
+        "accent",
+        "paper"
+      ],
+      [
+        "accent",
+        "raised"
+      ],
+      [
+        "on-field",
+        "field"
+      ],
+      [
+        "tooltip-ink",
+        "tooltip"
+      ],
+      [
+        "on-you",
+        "you"
+      ],
+      [
+        "chart-neg",
+        "paper"
+      ],
+      [
+        "chart-neg",
+        "raised"
+      ]
+    ],
+    "marks": [
+      [
+        "bit",
+        "field"
+      ],
+      [
+        "you",
+        "field"
+      ],
+      [
+        "focus",
+        "paper"
+      ],
+      [
+        "chart-1",
+        "paper"
+      ],
+      [
+        "chart-2",
+        "paper"
+      ],
+      [
+        "chart-3",
+        "paper"
+      ],
+      [
+        "chart-pos",
+        "paper"
+      ],
+      [
+        "chart-flat",
+        "paper"
+      ],
+      [
+        "chart-alert",
+        "paper"
+      ],
+      [
+        "tooltip-edge",
+        "tooltip"
+      ]
+    ]
+  }
+}

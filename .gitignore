@@ -1,1 +1,18 @@
+# private: analysis of internal writing, never publish
+docs/voice.md
+
+# build and test output
+src/movie/workspace/index.tpl.html
+src/movie/workspace/test.html
+src/movie/workspace/shots/
+shots/
+__pycache__/
+*.pyc
+
+# tools and OS
+node_modules/
 .vercel
+.DS_Store
+Thumbs.db
+.env
+.env.*

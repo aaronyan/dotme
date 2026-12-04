@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Power of Compounding</title>
+<meta name="description" content="The Power of Compounding: why the dullest chart in personal finance is my favorite one, told with 98 years of market data and one dollar.">
+<meta name="theme-color" content="#004533" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#005c44" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<style>
+/* VOICE  warm, curious, a little nerdy about money; first person, plain words
+   IDEA   an accountant's ledger: ruled green paper, double rules under totals, one square per ten cents
+   PICTURE a sticky ledger page: your dollar as a yellow bill, then bars, lines and dots that draw themselves
+   COLOUR Celadon from Automattic's Color Studio leads; red only for years that lost money; yellow only means you
+   TYPE   Newsreader (big, italic numbers) for titles and figures, Geist for labels, Geist Mono for chart ticks
+   LAYOUT laptop: ledger chart left, slips of text on the right; phone: chart on top, slips below */
+:root{/* colours, light and dark: the shared theme (themes.css, scope [data-story=money]) is inlined above this by the
+   build. These are this page's names for its roles: slip = surface, green = accent, light = bit, simple = chart-2, red = chart-neg */
+--slip:var(--surface);--green:var(--accent);--light:var(--bit);--simple:var(--chart-2);--red:var(--chart-neg);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{--sn-field-fg:var(--on-field);margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1100px){body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#probe{position:absolute;visibility:hidden;pointer-events:none}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:150px;max-width:240px;background:var(--slip);color:var(--ink);border:1px solid var(--ink);padding:8px 11px 9px;font:500 13.5px/1.4 var(--display);box-shadow:3px 3px 0 var(--rule)}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 14px/1.3 var(--display);margin-bottom:2px}
+.tip .n{font:italic 600 19px/1.2 var(--serif);display:block}
+.tip .g{color:var(--green)}.tip .r{color:var(--red)}.tip .m{color:var(--muted)}
+.graphic canvas.hov{cursor:crosshair}
+.steps{position:relative;margin-top:-100svh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
+.step{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
+.step.tall{min-height:170svh;align-items:flex-start}
+.step.tall .slip{position:sticky;top:30svh;margin-top:30svh}
+.slip{pointer-events:auto;position:relative;width:min(100%,30rem,36vw);background:var(--slip);padding:22px 26px 24px;border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule);transition:opacity .5s var(--ease)}
+.slip::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:7px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.step:not(.on) .slip{opacity:.14}
+.slip h2{font:600 clamp(26px,1.2rem + 1vw,36px)/1.08 var(--serif);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
+.slip p{margin:0 0 12px}
+.slip ul{list-style:none;margin:0 0 12px;padding:0}
+.slip li{position:relative;padding-left:20px;margin:0 0 8px}
+.slip li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--ink)}
+.slip li.a::before{background:var(--green)}.slip p:last-child{margin-bottom:0}
+.kicker{font:600 14px/1.3 var(--display);color:var(--green);margin:6px 0 0}
+.fig{font:italic 600 1.15em var(--serif);white-space:nowrap}
+.small{font:500 14px/1.4 var(--display);color:var(--muted)}
+.memo{font-size:.94em;border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+.slip a{color:inherit;text-underline-offset:3px}
+.ctl{display:grid;gap:6px;margin:14px 0 6px}
+.ctl label{font:600 14px/1.3 var(--display);display:flex;justify-content:space-between;gap:12px}
+.ctl output{font:italic 600 20px/1 var(--serif)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:6px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;background:var(--you);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--you);border:2px solid var(--ink);border-radius:0}
+.big{font:italic 600 clamp(30px,1.4rem + 1.2vw,40px)/1.1 var(--serif);margin:10px 0 4px}
+.hero{min-height:100svh;align-items:flex-start;justify-content:flex-start}
+.hero-in{pointer-events:auto;padding-top:clamp(64px,13svh,132px);width:min(100%,44vw);color:var(--on-field);transition:color .6s}
+body:not([data-scene=hero]) .hero-in{color:var(--ink)}
+.hero h1{margin:0;font:italic 600 clamp(52px,6.4vw,108px)/.95 var(--serif);text-wrap:balance;letter-spacing:-.02em}
+.dek{font-size:clamp(19px,1.1rem + .3vw,23px);line-height:1.45;margin:22px 0 0;max-width:28em}
+.byline{margin:18px 0 0;font:600 14px/1.3 var(--display)}
+.back{color:inherit}
+@media (max-width:899px){
+  .hero-in{width:100%;padding-top:56px}
+  .hero h1{font-size:clamp(46px,13vw,84px)}
+  .step{align-items:flex-start;justify-content:stretch;min-height:118svh}
+  .step .slip{margin-top:62svh;width:100%;padding:18px 20px 20px;z-index:2}
+  .step:not(.on) .slip{opacity:0}
+  .ctlcard .intro.mhide{display:none}
+  .ctlcard .intro{font-size:15px;margin-bottom:6px}
+  .ctlcard .how{display:none}
+  .ctlcard input[type=range]{height:36px}
+  .ctlcard .ctl{margin:8px 0 2px}
+  .ctlcard .big{margin:6px 0 2px}
+  .step.tall{min-height:170svh}.step.tall .slip{top:60svh;margin-top:62svh}
+}
+</style>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="green" style="color:var(--green)"></i><i data-k="shade" style="color:var(--chart-band)"></i><i data-k="light" style="color:var(--light)"></i><i data-k="simple" style="color:var(--simple)"></i><i data-k="red" style="color:var(--red)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="bit" style="color:var(--bit)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="slip" style="color:var(--slip)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-serif" style="font-family:var(--serif)"></i><i class="p-mono" style="font-family:var(--mono)"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+  <div class="steps">
+
+    <header class="step hero" data-scene="hero">
+      <div class="hero-in">
+        <h1>The Power of Compounding</h1>
+        <p class="dek">Why the dullest chart in personal finance is my favorite one, told with ninety-eight years of market data and one dollar.</p>
+        <p class="byline">By Aaron Yan, whose dad jokes compound at roughly 7% a year</p>
+      </div>
+    </header>
+
+    <section class="step" data-scene="one"><div class="slip">
+      <p class="kicker">Start here</p>
+      <h2>This is your dollar</h2>
+      <p>It's yellow because it's yours, like the yellow dot in every story on this site.</p>
+      <p>Let's put it to work at 7% a year, a round number in the neighborhood of what US stocks have returned over long stretches after inflation.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="race" data-p0="0" data-p1="1"><div class="slip">
+      <p class="kicker">Simple vs. compound</p>
+      <h2>Interest on the interest</h2>
+      <p><b>Simple interest</b> pays 7 cents a year on your original dollar, forever. <b>Compound interest</b> pays 7% on whatever the pile has become.</p>
+      <p>Scroll to let fifty years go by. For the first decade they look almost the same, and then compound pulls away.</p>
+      <p class="small">Gray: simple. Green: compound. Yellow: your original dollar. Hover or tap any chart on this page for the numbers.</p>
+    </div></section>
+
+    <section class="step" data-scene="late"><div class="slip">
+      <p class="kicker">The weird part</p>
+      <h2>The good stuff shows up late</h2>
+      <p>After 40 years your dollar is worth <span class="fig">$14.97</span>. The next ten years alone add <span class="fig">$14.48</span>, more growth than the first forty years combined ($13.97).</p>
+      <p>This is why compounding feels so unrewarding for so long. Most of the payoff sits at the end of the chart, where you can't see it yet.</p>
+    </div></section>
+
+    <section class="step" data-scene="double"><div class="slip ctlcard">
+      <p class="kicker">Try it</p>
+      <h2>How long until it doubles?</h2>
+      <p class="intro mhide">A handy shortcut, the rule of 72: divide 72 by the rate, and you get roughly how many years it takes to double.</p>
+      <div class="ctl"><label for="rate">Yearly return <output id="rate-out">7%</output></label><input id="rate" type="range" min="1" max="12" step="1" value="7"></div>
+      <p class="big" id="dbl">Doubles every 10.2 years</p>
+      <p class="small" id="dbl-sub">After 50 years: $29.46 from one dollar</p>
+    </div></section>
+
+    <section class="step" data-scene="market"><div class="slip">
+      <p class="kicker">Real data, 1928 to 2025</p>
+      <h2>Real markets don't pay 7% every year</h2>
+      <p>Here is every year of the S&amp;P 500, dividends included. The average year returned about 12%, but almost no year was average.</p>
+      <p><span class="fig">26 of 98</span> years lost money. The worst, 1931, lost 44%. The best, 1954, gained 53%.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="growth" data-p0="0" data-p1="1"><div class="slip">
+      <p class="kicker">One dollar, 98 years</p>
+      <h2>Put $1 in at the start of 1928 and never touch it</h2>
+      <p>Scroll through the crash of 1929, the 1970s, the dot-com bust and 2008. Every one of them felt like the end at the time.</p>
+      <p>By the end of 2025 that dollar is worth <span class="fig">$11,576</span>. That's about 10% a year, compounded for 98 years.</p>
+      <p class="small">Log scale: each gridline is ten times the one below. Not adjusted for inflation.</p>
+    </div></section>
+
+    <section class="step" data-scene="windows"><div class="slip">
+      <p class="kicker">Time in the market</p>
+      <h2>The longer you hold, the narrower it gets</h2>
+      <p>Each dot is one stretch of history: every 1-year, 5-year, 10-year, 20-year and 30-year window since 1928, plotted by its yearly return.</p>
+      <p>Over one year, 27% of windows lost money. Over 20 years, <span class="fig">none did</span>. The worst 30-year stretch still made 8% a year.</p>
+    </div></section>
+
+    <section class="step" data-scene="savers"><div class="slip">
+      <p class="kicker">Two savers, 7% a year</p>
+      <h2>Starting early beats saving more</h2>
+      <p>Both save the same $200 a month.</p>
+      <ul>
+        <li class="a"><b>Saver A</b> starts at 25 and stops at 35. Contributes a total of <span class="fig">$24,000</span> over ten years.</li>
+        <li class="b"><b>Saver B</b> starts at 35 and keeps going to 65. Contributes a total of <span class="fig">$72,000</span> over thirty years.</li>
+      </ul>
+      <p>B puts in 3x as much money as A. And A still ends up ahead at 65: <span class="fig">$270k</span> to <span class="fig">$243k</span>. That's because A's money, started ten years earlier, had 30+ years to compound.</p>
+      <p>In each chart, the shaded part is what that saver put in. The space above it, up to the line, is growth.</p>
+    </div></section>
+
+    <section class="step" data-scene="buffett"><div class="slip">
+      <p class="kicker">From my favorite personal finance book</p>
+      <h2>Time was on Warren Buffett's side</h2>
+      <p>In The Psychology of Money (2020), Morgan Housel points out that Warren Buffett was worth $84.5 billion as the book was written, when he was about 89. Of that, $81.5 billion came after he qualified for Social Security in his mid-60s. Each square here is a billion dollars.</p>
+      <p>Buffett was a remarkable investor. He also started investing seriously at 10 and kept at it for the rest of his life, so his money had far more time to compound than most people's ever gets.</p>
+      <p class="memo">Warren Buffett passed away on December 1, 2026, at 96. I'm forever grateful for his lessons, and for introducing me and millions of others to investing the boring but effective way: low-cost index funds. <a href="https://www.berkshirehathaway.com/dec0126.pdf">Berkshire's announcement and Greg Abel's tribute</a>.</p>
+    </div></section>
+
+    <section class="step" data-scene="you"><div class="slip ctlcard">
+      <p class="kicker">Your turn</p>
+      <h2>Try it with real history</h2>
+      <p class="intro">Set your age and how much you'd invest each month. We replay that plan in the S&amp;P 500 until you turn 65, starting in every year since 1928 with enough history.</p>
+      <div class="ctl"><label for="age">Your age <output id="age-out">30</output></label><input id="age" type="range" min="18" max="60" step="1" value="30"></div>
+      <div class="ctl"><label for="amt">Monthly <output id="amt-out">$200</output></label><input id="amt" type="range" min="25" max="2000" step="25" value="200"></div>
+      <p class="big" id="you-mid">$877k</p>
+      <p class="small" id="you-sub">Typical outcome. You'd put in $84,000.</p>
+      <p class="small how">On the chart, each dot is one starting year: green ended with more than you put in, red with less. The yellow square marks the typical result.</p>
+      <p class="small">Past returns in future dollars, before fees and taxes. Not financial advice.</p>
+    </div></section>
+
+    <section class="step" data-scene="end"><div class="slip">
+      <h2>Boring, on purpose</h2>
+      <p>None of this needs a clever stock pick. It needs a decent return, like a low-cost index fund that owns the whole market, a long time, and the patience not to interrupt it.</p>
+      <p>That last part is the hard one, and it's why this is my favorite chart: it rewards the thing that feels like doing nothing.</p>
+      <p>Happy compounding!</p>
+      <p class="small">For Warren Buffett, 1930 to 2026.</p>
+    </div></section>
+
+  </div>
+</section>
+
+<style>
+.notes{background:var(--slip);border-top:2px solid var(--ink);padding:clamp(44px,6vw,88px) max(24px,5vw)}
+.notes-in{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.notes h2{grid-column:1 / -1;font:600 clamp(32px,2rem + 1.2vw,48px)/1.05 var(--serif);margin:0}
+.notes h3{font:700 17px/1.3 var(--display);margin:0 0 8px}
+.notes p{margin:0 0 10px;font-size:16px}
+footer{padding:24px max(24px,5vw) 30px;font:500 13px/1.4 var(--display);color:var(--muted);background:var(--slip);border-top:1px solid var(--rule)}
+@media (max-width:719px){.notes-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="n-h">
+  <div class="notes-in">
+    <h2 id="n-h">About the numbers</h2>
+    <div>
+      <h3>Market data</h3>
+      <p>Annual S&amp;P 500 total returns (dividends reinvested), 1928 to 2025, from <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Aswath Damodaran's historical returns table</a> at NYU Stern, updated January 2026. Figures are nominal: not adjusted for inflation, and before fees and taxes.</p>
+      <p>Rolling windows use every start year with enough history after it. The calculator and the two savers add a year of contributions at the start of each year (monthly deposits give slightly lower totals, about $262k vs $235k for the savers). The calculator's "today's money" figure assumes about 3% inflation a year, roughly the long-run US average.</p>
+    </div>
+    <div>
+      <h3>The smooth examples</h3>
+      <p>The dollar, the doubling slider and the two savers use a steady 7% a year, the kind of round number people use for long-run, after-inflation stock returns. Real years are bumpy, which is the point of the second half.</p>
+      <h3 style="margin-top:18px">The book</h3>
+      <p>The Buffett figures are from the chapter on compounding in Morgan Housel's The Psychology of Money (published September 2020), using his net worth as the book was written, when Buffett was about 89. This page is for curiosity, not financial advice.</p>
+    </div>
+  </div>
+</section>
+<footer>The Power of Compounding, by Aaron Yan. Not financial advice.</footer>
+</main>
+
+<script>
+{
+const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
+/* S&P 500 total returns, 1928 to 2025 (Damodaran, NYU Stern) */
+const RET = [43.81,-8.30,-25.12,-43.84,-8.64,49.98,-1.19,46.74,31.94,-35.34,29.28,-1.10,-10.67,-12.77,19.17,25.06,19.03,35.82,-8.43,5.20,5.70,18.30,30.81,23.68,18.15,-1.21,52.56,32.60,7.44,-10.46,43.72,12.06,0.34,26.64,-8.81,22.61,16.42,12.40,-9.97,23.80,10.81,-8.24,3.56,14.22,18.76,-14.31,-25.90,37.00,23.83,-6.98,6.51,18.52,31.74,-4.70,20.42,22.34,6.15,31.24,18.49,5.81,16.54,31.48,-3.06,30.23,7.49,9.97,1.33,37.20,22.68,33.10,28.34,20.89,-9.03,-11.85,-21.97,28.36,10.74,4.83,15.61,5.48,-36.55,25.94,14.82,2.10,15.89,32.15,13.52,1.38,11.77,21.61,-4.23,31.21,18.02,28.47,-18.04,26.06,24.88,17.78].map(v => v / 100);
+const Y0 = 1928, NY = RET.length, MEAN = RET.reduce((s, v) => s + v, 0) / NY;
+const VAL = [1]; RET.forEach(r => VAL.push(VAL[VAL.length - 1] * (1 + r)));
+const WIN = [1, 5, 10, 20, 30].map(n => { const out = []; for (let i = 0; i + n <= NY; i++) { let g = 1; for (let k = i; k < i + n; k++) g *= 1 + RET[k]; out.push({ s: Y0 + i, r: g ** (1 / n) - 1 }); } return { n, out }; });
+const money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3).toLocaleString('en-US') + 'k' : v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : '$' + v.toFixed(2);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), probe = document.getElementById('probe');
+const KEYS = ['ink', 'muted', 'rule', 'shade', 'green', 'light', 'simple', 'red', 'field', 'onfield', 'bit', 'you', 'onyou', 'bg', 'slip'], C = {};
+let SANS = 'sans-serif', SERIF = 'serif', MONO = 'monospace';
+function pal() { for (const k of KEYS) C[k] = getComputedStyle(probe.querySelector('[data-k="' + k + '"]')).color; SANS = getComputedStyle(probe.querySelector('.p-sans')).fontFamily; SERIF = getComputedStyle(probe.querySelector('.p-serif')).fontFamily; MONO = getComputedStyle(probe.querySelector('.p-mono')).fontFamily; }
+
+/* motion: one easing for movement (cubic in-out), one gentle overshoot for things that appear */
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const seg = (t, s, d) => ease(cl((t - s) / d));
+const pop = (t, s, d) => { const x = cl((t - s) / d), c = 1.3; return x >= 1 ? 1 : 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerpR = (A, B, e) => A.map((v, i) => v + (B[i] - v) * e);
+let EL = 1e9, DT = 16, MOV = false, FA = 1;
+/* frame-rate independent smoothing toward a target; flags MOV so the loop keeps drawing until settled */
+function approach(cur, tgt, tau, eps) { if (RM.matches || cur == null || !isFinite(cur)) return tgt; const v = cur + (tgt - cur) * (1 - Math.exp(-DT / tau)); if (Math.abs(v - tgt) <= eps) return tgt; MOV = true; return v; }
+
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dcache = new Map();
+function dither(col, d) { d = Math.round(cl(d) * 16) / 16; const id = col + d; if (dcache.has(id)) return dcache.get(id); const t = document.createElement('canvas'); t.width = t.height = 8; const g = t.getContext('2d'); g.fillStyle = col;
+  for (let i = 0; i < 16; i++) if (d > (BAYER[i] + .5) / 16) g.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); const p = ctx.createPattern(t, 'repeat'); dcache.set(id, p); return p; }
+function txt(t, x, y, o = {}) { if (o.a !== undefined && o.a <= 0) return; const ga = ctx.globalAlpha; if (o.a !== undefined) ctx.globalAlpha = ga * o.a;
+  ctx.font = (o.it ? 'italic ' : '') + (o.w || 500) + ' ' + (o.s || 14) + 'px ' + (o.serif ? SERIF : o.mono ? MONO : SANS); ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'alphabetic';
+  if (o.halo !== false) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = o.hc || C.bg; ctx.strokeText(t, x, y); } ctx.fillStyle = C[o.c || 'ink']; ctx.fillText(t, x, y); ctx.globalAlpha = ga; }
+const tw = (t, f) => { ctx.font = f; return ctx.measureText(t).width; };
+const line = (x0, y0, x1, y1, c, w = 1, dash) => { ctx.strokeStyle = C[c]; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]); };
+const dbl = (x, y, w, c = 'ink') => { if (w <= 0) return; line(x, y + .5, x + w, y + .5, c, 1); line(x, y + 3.5, x + w, y + 3.5, c, 1); };
+const dot = (x, y, r, c) => { ctx.fillStyle = C[c] || c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 7); ctx.fill(); };
+/* a label on a small paper chip, for notes that sit on top of marks */
+function chip(t, x, y, a) { if (a <= 0) return; const w = tw(t, '700 13px ' + SANS), ga = ctx.globalAlpha; ctx.globalAlpha = ga * a; ctx.fillStyle = C.bg; ctx.fillRect(x - w - 8, y - 10, w + 8, 20); ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.strokeRect(x - w - 7.5, y - 9.5, w + 7, 19); ctx.globalAlpha = ga; txt(t, x - 4, y + 4.5, { al: 'right', s: 13, w: 700, halo: false, a }); }
+/* annotation: a short elbow leader from a mark to a label */
+function callout(x0, y0, x1, y1, label, o = {}) { const a = o.a === undefined ? 1 : o.a; if (a <= 0) return; const ga = ctx.globalAlpha; ctx.globalAlpha = ga * a;
+  ctx.strokeStyle = C[o.lc || 'ink']; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + .5, y0); ctx.lineTo(x0 + .5, y1 + .5); ctx.lineTo(x1, y1 + .5); ctx.stroke(); ctx.globalAlpha = ga;
+  txt(label, x1 + (o.al === 'right' ? -4 : 4), y1 + 4.5, { s: 13, w: 700, al: o.al || 'left', c: o.c, a }); }
+
+let W = 0, H = 0, DPR = 1, ST = null;
+function fitStage() { stage(); if (W >= 900 || lastK < 0) return; const s = steps[lastK].querySelector('.ctlcard'); if (!s) { dirty = true; return; } const top = parseFloat(s.style.top) || H * .58; ST.h = Math.max(150, Math.min(ST.h, top - ST.y - 18)); dirty = true; }
+function stage() { const wide = W >= 900, g = Math.max(W * .05, 24);
+  if (wide) { const col = Math.min(480, W * .36); ST = { x: g + 24, y: H * .1, w: W - 2 * g - col - 72, h: H * .8, wide }; } else ST = { x: 16, y: 64, w: W - 32, h: Math.max(220, H * .57 - 64), wide }; }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); stage();
+  document.querySelectorAll('.step .slip').forEach(c => { if (W < 900) { c.style.position = 'sticky'; c.style.top = Math.round(Math.max(H * .58, H - c.offsetHeight - 86)) + 'px'; } else { c.style.position = ''; c.style.top = ''; } }); fitStage(); }
+
+/* ledger paper: ruled lines and a double margin rule */
+function paper() { ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = .55; for (let y = 32; y < H; y += 32) line(0, y + .5, W, y + .5, 'rule', 1); ctx.globalAlpha = .8;
+  const mx = W >= 900 ? Math.max(W * .05, 24) : 8; line(mx + .5, 0, mx + .5, H, 'rule', 1); line(mx + 4.5, 0, mx + 4.5, H, 'rule', 1); ctx.globalAlpha = 1; }
+
+/* shared geometry, so the yellow dollar can travel between scenes */
+const RATE = .07;
+function stackGeo(st) { const ax = st.x + 46, aw = st.w - 58, base = st.y + st.h - 44, top = st.y + 48, k = (base - top) / 30; return { ax, aw, base, top, one: k, X: y => ax + y / 50 * aw, Y: v => base - v * k }; }
+const billRect = st => { const bw = Math.min(st.w * .7, 420), bh = bw * .44; return [st.x + st.w / 2 - bw / 2, st.y + st.h / 2 - bh / 2, bw, bh]; };
+const baseRect = st => { const g = stackGeo(st); return [g.X(0), g.base - g.one, g.X(1) - g.X(0), g.one]; };
+function heroGeo(box) { const hs = Array.from({ length: 30 }, (_, y) => Math.round(4 * 1.07 ** y)), top = Math.max(...hs), wide = W >= 900,
+    hx = box ? box.x : wide ? W * .52 : 16, hw = box ? box.w : wide ? W * .43 : W - 32, hy = box ? box.y : wide ? H * .14 : H * .6, hh = box ? box.h : wide ? H * .74 : H * .34, cell = Math.min(hw / 30, hh / top);
+  return { hs, hy, cell, ox: hx + (hw - cell * 30) / 2, base: hy + hh }; }
+const heroSq = () => { const g = heroGeo(); return [g.ox + g.cell * .14, g.base - g.cell + g.cell * .14, g.cell * .72, g.cell * .72]; };
+const rr = (px, py, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, py, w, h, Math.max(0, Math.min(r, w / 2, h / 2))) : ctx.rect(px, py, w, h); };
+/* the yellow bill; d = how much of its engraving shows (0 while it travels) */
+function drawBill([x, y, bw, bh], d, rad) { const A = ctx.globalAlpha;
+  if (d > 0) { ctx.globalAlpha = A * d; ctx.fillStyle = C.rule; rr(x + 6, y + 6, bw, bh, rad); ctx.fill(); }
+  ctx.globalAlpha = A; ctx.fillStyle = C.you; rr(x, y, bw, bh, rad); ctx.fill(); ctx.strokeStyle = C.onyou; ctx.lineWidth = 1.5; ctx.globalAlpha = A * Math.max(d, .35); ctx.stroke();
+  if (d > 0) { ctx.globalAlpha = A * d * .55; ctx.lineWidth = 1; rr(x + 10, y + 10, bw - 20, bh - 20, 3); ctx.stroke(); ctx.setLineDash([2, 3]); rr(x + 15, y + 15, bw - 30, bh - 30, 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = A * d;
+    const ox = x + bw / 2, oy = y + bh / 2; ctx.beginPath(); ctx.ellipse(ox, oy, bw * .2, bh * .3, 0, 0, 7); ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = C.onyou; ctx.textAlign = 'center'; ctx.font = 'italic 600 ' + Math.round(bh * .3) + 'px ' + SERIF; ctx.fillText('$1', ox, oy + bh * .1);
+    ctx.font = '700 ' + Math.round(bh * .16) + 'px ' + SERIF; ctx.textAlign = 'left'; ctx.fillText('1', x + 24, y + 26 + bh * .1); ctx.textAlign = 'right'; ctx.fillText('1', x + bw - 24, y + bh - 24);
+    ctx.font = '600 ' + Math.max(11, Math.round(bh * .075)) + 'px ' + SANS; ctx.textAlign = 'right'; ctx.fillText('one dollar', x + bw - 26, y + 30); ctx.textAlign = 'left'; ctx.fillText('yours', x + 26, y + bh - 26); }
+  ctx.globalAlpha = A; }
+
+/* compound vs simple, in three layers: your original $1 (yellow), simple interest (grey wedge), interest on the interest (green) */
+const cmp = y => (1 + RATE) ** y, smp = y => 1 + RATE * y;
+function stacks(st, years, o) { const { ax, aw, base, one, X, Y } = stackGeo(st), a = o.a, la = o.la === undefined ? 1 : o.la, n = cl(years, 0, 50), right = X(50) + 4;
+  ctx.globalAlpha = a;
+  [0, 10, 20, 30].forEach(v => { line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); txt('$' + v, ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+  if (o.shade > 0) { const e = o.shade, bx = X(40) + (1 - e) * (X(50) - X(40)); ctx.fillStyle = C.shade; ctx.fillRect(bx, st.y + 20, X(50) - bx, base - st.y - 20); txt('Years 41 to 50', (X(40) + X(50)) / 2, st.y + 14, { al: 'center', s: 13, w: 700, a: cl((e - .5) * 2) }); }
+  const path = (f, from, to) => { for (let i = 0; i <= 100; i++) { const y = from + (to - from) * i / 100; ctx.lineTo(X(y), Y(f(y))); } };
+  if (n > .02) {
+    ctx.fillStyle = dither(C.green, .3); ctx.beginPath(); ctx.moveTo(X(0), Y(1)); path(cmp, 0, n); ctx.lineTo(X(n), Y(smp(n))); ctx.lineTo(X(0), Y(1)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = dither(C.simple, .45); ctx.beginPath(); ctx.moveTo(X(0), Y(1)); ctx.lineTo(X(n), Y(smp(n))); ctx.lineTo(X(n), Y(1)); ctx.closePath(); ctx.fill(); }
+  if (!o.hideBase) { ctx.fillStyle = C.you; ctx.fillRect(X(0), Y(1), X(Math.max(1, n)) - X(0), one); }
+  if (n > .02) { ctx.lineJoin = 'round'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = C.simple; ctx.beginPath(); ctx.moveTo(X(0), Y(1)); ctx.lineTo(X(n), Y(smp(n))); ctx.stroke();
+    ctx.strokeStyle = C.green; ctx.beginPath(); ctx.moveTo(X(0), Y(1)); path(cmp, 0, n); ctx.stroke(); }
+  ctx.globalAlpha = a; line(ax, base + .5, ax + aw, base + .5, 'ink', 1.5);
+  [0, 10, 20, 30, 40, 50].filter(y => st.w >= 560 || y !== 40).forEach(y => txt(y === 50 ? '50 years' : String(y), X(y) + (y === 0 ? 3 : 0), base + 18, { al: y === 50 ? 'right' : y === 0 ? 'right' : 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }));
+  if (o.you > 0 && !o.hideBase) { const x0 = X(0) + Math.min(7, (X(1) - X(0)) * .8); callout(x0, Y(.5), x0 + 10, base + 32, 'Your original $1', { a: o.you }); }
+  /* scroll-driven notes */
+  { const e = seg(n, 8, 2.5) * (1 - seg(n, 22, 4)) * la; if (e > 0) { const x = X(10), y = Y(cmp(10)) - 5, y1 = y - 86; callout(x, y, x + 10, y1, 'Almost the same', { a: e }); txt('for the first decade', x + 14, y1 + 20.5, { s: 13, w: 700, a: e }); } }
+  { const e = seg(n, 45, 3) * (o.ann2 === undefined ? 1 : o.ann2); if (e > 0) { const x = X(44) - 7, y = Y(cmp(44)); ctx.globalAlpha = a * e; line(x - 22, y + .5, x, y + .5, 'ink', 1); ctx.globalAlpha = a; txt('Then compound runs away', x - 26, y + 4.5, { al: 'right', s: 13, w: 700, a: e }); } }
+  if (o.brk > 0) { const e = o.brk, bx = X(40) - 6, y40 = Y(cmp(40)), y50 = Y(cmp(50)), yt = y40 + (y50 - y40) * e, gain = cmp(50) - cmp(40), first = cmp(40) - 1, my = (y40 + y50) / 2;
+    ctx.globalAlpha = a * .55 * e; line(bx + 4, y50 + .5, X(50), y50 + .5, 'ink', 1, [2, 3]); line(bx + 4, y40 + .5, X(50), y40 + .5, 'ink', 1, [2, 3]);
+    ctx.globalAlpha = a; line(bx + .5, y40, bx + .5, yt, 'ink', 1.5); line(bx, y40 + .5, bx + 5, y40 + .5, 'ink', 1.5); if (e > .98) line(bx, y50 + .5, bx + 5, y50 + .5, 'ink', 1.5);
+    txt('+$' + (gain * e).toFixed(2), bx - 8, my + 2, { al: 'right', s: 22, w: 600, it: 1, serif: 1, c: 'green', a: cl(e * 3) });
+    txt('in years 41 to 50', bx - 8, my + 20, { al: 'right', s: 13, w: 700, a: cl(e * 3) });
+    txt('vs +$' + first.toFixed(2) + ' in years 1 to 40', bx - 8, my + 37, { al: 'right', s: 13, c: 'muted', a: seg(e, .6, .4) }); }
+  /* heads: values ride the ends of the two shapes, then settle as direct labels */
+  if (n > .02 && !o.hideBase) { const hx = X(n), yc = Y(cmp(n)), ys = Y(smp(n)), yy = Math.round(n), la2 = cl(n * 2 - .2);
+    dot(hx, ys, 4, 'simple'); dot(hx, yc, 4.5, 'green');
+    if (yy >= 1) { const lc = 'Compound ' + money(cmp(yy)), ls = 'Simple ' + money(smp(yy)), wc = tw(lc, 'italic 600 20px ' + SERIF), ws = tw(ls, 'italic 600 17px ' + SERIF);
+      const fc = cl((hx + 12 + wc - right) / (wc + 24)), fs = cl((hx + 12 + ws - right) / (ws + 24));
+      txt(lc, hx + 10 - fc * (wc + 20), yc - 8, { s: 20, w: 600, it: 1, serif: 1, c: 'green', a: la2 });
+      txt(ls, hx + 10 - fs * (ws + 20), Math.min(base - 5, ys + 20), { s: 17, w: 600, it: 1, serif: 1, c: 'muted', a: la2 });
+      txt('After ' + yy + (yy === 1 ? ' year' : ' years'), ax + 12, st.y + 30, { s: 14, w: 700, a: la2 }); } }
+  ctx.globalAlpha = 1;
+}
+const S = { rate: .07, rD: .07, age: 30, amt: 200 };
+const YS = { lo: null, hi: null, put: 0, med: 0, r: 0, P: new Map() };
+const youMid = document.getElementById('you-mid');
+function youModel() { const yrs = 65 - S.age, m = S.amt * 12, outs = []; for (let i = 0; i + yrs <= NY; i++) { let v = 0; for (let k = i; k < i + yrs; k++) { v += m; v *= 1 + RET[k]; } outs.push({ s: Y0 + i, v }); }
+  const put = m * yrs, vs = outs.map(o => o.v).sort((p, q) => p - q), med = vs[Math.floor(vs.length / 2)] || 0, below = vs.filter(v => v < put).length; return { yrs, outs, put, vs, med, below, today: med / 1.03 ** yrs }; }
+/* two savers: shared geometry for the drawing and the hover. Balances add $2,400 at the start of each year, then grow 7% */
+const svRun = (s, e) => { const v = [0], p = [0]; let b = 0, q = 0; for (let g = 25; g < 65; g++) { if (g >= s && g < e) { b += 2400; q += 2400; } b *= 1.07; v.push(b); p.push(q); } return [v, p]; };
+const [SVA, SVPA] = svRun(25, 35), [SVB, SVPB] = svRun(35, 65);
+/* two savers, stacked so ages line up: A on top, B below, one shared $ scale */
+function svGeo(st) { const narrow = st.w < 560, ax = st.x + 56, right = st.x + st.w - 8, pw = right - ax, head = 40, mid = 46, foot = 40, ph = Math.max(80, (st.h - head - mid - foot) / 2);
+  const mk = (k, s, p, c, top, sub, at) => { const base = top + ph; return { k, s, p, c, top, base, sub, at, x0: ax, x1: right, X: age => ax + (age - 25) / 40 * pw, Yv: v => base - v / 300000 * ph }; };
+  const A = mk('A', SVA, SVPA, 'green', st.y + head, 'saves from 25 to 35', 'stops at 35'), B = mk('B', SVB, SVPB, 'ink', st.y + head + ph + mid, 'saves from 35 to 65', 'starts at 35');
+  return { narrow, ax, right, pw, P: [A, B] }; }
+const SC = {
+  hero(st, a, t, p, box) { const g = heroGeo(box), { hs, cell, ox, base, hy } = g;
+    ctx.globalAlpha = 1; ctx.fillStyle = FA < 1 ? dither(C.field, FA) : C.field; ctx.fillRect(0, 0, W, H);
+    const shown = 1 + 29 * ease(cl(t)), m = !box && prev === 'one' ? seg(EL, 0, 850) : 1;
+    if (!box) txt('$1 growing at 7% a year for 30 years', ox, hy - 10, { s: 13, w: 600, c: 'onfield', halo: false, a: seg(EL, 300, 500) });
+    for (let y = 0; y < 30; y++) { const k = cl(shown - y); if (!k) break; const n = Math.round(hs[y] * k); for (let j = 0; j < n; j++) { if (y === 0 && j === 0 && m < 1) continue; ctx.fillStyle = y === 0 && j === 0 ? C.you : C.bit; ctx.fillRect(ox + y * cell + cell * .14, base - (j + 1) * cell + cell * .14, cell * .72, cell * .72); } }
+    if (m < 1) drawBill(lerpR(billRect(OST || st), heroSq(), m), cl(1 - m * 3), 6 * (1 - m)); },
+  one(st, a, t) { const B = billRect(st), from = prev === 'hero' ? heroSq() : prev === 'race' || prev === 'late' ? baseRect(OST || st) : null;
+    const m = from ? seg(EL, 0, 850) : 1, e = from ? 1 : seg(EL, 0, 700), R = from ? lerpR(from, B, m) : [B[0], B[1] + (1 - e) * 24, B[2], B[3]], la = from ? seg(EL, 650, 400) : e;
+    ctx.globalAlpha = from ? 1 : a * e; drawBill(R, from ? cl((m - .7) / .3) : 1, 1 + 5 * m); ctx.globalAlpha = 1;
+    txt('$1.00', st.x + st.w / 2, B[1] - 22, { al: 'center', s: 40, w: 600, it: 1, serif: 1, a: la }); txt('Your dollar, ready to go to work', st.x + st.w / 2, B[1] + B[3] + 40, { al: 'center', s: 14, c: 'muted', a: la }); },
+  race(st, a, t, p) { const fromOne = prev === 'one', fromLate = prev === 'late', m = fromOne ? seg(EL, 0, 850) : 1;
+    stacks(st, 50 * p, { a: fromOne || fromLate ? 1 : a, shade: fromLate ? 1 - seg(EL, 0, 600) : 0, hideBase: m < 1, la: fromLate ? 1 : seg(EL, 450, 500), you: fromLate ? 1 : seg(EL, fromOne ? 800 : 300, 450), brk: fromLate ? 1 - seg(EL, 0, 450) : 0 });
+    if (m < 1) drawBill(lerpR(billRect(OST || st), baseRect(st), m), cl(1 - m * 3), 6 * (1 - m)); },
+  late(st, a, t) { const fr = prev === 'race', y0 = fr ? 50 * OP : 50, years = y0 + (50 - y0) * seg(EL, 0, 700);
+    stacks(st, years, { a: fr ? 1 : a, shade: seg(EL, fr ? 100 : 250, 650), la: fr ? 1 : seg(EL, 300, 500), you: fr ? 1 : seg(EL, 300, 450), ann2: fr ? 1 - seg(EL, 0, 450) : 0, brk: seg(EL, 650, 800) }); },
+  double(st, a, t) { S.rD = approach(S.rD, S.rate, 150, 2e-5); const r = S.rD, ax = st.x + 56, aw = st.w - 64, base = st.y + st.h - 26, hh = st.h - 70, X = y => ax + y / 50 * aw, lg = 9, Y = v => base - Math.log2(v) / lg * hh;
+    const e = seg(EL, 100, 1100), head = 50 * e, dt = Math.log(2) / Math.log(1 + r), la = seg(EL, 600, 450); ctx.globalAlpha = a;
+    for (let k = 0; k <= 9; k++) { const v = 2 ** k; line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); if (k % 2 === 0 || st.h > 520) txt('$' + v.toLocaleString('en-US'), ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); }
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); for (let y = 0; y < head; y += .25) ctx.lineTo(X(y), Y((1 + r) ** y)); ctx.lineTo(X(head), Y((1 + r) ** head)); ctx.stroke();
+    for (let k = 1; k * dt <= 50; k++) { const x = X(k * dt), y = Y(2 ** k), q = pop(head, k * dt, 4); if (q <= 0) break; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(x, y, 5 * q, 0, 7); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.stroke();
+      if (k <= 7) txt('×' + 2 ** k, x - 6, y - 10, { al: 'right', s: 13, w: 700, a: cl(q) }); }
+    ctx.fillStyle = C.you; ctx.fillRect(X(0) - 5, Y(1) - 5, 10, 10);
+    if (e > 0 && e < 1) dot(X(head), Y((1 + r) ** head), 4, 'ink');
+    line(ax, base + .5, ax + aw, base + .5, 'ink', 1.5);
+    [0, 10, 20, 30, 40, 50].forEach(y => txt(String(y), X(y), base + 18, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la })); txt('years', ax + aw, base + 34, { al: 'right', s: 13, c: 'muted', halo: false, a: la }); ctx.globalAlpha = 1; },
+  market(st, a, t) { const ax = st.x + 46, aw = st.w - 52, mid = st.y + st.h * .52, hh = st.h * .42, bw = aw / NY, Y = v => mid - v / .6 * hh, la = seg(EL, 700, 450); ctx.globalAlpha = a;
+    [-.4, -.2, .2, .4].forEach(v => { line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); txt((v > 0 ? '+' : '−') + Math.abs(v * 100) + '%', ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    RET.forEach((r, i) => { const k = pop(EL, i * 9, 520), x = ax + i * bw; if (k <= 0) return; ctx.globalAlpha = a * dimA('m' + i); ctx.fillStyle = r < 0 ? C.red : C.green; const y1 = Y(r * k); ctx.fillRect(x + bw * .12, Math.min(mid, y1), Math.max(1, bw * .76), Math.abs(y1 - mid)); });
+    ctx.globalAlpha = a; line(ax, mid + .5, ax + aw, mid + .5, 'ink', 1.5);
+    { const e = seg(EL, 1050, 600), ym = Y(MEAN); if (e > 0) { ctx.globalAlpha = a * .8; line(ax, ym + .5, ax + aw * e, ym + .5, 'ink', 1, [5, 3]); ctx.globalAlpha = a; chip('Average year, about ' + Math.round(MEAN * 100) + '%', ax + aw, ym, seg(EL, 1450, 300)); } }
+    [1930, 1950, 1970, 1990, 2010].forEach(y => txt(String(y), ax + (y - Y0 + .5) * bw, st.y + st.h - 4, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }));
+    { const an = seg(EL, 1100, 400), i1 = 1931 - Y0, i2 = 1954 - Y0, i3 = 2008 - Y0; txt('1931, −44%', ax + (i1 + 1.2) * bw, Y(RET[i1]) + 16, { s: 13, w: 700, c: 'red', a: an }); txt('1954, +53%', ax + (i2 + .5) * bw, Y(RET[i2]) - 10, { al: 'center', s: 13, w: 700, c: 'green', a: an });
+      txt('2008, −37%', ax + (i3 + .5) * bw, Y(RET[i3]) + 18, { al: 'center', s: 13, w: 700, c: 'red', a: an }); }
+    ctx.globalAlpha = 1; },
+  growth(st, a, t, p) { const ax = st.x + 64, aw = st.w - 70, base = st.y + st.h - 26, top = st.y + 30, X = i => ax + i / NY * aw, Y = v => base - (Math.log10(v) + .35) / 4.55 * (base - top), la = seg(EL, 300, 500); ctx.globalAlpha = a;
+    [.5, 1, 10, 100, 1000, 10000].forEach(v => { line(ax, Y(v) + .5, ax + aw, Y(v) + .5, 'rule', 1); txt(v < 1 ? '$0.50' : '$' + v.toLocaleString('en-US'), ax - 8, Y(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    const n = p * NY, full = Math.floor(n);
+    ctx.fillStyle = dither(C.green, .19); ctx.beginPath(); ctx.moveTo(X(0), base); for (let i = 0; i <= full; i++) ctx.lineTo(X(i), Y(VAL[i])); const fv = full < NY ? VAL[full] * (1 + RET[full] * (n - full)) : VAL[NY]; ctx.lineTo(X(n), Y(fv)); ctx.lineTo(X(n), base); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); for (let i = 0; i <= full; i++) ctx.lineTo(X(i), Y(VAL[i])); ctx.lineTo(X(n), Y(fv)); ctx.stroke();
+    /* crash callouts pop in as the line passes them */
+    [[1932, 'Great Depression', 'left', -1], [1974, '1973-74 crash', 'center', 1], [2002, 'Dot-com bust', 'right', 1], [2008, '2008', 'left', 1]].forEach(([yr, lab, al, dir]) => { const i = yr - Y0 + 1, d = n - i; if (d < 0) return;
+      const x = X(i), y = Y(VAL[i]), q = pop(d, 0, 1.6), ln = 14 * seg(d, .3, 1.2), ly = y + dir * (6 + ln); dot(x, y, 4 * q, 'red');
+      if (ln > 0) { ctx.globalAlpha = a; line(x + .5, y + dir * 6, x + .5, ly, 'red', 1); }
+      txt(lab, x + (al === 'left' ? -3 : al === 'right' ? 3 : 0), y + dir * 20 + (dir > 0 ? 10 : 0), { al, s: 13, w: 600, c: 'red', a: seg(d, .6, 1.2) }); });
+    ctx.globalAlpha = a; ctx.fillStyle = C.you; ctx.fillRect(X(0) - 5, Y(1) - 5, 10, 10);
+    callout(X(0), Y(1) - 8, X(0) + 10, Y(1) - 38, 'Your $1 goes in', { a: seg(EL, 350, 450) * (1 - cl(n / 1.2)) });
+    const yr = Math.min(2025, Y0 + Math.max(0, Math.round(n) - 1)), right = X(n) < ax + aw * .7, hx = X(n), hy = Y(fv), ha = cl((n - .6) * 2.5);
+    ctx.globalAlpha = a * .25; dot(hx, hy, 9, 'green'); ctx.globalAlpha = a; dot(hx, hy, 5, 'ink');
+    txt('End of ' + yr, hx + (right ? 12 : -12), hy - 34, { al: right ? 'left' : 'right', s: 13, c: 'muted', a: ha });
+    { const lab = fv >= 1000 ? fmt(fv) : '$' + fv.toFixed(2), w = tw(lab, 'italic 600 24px ' + SERIF); txt(lab, hx + (right ? 12 : -12), hy - 12, { al: right ? 'left' : 'right', s: 24, w: 600, it: 1, serif: 1, c: 'green', a: ha });
+      const u = cl((n - (NY - .6)) / .6); if (u > 0) dbl(right ? hx + 12 : hx - 12 - w, hy - 6, w * u, 'green'); }
+    line(ax, base + .5, ax + aw, base + .5, 'ink', 1.5); [1930, 1960, 1990, 2020].forEach(y => txt(String(y), X(y - Y0 + 1), base + 18, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la })); ctx.globalAlpha = 1; },
+  windows(st, a, t) { const rAll = Math.max(2.4, Math.min(4, (st.h - 50) / 5 / 16));
+    const lw = 64, ax = st.x + lw, aw = st.w - lw - 8, X = v => ax + (v + .5) / 1.05 * aw, rh = (st.h - 50) / 5, la = seg(EL, 900, 450); ctx.globalAlpha = a;
+    [-.4, -.2, 0, .2, .4].forEach(v => { line(X(v) + .5, st.y + 10, X(v) + .5, st.y + st.h - 34, v === 0 ? 'ink' : 'rule', v === 0 ? 1.5 : 1); txt((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100) + '%', X(v), st.y + st.h - 14, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    txt('Yearly return of each window', ax + aw, st.y + st.h + 6, { al: 'right', s: 13, c: 'muted', halo: false, a: la });
+    WIN.forEach((w, k) => { const cy = st.y + 10 + rh * (k + .5), t0 = k * 170, re = seg(EL, t0, 500); if (re <= 0) return; const r = rAll, bins = new Map(); let mx = 0; { const c = new Map(); w.out.forEach(o => { const b = Math.round(X(o.r) / (r * 2.2)), n = (c.get(b) || 0) + 1; c.set(b, n); mx = Math.max(mx, n); }); } const sp = Math.min(r * 2.1, rh * .92 / Math.max(1, mx));
+      txt(w.n + (w.n === 1 ? ' year' : ' years'), st.x, cy + 5, { s: 14, w: 700, halo: false, a: re });
+      const lost = w.out.filter(o => o.r < 0).length, pc = Math.round(lost / w.out.length * 100); txt(Math.round(pc * seg(EL, t0 + 150, 650)) + '% lost money', st.x, cy + 22, { s: 13, c: lost ? 'red' : 'green', w: 600, halo: false, a: re });
+      w.out.forEach(o => { const x = X(o.r), b = Math.round(x / (r * 2.2)), n = bins.get(b) || 0; bins.set(b, n + 1); const off = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * sp, e = pop(EL, t0 + (x - ax) / aw * 240, 480); if (e <= 0) return;
+        ctx.fillStyle = o.r < 0 ? C.red : C.green; ctx.globalAlpha = a * cl(e * 2) * dimA('w' + w.n + o.s); ctx.beginPath(); ctx.arc(b * r * 2.2, cy + off * Math.min(1, e) - (1 - e) * 26, r, 0, 7); ctx.fill(); if (REC) DOTS.push({ x: b * r * 2.2, y: cy + off, r, k: 'w', n: w.n, s: o.s, v: o.r }); }); ctx.globalAlpha = a; });
+    ctx.globalAlpha = 1; },
+  savers(st, a, t) { const g = svGeo(st), { P, narrow } = g, k = 40 * seg(EL, 450, 1300), la = seg(EL, 250, 450), lab = seg(EL, 1500, 500); ctx.globalAlpha = a;
+    const fl = Math.min(39, Math.floor(k)), f = k - fl, at = arr => arr[fl] + (arr[fl + 1] - arr[fl]) * f;
+    P.forEach((q, n) => { const { X, Yv, s, p, c, top, base } = q, cc = c === 'ink' ? undefined : c, fs = narrow ? 16 : 18;
+      (narrow ? [0, 150000, 300000] : [0, 100000, 200000, 300000]).forEach(v => { if (v) line(q.x0, Yv(v) + .5, q.x1, Yv(v) + .5, 'rule', 1); txt(v ? '$' + v / 1000 + 'k' : '$0', q.x0 - 8, Yv(v) + 5, { al: 'right', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+      { const tl = 'Saver ' + q.k; txt(tl, q.x0, top - 14, { s: fs, w: 600, it: 1, serif: 1, c: cc, a: la }); txt(q.sub, q.x0 + tw(tl, 'italic 600 ' + fs + 'px ' + SERIF) + 10, top - 14, { s: 13, c: 'muted', w: 600, a: la }); }
+      ctx.globalAlpha = a; line(q.x0, base + .5, q.x1, base + .5, 'ink', 1.5);
+      if (k > 0) { const hx = X(25 + k);
+        /* shaded: money this saver has put in so far */
+        ctx.globalAlpha = a * .28 * dimA('v' + q.k); ctx.fillStyle = C[c]; ctx.beginPath(); ctx.moveTo(X(25), base); for (let i = 0; i <= fl; i++) ctx.lineTo(X(25 + i), Yv(p[i])); ctx.lineTo(hx, Yv(at(p))); ctx.lineTo(hx, base); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = a; ctx.strokeStyle = C[c]; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= fl; i++) ctx.lineTo(X(25 + i), Yv(p[i])); ctx.lineTo(hx, Yv(at(p))); ctx.stroke();
+        /* line: the balance, put in plus growth */
+        ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); for (let i = 0; i <= fl; i++) ctx.lineTo(X(25 + i), Yv(s[i])); ctx.lineTo(hx, Yv(at(s))); ctx.stroke(); dot(hx, Yv(at(s)), 4, c); }
+      /* age 35, lined up across both charts */
+      { const ea = seg(k, 10.5, 3); if (ea > 0) { const x = X(35); ctx.globalAlpha = a * .7 * ea; line(x + .5, top + 18, x + .5, base, 'ink', 1, [2, 3]); ctx.globalAlpha = a; txt(q.at, x + 6, top + 12, { s: 13, w: 700, a: ea }); } }
+      if (lab > 0) { const xr = q.x1 - 4, yt = Yv(s[40]), yp = Yv(p[40]), gr = s[40] - p[40];
+        txt(money(s[40]), xr - 10, yt + 6, { al: 'right', s: fs + 4, w: 600, it: 1, serif: 1, c: cc, a: lab });
+        /* growth label: find the age where the gap between the shading and the line is roomiest */
+        const lines = narrow ? ['growth', money(gr)] : ['growth ' + money(gr)], lw = Math.max(...lines.map(l => tw(l, '700 13px ' + SANS))), span = lw / g.pw * 40 + .5, lh = lines.length * 16,
+          sv = (arr, age) => { const a0 = Math.min(39, Math.floor(age - 25)), fr = age - 25 - a0; return arr[a0] + (arr[a0 + 1] - arr[a0]) * fr; };
+        let best = null; for (let ga = 37; ga + span <= 64.5; ga += .5) { const yh = Yv(sv(s, ga)), yl = Yv(sv(p, ga + span)), room = yl - yh; if (!best || room > best.room) best = { ga, yh, yl, room }; }
+        if (narrow) txt('growth ' + money(gr), xr - 10, yt + 24, { al: 'right', s: 13, w: 700, c: cc, a: lab });
+        else if (best && best.room > lh + 6) { const gy = (best.yh + best.yl) / 2 - lh / 2 + 12; lines.forEach((l, m) => txt(l, X(best.ga) + 2, gy + m * 16, { s: 13, w: 700, c: cc, a: lab })); }
+        txt('put in ' + money(p[40]), xr, base - yp > 22 ? base - 7 : yp - 8, { al: 'right', s: 13, w: 600, c: 'muted', a: lab }); } });
+    { const b = P[1].base; (narrow ? [25, 35, 45, 55, 65] : [25, 35, 45, 55, 65]).forEach(v => txt(String(v), P[1].X(v), b + 18, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la })); txt('age', P[1].x1, b + 34, { al: 'right', s: 13, c: 'muted', halo: false, a: la }); }
+    ctx.globalAlpha = 1; },
+  buffett(st, a, t) { const n = 85, cols = 10, s = Math.min(st.w / (cols + 6), (st.h - 70) / 9), ox = st.x + (st.w - cols * s) / 2, oy = st.y + (st.h - 9 * s) / 2 + 10, gap = 14, g0 = 650; ctx.globalAlpha = a;
+    for (let i = 0; i < n; i++) { const k = pop(EL, i < 3 ? 80 + i * 120 : g0 + (i - 3) * gap, 320); if (k <= 0) continue; const before = i < 3, half = i === 84, c = i % cols, r = Math.floor(i / cols), sz = s * .84 * k, w = sz * (half ? .5 : 1), cx = ox + c * s + s / 2, cy = oy + (8 - r) * s + s / 2;
+      ctx.globalAlpha = a * cl(k * 2) * dimA('b' + i); ctx.fillStyle = before ? C.ink : C.green; ctx.fillRect(half ? cx - s * .42 : cx - w / 2, cy - sz / 2, w, sz); }
+    ctx.globalAlpha = a; const cu = cl((EL - g0) / (81 * gap + 320)), v = cu >= 1 ? '81.5' : String(Math.floor(81.5 * ease(cu)));
+    txt('$3 billion by his mid-60s', ox, oy + 9 * s + 24, { s: 14, w: 700, a: seg(EL, 250, 350) }); txt('$' + v + ' billion more by about age 89', ox, oy - 12, { s: 14, w: 700, c: 'green', a: seg(EL, g0 - 100, 300) });
+    txt('1 square = $1 billion', ox, oy + 9 * s + 44, { s: 13, c: 'muted', a: seg(EL, 1600, 400) }); ctx.globalAlpha = 1; },
+  you(st, a, t) { const M = youModel(), { outs, put, vs, med, yrs } = M; if (!outs.length) return;
+    const lo0 = Math.log10(Math.min(vs[0], put) * .7), hi0 = Math.log10(Math.max(vs[vs.length - 1], put) * 1.3);
+    if (YS.lo === null) { YS.lo = lo0; YS.hi = hi0; YS.put = put; YS.med = med; YS.r = 0; }
+    YS.lo = approach(YS.lo, lo0, 170, 1e-4); YS.hi = approach(YS.hi, hi0, 170, 1e-4); YS.put = approach(YS.put, put, 170, put * 1e-4); YS.med = approach(YS.med, med, 170, med * 1e-4);
+    const lo = YS.lo, hi = YS.hi, ax = st.x + 8, aw = st.w - 16, X = v => ax + (Math.log10(v) - lo) / (hi - lo) * aw, cy = st.y + st.h * .52, la = seg(EL, 500, 450); ctx.globalAlpha = a;
+    ctx.save(); ctx.beginPath(); ctx.rect(st.x - 4, 0, st.w + 8, H); ctx.clip();
+    for (let e = Math.floor(lo); e <= hi; e++) [1, 2, 5].forEach(mlt => { const v = mlt * 10 ** e, x = X(v); if (x < ax - 1 || x > ax + aw + 1) return; line(x + .5, st.y + 20, x + .5, st.y + st.h - 30, 'rule', 1); if (mlt === 1 || aw > 520) txt(money(v), x, st.y + st.h - 10, { al: 'center', s: 13, c: 'muted', halo: false, mono: 1, a: la }); });
+    ctx.globalAlpha = a; line(X(YS.put) + .5, st.y + 20, X(YS.put) + .5, st.y + st.h - 30, 'ink', 1.5, [4, 4]); { const fl = X(YS.put) > ax + aw * .6; txt('What you put in', X(YS.put) + (fl ? -6 : 6), st.y + st.h - 40, { s: 13, w: 700, al: fl ? 'right' : 'left', a: la }); }
+    let r0 = Math.max(3, Math.min(7, st.h / 60)); { const c = new Map(); let mx = 0; outs.forEach(o => { const b = Math.round(X(o.v) / (r0 * 2.2)), n = (c.get(b) || 0) + 1; c.set(b, n); mx = Math.max(mx, n); }); const need = mx * r0 * 2.1, room = st.h * .55; if (need > room) r0 = Math.max(1.8, r0 * room / need); }
+    YS.r = YS.r ? approach(YS.r, r0, 170, .02) : r0; const r = YS.r, bins = new Map(), seen = new Set();
+    outs.forEach((o, i) => { const tx0 = X(o.v), b = Math.round(tx0 / (r0 * 2.2)), n = bins.get(b) || 0; bins.set(b, n + 1); const tx = b * r0 * 2.2, ty = cy + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * r0 * 2.1;
+      let P = YS.P.get(o.s); if (!P) { P = { x: tx, y: ty, al: EL > 1200 ? 0 : 1 }; YS.P.set(o.s, P); } seen.add(o.s);
+      P.x = approach(P.x, tx, 150, .15); P.y = approach(P.y, ty, 150, .15); P.al = approach(P.al, 1, 140, .01); P.red = o.v < put;
+      const k = pop(EL, i / outs.length * 450, 520); if (k <= 0) return;
+      ctx.globalAlpha = a * cl(k * 2) * P.al * dimA('y' + o.s); ctx.fillStyle = P.red ? C.red : C.green; ctx.beginPath(); ctx.arc(P.x, P.y + (1 - k) * 18, r, 0, 7); ctx.fill();
+      if (REC) DOTS.push({ x: tx, y: ty, r, k: 'y', s: o.s, e: o.s + yrs - 1, v: o.v, put }); });
+    for (const [s, P] of YS.P) if (!seen.has(s)) { P.al = approach(P.al, 0, 90, .02); if (P.al <= 0) { YS.P.delete(s); continue; } ctx.globalAlpha = a * P.al; ctx.fillStyle = P.red ? C.red : C.green; ctx.beginPath(); ctx.arc(P.x, P.y, r, 0, 7); ctx.fill(); }
+    ctx.restore();
+    const ma = seg(EL, 650, 400); ctx.globalAlpha = a * ma; const x = X(YS.med), my = st.y + 44, q = Math.max(5, r * 1.4); line(x + .5, my + q, x + .5, cy - 4, 'ink', 1);
+    ctx.fillStyle = C.you; ctx.fillRect(x - q, my - q, q * 2, q * 2); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x - q, my - q, q * 2, q * 2);
+    const lab = 'Typical: ' + money(YS.med), fl = x + q + 8 + tw(lab, '700 14px ' + SANS) > st.x + st.w; txt(lab, fl ? x - q - 6 : x + q + 6, my + 5, { s: 14, w: 700, al: fl ? 'right' : 'left' });
+    if (scene === 'you') { const s = money(YS.med); if (youMid.textContent !== s) youMid.textContent = s; }
+    ctx.globalAlpha = 1; },
+  end(st, a, t) { SC.hero(st, a, t, 0, st); }
+};
+
+/* ---------- hover and tap: every chart explains itself ---------- */
+let REC = false, DOTS = [], PTR = null, HOV = null, HOVD = null, HA = 0;
+const dimA = id => HOVD && HOVD.id !== id && HOVD.id[0] === id[0] ? 1 - .55 * HA : 1;
+const pctS = v => (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
+const usd = v => v >= 1000 ? fmt(v) : '$' + v.toFixed(2);
+const nearestDot = (px, py, k) => { let best = null, bd = 14; for (const d of DOTS) { if (d.k !== k) continue; const dd = Math.hypot(d.x - px, d.y - py); if (dd < bd) { bd = dd; best = d; } } return best; };
+const HIT = {
+  race(st, px, py) { return HIT.stack(st, px, py, Math.floor(50 * sp + 1e-6)); },
+  late(st, px, py) { return HIT.stack(st, px, py, 50); },
+  stack(st, px, py, maxY) { const g = stackGeo(st); if (px < g.ax - 6 || px > g.ax + g.aw + 6 || py < st.y || py > g.base + 10) return null;
+    const y = Math.min(maxY, Math.max(0, Math.round((px - g.ax) / g.aw * 50))), vc = cmp(y), vs = smp(y);
+    return { id: 's' + y, ax: g.ax, base: g.base, pts: [[g.X(y), g.Y(vc)], [g.X(y), g.Y(vs)]], html: y ? '<b>After ' + y + (y === 1 ? ' year' : ' years') + '</b><span class="n g">Compound ' + usd(vc) + '</span><span class="n m">Simple ' + usd(vs) + '</span>Compound is ' + (vc / vs).toFixed(2) + '× simple' : '<b>Start</b><span class="n">$1.00</span>Your original dollar' }; },
+  double(st, px, py) { const r = S.rD, ax = st.x + 56, aw = st.w - 64, base = st.y + st.h - 26, hh = st.h - 70; if (px < ax - 8 || px > ax + aw + 8 || py > base + 10) return null;
+    const y = Math.round(cl((px - ax) / aw) * 50), v = (1 + r) ** y;
+    return { id: 'd' + y + r, ax, pt: [ax + y / 50 * aw, base - Math.log2(v) / 9 * hh], html: '<b>Year ' + y + ' at ' + Math.round(r * 100) + '%</b><span class="n g">' + usd(v) + '</span>Doubled ' + (Math.log2(v)).toFixed(1) + ' times' }; },
+  market(st, px, py) { const ax = st.x + 46, aw = st.w - 52, bw = aw / NY; if (px < ax || px > ax + aw || py < st.y || py > st.y + st.h) return null;
+    const i = Math.min(NY - 1, Math.floor((px - ax) / bw)), r = RET[i], mid = st.y + st.h * .52, hh = st.h * .42, y1 = mid - r / .6 * hh;
+    return { id: 'm' + i, rect: [ax + i * bw, Math.min(mid, y1) - 2, bw, Math.abs(y1 - mid) + 4], html: '<b>' + (Y0 + i) + '</b><span class="n ' + (r < 0 ? 'r' : 'g') + '">' + pctS(r) + '</span>S&amp;P 500, dividends included' }; },
+  growth(st, px, py) { const ax = st.x + 64, aw = st.w - 70, base = st.y + st.h - 26, top = st.y + 30, shown = Math.floor(sp * NY); if (px < ax - 8 || px > ax + aw + 8 || py > base + 10 || shown < 1) return null;
+    const i = Math.min(shown, Math.max(0, Math.round((px - ax) / aw * NY))), v = VAL[i], Y = v => base - (Math.log10(v) + .35) / 4.55 * (base - top);
+    return { id: 'g' + i, ax, pt: [ax + i / NY * aw, Y(v)], html: '<b>' + (i ? 'End of ' + (Y0 + i - 1) : 'Start of 1928') + '</b><span class="n g">' + usd(v) + '</span>' + (i ? 'That year: <span class="' + (RET[i - 1] < 0 ? 'r' : 'g') + '">' + pctS(RET[i - 1]) + '</span>' : 'Your dollar goes in') }; },
+  windows(st, px, py) { const d = nearestDot(px, py, 'w'); if (!d) return null; const tot = (1 + d.v) ** d.n;
+    return { id: 'w' + d.n + d.s, dot: d, html: '<b>' + d.n + (d.n === 1 ? ' year: ' + d.s : ' years: ' + d.s + ' to ' + (d.s + d.n - 1)) + '</b><span class="n ' + (d.v < 0 ? 'r' : 'g') + '">' + pctS(d.v) + ' a year</span>$1 became ' + usd(tot) }; },
+  savers(st, px, py) { const g = svGeo(st); if (px < g.ax - 8 || px > g.right + 8) return null; const q = g.P.find(q => py >= q.top - 10 && py <= q.base + 10); if (!q) return null;
+    const i = Math.round(cl((px - q.x0) / g.pw) * 40), x = q.X(25 + i), v = q.s[i], put = q.p[i];
+    return { id: 'v' + q.k, ax: q.x0, top: q.top, base: q.base, pts: [[x, q.Yv(v)]], html: '<b>Saver ' + q.k + ', age ' + (25 + i) + '</b><span class="n' + (q.c === 'green' ? ' g' : '') + '">' + fmt(v) + '</span><span class="m">put in ' + fmt(put) + '<br>growth ' + fmt(v - put) + '</span>' }; },
+  buffett(st, px, py) { const cols = 10, s = Math.min(st.w / (cols + 6), (st.h - 70) / 9), ox = st.x + (st.w - cols * s) / 2, oy = st.y + (st.h - 9 * s) / 2 + 10;
+    const c = Math.floor((px - ox) / s), row = 8 - Math.floor((py - oy) / s), i = row * cols + c; if (c < 0 || c >= cols || row < 0 || row > 8 || i >= 85) return null;
+    return { id: 'b' + i, rect: [ox + c * s, oy + (8 - row) * s, s, s], html: i < 3 ? '<b>Billion number ' + (i + 1) + '</b>Earned before his mid-60s' : '<b>Billion number ' + (i + 1) + '</b><span class="g">Earned after his mid-60s</span>' }; },
+  you(st, px, py) { const d = nearestDot(px, py, 'y'); if (!d) return null;
+    return { id: 'y' + d.s, dot: d, html: '<b>Invest ' + d.s + ' to ' + d.e + '</b><span class="n ' + (d.v < d.put ? 'r' : 'g') + '">' + money(d.v) + '</span>from ' + fmt(d.put) + ' put in' }; }
+};
+const tip = document.getElementById('tip');
+let tipOn = false, tipT = 0, tipHTML = '';
+function hideTip() { cv.classList.remove('hov'); if (!tipOn) return; tipOn = false; tip.classList.remove('show'); clearTimeout(tipT); tipT = setTimeout(() => { if (!tipOn) { tip.hidden = true; tipHTML = ''; } }, 200); }
+function hover() { const f = PTR && HIT[scene]; HOV = f ? HIT[scene](ST, PTR.x, PTR.y) : null; if (HOV) HOVD = HOV;
+  if (!HOV) { hideTip(); return; } cv.classList.add('hov');
+  if (HOV.html !== tipHTML) tip.innerHTML = tipHTML = HOV.html;
+  const fresh = !tipOn; if (fresh) { clearTimeout(tipT); tip.hidden = false; }
+  const w = tip.offsetWidth, h = tip.offsetHeight; let x = PTR.x + 16, y = PTR.y - h - 12; if (x + w > W - 8) x = PTR.x - w - 16; if (y < 8) y = PTR.y + 18; x = Math.max(8, x); y = Math.min(H - h - 8, y);
+  const cb = cv.getBoundingClientRect(), tf = 'translate3d(' + Math.round(x + cb.left) + 'px,' + Math.round(y + cb.top) + 'px,0)';
+  if (fresh) { tip.style.transition = 'none'; tip.style.transform = tf; void tip.offsetWidth; tip.style.transition = ''; tip.classList.add('show'); tipOn = true; } else if (tip.style.transform !== tf) tip.style.transform = tf; }
+/* the hovered mark stays bright while the rest dim; line charts get a soft crosshair */
+function drawHover() { const D = HOVD; if (!D || HA <= 0) return; const A = HA, base = D.base || ST.y + ST.h - 26; ctx.globalAlpha = A; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+  if (D.rect) { const [x, y, w, h] = D.rect; ctx.strokeRect(x + .5, y + .5, Math.max(2, w - 1), h); }
+  const pts = D.pts || (D.pt ? [D.pt] : []);
+  if (pts.length) { const x = pts[0][0]; ctx.globalAlpha = A * .5; line(x + .5, D.top !== undefined ? D.top : ST.y + 12, x + .5, base, 'ink', 1, [2, 3]);
+    ctx.globalAlpha = A * .3; for (const [px, py] of pts) line(D.ax, py + .5, px - 8, py + .5, 'ink', 1, [2, 3]);
+    ctx.globalAlpha = A; for (const [px, py] of pts) { dot(px, py, 6.5, 'bg'); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.stroke(); dot(px, py, 2.2, 'ink'); } }
+  if (D.dot) { ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(D.dot.x, D.dot.y, D.dot.r + 3.5, 0, 7); ctx.stroke(); }
+  ctx.globalAlpha = 1; }
+const ptrAt = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; PTR = ptrAt(e); hover(); dirty = true; });
+cv.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; PTR = null; hover(); dirty = true; });
+cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; PTR = ptrAt(e); hover(); dirty = true; });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target !== cv && PTR) { PTR = null; hover(); dirty = true; } });
+
+const steps = [...document.querySelectorAll('.step')];
+let scene = null, prev = null, OST = null, OP = 0, enterAt = -1e9, prog = 0, sp = 0, dirty = true, moving = false, lastNow = 0;
+const FIELD = { hero: 1, end: 1 };
+/* scene pairs with their own continuous hand-off (no cross-fade) */
+const LINK = new Set(['one>race', 'race>one', 'race>late', 'late>race', 'one>hero', 'hero>one']);
+const DUR = { hero: 1500, one: 1100, race: 1300, late: 1500, double: 1400, market: 1900, growth: 1000, windows: 1700, savers: 2300, buffett: 2300, you: 1400, end: 1500 };
+function measure() { const line = W >= 900 ? H * .72 : H * .86; let k = 0;
+  for (let j = 0; j < steps.length; j++) { const c = steps[j].querySelector('.slip') || steps[j]; if (c.getBoundingClientRect().top <= line) k = j; }
+  const el = steps[k]; let p = 0; if (el.classList.contains('tall')) { const r = el.getBoundingClientRect(); p = cl(((line - r.top) / r.height - .2) / .62); if (p > .996) p = 1; if (p < .004) p = 0; } return { sc: el.dataset.scene, p, k }; }
+let lastK = -1;
+function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now; const m = measure();
+  if (m.sc !== scene) { prev = scene; OP = sp; OST = ST; scene = m.sc; enterAt = now; document.body.dataset.scene = scene; PTR = null; HOV = HOVD = null; HA = 0; hideTip(); prog = sp = m.p; if (scene === 'you') { YS.lo = null; YS.P.clear(); } dirty = true; }
+  if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; dirty = true; }
+  if (m.k !== lastK) { lastK = m.k; steps.forEach((s, j) => s.classList.toggle('on', j === m.k)); fitStage(); }
+  const el = RM.matches ? 1e9 : now - enterAt, link = LINK.has(prev + '>' + scene), lag = link || !prev ? 0 : 160;
+  if (dirty || moving || el < (DUR[scene] || 1200) + lag + 120) { MOV = false; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); paper();
+    sp = approach(sp, prog, 85, 2e-4); HA = approach(HA, HOV ? 1 : 0, 70, .01); if (!HOV && HA <= 0) HOVD = null;
+    if (prev && !link && !RM.matches && el < 420 && SC[prev] && !FIELD[prev]) { const e = ease(cl(el / 400)); EL = 1e9; ctx.save(); ctx.translate(0, 12 * e); SC[prev](OST || ST, 1 - e, 1, OP); ctx.restore(); ctx.globalAlpha = 1; }
+    if (prev && FIELD[prev] && !FIELD[scene]) { const fa = 1 - seg(el, 0, 700); if (fa > 0) { ctx.globalAlpha = 1; ctx.fillStyle = dither(C.field, fa); ctx.fillRect(0, 0, W, H); } }
+    EL = el - lag; FA = FIELD[scene] && prev && !FIELD[prev] ? seg(el, 0, 700) : 1;
+    if (PTR) hover();
+    DOTS = []; REC = true; if (SC[scene]) SC[scene](ST, link ? 1 : seg(EL, 0, 420), cl(EL / DUR[scene]), sp); REC = false; ctx.globalAlpha = 1;
+    drawHover();
+    dirty = false; moving = MOV; }
+  requestAnimationFrame(frame); }
+
+/* controls */
+const rate = document.getElementById('rate'), age = document.getElementById('age'), amt = document.getElementById('amt');
+function setRate() { S.rate = +rate.value / 100; document.getElementById('rate-out').textContent = rate.value + '%'; const d = Math.log(2) / Math.log(1 + S.rate);
+  document.getElementById('dbl').textContent = 'Doubles every ' + d.toFixed(1) + ' years'; document.getElementById('dbl-sub').textContent = 'Rule of 72 guess: ' + (72 / +rate.value).toFixed(1) + ' years. After 50 years: ' + money((1 + S.rate) ** 50) + ' from one dollar.'; if (scene !== 'double') S.rD = S.rate; dirty = true; }
+rate.addEventListener('input', setRate); setRate();
+function setYou() { S.age = +age.value; S.amt = +amt.value; document.getElementById('age-out').textContent = age.value; document.getElementById('amt-out').textContent = '$' + (+amt.value).toLocaleString('en-US');
+  const M = youModel(), n = M.outs.length;
+  if (scene !== 'you' || RM.matches || !n) youMid.textContent = n ? money(M.med) : 'Not enough history';
+  document.getElementById('you-sub').textContent = n ? 'Typical across ' + n + ' starting years, about ' + money(M.today) + ' in today’s money. Range ' + money(M.vs[0]) + ' to ' + money(M.vs[n - 1]) + '. You’d put in ' + fmt(M.put) + '; ' + M.below + ' of ' + n + ' starts ended below that.' : '';
+  dirty = true; }
+age.addEventListener('input', setYou); amt.addEventListener('input', setYou);
+
+pal(); resize(); setYou();
+addEventListener('resize', resize);
+const refresh = () => { pal(); dcache.clear(); dirty = true; };
+document.addEventListener('themechange', refresh); /* the header toggle or the system: see theme-head.tpl.html */
+RM.addEventListener('change', () => { dirty = true; });
+if (document.fonts) document.fonts.ready.then(refresh);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

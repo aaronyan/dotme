@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything on a bagel</title>
+<meta name="description" content="Everything on a bagel: A few fun stats on my favorite film, Everything Everywhere All at Once, with flavors of the movie's themes sprinkled throughout.">
+<meta name="theme-color" content="#3c087e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<style>
+/* VOICE  warm, plain, first person; a little absurd, never cynical
+   IDEA   one ring of dots is the whole film: minutes, frames, shots, weeks; the yellow dot is your attention
+   PICTURE a sticky canvas, centered; the ring breaks apart and comes back together
+   COLOR  WooCommerce Purple from Automattic's Color Studio leads; yellow only means you
+   TYPE   Geist for headlines and labels, Geist Mono for readouts, Newsreader for body and the one quote
+   LAYOUT every screen: graphic centered on top, round "sticker" cards centered below */
+:root{/* colours, light and dark: the shared theme (themes.css, scope [data-story=movie]) is inlined above this by the
+   build. These are this page's names for its roles: work = accent, open = chart-flat, p1..p3 = chart-1..3, quiet = chart-quiet, shadow = shade */
+--work:var(--accent);--open:var(--chart-flat);--p1:var(--chart-1);--p2:var(--chart-2);--p3:var(--chart-3);--quiet:var(--chart-quiet);--shadow:var(--shade);
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{--sn-field-fg:var(--on-field);margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (min-width:1100px){body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#probe{position:absolute;visibility:hidden;pointer-events:none}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
+.graphic canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.graphic canvas.hov{cursor:pointer}
+.tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:150px;max-width:250px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 12px 10px;font:500 14px/1.4 var(--display);box-shadow:4px 4px 0 var(--shadow)}
+.tip.show{opacity:1}
+.tip b{display:block;font:700 15px/1.3 var(--display);margin-bottom:2px}
+.tip .n{font:600 14px/1.4 var(--mono);display:block}
+.tip .m{color:var(--muted);display:block}
+.steps{position:relative;margin-top:-100svh;padding:0 16px 30svh;pointer-events:none}
+.step{min-height:118svh;pointer-events:none}
+.step.tall{min-height:250svh}
+.card{pointer-events:auto;position:sticky;top:60svh;margin:62svh auto 0;width:min(100%,36rem);background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:22px 26px 22px;transition:opacity .4s var(--ease);z-index:2}
+.step:not(.on) .card{opacity:0}
+.card h3{font:700 clamp(24px,1rem + 1.1vw,31px)/1.1 var(--display);letter-spacing:-.025em;margin:0 0 12px;padding-right:30px;text-wrap:balance}
+.card p{margin:0 0 11px}
+.card p:last-child{margin-bottom:0}
+.card a{color:inherit;text-underline-offset:3px}
+.small{font:500 14px/1.45 var(--display);color:var(--muted)}
+.fig{font:600 .92em var(--mono);white-space:nowrap}
+/* the googly eye on every sticker: its pupil looks at the cursor (set per eye from JS), resting low */
+.eye{position:absolute;top:-15px;right:20px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.eye::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#1d2327;transform:translate(var(--ex,0px),var(--ey,4px));transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;margin:4px 0 10px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:600 15px/1 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--you);outline:1.5px solid #1d2327}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.hero{min-height:100svh;text-align:center}
+.hero-in{pointer-events:none;padding:calc(58svh + 6px) 0 40px;margin:0 auto;max-width:50rem;color:var(--on-field);transition:color .6s}
+body:not([data-scene=hero]) .hero-in{color:var(--ink)}
+.hero-in>*{pointer-events:auto}
+.hero-in>*{transition:opacity .25s linear}
+/* wording that depends on the reader: touch or pointer, full or reduced motion */
+.v-calm,.v-tch{display:none}
+@media (hover:none){.v-ptr{display:none}.v-tch{display:inline}}
+@media (prefers-reduced-motion:reduce){.v-full{display:none!important}.v-calm{display:inline}}
+.hero h1{margin:0;font:800 clamp(46px,7.2vw,104px)/.95 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.dek{font-size:clamp(18px,1rem + .4vw,23px);line-height:1.45;margin:16px auto 0;max-width:30em;text-wrap:balance}
+.byline{margin:14px 0 0;font:600 15px/1.3 var(--display)}
+.hint{margin:10px 0 0;font:500 14px/1.3 var(--mono);opacity:.85}
+/* part openers: full-width title cards on the field, like the film's own */
+.part{position:relative;z-index:1;min-height:86svh;margin:0 -16px;display:grid;place-content:center;text-align:center;background:var(--field);color:var(--on-field);padding:12svh 24px;pointer-events:none}
+.part .pn{margin:0;font:600 15px/1 var(--mono);display:flex;align-items:center;justify-content:center;gap:8px}
+.part .pd{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--bit)}
+.part .pd.on{background:var(--bit)}
+.part .pn span:last-child{margin-left:6px}
+.part h2{margin:14px 0 0;font:800 clamp(60px,12vw,176px)/.9 var(--display);letter-spacing:-.05em}
+blockquote{margin:0 0 14px;padding:0;font:italic 500 clamp(22px,1rem + 1vw,28px)/1.3 var(--serif)}
+blockquote cite{display:block;margin-top:8px;font:500 14px/1.3 var(--display);font-style:normal;color:var(--muted)}
+@media (max-width:899px){
+  .card{padding:16px 18px 16px;box-shadow:5px 5px 0 var(--shadow)}
+  .card h3{margin-bottom:8px}
+  .card p{margin-bottom:8px}
+  .hero-in{padding-top:calc(56svh + 4px)}
+  .card h3{font-size:22px}
+  .card{font-size:16px;line-height:1.48}
+}
+/* short phones (360x640 and similar): the card gets about 40% of the screen, so tighten it */
+@media (max-width:599px) and (max-height:740px){
+  .card{padding:13px 15px 14px;font-size:15px;line-height:1.42}
+  .card h3{font-size:19px;margin-bottom:6px;padding-right:28px}
+  .card p{margin-bottom:6px}
+  .card .small{font-size:13px;line-height:1.35}
+  .card .small.opt{display:none}
+  .card .btn{min-height:44px;margin:2px 0 6px;font-size:14px}
+  .card blockquote{font-size:19px;margin-bottom:8px}
+  .card blockquote cite{font-size:13px;margin-top:4px}
+  .eye{width:26px;height:26px;top:-13px;right:16px}
+  .eye::after{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+}
+</style>
+<div id="probe" aria-hidden="true"><i data-k="ink" style="color:var(--ink)"></i><i data-k="muted" style="color:var(--muted)"></i><i data-k="rule" style="color:var(--rule)"></i><i data-k="bg" style="color:var(--paper)"></i><i data-k="card" style="color:var(--card)"></i><i data-k="field" style="color:var(--field)"></i><i data-k="onfield" style="color:var(--on-field)"></i><i data-k="bit" style="color:var(--bit)"></i><i data-k="mark" style="color:var(--mark)"></i><i data-k="work" style="color:var(--work)"></i><i data-k="deep" style="color:var(--deep)"></i><i data-k="open" style="color:var(--open)"></i><i data-k="p1" style="color:var(--p1)"></i><i data-k="p2" style="color:var(--p2)"></i><i data-k="p3" style="color:var(--p3)"></i><i data-k="quiet" style="color:var(--quiet)"></i><i data-k="shadow" style="color:var(--shadow)"></i><i data-k="you" style="color:var(--you)"></i><i data-k="onyou" style="color:var(--on-you)"></i><i class="p-sans" style="font-family:var(--display)"></i><i class="p-serif" style="font-family:var(--serif)"></i><i class="p-mono" style="font-family:var(--mono)"></i></div>
+
+<main>
+<section class="scrolly">
+  <div class="graphic"><canvas id="cv" aria-hidden="true"></canvas><div id="tip" class="tip" role="status" aria-live="polite" hidden></div></div>
+  <div class="steps">
+
+    <header class="step hero" data-scene="hero">
+      <div class="hero-in">
+        <h1>Everything on a bagel</h1>
+        <p class="dek">A few fun stats on my favorite film, Everything Everywhere All at Once, with flavors of the movie's themes sprinkled throughout.</p>
+        <p class="byline">By Aaron Yan</p>
+        <p class="sr">This story is told with one ring of dots in a picture that changes as you scroll. Each section below describes what the picture shows. The yellow dot stands for you, or more exactly, your attention.</p>
+      </div>
+    </header>
+
+    <div class="part"><p class="pn" aria-hidden="true"><i class="pd on"></i><i class="pd"></i><i class="pd"></i><span>Part 1</span></p><h2><span class="sr">Part 1: </span>Everything</h2></div>
+
+    <section class="step" data-scene="minutes"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>A movie in three parts</h3>
+      <p>Hi there! This ring is the whole film: 139 dots, one per minute.</p>
+      <p>After 12 untitled minutes, the title shows up in pieces. Everything runs 76 minutes. Everywhere runs 42. All at Once? About 2. It takes 130 minutes to earn those two.</p>
+      <p class="small opt">The hollow dots are the title card and credits. Part times are from my own viewing. Tap a dot for its minute.</p>
+      <p class="sr">The picture: a ring of 139 dots, one per minute, clockwise from the top. Minutes 1 to 12 are the untitled opening, in gray. Part 1, Everything, is minutes 13 to 88. Part 2, Everywhere, is minutes 89 to 130. Part 3, All at Once, is about minutes 131 and 132. The last 7 dots, hollow and gray, are the title card and end credits. Minute 86 is a fake ending with credits, and minute 109 is the laundry and taxes scene.</p>
+    </div></section>
+
+    <section class="step" data-scene="pull"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Evelyn has six tabs open</h3>
+      <p>Taxes, a customer's laundry, a party, her father, her daughter, her husband. In the film's first ten minutes, they all want her at once.</p>
+      <p>We've all been there. Spread attention so thin, nothing gets all of it.</p>
+      <p class="small">Illustrative: the pulls are simulated. <span class="v-full"><span class="v-ptr">Point at</span><span class="v-tch">Tap near</span> one and it tugs harder.</span><span class="v-calm">They stay still because your device asks for less motion.</span></p>
+      <p class="sr">The picture: the first ten minute dots glow. Six labeled dots outside the ring take turns tugging the yellow dot away from the center: taxes, laundry, the party, her father, her daughter and her husband. A timer shows the longest it has stayed on one thing, which is never more than a second or two.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="cut"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>The directors practiced what they preached.</h3>
+      <p>The film was shot in only 38 days, and the first cut ran about 165 minutes. The final film shaved off 16% and kept 139.</p>
+      <p>Editing is choosing where attention goes.</p>
+      <p class="small">Which minutes were cut isn't public, so the falling dots are spread evenly.</p>
+      <p class="sr">The picture: the ring grows to 165 dots. As you scroll, 26 of them fall into the center and fade away, and the ring closes back to 139, 16% shorter. An inner arc of 38 ticks counts the shooting days.</p>
+    </div></section>
+
+    <div class="part"><p class="pn" aria-hidden="true"><i class="pd on"></i><i class="pd on"></i><i class="pd"></i><span>Part 2</span></p><h2><span class="sr">Part 2: </span>Everywhere</h2></div>
+
+    <section class="step" data-scene="jump"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Even the frame jumps</h3>
+      <p>Memories shrink to a boxy 4:3. Everyday life sits at 1.85:1, hot dog fingers at 2:1, and big action stretches to 2.39:1.</p>
+      <p>We all verse-jump in our own way. Mine is one more reel or a daydream. It's fun, and often a healthy escape.</p>
+      <button class="btn" type="button" id="jump-btn">Jump to another universe</button>
+      <p class="small" id="jump-out" aria-live="polite">Or tap a frame to jump there.</p>
+      <p class="sr">The picture: the minute dots rearrange into four frames at their true shapes, each with a small dotted icon: 4:3 with a rewind mark for memories and flashbacks, 1.85:1 with a washing machine for everyday life at the laundromat and the tax office, 2:1 with a hot dog for the hot dog fingers universe, and 2.39:1 with a film strip for the big action moments. The yellow dot hops from frame to frame by itself and leaves a dotted trail.</p>
+    </div></section>
+
+    <section class="step tall" data-scene="slowburn"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Its biggest weekend was its fourth</h3>
+      <p>Meanwhile, in our universe, it opened in just 10 cinemas. People told people, and three weeks later it was in 2,220 for its biggest weekend.</p>
+      <p>Even Jobu Tupaki, with every universe at hand, just wants what we all want: someone who sees what she sees.</p>
+      <p class="small opt">It passed its reported budget (up to $25 million) in week 5. Gross isn't profit, though. Tap a week for more.</p>
+      <p class="sr" id="sb-desc">The picture: the ring rolls out into a chart of 55 weeks of US box office, one stem per week, rising as you scroll. Week 4, at $10.0 million, is the tallest and is labeled as beating week 3. A stepped line underneath shows the number of cinemas, up to 2,220. A bar at the top fills with the running total and passes the reported budget range of $14 million to $25 million in week 5, ending at $77.2 million. Weeks 29 to 44 were not reported and are shown as no data. The full numbers are in the table that follows.</p>
+      <div class="sr"><table aria-describedby="sb-desc">
+        <caption>Weekly US box office for Everything Everywhere All at Once, from The Numbers. Weeks run Friday to Thursday.</caption>
+        <thead><tr><th scope="col">Week</th><th scope="col">Starting</th><th scope="col">Gross</th><th scope="col">Cinemas</th><th scope="col">Running total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>Mar 25, 2022</td><td>$747,080</td><td>10</td><td>$747,080</td></tr>
+          <tr><th scope="row">2</th><td>Apr 1, 2022</td><td>$1,640,098</td><td>38</td><td>$2,387,178</td></tr>
+          <tr><th scope="row">3</th><td>Apr 8, 2022</td><td>$9,121,763</td><td>1,250</td><td>$11,508,941</td></tr>
+          <tr><th scope="row">4</th><td>Apr 15, 2022</td><td>$10,009,949</td><td>2,220</td><td>$21,518,890</td></tr>
+          <tr><th scope="row">5</th><td>Apr 22, 2022</td><td>$8,430,773</td><td>2,133</td><td>$29,949,663</td></tr>
+          <tr><th scope="row">6</th><td>Apr 29, 2022</td><td>$8,292,936</td><td>2,213</td><td>$38,242,599</td></tr>
+          <tr><th scope="row">7</th><td>May 6, 2022</td><td>$5,558,261</td><td>1,542</td><td>$43,800,860</td></tr>
+          <tr><th scope="row">8</th><td>May 13, 2022</td><td>$5,326,696</td><td>1,726</td><td>$49,127,556</td></tr>
+          <tr><th scope="row">9</th><td>May 20, 2022</td><td>$5,186,086</td><td>1,576</td><td>$54,313,642</td></tr>
+          <tr><th scope="row">10</th><td>May 27, 2022</td><td>$4,227,401</td><td>1,187</td><td>$58,541,043</td></tr>
+          <tr><th scope="row">11</th><td>Jun 3, 2022</td><td>$3,219,527</td><td>1,434</td><td>$61,760,570</td></tr>
+          <tr><th scope="row">12</th><td>Jun 10, 2022</td><td>$2,199,985</td><td>1,014</td><td>$63,960,555</td></tr>
+          <tr><th scope="row">13</th><td>Jun 17, 2022</td><td>$1,594,545</td><td>679</td><td>$65,555,100</td></tr>
+          <tr><th scope="row">14</th><td>Jun 24, 2022</td><td>$908,083</td><td>524</td><td>$66,463,183</td></tr>
+          <tr><th scope="row">15</th><td>Jul 1, 2022</td><td>$928,376</td><td>607</td><td>$67,391,559</td></tr>
+          <tr><th scope="row">16</th><td>Jul 8, 2022</td><td>$391,951</td><td>286</td><td>$67,783,510</td></tr>
+          <tr><th scope="row">17</th><td>Jul 15, 2022</td><td>$241,071</td><td>170</td><td>$68,024,581</td></tr>
+          <tr><th scope="row">18</th><td>Jul 22, 2022</td><td>$173,889</td><td>170</td><td>$68,198,470</td></tr>
+          <tr><th scope="row">19</th><td>Jul 29, 2022</td><td>$1,165,837</td><td>1,490</td><td>$69,364,307</td></tr>
+          <tr><th scope="row">20</th><td>Aug 5, 2022</td><td>$250,648</td><td>347</td><td>$69,614,955</td></tr>
+          <tr><th scope="row">21</th><td>Aug 12, 2022</td><td>$116,882</td><td>111</td><td>$69,731,837</td></tr>
+          <tr><th scope="row">22</th><td>Aug 19, 2022</td><td>$62,253</td><td>72</td><td>$69,794,090</td></tr>
+          <tr><th scope="row">23</th><td>Aug 26, 2022</td><td>$45,342</td><td>39</td><td>$69,839,432</td></tr>
+          <tr><th scope="row">24</th><td>Sep 2, 2022</td><td>$68,757</td><td>46</td><td>$69,908,189</td></tr>
+          <tr><th scope="row">25</th><td>Sep 9, 2022</td><td>$52,186</td><td>46</td><td>$69,960,375</td></tr>
+          <tr><th scope="row">26</th><td>Sep 16, 2022</td><td>$24,037</td><td>43</td><td>$69,984,412</td></tr>
+          <tr><th scope="row">27</th><td>Sep 23, 2022</td><td>$15,972</td><td>28</td><td>$70,000,384</td></tr>
+          <tr><th scope="row">28</th><td>Sep 30, 2022</td><td>$8,209</td><td>28</td><td>$70,008,593</td></tr>
+          <tr><th scope="row">29 to 44</th><td colspan="4">Not reported</td></tr>
+          <tr><th scope="row">45</th><td>Jan 27, 2023</td><td>$1,477,546</td><td>1,400</td><td>$71,486,139</td></tr>
+          <tr><th scope="row">46</th><td>Feb 3, 2023</td><td>$712,272</td><td>935</td><td>$72,198,411</td></tr>
+          <tr><th scope="row">47</th><td>Feb 10, 2023</td><td>$479,219</td><td>636</td><td>$72,677,630</td></tr>
+          <tr><th scope="row">48</th><td>Feb 17, 2023</td><td>$231,528</td><td>390</td><td>$72,909,158</td></tr>
+          <tr><th scope="row">49</th><td>Feb 24, 2023</td><td>$181,295</td><td>309</td><td>$73,090,453</td></tr>
+          <tr><th scope="row">50</th><td>Mar 3, 2023</td><td>$345,749</td><td>636</td><td>$73,436,202</td></tr>
+          <tr><th scope="row">51</th><td>Mar 10, 2023</td><td>$898,092</td><td>584</td><td>$74,334,294</td></tr>
+          <tr><th scope="row">52</th><td>Mar 17, 2023</td><td>$1,896,779</td><td>1,633</td><td>$76,231,073</td></tr>
+          <tr><th scope="row">53</th><td>Mar 24, 2023</td><td>$621,316</td><td>607</td><td>$76,852,389</td></tr>
+          <tr><th scope="row">54</th><td>Mar 31, 2023</td><td>$227,020</td><td>253</td><td>$77,079,409</td></tr>
+          <tr><th scope="row">55</th><td>Apr 7, 2023</td><td>$90,065</td><td>129</td><td>$77,169,474</td></tr>
+        </tbody>
+      </table></div>
+    </div></section>
+
+    <section class="step" data-scene="cycle"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Like laundry and taxes, it kept coming back</h3>
+      <p>It came back in July and again after the Oscar nominations. After the Oscars, almost a year in, it was in 1,633 cinemas, more than when it first went wide.</p>
+      <p>Waymond would have happily done laundry and taxes with Evelyn, again and again. Shared, even the mundane becomes extraordinary.</p>
+      <p class="small">Tap a bar for its week.</p>
+      <p class="sr">The picture: the bars bend back into a ring of 55 weeks, each pointing outward by that week's gross. Three returns are labeled: back in July (week 19, a re-release in 1,490 cinemas), back in January (week 45, after the Oscar nominations, 1,400 cinemas), and back after the Oscars (week 52, 1,633 cinemas).</p>
+    </div></section>
+
+    <section class="step" data-scene="awards"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>And the Oscar for kindness goes to...</h3>
+      <p>Ke Huy Quan, for Waymond, my favorite character, who meets every fight with kindness and laughter. It was one of seven wins from eleven nominations.</p>
+      <p>It's easy to mistake kindness for weakness, but in this film it's what wins the final fight.</p>
+      <p class="small">Tap a dot for its category.</p>
+      <p class="sr">The picture: eleven large dots on the ring, one per Oscar nomination. Seven are filled: Best Picture, Director, Actress for Michelle Yeoh, Supporting Actor for Ke Huy Quan, Supporting Actress for Jamie Lee Curtis, Original Screenplay, and Film Editing. Four stay hollow: Supporting Actress for Stephanie Hsu, Original Score, Original Song and Costume Design. Behind them, a faint field of 684 small dots with 343 lit is Wikipedia's approximate tally of every award.</p>
+    </div></section>
+
+    <div class="part"><p class="pn" aria-hidden="true"><i class="pd on"></i><i class="pd on"></i><i class="pd on"></i><span>Part 3</span></p><h2><span class="sr">Part 3: </span>All at Once</h2></div>
+
+    <section class="step tall" data-scene="bagel"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3>Flip the colors, flip the meaning</h3>
+      <p>The everything bagel is a black ring with a white center and embodies nihilism, while the googly eye is a white circle with a black center and represents kindness and joy. These contrasting symbols remind us that life's meaning isn't fixed; it's shaped by our perspective and the choices we make.</p>
+      <p class="sr">The picture: all 720 dots from the story gather into a dense black ring around a white center, with white specks for seeds: the bagel. As you scroll, the black dots flood inward into a black pupil while the white center grows into a white circle: the googly eye. A scale underneath runs from bagel to googly eye, with the yellow dot riding along it.</p>
+    </div></section>
+
+    <section class="step" data-scene="here"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <h3><span class="v-full">Press and hold. That's it.</span><span class="v-calm">Tap to stay. That's it.</span></h3>
+      <p>Evelyn starts the film pulled six ways and ends it right here, with the people she loves. <span class="v-full">Your turn: hold, and the pulls go quiet. Let go, and you drift off again.</span><span class="v-calm">Your turn: tap Stay here, and the pulls go quiet. Tap Let go, and you drift off again.</span> Scrolling past is fine too.</p>
+      <button class="btn" type="button" id="hold-btn">Hold to stay here</button>
+      <p class="small" id="hold-out" aria-live="polite">Illustrative: the timer is yours, not data.</p>
+      <p class="sr">The picture: the six distractions from Part 1 return and tug at the yellow dot. While you hold the picture or the button below, with a pointer, a finger, or the Space or Enter key, the tugging fades, the yellow dot settles into the pupil of the eye, and a timer counts how long you've stayed.</p>
+    </div></section>
+
+    <section class="step" data-scene="end"><div class="card"><span class="eye" aria-hidden="true"></span>
+      <blockquote><p>"Of all the places I could be, I just want to be here with you."</p><cite>Everything Everywhere All at Once</cite></blockquote>
+      <p>Tomorrow is not promised. Make time for what matters, don't take life too seriously, and be compassionate.</p>
+      <p>I wrote more in <a href="{W_lessons-from-laundry-taxes-and-bagels}">Lessons from Laundry, Taxes, and Bagels</a>. Thanks for being here with me. Happy laundry and taxes!</p>
+      <p class="sr">The picture: the eye blinks once and becomes the slowly turning ring of 139 minutes again, with the yellow dot at its center.</p>
+    </div></section>
+
+  </div>
+</section>
+
+<style>
+.notes{background:var(--card);border-top:2px solid var(--ink);padding:clamp(44px,6vw,88px) max(24px,5vw)}
+.notes-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.notes h2{grid-column:1 / -1;font:800 clamp(32px,2rem + 1.2vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
+.notes h3{font:700 17px/1.3 var(--display);margin:0 0 8px}
+.notes .nh{margin-top:22px}
+.notes p{margin:0 0 10px;font-size:16px}
+.notes a{color:inherit;text-underline-offset:3px}
+footer{padding:24px max(24px,5vw) 30px;font:500 14px/1.4 var(--display);color:var(--muted);background:var(--card);border-top:1px solid var(--rule)}
+@media (max-width:719px){.notes-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="notes" aria-labelledby="n-h">
+  <div class="notes-in">
+    <h2 id="n-h">About the numbers</h2>
+    <div>
+      <h3>The film</h3>
+      <p>The 139-minute runtime and the shoot dates (January to early March 2020) are from <a href="https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once">Wikipedia</a>. The 38 shooting days are from co-director Daniel Scheinert in <a href="https://filmmakermagazine.com/?p=113871">Filmmaker Magazine</a>.</p>
+      <p>The title appears only on three part cards, and the film ends with the full title and about 7 minutes of credits, per <a href="https://www.imdb.com/title/tt6710474/crazycredits">IMDb's crazy credits</a>. The part start times, about 12:09, 1:28:11 and 2:10:02, are from my own viewing, so a part's first minute could be off by one. The split between Part 3 (about 2 minutes) and the title card and credits (about 7) is approximate.</p>
+      <p>Editor Paul Rogers told <a href="https://movieweb.com/everything-everywhere-all-at-once-movie-shortened/">MovieWeb</a> the first cut was "two hours and forty-five minutes, I think", about 165 minutes. Getting down to 139 meant cutting about 26 minutes, or 16%. No one has published a shot count or average shot length for this film, so there isn't one here. The fake ending in minute 86 and the laundry and taxes scene in minute 109 come from a minute-by-minute podcast, <a href="https://podcasts.apple.com/us/podcast/id1766426146">Every Minute of Everything Everywhere All at Once</a>. Its minutes may differ by one from a disc.</p>
+      <p>Cinematographer Larkin Seiple names the four frame shapes in <a href="https://digitaltrends.com/movies/larkin-seiple-everything-everywhere-all-at-once-interview">Digital Trends</a>. In <a href="https://awardsradar.com/2022/10/24/interview-cinematographer-larkin-seiple">Awards Radar</a> he puts the flashbacks in 4:3 "to feel like a memory" and says the frame widens to about 2.35:1 in Waymond's fight. <a href="https://www.cined.com/across-the-multiverse-world-building-cinematography-of-everything-everywhere-all-at-once/">CineD</a> gives the hot dog universe its 2:1. <a href="https://www.soundandvision.com/content/everything-everywhere-all-once">Sound &amp; Vision</a> lists the disc as 1.85:1 with 2.39:1 scenes; that the laundromat and tax office use 1.85:1 is my reading. 2.39:1 is the standard CinemaScope ratio.</p>
+    </div>
+    <div>
+      <h3>Box office and awards</h3>
+      <p>Weekly US grosses, cinema counts and running totals are from <a href="https://www.the-numbers.com/movie/Everything-Everywhere-All-at-Once-(2022)">The Numbers</a>, checked against <a href="https://www.boxofficemojo.com/release/rl3861218049/weekend">Box Office Mojo</a>, which also gives the weekend figures (opening weekend $501,305 in 10 cinemas, biggest weekend $6,187,118 in week 4). Weeks 29 to 44 aren't reported, so they're drawn as no data, not zero. The US total is $77,169,474; Box Office Mojo's, one weekend longer, is $77,191,785.</p>
+      <p>The budget is reported as anywhere from $14 million to $25 million, so I compare against the top of that range. The worldwide gross is about $143 million to $145 million, depending on the source. Gross is not profit: cinemas keep roughly half. A24 milestones are from Wikipedia.</p>
+      <p>The 11 Oscar nominations and 7 wins are from <a href="https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once">Wikipedia's list of accolades</a>. Its tally of every award, 343 wins from 684 nominations, is approximate and changes over time.</p>
+      <h3 class="nh">What's illustrative</h3>
+      <p>A few things here show an idea, not data. The six pulls in Parts 1 and 3 are simulated. The cut minutes are spread evenly, because which ones went isn't public. The hold timer only counts your own hold. Each is labeled where it appears. The one quote is from the film.</p>
+      <p>Not affiliated with A24 or the filmmakers. No images from the film are used; everything is drawn with dots, including the little icons in the frames.</p>
+    </div>
+  </div>
+</section>
+<footer>Everything on a bagel, by Aaron Yan.</footer>
+</main>
+
+<script>
+/* hero lines fade as they reach the nav, so they never slide under it */
+{ const kids = [...document.querySelectorAll('.hero-in > :not(.sr)')]; let raf = 0;
+  const fade = () => { raf = 0; for (const k of kids) { const t = k.getBoundingClientRect().top; k.style.opacity = Math.max(0, Math.min(1, (t - 60) / 50)).toFixed(2); } };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(fade); }, { passive: true }); fade(); }
+</script>
+<script>
+{
+/* =====================================================================
+   engine.js  (Builder A)  Everything on a bagel
+   ---------------------------------------------------------------------
+   One sticky canvas, one pool of dots with stable ids, one yellow dot.
+   Scenes only say where dots should be; the engine moves them there.
+
+   API FOR SCENE AUTHORS
+   registerScene(name, def)   name = the step's data-scene. def fields:
+     field   bool   purple field behind the canvas (nav goes light). Paper otherwise.
+     scrub   bool   documentation only: tall steps (.step.tall) get p in 0..1 from scroll.
+     live    bool   redraw every frame while active (rotation, physics).
+     polar   bool   dots travel around the stage center (ring to ring) instead of in straight lines.
+     td      ms     how long dots take to travel in on enter (default 900; plus up to STAG stagger).
+     dur     ms     intro length: t = el / dur, and the engine keeps drawing until it ends.
+     layout(st, p, t, el)   REQUIRED. Called every drawn frame. Place things:
+                            put(id, x, y, r, colourKey, opts) for each visible pool dot
+                              opts: a (alpha 0..1), h (1 = hollow ring), z (Bayer dither
+                              density 0..1, 1 = solid), from: [x, y] spawn point if the dot
+                              was hidden. Any dot not put this frame fades out where it is.
+                            you(x, y, r, a) for the yellow dot (not calling it hides it),
+                              or set YOU.free = true and move YOU.x / YOU.y yourself.
+     tick(st, dt, el, p)    optional physics before layout (dt in ms, capped at 50).
+     under(st, a, t, p, el) optional drawing behind the dots.
+     draw(st, a, t, p, el)  optional drawing above the dots (labels, axes). a = fade-in
+                            0..1; multiply everything you draw by it. Also called for the
+                            previous scene, with a fading 1 to 0 and el = 1e9.
+     over(st, a, t, p, el)  optional drawing above the yellow dot.
+     hit(st, x, y)          optional. Return null or { id, html, dot: poolId | at: [x, y, r] |
+                            rect: [x, y, w, h], keep: id => bool, below: bool (tip under the pointer) }. Tooltip shows html; the
+                            hovered mark gets an ink ring; dots where keep() is false dim.
+                            Default keep for dot: only that dot stays bright.
+     tap(st, x, y)          optional click / tap on the canvas.
+     enter(prev), leave(next)  optional hooks.
+   Globals you can use: ctx, W, H, ST (stage {x, y, w, h, wide, narrow}), C (CSS colour
+   strings by key), RGB (arrays), DATA, DOTS (pool, NDOT = 720; d.x d.y d.r d.a are the
+   drawn values), YOU, PTR (pointer {x, y} or null), EL, scene, prev, RM (reduced motion
+   media query), FF (0..1 how much field is showing), kick() to request a redraw.
+   Helpers: cl, lerp, ease, seg(t, start, dur), pop, approach(cur, tgt, tauMs, eps),
+   txt(text, x, y, {s, w, c, al, a, mono, serif, it, halo}), tw(text, font), line(),
+   dot(), dither(colour, density), ringGeo(st, pad), ringXY(g, i, n, rot, R), ringDotR(R, n),
+   nearDot(x, y, pred, max), usd(v), usdM(v), num(v), FONT(size, weight, kind).
+   Colour keys: ink muted rule bg card field onfield bit mark work deep open p1 p2 p3 quiet
+   shadow you onyou.
+   Pool id conventions: 0..138 film minutes (id = minute - 1), 139..164 the 26 cut minutes,
+   0..54 box office weeks. Everything up to 719 is free to reuse.
+   ===================================================================== */
+const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- DATA, inlined from data/research.json (each figure's source is in that file) ---------- */
+const DATA = {
+  runtime: 139, firstCut: 165, cutMin: 26, cutPct: 16, shootDays: 38, shootDates: 'January to early March 2020',
+  /* the title appears only on three part cards (IMDb crazy credits); part starts from Aaron's own viewing (approximate):
+     12:09, 1:28:11, 2:10:02. Part 3 runs about 2 minutes, then the title card and about 7 minutes of credits (approximate) */
+  parts: [
+    { key: 'open', name: 'Opening, before Part 1', short: 'Opening', from: 1, to: 12, at: '0:00' },
+    { key: 'p1', name: 'Part 1: Everything', short: 'Everything', from: 13, to: 88, at: '12:09' },
+    { key: 'p2', name: 'Part 2: Everywhere', short: 'Everywhere', from: 89, to: 130, at: '1:28:11' },
+    { key: 'p3', name: 'Part 3: All at Once', short: 'All at Once', from: 131, to: 132, at: '2:10:02', approx: 'About 2 minutes, approximate.' },
+    { key: 'cred', name: 'Title card and end credits', short: 'Credits', from: 133, to: 139, approx: 'About 7 minutes, approximate.' }
+  ],
+  notes: { 86: 'A fake ending: "The End" and credits roll', 109: 'Laundry and taxes', 133: 'The full title, run together as one word, over the Chinese title' },
+  /* which universe used which frame shape, each with its source */
+  ratios: [
+    { label: '4:3', r: 4 / 3, name: 'Memories and flashbacks', short: 'Memories', icon: 'rewind', note: 'Cinematographer Larkin Seiple wanted the flashbacks in 4:3 "to feel like a memory" (Awards Radar).' },
+    { label: '1.85:1', r: 1.85, name: 'Everyday life: laundromat and taxes', short: 'Everyday life', icon: 'washer', note: 'The film\'s main frame: the disc lists 1.85:1 with some 2.39:1 scenes (Sound & Vision).' },
+    { label: '2:1', r: 2, name: 'Hot dog fingers universe', short: 'Hot dog fingers', icon: 'hotdog', note: 'Ketchup and mustard tones in a 2:1 frame (CineD, on the film\'s cinematography).' },
+    { label: '2.39:1', r: 2.39, name: 'The big action moments', short: 'Big action', icon: 'film', note: 'Seiple says the frame widens to about 2.35:1 during Waymond\'s fight. 2.39:1 is CinemaScope, as the disc lists it.' }
+  ],
+  box: {
+    budget: 25e6, budgetLow: 14e6, domestic: 77169474, international: 67816884, worldwide: 144986358, worldwideLow: 143.4e6,
+    openingWeekend: 501305, openingTheaters: 10, widest: 2220, biggestWeekend: 6187118, legs: 12.5, budgetWeek: 5,
+    /* [week, Friday start, gross USD, cinemas, running total]; weeks 29 to 44 not reported */
+    weeks: [[1,'2022-03-25',747080,10,747080],[2,'2022-04-01',1640098,38,2387178],[3,'2022-04-08',9121763,1250,11508941],[4,'2022-04-15',10009949,2220,21518890],[5,'2022-04-22',8430773,2133,29949663],[6,'2022-04-29',8292936,2213,38242599],[7,'2022-05-06',5558261,1542,43800860],[8,'2022-05-13',5326696,1726,49127556],[9,'2022-05-20',5186086,1576,54313642],[10,'2022-05-27',4227401,1187,58541043],[11,'2022-06-03',3219527,1434,61760570],[12,'2022-06-10',2199985,1014,63960555],[13,'2022-06-17',1594545,679,65555100],[14,'2022-06-24',908083,524,66463183],[15,'2022-07-01',928376,607,67391559],[16,'2022-07-08',391951,286,67783510],[17,'2022-07-15',241071,170,68024581],[18,'2022-07-22',173889,170,68198470],[19,'2022-07-29',1165837,1490,69364307],[20,'2022-08-05',250648,347,69614955],[21,'2022-08-12',116882,111,69731837],[22,'2022-08-19',62253,72,69794090],[23,'2022-08-26',45342,39,69839432],[24,'2022-09-02',68757,46,69908189],[25,'2022-09-09',52186,46,69960375],[26,'2022-09-16',24037,43,69984412],[27,'2022-09-23',15972,28,70000384],[28,'2022-09-30',8209,28,70008593],[45,'2023-01-27',1477546,1400,71486139],[46,'2023-02-03',712272,935,72198411],[47,'2023-02-10',479219,636,72677630],[48,'2023-02-17',231528,390,72909158],[49,'2023-02-24',181295,309,73090453],[50,'2023-03-03',345749,636,73436202],[51,'2023-03-10',898092,584,74334294],[52,'2023-03-17',1896779,1633,76231073],[53,'2023-03-24',621316,607,76852389],[54,'2023-03-31',227020,253,77079409],[55,'2023-04-07',90065,129,77169474]],
+    weekends12: [[ '2022-03-25',501305,10],['2022-04-01',1078529,38],['2022-04-08',6059263,1250],['2022-04-15',6187118,2220],['2022-04-22',5425446,2133],['2022-04-29',5542515,2213],['2022-05-06',3528416,1542],['2022-05-13',3319646,1726],['2022-05-20',3135928,1576],['2022-05-27',2463491,1187],['2022-06-03',2020893,1434],['2022-06-10',1306056,1434]],
+    milestones: [['2022-03-11','SXSW premiere'],['2022-03-25','Opened in 10 cinemas'],['2022-04-08','Went wide: 1,250 cinemas'],['2022-05-21',"Passed Uncut Gems as A24's top film in the US"],['2022-06-09',"Passed Hereditary as A24's highest-grossing film worldwide ($80M)"],['2022-07-29','Re-release, 1,490 cinemas'],['2022-07-31',"Crossed $100M worldwide, A24's first"],['2023-01-27','Re-release after Oscar nominations, 1,400 cinemas'],['2023-03-12','Won 7 Oscars'],['2023-03-17','Post-Oscars return, 1,633 cinemas']],
+    returns: [19, 45, 52]
+  },
+  oscars: [['Best Picture', true], ['Best Director', true], ['Best Actress (Michelle Yeoh)', true], ['Best Supporting Actor (Ke Huy Quan)', true], ['Best Supporting Actress (Jamie Lee Curtis)', true], ['Best Supporting Actress (Stephanie Hsu)', false], ['Best Original Screenplay', true], ['Best Film Editing (Paul Rogers)', true], ['Best Original Score', false], ['Best Original Song', false], ['Best Costume Design', false]],
+  awards: { wins: 343, noms: 684, sag: 4 },
+  reception: { letterboxd: 4.6, rt: 93, metacritic: 81 }
+};
+
+/* ---------- canvas, palette and fonts (read from CSS through #probe, so the theme flows in) ---------- */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), probe = document.getElementById('probe'), tip = document.getElementById('tip');
+const KEYS = ['ink', 'muted', 'rule', 'bg', 'card', 'field', 'onfield', 'bit', 'mark', 'work', 'deep', 'open', 'p1', 'p2', 'p3', 'quiet', 'shadow', 'you', 'onyou'];
+const C = {}, RGB = {};
+let SANS = 'sans-serif', SERIF = 'serif', MONO = 'monospace';
+const parseRGB = s => { const m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; };
+function pal() { for (const k of KEYS) { const s = getComputedStyle(probe.querySelector('[data-k="' + k + '"]')).color; C[k] = s; RGB[k] = parseRGB(s); }
+  SANS = getComputedStyle(probe.querySelector('.p-sans')).fontFamily; SERIF = getComputedStyle(probe.querySelector('.p-serif')).fontFamily; MONO = getComputedStyle(probe.querySelector('.p-mono')).fontFamily; }
+const FONT = (s, w = 500, kind) => (kind === 'it' ? 'italic ' : '') + w + ' ' + s + 'px ' + (kind === 'mono' ? MONO : kind === 'serif' || kind === 'it' ? SERIF : SANS);
+
+/* ---------- motion: one cubic ease, one gentle overshoot ---------- */
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const seg = (t, s, d) => ease(cl((t - s) / d));
+const pop = (t, s, d) => { const x = cl((t - s) / d), c = 1.3; return x >= 1 ? 1 : 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+let EL = 0, DT = 16, MOV = false;
+function approach(cur, tgt, tau, eps) { if (RM.matches || cur == null || !isFinite(cur)) return tgt; const v = cur + (tgt - cur) * (1 - Math.exp(-DT / tau)); if (Math.abs(v - tgt) <= eps) return tgt; MOV = true; return v; }
+
+/* ---------- drawing helpers ---------- */
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dcache = new Map();
+function dither(col, d) { d = Math.round(cl(d) * 16) / 16; const id = col + d; if (dcache.has(id)) return dcache.get(id); const t = document.createElement('canvas'); t.width = t.height = 8; const g = t.getContext('2d'); g.fillStyle = col;
+  for (let i = 0; i < 16; i++) if (d > (BAYER[i] + .5) / 16) g.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); const p = ctx.createPattern(t, 'repeat'); dcache.set(id, p); return p; }
+const HALO = () => FF > .5 ? C.field : C.bg;
+function txt(t, x, y, o = {}) { const ga = ctx.globalAlpha, a = o.a === undefined ? 1 : o.a; if (a <= 0) return; ctx.globalAlpha = ga * a;
+  ctx.font = (o.it ? 'italic ' : '') + (o.w || 500) + ' ' + (o.s || 14) + 'px ' + (o.serif || o.it ? SERIF : o.mono ? MONO : SANS); ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'alphabetic';
+  if (o.halo !== false) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = o.hc || HALO(); ctx.strokeText(t, x, y); } ctx.fillStyle = C[o.c || (FF > .5 ? 'onfield' : 'ink')] || o.c; ctx.fillText(t, x, y); ctx.globalAlpha = ga; }
+const tw = (t, f) => { ctx.font = f; return ctx.measureText(t).width; };
+const line = (x0, y0, x1, y1, c, w = 1, dash) => { ctx.strokeStyle = C[c] || c; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]); };
+const dot = (x, y, r, c) => { ctx.fillStyle = C[c] || c; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 7); ctx.fill(); };
+const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const usdM = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.0+$/, '') + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v);
+const num = v => Math.round(v).toLocaleString('en-US');
+
+/* ---------- stage: graphic centered on top, card centered below, on every screen ---------- */
+let W = 0, H = 0, DPR = 1, ST = { x: 0, y: 0, w: 100, h: 100, wide: true, narrow: false };
+const steps = [...document.querySelectorAll('.step')];
+let lastK = -1;
+function stage() { const wide = W >= 900, card = lastK >= 0 ? steps[lastK].querySelector('.card') : null;
+  const T = card ? (parseFloat(card.style.top) || H * .6) : H * (wide ? .58 : .56), top = wide ? 76 : 62, gx = wide ? Math.max(24, W * .05) : 12, w = Math.min(W - 2 * gx, 1120);
+  ST = { x: (W - w) / 2, y: top, w, h: Math.max(150, T - top - (wide ? 22 : 12)), wide, narrow: W < 560 }; }
+function placeCards() { document.querySelectorAll('.step .card').forEach(c => { const ch = c.offsetHeight, st = c.closest('.step'); c.style.top = Math.round(Math.max(H * (W >= 900 ? .5 : .56), H - ch - 86)) + 'px';
+  /* a tall card on a short phone needs a longer step, so it can stick while you read it */
+  st.style.minHeight = Math.round(Math.max(H * (st.classList.contains('tall') ? 2.5 : 1.18), H * .62 + ch + H * (st.classList.contains('tall') ? 1.5 : .45))) + 'px'; }); }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); placeCards(); stage(); dirty = true; }
+
+/* ring geometry shared by many scenes */
+function ringGeo(st, pad) { pad = pad === undefined ? (st.wide ? 30 : 22) : pad; const cx = st.x + st.w / 2, cy = st.y + st.h / 2; return { cx, cy, R: Math.max(40, Math.min(st.w, st.h) / 2 - pad) }; }
+const ringA = (i, n, rot = 0) => -Math.PI / 2 + (i / n) * Math.PI * 2 + rot;
+const ringXY = (g, i, n, rot = 0, R = g.R) => { const a = ringA(i, n, rot); return [g.cx + Math.cos(a) * R, g.cy + Math.sin(a) * R]; };
+const ringDotR = (R, n) => cl(Math.PI * 2 * R / n * .34, 1.7, 6);
+
+/* ---------- the dot pool ---------- */
+const NDOT = 720, DOTS = [], TD_DEFAULT = 900, STAG = 280;
+for (let i = 0; i < NDOT; i++) DOTS.push({ i, x: 0, y: 0, r: 0, cr: 0, cg: 0, cb: 0, a: 0, h: 0, z: 1, sx: 0, sy: 0, sr: 0, sc: [0, 0, 0], sa: 0, sh: 0, sz: 1, tx: 0, ty: 0, tr: 0, tc: [0, 0, 0], ta: 0, th: 0, tz: 1, fx: null, fy: null, del: 0 });
+const YOU = { x: 0, y: 0, r: 7, a: 0, sx: 0, sy: 0, sr: 7, sa: 0, tx: 0, ty: 0, tr: 7, ta: 0, free: false };
+function put(i, x, y, r, c, o) { const d = DOTS[i]; if (!d) return; d.tx = x; d.ty = y; d.tr = r; d.tc = typeof c === 'string' ? (RGB[c] || RGB.ink) : c;
+  d.ta = o && o.a !== undefined ? o.a : 1; d.th = o && o.h || 0; d.tz = o && o.z !== undefined ? o.z : 1; if (o && o.from) { d.fx = o.from[0]; d.fy = o.from[1]; } }
+function you(x, y, r = 7, a = 1) { YOU.tx = x; YOU.ty = y; YOU.tr = r; YOU.ta = a; }
+function snapshot() { for (const d of DOTS) { d.sx = d.x; d.sy = d.y; d.sr = d.r; d.sc = [d.cr, d.cg, d.cb]; d.sa = d.a; d.sh = d.h; d.sz = d.z; }
+  YOU.sx = YOU.x; YOU.sy = YOU.y; YOU.sr = YOU.r; YOU.sa = YOU.a; YOU.free = false; }
+function delays() { const S = SC[scene], cx = ST.x + ST.w / 2, cy = ST.y + ST.h / 2;
+  for (const d of DOTS) { const vis = d.sa > .02, x = vis ? d.sx : d.tx, y = vis ? d.sy : d.ty, f = ((Math.atan2(y - cy, x - cx) + Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2); d.del = S.stagger ? S.stagger(d, f) : f * STAG; } }
+function updateDots(el, td, pol) { let busy = false; const pcx = ST.x + ST.w / 2, pcy = ST.y + ST.h / 2;
+  for (const d of DOTS) { const k = RM.matches ? 1 : ease(cl((el - d.del) / td)); if (k < 1 && (d.ta > 0 || d.sa > 0)) busy = true;
+    let sx = d.sx, sy = d.sy, sr = d.sr, sc = d.sc, sh = d.sh, sz = d.sz;
+    if (d.sa < .02) { if (d.fx !== null) { sx = d.fx; sy = d.fy; sr = d.tr * .6; } else { sx = d.tx; sy = d.ty; sr = 0; } sc = d.tc; sh = d.th; sz = d.tz; }
+    if (pol && d.sa >= .02 && k < 1) { const r0 = Math.hypot(sx - pcx, sy - pcy), r1 = Math.hypot(d.tx - pcx, d.ty - pcy), a0 = Math.atan2(sy - pcy, sx - pcx), a1 = Math.atan2(d.ty - pcy, d.tx - pcx), da = ((a1 - a0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI, an = a0 + da * k, rr = r0 + (r1 - r0) * k;
+      d.x = pcx + Math.cos(an) * rr; d.y = pcy + Math.sin(an) * rr; } else { d.x = sx + (d.tx - sx) * k; d.y = sy + (d.ty - sy) * k; }
+    d.r = sr + (d.tr - sr) * k; d.a = d.sa + (d.ta - d.sa) * k; d.h = sh + (d.th - sh) * k; d.z = sz + (d.tz - sz) * k;
+    d.cr = sc[0] + (d.tc[0] - sc[0]) * k; d.cg = sc[1] + (d.tc[1] - sc[1]) * k; d.cb = sc[2] + (d.tc[2] - sc[2]) * k; }
+  return busy; }
+function updateYou(el, td) { if (YOU.free) return false; const k = RM.matches ? 1 : ease(cl(el / td)); let sx = YOU.sx, sy = YOU.sy, sr = YOU.sr;
+  if (YOU.sa < .02) { sx = YOU.tx; sy = YOU.ty; sr = 0; }
+  YOU.x = sx + (YOU.tx - sx) * k; YOU.y = sy + (YOU.ty - sy) * k; YOU.r = sr + (YOU.tr - sr) * k; YOU.a = YOU.sa + (YOU.ta - YOU.sa) * k; return k < 1; }
+function drawDots() { const keep = HOVD && HA > 0 ? HOVD.keep : null, dk = keep ? .62 * HA : 0;
+  for (const d of DOTS) { if (d.a < .004 || d.r < .15) continue; let al = d.a; if (dk && !keep(d.i)) al *= 1 - dk;
+    const col = 'rgb(' + (d.cr | 0) + ',' + (d.cg | 0) + ',' + (d.cb | 0) + ')';
+    if (d.h < .999) { ctx.globalAlpha = al * (1 - d.h); ctx.fillStyle = d.z < .97 ? dither(col, d.z) : col; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill(); }
+    if (d.h > .001) { ctx.globalAlpha = al * d.h; ctx.strokeStyle = col; ctx.lineWidth = Math.min(1.5, d.r * .6); ctx.beginPath(); ctx.arc(d.x, d.y, Math.max(.5, d.r - .7), 0, 7); ctx.stroke(); } }
+  ctx.globalAlpha = 1; }
+function drawYou() { if (YOU.a < .01 || YOU.r < .2) return; ctx.globalAlpha = YOU.a; dot(YOU.x, YOU.y, YOU.r, 'you'); ctx.strokeStyle = C.onyou; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; }
+function nearDot(px, py, pred, max = 16) { let best = -1, bd = max; for (const d of DOTS) { if (d.a < .3 || (pred && !pred(d))) continue; const dd = Math.hypot(d.x - px, d.y - py) - d.r; if (dd < bd) { bd = dd; best = d.i; } } return best; }
+
+/* ---------- scenes ---------- */
+const SC = {};
+function registerScene(name, def) { SC[name] = Object.assign({ td: TD_DEFAULT, dur: 0, field: false, live: false }, def); }
+
+/* ---------- hover and tap: every chart explains itself ---------- */
+let PTR = null, HOV = null, HOVD = null, HA = 0, tipOn = false, tipT = 0, tipHTML = '';
+function hideTip() { cv.classList.remove('hov'); if (!tipOn) return; tipOn = false; tip.classList.remove('show'); clearTimeout(tipT); tipT = setTimeout(() => { if (!tipOn) { tip.hidden = true; tipHTML = ''; } }, 200); }
+function hover() { const S = SC[scene]; HOV = PTR && S && S.hit ? S.hit(ST, PTR.x, PTR.y) : null;
+  if (HOV) { if (!HOV.keep && HOV.dot !== undefined) { const k = HOV.dot; HOV.keep = i => i === k; } HOVD = HOV; }
+  if (!HOV) { hideTip(); return; } cv.classList.add('hov');
+  if (HOV.html !== tipHTML) tip.innerHTML = tipHTML = HOV.html;
+  const fresh = !tipOn; if (fresh) { clearTimeout(tipT); tip.hidden = false; }
+  const w = tip.offsetWidth, h = tip.offsetHeight; let x = PTR.x + 16, y = HOV.below ? PTR.y + 22 : PTR.y - h - 14; if (x + w > W - 8) x = PTR.x - w - 16; if (y < 8) y = PTR.y + 20; x = Math.max(8, x); y = Math.min(H - h - 8, y);
+  const tf = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+  if (fresh) { tip.style.transition = 'none'; tip.style.transform = tf; void tip.offsetWidth; tip.style.transition = ''; tip.classList.add('show'); tipOn = true; } else if (tip.style.transform !== tf) tip.style.transform = tf; }
+function drawHover() { const D = HOVD; if (!D || HA <= 0) return; ctx.globalAlpha = HA; ctx.strokeStyle = FF > .5 ? C.onfield : C.ink; ctx.lineWidth = 1.5;
+  let ring = null; if (D.dot !== undefined && DOTS[D.dot]) { const d = DOTS[D.dot]; ring = [d.x, d.y, d.r]; } else if (D.at) ring = D.at;
+  if (ring) { ctx.beginPath(); ctx.arc(ring[0], ring[1], ring[2] + 4, 0, 7); ctx.stroke(); }
+  if (D.rect) { const [x, y, w, h] = D.rect; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x + .5, y + .5, w, h, 4); else ctx.rect(x + .5, y + .5, w, h); ctx.stroke(); }
+  ctx.globalAlpha = 1; }
+const ptrAt = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top, type: e.pointerType }; };
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; PTR = ptrAt(e); hover(); dirty = true; });
+cv.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; PTR = null; hover(); dirty = true; });
+cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; PTR = ptrAt(e); hover(); dirty = true; });
+cv.addEventListener('click', e => { const S = SC[scene]; if (S && S.tap) { const p = ptrAt(e); S.tap(ST, p.x, p.y); dirty = true; } });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target !== cv && PTR) { PTR = null; hover(); dirty = true; } });
+
+/* ---------- scroll: which step is on, and how far through a tall one ---------- */
+let scene = null, prev = null, OST = null, OP = 0, enterAt = 0, prog = 0, sp = 0, dirty = true, moving = false, lastNow = 0, needDel = false, FF = 0, FF0 = 0;
+const kick = () => { dirty = true; };
+const PARTS = [...document.querySelectorAll('.part')].map(el => [el, steps.findIndex(s => el.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)]).filter(x => x[1] >= 0);
+function measure() { const ln = H * .84; let k = 0;
+  for (let j = 0; j < steps.length; j++) { const c = steps[j].querySelector('.card') || steps[j]; if (c.getBoundingClientRect().top <= ln) k = j; }
+  /* a part opener hides the swap: once its middle passes the middle of the screen, the next scene starts arriving behind it (Builder B) */
+  for (const [el, nk] of PARTS) { if (nk > k) { const r = el.getBoundingClientRect(); if (r.top + r.height / 2 < H * .5) k = nk; } }
+  const el = steps[k]; let p = 0;
+  if (el.classList.contains('tall')) { const r = el.getBoundingClientRect(), c = el.querySelector('.card'), T = parseFloat(c.style.top) || H * .6;
+    p = cl((-r.top + H * .04) / Math.max(1, r.height - T - c.offsetHeight - H * .12)); if (p > .996) p = 1; if (p < .004) p = 0; }
+  return { sc: el.dataset.scene, p, k }; }
+function switchScene(name, now, p, ost) { const old = scene && SC[scene]; if (old && old.leave) old.leave(name);
+  prev = scene; OST = ost || ST; OP = sp; scene = name; enterAt = now; document.body.dataset.scene = name; snapshot(); FF0 = FF; needDel = true;
+  HOV = HOVD = null; HA = 0; hideTip(); prog = sp = p; const S = SC[name]; if (S && S.enter) S.enter(prev); dirty = true; }
+
+function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matches ? 1e9 : now - enterAt; EL = el; MOV = false;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); sp = approach(sp, prog, 85, 2e-4);
+  const ft = S.field ? 1 : 0; FF = RM.matches ? ft : FF0 + (ft - FF0) * seg(el, 0, 700);
+  ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (FF > .004) { ctx.fillStyle = FF > .996 ? C.field : dither(C.field, FF); ctx.fillRect(0, 0, W, H); }
+  const t = cl(el / (S.dur || 1200)), dt = Math.min(DT, 50);
+  if (S.tick) S.tick(ST, dt, el, sp);
+  for (const d of DOTS) { d.ta = 0; d.fx = null; } YOU.ta = 0;
+  S.layout(ST, sp, t, el);
+  if (needDel) { delays(); needDel = false; }
+  const b1 = updateDots(el, S.td, S.polar), b2 = updateYou(el, S.td);
+  const P = prev && SC[prev], fo = P && !RM.matches && el < 440 ? 1 - ease(cl(el / 420)) : 0, a = RM.matches ? 1 : seg(el, 120, 420);
+  if (fo > 0 && P.under) { ctx.save(); P.under(OST || ST, fo, 1, OP, 1e9); ctx.restore(); }
+  if (S.under) { ctx.save(); S.under(ST, a, t, sp, el); ctx.restore(); }
+  drawDots();
+  if (fo > 0 && P.draw) { ctx.save(); P.draw(OST || ST, fo, 1, OP, 1e9); ctx.restore(); }
+  if (S.draw) { ctx.save(); S.draw(ST, a, t, sp, el); ctx.restore(); }
+  drawYou();
+  if (S.over) { ctx.save(); S.over(ST, a, t, sp, el); ctx.restore(); }
+  ctx.globalAlpha = 1;
+  if (PTR) hover(); HA = approach(HA, HOV ? 1 : 0, 70, .01); if (!HOV && HA <= 0) HOVD = null;
+  drawHover();
+  moving = MOV || b1 || b2 || el < Math.max(S.dur || 0, S.td + STAG, 760) + 80; }
+
+function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now; const m = measure();
+  const ost = ST; if (m.k !== lastK) { lastK = m.k; steps.forEach((s, j) => s.classList.toggle('on', j === m.k)); stage(); }
+  if (m.sc !== scene) switchScene(m.sc, now, m.p, ost);
+  if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; dirty = true; }
+  const S = SC[scene];
+  if (dirty || moving || (S && S.live && !RM.matches)) { dirty = false; render(now); }
+  requestAnimationFrame(frame); }
+
+/* the googly eyes on the cards look at the cursor; they settle back to rest when it leaves, on touch, and stay still for reduced motion */
+{ const eyes = [...document.querySelectorAll('.card .eye')], rest = e => { e.style.removeProperty('--ex'); e.style.removeProperty('--ey'); }; let raf = 0, last = null;
+  const look = () => { raf = 0; if (!last || RM.matches) return; for (const e of eyes) { const b = e.getBoundingClientRect(); if (b.bottom < -40 || b.top > H + 40) continue;
+      const dx = last.x - (b.left + b.width / 2), dy = last.y - (b.top + b.height / 2), m = Math.hypot(dx, dy) || 1, k = Math.min(4.5, m / 18) / m;
+      e.style.setProperty('--ex', (dx * k).toFixed(1) + 'px'); e.style.setProperty('--ey', (dy * k).toFixed(1) + 'px'); } };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; last = { x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+  addEventListener('scroll', () => { if (last && !raf) raf = requestAnimationFrame(look); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { last = null; eyes.forEach(rest); });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { last = null; eyes.forEach(rest); } }, { passive: true });
+  RM.addEventListener('change', () => eyes.forEach(rest)); }
+
+function boot() { pal(); resize(); addEventListener('resize', resize);
+  const refresh = () => { pal(); dcache.clear(); placeCards(); stage(); dirty = true; };
+  new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
+  RM.addEventListener('change', () => { dirty = true; });
+  if (document.fonts) document.fonts.ready.then(refresh);
+  requestAnimationFrame(frame); }
+
+/* =====================================================================
+   scenes-a.js  (Builder A)  hero, minutes, pull, cut, jump
+   Shared for Builder B: partOf(m), minuteHTML(m), minutesRing(st), PULL (the
+   distractions and their tug, reusable in "here" with a strength 0..1).
+   ===================================================================== */
+const N_MIN = DATA.runtime;
+const partOf = m => DATA.parts.find(p => m >= p.from && m <= p.to) || DATA.parts[DATA.parts.length - 1];
+/* credits get their own quiet segment: hollow gray dots */
+const partPut = (i, x, y, r) => { const P = partOf(i + 1); put(i, x, y, r, P.key === 'cred' ? 'open' : P.key, P.key === 'cred' ? { h: 1 } : undefined); };
+function minuteHTML(m, extra) { const p = partOf(m); let s = '<b>Minute ' + m + '</b><span class="m">' + (p.key === 'open' ? 'The untitled opening, before Part 1' : p.name) + '</span>';
+  const bits = []; if (m === p.from && p.at && p.key !== 'open') bits.push(p.short + ' starts around ' + p.at); if (p.approx) bits.push(p.approx); if (m <= 10) bits.push('The first ten minutes: a whirlwind'); if (DATA.notes[m]) bits.push(DATA.notes[m]); if (extra) bits.push(extra);
+  return s + bits.join('<br>'); }
+const minutesRing = st => ringGeo(st, st.wide ? 46 : 34);
+const youR = g => cl(g.R * .05, 6, 10);
+/* a seeded random, so every visit tugs the same way */
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+
+/* ---------- 0. hero: a slow drum of 139 dots on the field, you in the hole ---------- */
+registerScene('hero', { field: true, live: true, polar: true, td: 1100, dur: 1700,
+  layout(st, p, t, el) { const g = ringGeo(st, st.wide ? 26 : 18), r = ringDotR(g.R, N_MIN) * 1.08, rot = RM.matches ? 0 : el / 1000 * (Math.PI * 2 / 120);
+    for (let i = 0; i < N_MIN; i++) { const wob = RM.matches ? 0 : Math.sin(el / 900 + i * .45) * g.R * .008 * cl(g.R / 320, .3, 1), [x, y] = ringXY(g, i, N_MIN, rot, g.R + wob); put(i, x, y, r, 'bit'); }
+    you(g.cx, g.cy + (RM.matches ? 0 : Math.sin(el / 1100) * 3), youR(g) * 1.2); },
+  draw(st, a, t, p, el) { const e = a * seg(el, 1100, 500); if (e <= 0) return; const x = YOU.x + YOU.r + 6, y = YOU.y;
+    ctx.globalAlpha = e; line(x, y + .5, x + 22, y + .5, 'onfield', 1.5); txt('you', x + 28, y + 5, { s: 14, w: 600, mono: 1, c: 'onfield', halo: false }); ctx.globalAlpha = 1; },
+  hit(st, x, y) { if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 12) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], html: '<b>You</b>More exactly, your attention.' };
+    const i = nearDot(x, y, d => d.i < N_MIN); return i >= 0 ? { id: 'h' + i, dot: i, html: '<b>Minute ' + (i + 1) + '</b>One of 139.' } : null; }
+});
+
+/* ---------- 1. minutes: the ring on paper, colored by part ---------- */
+/* [line 1, line 2, align, minute to anchor at] ; Part 3 is two minutes long, so its label sits a little before it */
+const PART_LAB = { open: ['Opening', '', 'left', 6.5], p1: ['Part 1', 'Everything', 'right', 50], p2: ['Part 2', 'Everywhere', 'left', 109.5], p3: ['Part 3', 'All at Once', 'left', 124], cred: ['Credits', '', 'center', 136.5] };
+function partLabels(g, a, r) { const fs = g.R > 170 ? 15 : 13, small = g.R < 125;
+  for (const P of DATA.parts) { const L = PART_LAB[P.key], an = ringA(L[3] - 1, N_MIN), top = P.key === 'open' || P.key === 'p3' || P.key === 'cred', rr = g.R - r - (g.R > 170 ? 22 : small ? 10 : 16) - (top ? (small ? 6 : 14) : 0), x = g.cx + Math.cos(an) * rr, y = g.cy + Math.sin(an) * rr, [l1, l2, al] = L;
+    const dy = top ? 8 : P.key === 'p2' && small ? -8 : 0;
+    if (small) { txt(l2 || l1, x, y + dy, { s: 13, w: 700, al, a }); continue; }
+    txt(l1, x, y + dy, { s: fs, w: 700, al, a }); if (l2) txt(l2, x, y + dy + fs + 3, { s: fs, w: 500, al, a, c: 'muted' }); } }
+function partTicks(g, a, r) { ctx.globalAlpha = a;
+  for (const P of DATA.parts) { const an = ringA(P.from - 1.5, N_MIN), c = Math.cos(an), s = Math.sin(an), r0 = g.R + r + 3, r1 = g.R + r + 12;
+    line(g.cx + c * r0, g.cy + s * r0, g.cx + c * r1, g.cy + s * r1, 'ink', 1.5);
+    if (!P.at) continue; const lab = P.at, lx = g.cx + c * (r1 + 6), ly = g.cy + s * (r1 + 6) + 4.5 + (s > .5 ? 6 : s < -.5 ? -2 : 0);
+    txt(lab, lx, ly, { s: 13, w: 500, mono: 1, c: 'muted', al: c > .3 ? 'left' : c < -.3 ? 'right' : 'center', a }); }
+  ctx.globalAlpha = 1; }
+function centerCount(g, a, n, sub) { const fs = Math.round(cl(g.R * .25, 30, 60)); txt(String(n), g.cx, g.cy + g.R * .08 + fs * .3, { s: fs, w: 700, al: 'center', a });
+  txt(sub, g.cx, g.cy + g.R * .08 + fs * .3 + 20, { s: 14, w: 500, al: 'center', c: 'muted', a }); }
+registerScene('minutes', { polar: true, td: 1000, dur: 1400,
+  layout(st) { const g = minutesRing(st), r = ringDotR(g.R, N_MIN); for (let i = 0; i < N_MIN; i++) { const [x, y] = ringXY(g, i, N_MIN); partPut(i, x, y, r); }
+    you(g.cx, g.cy - g.R * .3, youR(g)); },
+  draw(st, a) { const g = minutesRing(st), r = ringDotR(g.R, N_MIN); partTicks(g, a, r); partLabels(g, a, r); centerCount(g, a, 139, 'minutes'); },
+  hit(st, x, y) { const g = minutesRing(st); if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 10) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], html: '<b>You</b>About to watch all 139 minutes.' };
+    const i = nearDot(x, y, d => d.i < N_MIN); if (i < 0) return null; const P = partOf(i + 1); return { id: 'm' + i, dot: i, below: DOTS[i].y < g.cy - g.R * .55, keep: j => j < N_MIN && partOf(j + 1) === P, html: minuteHTML(i + 1) }; }
+});
+
+/* ---------- 2. pull: six distractions take turns tugging you out of the ring (illustrative) ---------- */
+const PULL = {
+  names: ['Taxes', 'Laundry', 'The party', 'Her father', 'Her daughter', 'Her husband'],
+  act: 0, since: 0, until: 0, best: 0, vx: 0, vy: 0, trail: [], forced: -1, s: 1,
+  geo(st) { const rx = st.w / 2 - (st.narrow ? 38 : st.wide ? 80 : 56), ry = st.h / 2 - 22, m = minutesRing(st), R = Math.min(m.R, ry / 1.3, rx / 1.32), g = { cx: m.cx, cy: m.cy, R };
+    g.rx = Math.min(rx, R * (st.wide ? 1.85 : 1.4)); g.ry = Math.min(ry, R * 1.32); return g; },
+  pos(g, i, el) { const an = (i + .5) / 6 * Math.PI * 2 - Math.PI / 2 + (RM.matches ? 0 : el * .00011 + .12 * Math.sin(el / 1700 + i * 2)); return [g.cx + Math.cos(an) * g.rx, g.cy + Math.sin(an) * g.ry]; },
+  reset(el) { this.since = el; this.until = el + 700; this.best = 0; this.trail = []; this.vx = this.vy = 0; },
+  /* strength 0..1: 1 tugs fully, 0 lets you settle in the middle (Builder B's "here") */
+  tick(st, dt, el, strength = 1) { const g = this.geo(st); this.s = strength; let f = -1;
+    if (PTR) for (let i = 0; i < 6; i++) { const [x, y] = this.pos(g, i, el); if (Math.hypot(PTR.x - x, PTR.y - y) < 60) f = i; }
+    const sw = j => { this.best = Math.max(this.best, el - this.since); this.act = j; this.since = el; };
+    if (f >= 0) { if (f !== this.act) sw(f); this.until = el + 500; }
+    else if (el > this.until) { sw((this.act + 1 + Math.floor(rnd() * 5)) % 6); this.until = el + 420 + rnd() * 680; }
+    this.forced = f; YOU.free = true; YOU.a = Math.min(1, YOU.a + dt / 300); YOU.r = youR(g);
+    if (RM.matches) { YOU.x = g.cx; YOU.y = g.cy; return; }
+    const [dx, dy] = this.pos(g, this.act, el), k = (f >= 0 ? .8 : .68) * strength, tx = g.cx + (dx - g.cx) * k, ty = g.cy + (dy - g.cy) * k;
+    for (let s = dt; s > 0; s -= 16) { const h = Math.min(16, s) / 1000, ax = 70 * (tx - YOU.x) - 5.4 * this.vx, ay = 70 * (ty - YOU.y) - 5.4 * this.vy; this.vx += ax * h; this.vy += ay * h; YOU.x += this.vx * h; YOU.y += this.vy * h; }
+    this.trail.push([YOU.x, YOU.y]); if (this.trail.length > 28) this.trail.shift(); },
+  longest(el) { if (el > 1e8) return this.lastL || 0; return (this.lastL = Math.max(this.best, el - this.since) / 1000); },
+  draw(st, a, el) { const g = this.geo(st), s = this.s; ctx.globalAlpha = a;
+    /* your trail: the same dot, smaller the older it is */
+    this.trail.forEach(([x, y], i) => { const k = i / this.trail.length; dot(x, y, YOU.r * (.15 + .55 * k), 'you'); });
+    for (let i = 0; i < 6; i++) { const [x, y] = this.pos(g, i, el), on = i === this.act && !RM.matches && s > .05;
+      if (on) { const mx = (x + YOU.x) / 2, my = (y + YOU.y) / 2 + 14; ctx.globalAlpha = a * .55 * s; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(mx, my, YOU.x, YOU.y); ctx.stroke(); ctx.globalAlpha = a; }
+      const q = a * (.45 + .55 * s); ctx.globalAlpha = q; dot(x, y, on ? 8 : 6, on ? 'ink' : 'muted');
+      if (on) { ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 12 + 2 * Math.sin(el / 120), 0, 7); ctx.stroke(); }
+      ctx.globalAlpha = 1; const lw = tw(this.names[i], FONT(13, on ? 700 : 600)), lx = cl(x, st.x + lw / 2 + 2, st.x + st.w - lw / 2 - 2), ly = y < g.cy - 4 ? y - 16 : y + 25;
+      txt(this.names[i], lx, ly, { s: 13, w: on ? 700 : 600, al: 'center', a: q, c: on ? 'ink' : 'muted' }); }
+    ctx.globalAlpha = 1; },
+  hit(st, x, y, el) { const g = this.geo(st); for (let i = 0; i < 6; i++) { const [px, py] = this.pos(g, i, el); if (Math.hypot(px - x, py - y) < 18) return { id: 'd' + i, at: [px, py, 8], keep: () => false, html: '<b>' + this.names[i] + '</b>Illustrative, not data. Get close and it tugs harder.' }; } return null; }
+};
+registerScene('pull', { live: true, polar: true, td: 1000, dur: 1400,
+  enter() { PULL.reset(0); },
+  tick(st, dt, el) { PULL.tick(st, dt, el, seg(el, 500, 500)); },
+  layout(st) { const g = PULL.geo(st), r = ringDotR(g.R, N_MIN); for (let i = 0; i < N_MIN; i++) { const [x, y] = ringXY(g, i, N_MIN); put(i, x, y, i < 10 ? r * 1.55 : r, i < 10 ? 'work' : 'p1', i < 10 ? undefined : { a: .42 }); } },
+  over(st, a, t, p, el) { const g = PULL.geo(st), e = a * (el > 1e8 ? 1 : seg(el, 700, 500)); if (e <= 0) return;
+    const y = g.cy + g.R * .3; if (RM.matches) { /* wrapped to fit inside the ring, clear of the side labels */ fitLines('Pulls paused for reduced motion', g.R * 1.3, FONT(13, 500)).forEach((l, i) => txt(l, g.cx, y + i * 17, { s: 13, w: 500, al: 'center', c: 'muted', a: e })); return; }
+    txt('Longest on one thing', g.cx, y, { s: 13, w: 500, al: 'center', c: 'muted', a: e });
+    txt(PULL.longest(el).toFixed(1) + 's', g.cx, y + 26, { s: 22, w: 600, mono: 1, al: 'center', a: e });
+    txt('illustrative', g.cx, y + 45, { s: 13, w: 500, al: 'center', c: 'muted', a: e }); },
+  draw(st, a, t, p, el) { PULL.draw(st, a * seg(el, 300, 500), el); },
+  hit(st, x, y) { const d = PULL.hit(st, x, y, EL); if (d) return d; if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 10) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: '<b>You</b>Getting pulled around.' };
+    const i = nearDot(x, y, d => d.i < N_MIN); return i >= 0 ? { id: 'm' + i, dot: i, keep: j => j < 10, html: minuteHTML(i + 1) } : null; }
+});
+
+/* ---------- 3. cut: the first cut's 165 minutes, then 26 fall through the hole (scrubbed) ---------- */
+const CUT = (() => { const n = DATA.firstCut, cut = new Set(), posMin = [], posCut = []; for (let c = 0; c < DATA.cutMin; c++) cut.add(Math.floor((c + .5) * n / DATA.cutMin));
+  for (let q = 0; q < n; q++) (cut.has(q) ? posCut : posMin).push(q); return { n, posMin, posCut }; })();
+const cutQ = (p, c) => cl((p - (.1 + c / DATA.cutMin * .36)) / .2);
+const cutClose = p => seg(p, .48, .4);
+const CUT_HTML = '<b>A cut minute</b>One of about 26 minutes cut from a first cut of about 165, or 16%.<span class="m">Which minutes isn\'t public, so they\'re spread evenly. Source: editor Paul Rogers.</span>';
+function dayTicks(g, a, hiK) { const n = DATA.shootDays, a0 = Math.PI * .5 - Math.PI * .36, a1 = Math.PI * .5 + Math.PI * .36, r0 = g.R * .7, r1 = g.R * .78; ctx.globalAlpha = a;
+  for (let k = 0; k < n; k++) { const an = a1 - (a1 - a0) * k / (n - 1), c = Math.cos(an), s = Math.sin(an); line(g.cx + c * r0, g.cy + s * r0, g.cx + c * r1, g.cy + s * r1, k === hiK ? 'ink' : 'muted', k === hiK ? 2.5 : 1.5); }
+  ctx.globalAlpha = 1; txt(g.R < 130 ? '38 days' : '38 days of shooting', g.cx, g.cy + g.R * .5, { s: 13, w: 600, al: 'center', c: 'muted', a, halo: false }); return { a0, a1, r0, r1 }; }
+registerScene('cut', { scrub: true, polar: true, td: 1000, dur: 1200,
+  layout(st, p) { const g = minutesRing(st), cs = cutClose(p), r = lerp(ringDotR(g.R, CUT.n), ringDotR(g.R, N_MIN), cs);
+    for (let i = 0; i < N_MIN; i++) { const an = lerp(ringA(CUT.posMin[i], CUT.n), ringA(i, N_MIN), cs); partPut(i, g.cx + Math.cos(an) * g.R, g.cy + Math.sin(an) * g.R, r); }
+    for (let c = 0; c < DATA.cutMin; c++) { const q = cutQ(p, c), e = ease(q), an = ringA(CUT.posCut[c], CUT.n), x = g.cx + Math.cos(an) * g.R, y = g.cy + Math.sin(an) * g.R;
+      if (q >= 1) continue; put(N_MIN + c, lerp(x, g.cx, e), lerp(y, g.cy, e), r * (1.2 - .9 * e), 'ink', { z: 1 - seg(q, .4, .55) }); }
+    you(g.cx, g.cy, youR(g)); },
+  under(st, a) { dayTicks(minutesRing(st), a * .9, CUT.hiDay); },
+  draw(st, a, t, p) { const g = minutesRing(st); let gone = 0; for (let c = 0; c < DATA.cutMin; c++) if (cutQ(p, c) > .55) gone++;
+    const n = CUT.n - gone, fs = Math.round(cl(g.R * .22, 28, 54)), y = g.cy - g.R * .3;
+    txt(String(n), g.cx, y, { s: fs, w: 700, al: 'center', a, mono: 0 }); txt(n === CUT.n ? 'minutes in the first cut (about)' : n === N_MIN ? 'minutes in the final cut, 16% shorter' : 'minutes', g.cx, y + 20, { s: 14, w: 500, al: 'center', c: 'muted', a }); },
+  hit(st, x, y) { const g = minutesRing(st), dc = Math.hypot(x - g.cx, y - g.cy), an = Math.atan2(y - g.cy, x - g.cx); CUT.hiDay = -1;
+    const i = nearDot(x, y, d => d.i < N_MIN + DATA.cutMin); if (i >= N_MIN) return { id: 'c' + i, dot: i, keep: j => j >= N_MIN && j < N_MIN + DATA.cutMin, html: CUT_HTML };
+    if (i >= 0) return { id: 'm' + i, dot: i, html: minuteHTML(i + 1, 'Kept in the final cut') };
+    const a0 = Math.PI * .5 - Math.PI * .36, a1 = Math.PI * .5 + Math.PI * .36;
+    if (dc > g.R * .64 && dc < g.R * .84 && an > a0 - .03 && an < a1 + .03) { const k = Math.round((a1 - cl(an, a0, a1)) / (a1 - a0) * (DATA.shootDays - 1)); CUT.hiDay = k;
+      return { id: 'day' + k, keep: () => false, html: '<b>Shooting day ' + (k + 1) + ' of 38</b>' + DATA.shootDates + '.' }; }
+    if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 10) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: '<b>You</b>Watching what stays.' };
+    return null; }
+});
+CUT.hiDay = -1;
+
+/* ---------- 4. jump: the ring breaks into four frame shapes; you hop between them ---------- */
+function framesGeo(st) { const gap = st.wide ? 48 : 22, edge = st.wide ? 0 : 18, lab = st.narrow ? 38 : 44, top = 28, chMax = (st.h - top - gap - 2 * lab) / 2, fh = Math.max(30, Math.min(chMax, (st.w - gap - 2 * edge) / 2 / 2.39, st.wide ? 200 : 999)), cw = fh * 2.39, x0 = st.x + (st.w - 2 * cw - gap) / 2;
+  const used = 2 * fh + 2 * lab + gap, y0 = st.y + top + Math.max(0, (st.h - top - used) / 2);
+  return DATA.ratios.map((R, k) => { const col = k % 2, row = k >> 1, w = fh * R.r, cx = x0 + col * (cw + gap) + cw / 2, y = y0 + row * (fh + lab + gap); return Object.assign({ k, x: cx - w / 2, y, w, h: fh, cx, cy: y + fh / 2 }, R); }); }
+const FRAME_N = (() => { const per = DATA.ratios.map(R => 2 * (R.r + 1)), tot = per.reduce((s, v) => s + v, 0), n = per.map(v => Math.round(N_MIN * v / tot)); n[3] += N_MIN - n.reduce((s, v) => s + v, 0); return n; })();
+/* you land in the lower right of a frame, so its icon stays in view */
+const land = f => [f.cx + f.w * .32, f.cy + f.h * .2];
+/* small original icons in the dot style: dotted outlines of everyday things, no stills or likenesses */
+function frameIcon(f, a) { const s = f.h * .42, cx = f.cx, cy = f.cy, gap = Math.max(3.6, s * .11); ctx.save(); ctx.globalAlpha = a * .95; ctx.strokeStyle = C.p2; ctx.fillStyle = C.p2; ctx.lineWidth = Math.max(2, s * .06); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([.01, gap]);
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.stroke(); };
+  if (f.icon === 'rewind') { for (const ox of [-s * .5, 0]) { ctx.beginPath(); ctx.moveTo(cx + ox, cy); ctx.lineTo(cx + ox + s * .5, cy - s * .36); ctx.lineTo(cx + ox + s * .5, cy + s * .36); ctx.closePath(); ctx.stroke(); } }
+  else if (f.icon === 'washer') { rr(cx - s * .52, cy - s * .55, s * 1.04, s * 1.1, s * .12); ctx.beginPath(); ctx.arc(cx, cy + s * .1, s * .3, 0, 7); ctx.stroke(); ctx.setLineDash([]); dot(cx - s * .32, cy - s * .38, s * .06, 'p2'); dot(cx - s * .16, cy - s * .38, s * .06, 'p2'); }
+  else if (f.icon === 'hotdog') { rr(cx - s * 1.05, cy - s * .12, s * 2.1, s * .24, s * .12); rr(cx - s * .9, cy - s * .3, s * 1.8, s * .6, s * .3); ctx.setLineDash([]); ctx.lineWidth = Math.max(1.5, s * .04); ctx.beginPath();
+    for (let k = 0; k <= 8; k++) { const x = cx - s * .7 + k * s * .175, y = cy + (k % 2 ? -1 : 1) * s * .06; if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
+  else { const w = s * 2.3, h = s * .9; rr(cx - w / 2, cy - h / 2, w, h, s * .06); ctx.setLineDash([]); for (let k = 0; k < 9; k++) { const x = cx - w / 2 + w * (k + .5) / 9; dot(x, cy - h / 2 + s * .12, s * .045, 'p2'); dot(x, cy + h / 2 - s * .12, s * .045, 'p2'); }
+    ctx.setLineDash([.01, gap]); for (const k of [-1, 0, 1]) rr(cx + k * w * .3 - w * .13, cy - h * .25, w * .26, h * .5, 2); }
+  ctx.restore(); }
+const frameOf = i => { let s = 0; for (let k = 0; k < 4; k++) { if (i < s + FRAME_N[k]) return [k, i - s]; s += FRAME_N[k]; } return [3, 0]; };
+function perim(f, u) { const P = 2 * (f.w + f.h); let d = u * P; if (d < f.w) return [f.x + d, f.y]; d -= f.w; if (d < f.h) return [f.x + f.w, f.y + d]; d -= f.h; if (d < f.w) return [f.x + f.w - d, f.y + f.h]; d -= f.w; return [f.x, f.y + f.h - d]; }
+const JUMP = { cur: 0, from: -1, fromXY: null, t0: 0, n: 0, user: -1e9, hist: [],
+  go(k, el, user) { if (k === this.cur && this.n) return; const F = framesGeo(ST); this.hist.push([this.fromXY || (this.from >= 0 ? land(F[this.from]) : [YOU.x, YOU.y]), this.cur]); if (this.hist.length > 3) this.hist.shift();
+    this.fromXY = [YOU.x, YOU.y]; this.from = this.cur; this.cur = k; this.t0 = el; this.n++; if (user) { this.user = el; const o = document.getElementById('jump-out'); if (o) o.textContent = 'Jumps: ' + this.n + '. Now in the ' + DATA.ratios[k].label + ' frame: ' + DATA.ratios[k].name.toLowerCase() + '.'; } kick(); } };
+/* a hop arcs to the side of its path (upward for sideways hops) */
+const hopXY = (A, B, e) => { const dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1, hh = Math.min(70, d * .28) * Math.sin(Math.PI * e), s = dx < 0 ? -1 : 1;
+  return [lerp(A[0], B[0], e) + s * dy / d * hh, lerp(A[1], B[1], e) - s * dx / d * hh]; };
+function hopTrail(A, B, upto, r) { const d = Math.hypot(B[0] - A[0], B[1] - A[1]) * 1.3, n = Math.max(2, Math.floor(d / 11)); for (let j = 1; j < n; j++) { const e = j / n; if (e > upto) break; const [x, y] = hopXY(A, B, e); dot(x, y, r, 'you'); } }
+registerScene('jump', { live: true, td: 1000, dur: 1500,
+  enter() { const g = minutesRing(ST); JUMP.cur = 0; JUMP.from = -1; JUMP.fromXY = [YOU.x || g.cx, YOU.y || g.cy]; JUMP.t0 = 0; JUMP.n = 0; JUMP.hist = []; JUMP.user = -1e9; },
+  tick(st, dt, el) { const F = framesGeo(st); YOU.free = true; YOU.a = Math.min(1, YOU.a + dt / 300); YOU.r = st.wide ? 8 : 7;
+    if (!RM.matches && el - JUMP.t0 > 2000 && el - JUMP.user > 4500) JUMP.go((JUMP.cur + 1 + Math.floor(rnd() * 3)) % 4, el, false);
+    const e = RM.matches ? 1 : ease(cl((el - JUMP.t0) / 650)), A = JUMP.fromXY, B = land(F[JUMP.cur]), [x, y] = hopXY(A, B, e); YOU.x = x; YOU.y = y; },
+  under(st, a) { for (const f of framesGeo(st)) frameIcon(f, a); },
+  layout(st) { const F = framesGeo(st); for (let i = 0; i < N_MIN; i++) { const [k, j] = frameOf(i), f = F[k], P = 2 * (f.w + f.h), [x, y] = perim(f, j / FRAME_N[k]); put(i, x, y, cl(P / FRAME_N[k] * .3, 1.7, 3.6), 'p2'); } },
+  draw(st, a, t, p, el) { const F = framesGeo(st); ctx.globalAlpha = a;
+    JUMP.hist.forEach(([A, k], i) => hopTrail(A, land(F[k]), 1, 1 + i * .4));
+    if (el < 1e8) hopTrail(JUMP.fromXY, land(F[JUMP.cur]), RM.matches ? 1 : ease(cl((el - JUMP.t0) / 650)), 2.1);
+    for (const f of F) { const on = f.k === JUMP.cur; txt(f.label, f.cx, f.y + f.h + 22, { s: 15, w: on ? 800 : 600, al: 'center', a });
+      const sub = st.wide ? f.name : f.short; txt(sub, f.cx, f.y + f.h + (st.narrow ? 36 : 39), { s: 13, w: 500, al: 'center', c: 'muted', a }); }
+    ctx.globalAlpha = 1; },
+  /* the counter sits above the hops, on a paper halo, so the trail never cuts it */
+  over(st, a) { const F = framesGeo(st); txt('jumps: ' + JUMP.n, st.x + st.w / 2, Math.max(st.y + 14, F[0].y - 14), { s: 14, w: 500, mono: 1, al: 'center', a }); },
+  hit(st, x, y) { const F = framesGeo(st); for (const f of F) if (x > f.x - 10 && x < f.x + f.w + 10 && y > f.y - 10 && y < f.y + f.h + 10) {
+      let s = 0; for (let k = 0; k < f.k; k++) s += FRAME_N[k]; const lo = s, hi = s + FRAME_N[f.k];
+      return { id: 'f' + f.k, rect: [f.x - 6, f.y - 6, f.w + 12, f.h + 12], keep: i => i >= lo && i < hi, html: '<b>' + f.name + '</b><span class="n">' + f.label + '</span>' + f.note + '<span class="m">Tap to jump here.</span>' }; }
+    return null; },
+  tap(st, x, y) { const h = this.hit(st, x, y); if (h) JUMP.go(+h.id.slice(1), EL, true); }
+});
+document.getElementById('jump-btn')?.addEventListener('click', () => { if (scene === 'jump') JUMP.go((JUMP.cur + 1) % 4, EL, true); });
+
+/* =====================================================================
+   scenes-b.js  (Builder B)  slowburn, cycle, awards, bagel, here, end
+   ---------------------------------------------------------------------
+   The centerpiece: in "slowburn" the ring of 55 weeks rolls along the
+   baseline like a tape, laying one week down per slot, and each week
+   rises to its gross. In "cycle" the finished chart bends back into a
+   ring (bars stay perpendicular to the curling baseline), then turns
+   once like a drum. bendPos() is the one mapping both scenes share, so
+   dots, stems, gridlines and the no-data band all travel together.
+   ===================================================================== */
+const NW = 55, TAU = Math.PI * 2, GA = 2.399963, YMAX = 10.6e6, NODATA_V = YMAX * .25, W0 = Date.UTC(2022, 2, 25);
+const WROW = {}; DATA.box.weeks.forEach(r => { WROW[r[0]] = r; });
+const GROSS = Array.from({ length: NW }, (_, j) => WROW[j + 1] ? WROW[j + 1][2] : 0);
+const isGap = j => !WROW[j + 1];
+const TOT = []; { let t = 0; for (let j = 0; j < NW; j++) { if (WROW[j + 1]) t = WROW[j + 1][4]; TOT.push(t); } }
+const wkDate = j => new Date(W0 + j * 7 * 864e5);
+const fmtDay = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const MILE = DATA.box.milestones.map(([d, l]) => [Math.floor((Date.parse(d) - W0) / 864e5 / 7), l]).filter(m => m[0] >= 0);
+/* quarter labels under the baseline: first week of Apr, Jul, Oct, Jan */
+const MONTHS = (() => { const out = []; let pm = -1; for (let j = 0; j < NW; j++) { const d = wkDate(j), m = d.getUTCMonth();
+  if (m !== pm && j > 0 && m % 3 === 0) out.push([j, d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) + (m === 0 || !out.length ? ' ' + d.getUTCFullYear() : '')]); pm = m; } return out; })();
+function weekHTML(j) { const n = j + 1, r = WROW[n], head = '<b>Week ' + n + '</b><span class="m">Week of ' + fmtDay(wkDate(j)) + '</span>';
+  if (!r) return head + 'Not reported, so drawn as no data, not zero.';
+  const ms = MILE.filter(m => m[0] === j).map(m => m[1]);
+  return head + '<span class="n">' + usd(r[2]) + '</span>' + num(r[3]) + ' cinemas, ' + usd(r[2] / r[3]) + ' each<br>Running total ' + usdM(r[4]) + (ms.length ? '<span class="m">' + ms.join('<br>') + '</span>' : ''); }
+const dimK = () => HOVD && HA > 0 && HOVD.keep ? HOVD.keep : null;
+const dimA = (K, j) => K && !K(j) ? 1 - .62 * HA : 1;
+function rrect(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, Math.max(0, w), h, r); else ctx.rect(x, y, Math.max(0, w), h); ctx.fill(); }
+function fitLines(t, max, font) { const ws = t.split(' '), out = []; let cur = ''; for (const w of ws) { const n = cur ? cur + ' ' + w : w; if (cur && tw(n, font) > max) { out.push(cur); cur = w; } else cur = n; } if (cur) out.push(cur); return out; }
+const mixRGB = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+/* ---------- shared chart geometry: a straight chart (slowburn) and a radial one (cycle) ---------- */
+function sbGeo(st) { const wide = st.wide, g = { padL: wide ? 6 : 4, padR: wide ? 24 : 16 };
+  g.L = st.w - g.padL - g.padR; g.sp = g.L / NW; g.x0 = st.x + g.padL + g.sp / 2; g.r = cl(g.sp * .3, 1.7, 5.2);
+  g.hc = st.h > 330 ? (wide ? 38 : 28) : st.h > 250 ? 22 : 0; g.base = st.y + st.h - 20 - (wide ? 0 : 14) - (g.hc ? g.hc + 12 : 2); g.top = st.y + (wide ? 46 : 84); g.vs = (g.base - g.top) / YMAX;
+  if (wide) { g.bw = Math.min(320, st.w * .3); g.bx = st.x + st.w - g.padR - g.bw; g.by = st.y + 26; } else { g.bw = st.w - g.padR - 4; g.bx = st.x + 4; g.by = st.y + 28; }
+  g.rc = [st.x + st.w / 2, st.y + st.h / 2]; g.rr = Math.max(50, Math.min(st.w, st.h) / 2 - 34); g.ringR = cl(TAU * g.rr / NW * .3, 2, 5.5);
+  g.rs = NW * g.sp / TAU; return g; }
+function cyGeo(st) { const Rmax = Math.max(60, Math.min(st.w, st.h) / 2 - (st.wide ? 14 : 12)), R0 = Rmax * .45; return { cx: st.x + st.w / 2, cy: st.y + st.h / 2, Rmax, R0, vr: (Rmax - R0) / YMAX, r: cl(TAU * R0 / NW * .3, 1.7, 5) }; }
+function mkG(sl, sr, off) { const L = sbGeo(sl), R = cyGeo(sr); return { L, Rg: R, ax: L.x0 + 27 * L.sp + (off || 0), ay: L.base, sp: L.sp, vs: L.vs, cx: R.cx, cy: R.cy, R0: R.R0, vr: R.vr }; }
+/* slot j (may be fractional), value v in dollars, bend b 0..1 (0 straight, 1 ring), extra turn phi */
+function bendPos(G, j, v, b, phi) { const bl = 1 - (1 - b) * (1 - b), spB = lerp(G.sp, TAU * G.R0 / NW, bl), vs = lerp(G.vs, G.vr, bl), u = (j - 27) * spB, h = v * vs;
+  let x, y, nx = 0, ny = -1;
+  if (b < 1e-4) { x = G.ax + u; y = G.ay; }
+  else { const kap = b * TAU / (NW * spB), thm = Math.min(Math.PI, kap * 27.5 * spB), drop = (1 - Math.cos(thm)) / kap, ax = lerp(G.ax, G.cx, b), ay = lerp(G.ay, G.cy, b) - drop / 2, th = kap * u;
+    x = ax + Math.sin(th) / kap; y = ay + (1 - Math.cos(th)) / kap; nx = Math.sin(th); ny = -Math.cos(th); }
+  x += nx * h; y += ny * h;
+  if (phi) { const c = Math.cos(phi), s = Math.sin(phi), dx = x - G.cx, dy = y - G.cy; x = G.cx + dx * c - dy * s; y = G.cy + dx * s + dy * c; }
+  return [x, y]; }
+function bpath(G, v, j0, j1, b, phi, move) { const n = b > 1e-4 ? Math.max(2, Math.ceil(Math.abs(j1 - j0) * 2)) : 1;
+  for (let i = 0; i <= n; i++) { const [x, y] = bendPos(G, j0 + (j1 - j0) * i / n, v, b, phi); if (i === 0 && move !== false) ctx.moveTo(x, y); else ctx.lineTo(x, y); } }
+/* the chart's frame, at any bend: gridlines, no-data band, baseline, stems. upto = slots laid down so far */
+function chartFrame(G, b, phi, a, upto, gridA) { const K = dimK(); ctx.lineCap = 'round';
+  if (gridA > 0) { ctx.globalAlpha = a * gridA; ctx.strokeStyle = C.rule; ctx.lineWidth = 1; for (const v of [5e6, 10e6]) { ctx.beginPath(); bpath(G, v, -.5, 54.5, b, phi); ctx.stroke(); } }
+  const je = Math.min(43.5, upto - .5);
+  if (je > 27.5) { ctx.globalAlpha = a * (K ? 1 - .5 * HA * (K(30) ? 0 : 1) : 1); ctx.fillStyle = dither(C.muted, .125); ctx.beginPath(); bpath(G, 0, 27.5, je, b, phi); bpath(G, NODATA_V, je, 27.5, b, phi, false); ctx.closePath(); ctx.fill(); }
+  const jb = Math.min(54.5, upto - .5);
+  if (jb > -.5) { ctx.globalAlpha = a; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); bpath(G, 0, -.5, jb, b, phi); ctx.stroke(); }
+  const sw = Math.max(1.5, lerp(G.L.r, G.Rg.r, b) * .5); ctx.strokeStyle = C.work; ctx.lineWidth = sw; ctx.lineCap = 'butt';
+  for (let j = 0; j < NW && j < upto; j++) { if (isGap(j)) continue; const d = DOTS[j]; if (d.a < .05) continue; const [x, y] = bendPos(G, j, 0, b, phi);
+    ctx.globalAlpha = a * dimA(K, j) * Math.min(1, d.a); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(d.x, d.y); ctx.stroke(); }
+  ctx.globalAlpha = 1; ctx.lineCap = 'butt'; }
+
+/* ---------- 6. slowburn: the ring rolls out into 55 weeks, and each week rises (scrubbed) ---------- */
+const SB = { S: null, fromC: false, ost: null, phi0: 0 };
+/* [slot, label, phone label, label height in $, stays, on phones] */
+const SB_CALLS = [[0, 'Opened in 10 cinemas', '10 cinemas', 0, false, true], [2, 'Went wide: 1,250 cinemas', 'Went wide', 0, false, false],
+  [18, 'Back in July', 'Back in July', 3.1e6, true, true], [44, 'After the Oscar nominations', '', 3.6e6, true, false], [51, 'Week after the Oscars', 'After the Oscars', 4.25e6, true, true]];
+const SB_A = .1, SB_B = .84, SB_K = NW + 2.8;
+function sbState(st, p, el) { const g = sbGeo(st), a0 = ease(cl(p / SB_A)), kr = cl((p - SB_A) / (SB_B - SB_A)) * SB_K, k = Math.min(NW, kr), Rk = g.rs * (1 - k / NW),
+    off = Math.max(0, st.x + 8 + Rk - (g.x0 + k * g.sp)), ub = SB.fromC && !RM.matches && el < 1e8 ? 1 - ease(cl(el / 1400)) : 0, G = mkG(st, SB.fromC && SB.ost ? SB.ost : st, off);
+  let ph = SB.phi0 % TAU; if (ph > Math.PI) ph -= TAU;
+  return { g, a0, k, kr, Rk, off, ub, G, phi: ph * ub, rise: j => isGap(j) ? 0 : ease(cl((kr - j - .35) / 2.4)) }; }
+function sbTotal(S) { let t = 0; for (let j = 0; j < NW && j < S.k; j++) t += GROSS[j] * S.rise(j); return S.kr >= SB_K - 1e-6 ? TOT[NW - 1] : t; }
+function bulletChart(g, a, tot, sub) { const X = v => g.bx + cl(v / 80e6) * g.bw, by = g.by; ctx.globalAlpha = a;
+  ctx.fillStyle = C.rule; rrect(g.bx, by - 2, g.bw, 4, 2);
+  ctx.fillStyle = dither(C.muted, .5); ctx.fillRect(X(14e6), by - 6, X(25e6) - X(14e6), 12);
+  ctx.fillStyle = C.work; rrect(g.bx, by - 3, X(tot) - g.bx, 6, 3); ctx.globalAlpha = 1;
+  txt(sub || 'Running total, US', g.bx, by - 13, { s: 13, w: 500, c: 'muted', a }); txt(usdM(tot), g.bx + g.bw, by - 13, { s: 13, w: 600, mono: 1, al: 'right', a });
+  txt('reported budget, $14M to $25M', X(14e6), by + 21, { s: 13, w: 500, c: 'muted', a }); }
+registerScene('slowburn', { scrub: true, td: 1000,
+  enter(prev) { SB.fromC = prev === 'cycle'; SB.ost = OST; SB.phi0 = CYC.phi; this.td = SB.fromC ? 320 : 1000; },
+  stagger(d, f) { return SB.fromC ? 0 : f * STAG; },
+  layout(st, p, t, el) { const S = SB.S = sbState(st, p, el), { g, a0, k, Rk, off, ub, G, phi } = S;
+    const cxw = g.x0 + k * g.sp + off, cyw = g.base - Rk, cx = lerp(g.rc[0], cxw, a0), cy = lerp(g.rc[1], cyw, a0), R = lerp(g.rr, Rk, a0), rr = lerp(g.ringR, g.r, a0), rd = lerp(g.r, G.Rg.r, ub);
+    for (let j = 0; j < NW; j++) { const gap = isGap(j), col = gap ? 'muted' : 'work', o = gap ? { z: .45 } : undefined;
+      if (j < k) { const [x, y] = bendPos(G, j, GROSS[j] * S.rise(j), ub, phi); put(j, x, y, rd, col, o); }
+      else { const an = Math.PI / 2 - (j - k) * TAU / Math.max(NW - k, 1e-3); put(j, cx + Math.cos(an) * R, cy + Math.sin(an) * R, rr, col, o); } }
+    const [ex, ey] = k >= NW ? bendPos(G, 55, 0, ub, phi) : [cx, cy]; you(lerp(ex, G.cx, ub), lerp(ey, G.cy, ub), st.wide ? 6 : 5); },
+  under(st, a, t, p, el) { if (el > 1e8 && scene === 'cycle') return; const S = el > 1e8 ? sbState(st, p, el) : SB.S || sbState(st, p, el), { g, k, ub, G, phi } = S, fa = S.ub > 0 ? 1 : a;
+    chartFrame(G, ub, phi, fa, k, seg(p, .02, .08));
+    const e = a * (1 - ub); if (e <= 0 || k <= 0) return;
+    /* cinemas: a second, separate strip under the axis (its own scale, never a second y-axis) */
+    if (g.hc) { const y0 = g.base + 10, Y = c => y0 + g.hc - c / 2220 * g.hc, x = j => g.x0 + j * g.sp + S.off; ctx.globalAlpha = e; line(x(-.5), y0 + g.hc + .5, x(Math.min(54.5, k - .5)), y0 + g.hc + .5, 'rule', 1);
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); let on = false;
+      for (let j = 0; j < NW && j < k; j++) { const r = WROW[j + 1]; if (!r) { on = false; continue; } const y = Y(r[3]), xe = x(Math.min(j + .5, k - .5));
+        if (!on) ctx.moveTo(x(j - .5), y); else ctx.lineTo(x(j - .5), y); ctx.lineTo(xe, y); on = true; }
+      ctx.stroke(); ctx.globalAlpha = 1; if (k > 21) txt(st.narrow ? 'Cinemas, up to 2,220' : 'Cinemas showing it, up to 2,220', x(19.6), y0 + 12, { s: 13, w: 500, c: 'muted', a: e * seg(k, 21, 3) }); }
+    const ym = g.base + 10 + (g.hc ? g.hc + 4 : 0) + 14;
+    let edge = -1e9;
+    for (const [j, lab] of MONTHS) { if (j - .5 > k) continue; const x = g.x0 + (j - .5) * g.sp + S.off, lw = tw(lab, FONT(13, 500)), right = x + 2 + lw > st.x + st.w, l0 = right ? x - 2 - lw : x + 2; ctx.globalAlpha = e; line(x, g.base + 1, x, g.base + 5, 'muted', 1); ctx.globalAlpha = 1;
+      if (l0 < edge + 8) continue; edge = l0 + lw; txt(lab, right ? x - 2 : x + 2, ym, { s: 13, w: 500, c: 'muted', al: right ? 'right' : 'left', a: e }); } },
+  draw(st, a, t, p, el) { if (el > 1e8 && scene === 'cycle') return; const S = el > 1e8 ? sbState(st, p, el) : SB.S || sbState(st, p, el), { g, k, ub } = S, e = a * (1 - ub);
+    /* the ring at rest says what it is */
+    const r0 = a * (1 - seg(p, 0, .05)); if (r0 > 0) { txt('55 weeks', g.rc[0], g.rc[1] + 34, { s: 20, w: 700, al: 'center', a: r0 }); txt('in US cinemas, one dot each', g.rc[0], g.rc[1] + 53, { s: 13, w: 500, al: 'center', c: 'muted', a: r0 }); }
+    if (e <= 0) return; const ga = e * seg(p, .02, .08), y10 = g.base - 10e6 * g.vs;
+    if (st.wide) txt('Weekly US gross', st.x + g.padL, st.y + 15, { s: 14, w: 700, a: ga }); else txt('Weekly US gross', st.x + g.padL, y10 - 16, { s: 14, w: 700, a: ga });
+    for (const v of [5e6, 10e6]) txt('$' + v / 1e6 + 'M', st.x + st.w - 2, g.base - v * g.vs - 5, { s: 13, w: 500, c: 'muted', al: 'right', a: ga });
+    const hj = HOVD && HA > 0 && /^w\d/.test(HOVD.id) ? +HOVD.id.slice(1) : -1;
+    bulletChart(g, ga, hj >= 0 ? TOT[hj] : sbTotal(S), hj >= 0 ? 'Running total by week ' + (hj + 1) : null);
+    const d3 = DOTS[3]; if (k > 4.4) txt('Week 4 beat week 3', d3.x + d3.r + 7, d3.y + 4, { s: 13, w: 600, a: e * seg(k, 4.4, 1.5) });
+    if (k > 33) { const [x] = bendPos(S.G, 35.5, 0, 0, 0); txt(st.narrow ? 'no data' : 'Weeks 29 to 44: no data', x, g.base - NODATA_V * g.vs + 17, { s: 13, w: 500, al: 'center', c: 'muted', a: e * seg(k, 33, 4) }); }
+    /* milestones as they land: the first two pass, the three returns stay */
+    for (const [j, lab, short, v, keep, phone] of SB_CALLS) { if (k < j + .5 || (!phone && !st.wide)) continue; const d = DOTS[j], q = e * (keep ? seg(k, j + .5, 1.2) : seg(k, j + .5, .6) * (1 - seg(k, j + 2.1, .6))); if (q <= 0) continue;
+      const t = st.wide ? lab : short;
+      if (!keep) { txt(t, d.x + d.r + 6, d.y - d.r - 6, { s: 13, w: 600, a: q }); continue; }
+      const ly = g.base - v * (st.wide ? 1 : .7) * g.vs, w = tw(t, FONT(13, 600)), x = cl(d.x, st.x + w / 2 + 2, st.x + st.w - w / 2 - 2); ctx.globalAlpha = q; line(d.x, d.y - d.r - 3, d.x, ly + 5, 'ink', 1); ctx.globalAlpha = 1;
+      txt(t, x, ly, { s: 13, w: 600, al: 'center', a: q }); } },
+  hit(st, x, y) { const S = SB.S; if (!S) return null; const { g, k } = S;
+    if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 8) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: k >= NW ? '<b>You</b>Here, years later, still thinking about it.' : '<b>You</b>Riding along, week by week.' };
+    if (x > g.bx - 6 && x < g.bx + g.bw + 6 && y > g.by - 26 && y < g.by + 26 && S.a0 >= 1) return { id: 'tot', rect: [g.bx - 4, g.by - 10, g.bw + 8, 20], keep: () => true, html: '<b>Running total, US</b><span class="n">' + usd(sbTotal(S)) + '</span>The budget is reported as $14M to $25M. Gross isn\'t profit: cinemas keep roughly half.' };
+    const i = nearDot(x, y, d => d.i < NW, 10); if (i >= 0 && i >= k) return { id: 'w' + i, dot: i, html: weekHTML(i) };
+    const j = Math.round((x - g.x0 - S.off) / g.sp); if (j >= 0 && j < NW && j < k && y > g.top - 14 && y < g.base + 10 + g.hc) return { id: 'w' + j, dot: j, html: weekHTML(j) };
+    return i >= 0 ? { id: 'w' + i, dot: i, html: weekHTML(i) } : null; }
+});
+
+/* ---------- 7. cycle: the chart curls back into a ring and turns once, like a drum ---------- */
+const CYC = { fromSB: false, ost: null, phi: 0, S: null };
+const RETURNS = [[18, 'Back in July'], [44, 'Back in January'], [51, 'Back after the Oscars']];
+function cyState(st, el) { const live = !RM.matches && el < 1e8, b = CYC.fromSB && live ? ease(cl(el / 1400)) : 1, t0 = CYC.fromSB ? 1700 : 1200, phi = live ? TAU * ease(cl((el - t0) / 7000)) : 0;
+  return { b, phi, G: mkG(CYC.fromSB && CYC.ost ? CYC.ost : st, st) }; }
+registerScene('cycle', { td: 1000, live: true, polar: true,
+  enter(prev) { CYC.fromSB = prev === 'slowburn'; CYC.ost = OST; this.td = CYC.fromSB ? 320 : 1000; this.polar = !CYC.fromSB; },
+  leave() { CYC.phi = CYC.S ? CYC.S.phi : 0; },
+  stagger(d, f) { return CYC.fromSB ? 0 : f * STAG; },
+  layout(st, p, t, el) { const S = CYC.S = cyState(st, el), { b, phi, G } = S, rd = lerp(G.L.r, G.Rg.r, b);
+    for (let j = 0; j < NW; j++) { const [x, y] = bendPos(G, j, GROSS[j], b, phi); put(j, x, y, rd, isGap(j) ? 'muted' : 'work', isGap(j) ? { z: .45 } : undefined); }
+    const [ex, ey] = bendPos(G, 55, 0, 0, 0), e = ease(cl(b * 1.4 - .4)); you(lerp(ex, G.cx, e), lerp(ey, G.cy - G.R0 * .42, e), st.wide ? 7 : 6); },
+  under(st, a, t, p, el) { if (el > 1e8 && scene === 'slowburn') return; const S = el > 1e8 ? cyState(st, el) : CYC.S || cyState(st, el);
+    chartFrame(S.G, S.b, S.phi, CYC.fromSB && el < 1e8 ? 1 : a, NW, 1); },
+  draw(st, a, t, p, el) { if (el > 1e8 && scene === 'slowburn') return; const S = el > 1e8 ? cyState(st, el) : CYC.S || cyState(st, el), { G, b, phi } = S, e = a * seg(b, .75, .25); if (e <= 0) return;
+    const fs = Math.round(cl(G.R0 * .24, 18, 28)), inner = 2 * Math.sqrt(Math.max(0, (G.R0 - 10) ** 2 - (fs * .35 + 19) ** 2)); txt('55 weeks', G.cx, G.cy + fs * .35, { s: fs, w: 700, al: 'center', a: e });
+    const sub = ['Mar 2022 to Apr 2023', 'Mar 2022 to', 'Apr 2023'], f13 = FONT(13, 500);
+    if (tw(sub[0], f13) < inner) txt(sub[0], G.cx, G.cy + fs * .35 + 19, { s: 13, w: 500, al: 'center', c: 'muted', a: e });
+    else if (tw(sub[1], f13) < 2 * Math.sqrt(Math.max(0, (G.R0 - 8) ** 2 - (fs * .35 + 33) ** 2))) { txt(sub[1], G.cx, G.cy + fs * .35 + 17, { s: 13, w: 500, al: 'center', c: 'muted', a: e }); txt(sub[2], G.cx, G.cy + fs * .35 + 32, { s: 13, w: 500, al: 'center', c: 'muted', a: e }); }
+    for (const v of [5e6, 10e6]) { const [x, y] = bendPos(G, 24, v, b, phi); txt('$' + v / 1e6 + 'M', x, y + 4, { s: 13, w: 500, al: 'center', c: 'muted', a: e }); }
+    { const [x, y] = bendPos(G, 35.5, NODATA_V * .5, b, phi); txt('no data', x, y + 4, { s: 13, w: 500, al: 'center', c: 'muted', a: e }); }
+    /* a seam tick: where the year starts and ends */
+    const [s0x, s0y] = bendPos(G, -.5, -YMAX * .02, b, phi), [s1x, s1y] = bendPos(G, -.5, YMAX * .06, b, phi); ctx.globalAlpha = e; line(s0x, s0y, s1x, s1y, 'ink', 1.5); ctx.globalAlpha = 1;
+    const [sx, sy] = bendPos(G, 1.2, -YMAX * .16, b, phi); txt('start', sx, sy + 4, { s: 13, w: 600, al: 'center', a: e });
+    const K = dimK();
+    for (const [j, lab] of RETURNS) { const d = DOTS[j], [lx, ly] = bendPos(G, j, YMAX * .62, b, phi), [qx, qy] = bendPos(G, j, GROSS[j] + YMAX * .07, b, phi), [ox, oy] = bendPos(G, j, YMAX * .5, b, phi), q = e * dimA(K, j);
+      ctx.globalAlpha = q; line(qx, qy, ox, oy, 'ink', 1); ctx.globalAlpha = 1; const w = tw(lab, FONT(13, 600)), x = cl(lx, st.x + w / 2 + 2, st.x + st.w - w / 2 - 2);
+      txt(lab, x, ly + 4, { s: 13, w: 600, al: 'center', a: q }); } },
+  hit(st, x, y) { const S = CYC.S; if (!S) return null; const { G } = S;
+    if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 8) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: '<b>You</b>Going round again, like laundry and taxes.' };
+    const i = nearDot(x, y, d => d.i < NW, 9); if (i >= 0) return { id: 'w' + i, dot: i, html: weekHTML(i) };
+    if (S.b < 1) return null; const dx = x - G.cx, dy = y - G.cy, r = Math.hypot(dx, dy); if (r < G.R0 - 8 || r > G.R0 + YMAX * G.vr + 10) return null;
+    const an = ((Math.atan2(dx, -dy) - S.phi) % TAU + TAU * 1.5) % TAU - Math.PI, j = Math.round(an / TAU * NW + 27); if (j < 0 || j >= NW) return null;
+    return { id: 'w' + j, dot: j, html: weekHTML(j) }; }
+});
+
+/* ---------- 8. awards: 11 Oscar nominations on the ring, every award as a field inside ---------- */
+const OSC_WIDE = [['Picture'], ['Director'], ['Actress', 'Michelle Yeoh'], ['Supporting actor', 'Ke Huy Quan'], ['Supporting actress', 'Jamie Lee Curtis'], ['Supporting actress', 'Stephanie Hsu'], ['Original screenplay'], ['Film editing', 'Paul Rogers'], ['Original score'], ['Original song'], ['Costume design']];
+const OSC_SHORT = ['Picture', 'Director', 'Yeoh', 'Quan', 'Curtis', 'Hsu', 'Screenplay', 'Editing', 'Score', 'Song', 'Costumes'];
+const OSC_WHO = { 1: 'Daniel Kwan and Daniel Scheinert', 3: 'For playing Waymond.', 6: 'Daniel Kwan and Daniel Scheinert' };
+const N_OSC = DATA.oscars.length, N_AW = DATA.awards.noms, N_WIN = DATA.awards.wins;
+function awGeo(st) { const wide = st.wide, top = wide ? 52 : st.narrow ? 66 : 40, bot = st.narrow ? 54 : wide ? 70 : 40, side = wide ? 190 : 56, avail = st.h - top - bot, R0 = Math.max(60, Math.min(avail / 2, st.w / 2 - side)), ro = cl(R0 * .07, 8, 13), R = R0 - ro - 2,
+    Ri = R - ro - 10, n0 = 24; return { cx: st.x + st.w / 2, cy: st.y + top + avail / 2, R, ro, Ri, n0, c: Ri / Math.sqrt(n0 + N_AW), bot }; }
+function oscHTML(k) { const [n, w] = DATA.oscars[k]; return '<b>' + n + '</b>' + (w ? 'Won, March 2023' : 'Nominated, didn\'t win, March 2023') + (OSC_WHO[k] ? '<span class="m">' + OSC_WHO[k] + '</span>' : '') + (k === 5 ? '<span class="m">Jamie Lee Curtis won this category.</span>' : ''); }
+registerScene('awards', { polar: true, td: 1000,
+  stagger(d, f) { return d.i < N_OSC ? f * STAG : 120 + (d.i - N_OSC) / N_AW * 900; },
+  layout(st) { const g = awGeo(st);
+    DATA.oscars.forEach(([, w], k) => { const [x, y] = ringXY(g, k, N_OSC); put(k, x, y, g.ro, w ? 'work' : 'ink', { h: w ? 0 : 1 }); });
+    for (let j = 0; j < N_AW; j++) { const n = g.n0 + j, rr = g.c * Math.sqrt(n + .5), an = n * GA; put(N_OSC + j, g.cx + Math.cos(an) * rr, g.cy + Math.sin(an) * rr, g.c * .52, j < N_WIN ? 'p1' : 'quiet', { from: [g.cx, g.cy] }); }
+    you(g.cx, g.cy, st.wide ? 7 : 6); },
+  draw(st, a) { const g = awGeo(st), f13 = FONT(13, 600);
+    /* legend with counts, so identity never rests on colour */
+    const parts = [['Oscars: 11 nominations, 7 wins', null], ['won', 'w'], ['didn\'t win', 'n']], f = k => FONT(13, k ? 500 : 700); let tot = 0; parts.forEach(([s, k]) => { tot += tw(s, f(k)) + (k ? 18 : 0) + 16; }); const two = tot > st.w - 8; if (two) tot -= tw(parts[0][0], f(null)) + 16; let x = g.cx - tot / 2 + 8, y = st.y + 16;
+    if (two) { txt(parts[0][0], g.cx, y, { s: 13, w: 700, al: 'center', a }); y += 19; }
+    for (const [s, k] of parts) { if (two && !k) continue; if (k) { ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x + 6, y - 4.5, 6, 0, 7); if (k === 'w') { ctx.fillStyle = C.work; ctx.fill(); } else { ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.stroke(); } ctx.globalAlpha = 1; x += 18; }
+      txt(s, x, y, { s: 13, w: k ? 500 : 700, a }); x += tw(s, f(k)) + 16; }
+    DATA.oscars.forEach(([, w], k) => { const an = ringA(k, N_OSC), c = Math.cos(an), s = Math.sin(an), L = st.wide ? OSC_WIDE[k] : [OSC_SHORT[k]], two = L.length > 1, rr = g.R + g.ro + (st.wide ? 10 : 7), lx = g.cx + c * rr,
+        ly = g.cy + s * rr + 4.5 + (s > .6 ? 6 : s < -.6 ? -3 - (two ? 16 : 0) : two ? -8 : 0), o = { s: 13, w: w ? 600 : 500, c: w ? 'ink' : 'muted', al: c > .25 ? 'left' : c < -.25 ? 'right' : 'center', a };
+      txt(L[0], lx, ly, o); if (two) txt(L[1], lx, ly + 16, Object.assign({}, o, { w: 500, c: 'muted' })); });
+    const cap = 'Inside: every award, about 343 wins from 684 nominations. Wikipedia\'s running tally, approximate.', ls = fitLines(cap, Math.min(st.w - 8, 620), FONT(13, 500));
+    ls.forEach((l, i) => txt(l, g.cx, st.y + st.h - 4 - (ls.length - 1 - i) * 17, { s: 13, w: 500, c: 'muted', al: 'center', a })); },
+  hit(st, x, y) { const g = awGeo(st);
+    if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 6) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: '<b>You</b>Watching the kind one win.' };
+    const k = nearDot(x, y, d => d.i < N_OSC, 12); if (k >= 0) return { id: 'o' + k, dot: k, html: oscHTML(k) };
+    const dr = Math.hypot(x - g.cx, y - g.cy); if (dr > g.Ri + 6) return null; const i = nearDot(x, y, d => d.i >= N_OSC && d.i < N_OSC + N_AW, 8); if (i < 0) return null;
+    const lit = i - N_OSC < N_WIN; return { id: lit ? 'aw' : 'an', dot: i, keep: lit ? (j => j >= N_OSC && j < N_OSC + N_WIN) : (j => j >= N_OSC + N_WIN && j < N_OSC + N_AW),
+      html: lit ? '<b>About 343 wins</b>across every award, from about 684 nominations.<span class="m">Wikipedia\'s running tally, approximate. It changes over time.</span>' : '<b>About 341 more nominations</b>that didn\'t end in a win.<span class="m">Wikipedia\'s running tally, approximate.</span>' }; }
+});
+
+/* ---------- the bagel and the googly eye: one set of 720 dots ---------- */
+/* literally black and white, in both themes: both read on the light and the dark purple field (a bit-colored rim helps the black ring) */
+const EYE_K = '#15171a', EYE_W = '#ffffff', EYE_K_RGB = parseRGB('rgb(21,23,26)'), EYE_W_RGB = [255, 255, 255];
+const SEED = [], SEEDN = []; let N_SEED = 0; for (let i = 0; i < NDOT; i++) { let h = Math.imul(i ^ 61, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; const s = (h >>> 0) % 100 < 9; SEED.push(s); SEEDN.push(s ? N_SEED++ : -1); }
+/* q 0 = bagel (dark ring, light center), 1 = googly eye (light disc, dark pupil). ox, oy = pupil offset; sy = blink squash */
+function eyeDot(i, cx, cy, R, q, ox, oy, sy) { const Rin = R * .4, Rp = R * .47, f = (i + .5) / NDOT, a = i * GA, rb = Math.sqrt(Rin * Rin + (R * R - Rin * Rin) * f), tw2 = Math.sin(Math.PI * q) * .8 * (rb / R),
+    px = cx + ox * q, py = cy + oy * q, rB = R * .0262; let x, y, r, c;
+  if (SEED[i]) { const s = SEEDN[i], Rh = Rp * .25, hr = Rh * Math.sqrt((s + .5) / N_SEED), ha = s * GA; x = lerp(cx + Math.cos(a + tw2) * rb, px - Rp * .34 + Math.cos(ha) * hr, q); y = lerp(cy + Math.sin(a + tw2) * rb, py - Rp * .34 + Math.sin(ha) * hr, q); r = lerp(rB * .8, Rh * .21, q); c = EYE_W_RGB; }
+  else { const rr = lerp(rb, Rp * .95 * Math.sqrt(f), q), an = a + tw2; x = px + Math.cos(an) * rr; y = py + Math.sin(an) * rr; r = lerp(rB, Rp * .042, q); c = EYE_K_RGB; }
+  return [x, cy + (y - cy) * sy, r, c]; }
+function eyeUnder(cx, cy, R, q, ox, oy, sy, a, fade) { const Rin = R * .4, Rp = R * .47, rS = lerp(Rin * 1.02, R, q);
+  const rim = (1 - seg(q, 0, .35)) * fade; if (rim > 0) { ctx.globalAlpha = a * rim; ctx.strokeStyle = C.bit; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R * 1.035 + 3, 0, 7); ctx.stroke(); }
+  ctx.globalAlpha = a;
+  ctx.fillStyle = fade < 1 ? dither(EYE_W, fade) : EYE_W; ctx.beginPath(); ctx.ellipse(cx, cy, rS, Math.max(.5, rS * sy), 0, 0, 7); ctx.fill();
+  const o = seg(q, .72, .28) * fade; if (o > 0) { ctx.strokeStyle = EYE_K; ctx.lineWidth = 3; ctx.globalAlpha = a * o; ctx.beginPath(); ctx.ellipse(cx, cy, R + 1.5, Math.max(.5, (R + 1.5) * sy), 0, 0, 7); ctx.stroke(); }
+  const pd = seg(q, .62, .38) * fade; if (pd > 0) { ctx.globalAlpha = a; ctx.fillStyle = dither(EYE_K, pd); ctx.beginPath(); ctx.ellipse(cx + ox * q, cy + oy * q * sy, Rp * 1.03, Math.max(.5, Rp * 1.03 * sy), 0, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1; }
+/* the pupil's glint: seeds gather there, and a solid disc on top keeps it crisp */
+function eyeGlint(cx, cy, R, q, ox, oy, sy, a) { const k = seg(q, .7, .3); if (k <= 0 || a <= 0) return; const Rp = R * .47, Rh = Rp * .25 * 1.3, x = cx + ox * q - Rp * .34, y = cy + (oy * q - Rp * .34) * sy;
+  ctx.globalAlpha = a; ctx.fillStyle = k < 1 ? dither(EYE_W, k) : EYE_W; ctx.beginPath(); ctx.ellipse(x, y, Rh, Math.max(.5, Rh * sy), 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+/* a googly pupil: springs toward the pointer, falls with gravity, jiggles when you scroll */
+const PUP = { ox: 0, oy: 0, vx: 0, vy: 0, ly: null,
+  tick(dt, cx, cy, R, tx, ty) { const lim = R * .53 * .8; if (this.ly === null) this.ly = scrollY; const dy = scrollY - this.ly; this.ly = scrollY;
+    if (RM.matches) { this.ox = tx === undefined ? 0 : tx; this.oy = ty === undefined ? 0 : ty; return; }
+    if (tx === undefined) { if (PTR) { const dx = PTR.x - cx, dd = PTR.y - cy, m = Math.hypot(dx, dd) || 1, s = Math.min(lim, m * .4) / m; tx = dx * s; ty = dd * s; } else { tx = 0; ty = lim * .5; } }
+    this.vy -= cl(dy, -80, 80) * 4;
+    for (let s = dt; s > 0; s -= 16) { const h = Math.min(16, s) / 1000; this.vx += (95 * (tx - this.ox) - 5 * this.vx) * h; this.vy += (95 * (ty - this.oy) - 5 * this.vy) * h; this.ox += this.vx * h; this.oy += this.vy * h; }
+    const m = Math.hypot(this.ox, this.oy); if (m > lim) { this.ox *= lim / m; this.oy *= lim / m; } } };
+
+/* ---------- 9. bagel: dark ring, light center; scrub, and it turns into a googly eye ---------- */
+function bagGeo(st) { const sc = 46, R = Math.max(50, Math.min(st.w / 2 - 18, (st.h - sc) / 2 - 8)); return { cx: st.x + st.w / 2, cy: st.y + (st.h - sc) / 2 + 2, R, sy: st.y + st.h - 14 }; }
+const bagQ = p => ease(cl((p - .08) / .8));
+function scaleGeo(st) { const g = bagGeo(st), f = FONT(14, 600), wl = tw('bagel', f), wr = tw('googly eye', f), L = Math.min(st.w - wl - wr - 40, 360); return { x0: g.cx - L / 2 + (wl - wr) / 2, x1: g.cx + L / 2 + (wl - wr) / 2, y: g.sy - 5 }; }
+registerScene('bagel', { field: true, scrub: true, polar: true, live: true, td: 1200,
+  stagger(d, f) { return 100 + (d.i / NDOT) * 650; },
+  enter() { PUP.ox = PUP.oy = PUP.vx = PUP.vy = 0; PUP.ly = null; },
+  tick(st, dt, el, p) { const g = bagGeo(st); PUP.tick(dt, g.cx, g.cy, g.R); },
+  layout(st, p) { const g = bagGeo(st), q = bagQ(p); for (let i = 0; i < NDOT; i++) { const [x, y, r, c] = eyeDot(i, g.cx, g.cy, g.R, q, PUP.ox, PUP.oy, 1); put(i, x, y, r, c, { from: [g.cx, g.cy] }); }
+    const s = scaleGeo(st); you(lerp(s.x0, s.x1, cl(p)), s.y, 7); },
+  under(st, a, t, p) { const g = bagGeo(st); eyeUnder(g.cx, g.cy, g.R, bagQ(p), PUP.ox, PUP.oy, 1, a, 1); },
+  draw(st, a, t, p) { const g = bagGeo(st); eyeGlint(g.cx, g.cy, g.R, bagQ(p), PUP.ox, PUP.oy, 1, a); const s = scaleGeo(st), q = cl(p); ctx.globalAlpha = a; line(s.x0, s.y, s.x1, s.y, 'onfield', 1.5); line(s.x0, s.y - 5, s.x0, s.y + 5, 'onfield', 1.5); line(s.x1, s.y - 5, s.x1, s.y + 5, 'onfield', 1.5); ctx.globalAlpha = 1;
+    txt('bagel', s.x0 - 12, s.y + 5, { s: 14, w: q < .5 ? 700 : 500, al: 'right', c: q < .5 ? 'onfield' : 'bit', a });
+    txt('googly eye', s.x1 + 12, s.y + 5, { s: 14, w: q >= .5 ? 700 : 500, c: q >= .5 ? 'onfield' : 'bit', a }); },
+  hit(st, x, y) { const g = bagGeo(st), q = bagQ(sp);
+    if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 10) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: '<b>You</b>Somewhere between the two readings. Scroll to move.' };
+    if (Math.hypot(x - g.cx, y - g.cy) > g.R + 6) return null;
+    return q < .5 ? { id: 'bag', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>An everything bagel</b>All 720 dots on this page in one black ring around a white center. The white specks are seeds.' }
+      : { id: 'eye', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>A googly eye</b>The same 720 dots: now a white circle around a black center. Point anywhere and it looks.' }; }
+});
+
+/* ---------- 10. here: the distractions come back; press and hold, and they go quiet ---------- */
+const HOLD = { on: false, s: .6, t0: 0, last: 0, best: 0, n: 0, iv: 0, pend: 0 };
+const holdBtn = document.getElementById('hold-btn');
+/* a long press on the picture must not raise a text or image callout on iOS */
+cv.style.webkitTouchCallout = 'none'; cv.style.userSelect = cv.style.webkitUserSelect = 'none';
+const holdNow = () => HOLD.on ? (performance.now() - HOLD.t0) / 1000 : HOLD.last;
+function holdSync() { if (!holdBtn) return; holdBtn.setAttribute('aria-pressed', HOLD.on ? 'true' : 'false'); if (RM.matches) holdBtn.textContent = HOLD.on ? 'Let go' : 'Stay here'; else if (holdBtn.textContent !== 'Hold to stay here') holdBtn.textContent = 'Hold to stay here'; }
+function holdStart() { if (scene !== 'here' || HOLD.on) return; HOLD.on = true; HOLD.t0 = performance.now(); HOLD.n++; holdSync(); if (RM.matches) holdSay('Staying here. Press again to let go.'); clearInterval(HOLD.iv); HOLD.iv = setInterval(kick, 100); kick(); }
+const holdOut = document.getElementById('hold-out');
+const holdSay = t => { if (holdOut) holdOut.textContent = t; };
+function holdEnd() { clearTimeout(HOLD.pend); if (!HOLD.on) return; HOLD.last = holdNow(); HOLD.on = false; HOLD.best = Math.max(HOLD.best, HOLD.last); clearInterval(HOLD.iv); holdSync(); kick();
+  holdSay('You stayed ' + HOLD.last.toFixed(1) + 's. The pulls are simulated; the timer is yours, not data.'); }
+const holdToggle = () => HOLD.on ? holdEnd() : holdStart();
+if (holdBtn) {
+  holdBtn.setAttribute('aria-pressed', 'false');
+  holdBtn.addEventListener('pointerdown', e => { if (RM.matches || e.button > 0) return; holdStart(); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) holdBtn.addEventListener(ev, () => { if (!RM.matches) holdEnd(); });
+  holdBtn.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (e.repeat) return; if (RM.matches) holdToggle(); else holdStart(); });
+  holdBtn.addEventListener('keyup', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!RM.matches) holdEnd(); });
+  holdBtn.addEventListener('click', e => { if (RM.matches && e.detail > 0) holdToggle(); });
+  holdBtn.addEventListener('blur', () => { if (!RM.matches) holdEnd(); });
+  holdBtn.addEventListener('contextmenu', e => { if (HOLD.on) e.preventDefault(); });
+  RM.addEventListener('change', () => { holdEnd(); holdSync(); }); holdSync();
+}
+/* holding the picture works too: mouse at once; touch after a beat, and a scroll cancels it (touch-action stays pan-y) */
+cv.addEventListener('pointerdown', e => { if (scene !== 'here' || RM.matches) return; if (e.pointerType === 'mouse') { if (e.button === 0) holdStart(); } else { clearTimeout(HOLD.pend); HOLD.pend = setTimeout(holdStart, 160); } });
+cv.addEventListener('pointercancel', holdEnd);
+addEventListener('pointerup', () => { if (!RM.matches) holdEnd(); });
+addEventListener('scroll', () => clearTimeout(HOLD.pend), { passive: true });
+function onField(fn) { const i = C.ink, m = C.muted; C.ink = C.onfield; C.muted = C.bit; try { fn(); } finally { C.ink = i; C.muted = m; } }
+function hereEye(st) { const g = PULL.geo(st); return { cx: g.cx, cy: g.cy, R: Math.max(40, Math.min(g.R, Math.min(g.rx, g.ry) - 52)) }; }
+/* the readout: a small sticker on the eye's lower rim, drawn above you and your trail so it always reads */
+function holdPill(st, a) { const e = hereEye(st), h = holdNow(), t = HOLD.n || HOLD.on ? 'here for ' + h.toFixed(1) + 's' : RM.matches ? 'tap to stay here' : 'press and hold', fs = st.narrow ? 14 : 15, f = FONT(fs, 600, 'mono'),
+    w = tw(t, f) + 24, hh = fs + 14, x = e.cx - w / 2, y = e.cy + e.R - hh / 2 + 4; ctx.globalAlpha = a; ctx.fillStyle = C.card; ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, hh, hh / 2); else ctx.rect(x, y, w, hh); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+  txt(t, e.cx, y + hh / 2 + fs * .36, { s: fs, w: 600, mono: 1, al: 'center', a, c: 'ink', halo: false }); }
+/* after three seconds of holding, the ring of 139 minutes closes around the eye */
+function holdRing(st, a) { const k = HOLD.on ? seg(holdNow(), 3, 2.5) : 0; HOLD.ring = RM.matches ? k : (HOLD.ring || 0) + (k - (HOLD.ring || 0)) * (HOLD.on ? 1 : .06); const q = HOLD.ring; if (q < .01) return;
+  const e = hereEye(st), R = e.R + 13, n = Math.round(N_MIN * q); ctx.globalAlpha = a * .9; for (let i = 0; i < n; i++) { const [x, y] = ringXY({ cx: e.cx, cy: e.cy }, i, N_MIN, 0, R); dot(x, y, 1.8, 'bit'); } ctx.globalAlpha = 1; }
+registerScene('here', { field: true, live: true, polar: true, td: 1000,
+  enter() { PULL.reset(0); HOLD.s = .6; HOLD.ring = 0; HOLD.n = 0; HOLD.last = HOLD.best = 0; holdSync(); },
+  leave() { holdEnd(); },
+  tick(st, dt, el) { const tgt = HOLD.on ? 0 : .6; HOLD.s += (tgt - HOLD.s) * (1 - Math.exp(-dt / (HOLD.on ? 380 : 1700)));
+    PULL.tick(st, dt, el, HOLD.s * seg(el, 300, 700)); const e = hereEye(st), dx = YOU.x - e.cx, dy = YOU.y - e.cy, m = Math.hypot(dx, dy) || 1, lim = e.R * .53 * .8, k = Math.min(1, lim / m) * .9;
+    PUP.tick(dt, e.cx, e.cy, e.R, dx * k, dy * k); },
+  tap() { if (RM.matches) holdToggle(); },
+  layout(st) { const e = hereEye(st); for (let i = 0; i < NDOT; i++) { const [x, y, r, c] = eyeDot(i, e.cx, e.cy, e.R, 1, PUP.ox, PUP.oy, 1); put(i, x, y, r, c); } },
+  under(st, a) { const e = hereEye(st); eyeUnder(e.cx, e.cy, e.R, 1, PUP.ox, PUP.oy, 1, a, 1); },
+  draw(st, a, t, p, el) { const ee = hereEye(st); eyeGlint(ee.cx, ee.cy, ee.R, 1, PUP.ox, PUP.oy, 1, a); holdRing(st, a); onField(() => PULL.draw(st, a * seg(el, 300, 500) * (1 - .75 * (HOLD.ring || 0)), el));
+    if (!RM.matches && st.wide) txt('pulls are illustrative', st.x + 2, st.y + 12, { s: 13, w: 500, c: 'bit', a: a * .9 }); },
+  over(st, a) { holdPill(st, a); },
+  hit(st, x, y) { if (HOLD.on) return null; const d = PULL.hit(st, x, y, EL); if (d) return d; const e = hereEye(st);
+    if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 10) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], keep: () => false, html: '<b>You</b>Getting pulled around. Press and hold to stay.' };
+    if (Math.hypot(x - e.cx, y - e.cy) < e.R) return { id: 'eye', at: [e.cx, e.cy, e.R], keep: () => true, html: '<b>The googly eye</b>It looks wherever your attention goes. Hold, and it settles on you.' };
+    return null; }
+});
+
+/* ---------- 11. end: the eye blinks once, then becomes the slow drum from the top ---------- */
+const endBlink = el => RM.matches || el > 1e8 ? 1 : 1 - .95 * Math.sin(Math.PI * cl((el - 650) / 420));
+const endM = el => RM.matches || el > 1e8 ? 1 : ease(cl((el - 1250) / 1700));
+registerScene('end', { field: true, live: true, td: 600, dur: 3000,
+  stagger() { return 0; },
+  layout(st, p, t, el) { const e = hereEye(st), g = ringGeo(st, st.wide ? 26 : 18), sy = endBlink(el), m = endM(el), rot = RM.matches ? 0 : el / 1000 * (TAU / 120), rr = ringDotR(g.R, N_MIN) * 1.08;
+    for (let i = 0; i < NDOT; i++) { const [x0, y0, r0, c0] = eyeDot(i, e.cx, e.cy, e.R, 1, 0, 0, sy);
+      if (i < N_MIN) { const [x1, y1] = ringXY(g, i, N_MIN, rot), a0 = Math.atan2(y0 - g.cy, x0 - g.cx), a1 = Math.atan2(y1 - g.cy, x1 - g.cx), da = ((a1 - a0 + Math.PI * 3) % TAU) - Math.PI, an = a0 + da * m, rad = lerp(Math.hypot(x0 - g.cx, y0 - g.cy), g.R, m);
+        put(i, g.cx + Math.cos(an) * rad, g.cy + Math.sin(an) * rad, lerp(r0, rr, m), mixRGB(c0, RGB.bit, m)); }
+      else if (m < .6) put(i, x0, y0, r0 * (1 - m / .6), c0); }
+    you(g.cx, g.cy, lerp(youR(e), youR(g) * 1.2, m)); },
+  under(st, a, t, p, el) { const e = hereEye(st), m = endM(el); if (m >= 1) return; eyeUnder(e.cx, e.cy, e.R, 1, 0, 0, endBlink(el), a, 1 - cl(m / .7)); },
+  draw(st, a, t, p, el) { const e = hereEye(st), m = endM(el); if (m < .5) eyeGlint(e.cx, e.cy, e.R, 1, 0, 0, endBlink(el), a * (1 - m / .5)); },
+  hit(st, x, y) { if (endM(EL) < .9) return null; if (Math.hypot(x - YOU.x, y - YOU.y) < YOU.r + 10) return { id: 'you', at: [YOU.x, YOU.y, YOU.r], html: '<b>You</b>Still here.', keep: () => false };
+    const i = nearDot(x, y, d => d.i < N_MIN); return i >= 0 ? { id: 'e' + i, dot: i, html: minuteHTML(i + 1) } : null; }
+});
+
+boot();
+}
+</script>
+</body>
+</html>

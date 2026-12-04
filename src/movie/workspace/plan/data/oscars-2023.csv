@@ -1,0 +1,15 @@
+# 95th Academy Awards, 2023-03-12, Dolby Theatre. Everything Everywhere All at Once: 11 nominations, 7 wins. COMPLETE.
+# Sources: https://www.oscars.org/oscars/ceremonies/2023 ; https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once
+# Method: one row per nomination in ceremony order used by Wikipedia's accolades table. Note: the oscars.org page as fetched omitted the Score row; Wikipedia lists it (Son Lux), giving 11.
+order,category,nominee,won
+1,Best Picture,"Daniel Kwan, Daniel Scheinert and Jonathan Wang",1
+2,Best Director,"Daniel Kwan and Daniel Scheinert",1
+3,Best Actress,Michelle Yeoh,1
+4,Best Supporting Actor,Ke Huy Quan,1
+5,Best Supporting Actress,Jamie Lee Curtis,1
+6,Best Supporting Actress,Stephanie Hsu,0
+7,Best Original Screenplay,"Daniel Kwan and Daniel Scheinert",1
+8,Best Film Editing,Paul Rogers,1
+9,Best Original Score,Son Lux,0
+10,Best Original Song,"This Is a Life (Ryan Lott, David Byrne and Mitski)",0
+11,Best Costume Design,Shirley Kurata,0

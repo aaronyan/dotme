@@ -1,0 +1,42 @@
+{
+ "_about": "Attention and mind-wandering figures for the 'split attention' and 'lost in thought' beats. Each value has its source. Collected 2026-12-03.",
+ "screen_attention_seconds": {
+  "_note": "Gloria Mark (UC Irvine): average time on one screen before switching. COMPLETE for her three published study periods but only three points; periods are approximate. Other labs replicated at 50 and 44 seconds (no years). Median in recent studies: 40 s.",
+  "source": "https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone",
+  "series": [
+   {"period": "2003 to 2004", "seconds": 150},
+   {"period": "2012", "seconds": 75},
+   {"period": "about 2016 to 2021", "seconds": 47}
+  ],
+  "minutes_on_a_project_before_switching": 10.5,
+  "minutes_to_return_to_interrupted_project": 25.5
+ },
+ "mind_wandering": {
+  "source": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/",
+  "paper": "Killingsworth and Gilbert, Science 330:932 (2010). PDF mirror: https://www.colegiomedico.cl/wp-content/uploads/2023/07/Killingsworth-and-Gilbert-2010-A-wandering-mind-is-an-unhappy-mind.pdf",
+  "pct_of_waking_samples": 46.9,
+  "participants": 2250,
+  "countries": 83,
+  "activities_tracked": 22,
+  "rule": "Minds wandered in at least 30% of samples during every activity except making love.",
+  "topic_split_pct": {"pleasant": 42.5, "neutral": 31.0, "unpleasant": 26.5},
+  "happiness_variance_explained_pct": {"mind_wandering": 10.8, "activity": 4.6},
+  "_gap": "Per-activity percentages are only in a figure; not published as numbers. Do not chart them."
+ },
+ "illustrative_overlay": {
+  "_note": "DERIVED, cross-study, illustrative only: 46.9% of 2025 ATUS waking time (24 - 9.03 h sleep = 14.97 h) = about 7.0 h. Different populations and years; label as 'if...'.",
+  "waking_hours": 14.97,
+  "wandering_hours_if_46_9_pct": 7.02
+ },
+ "online_almost_constantly": {
+  "source": "https://www.pewresearch.org/short-reads/2026/01/08/internet-use-smartphone-ownership-digital-divides-in-u-s/",
+  "pct_us_adults_2025": 41,
+  "smartphone_ownership_pct_2025": 91,
+  "survey": "5,022 US adults, Feb 5 to Jun 18 2025"
+ },
+ "daniels_adhd": {
+  "source": "https://salon.com/2022/04/17/everything-everywhere-all-at-once-daniels-adhd",
+  "fact": "Researching ADHD for the script led Daniel Kwan to his own diagnosis; an early idea was that Evelyn has undiagnosed ADHD. Also in Wikipedia: https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+ },
+ "phone_pickups": {"_gap": "Only marketing surveys (Asurion, Reviews.org) found; not used."}
+}

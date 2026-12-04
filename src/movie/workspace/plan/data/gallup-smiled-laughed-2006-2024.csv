@@ -1,0 +1,23 @@
+# Share of adults worldwide who 'smiled or laughed a lot' yesterday, and who felt enjoyment a lot of yesterday. Gallup World Poll (Global Emotions).
+# Source: https://news.gallup.com/poll/695963/tracking-world-emotional-health.aspx
+# Method: copied as published. COMPLETE annual 2006 to 2024. About 1,000 adults 15+ per country; 144 countries in 2024. Global, not US. The line is nearly flat (71 to 75), which is the story: roughly three in four people laugh a lot on a given day, every year.
+year,pct_smiled_or_laughed_a_lot,pct_enjoyment
+2006,71,75
+2007,72,75
+2008,72,74
+2009,75,76
+2010,72,73
+2011,72,73
+2012,72,73
+2013,74,74
+2014,74,75
+2015,72,74
+2016,72,73
+2017,73,71
+2018,74,71
+2019,75,72
+2020,73,72
+2021,72,70
+2022,73,72
+2023,73,73
+2024,73,73
