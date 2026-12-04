@@ -259,22 +259,21 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .mark{font:800 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
 .mark-sq{flex:none;width:12px;height:12px;background:var(--you);outline:1.5px solid var(--ink);view-transition-name:you-square}
 /* intro: one dense linked sentence (the h1), a short bio under it, the portrait to the right */
-/* the portrait is a small avatar beside "Hi there!", like a byline; the subheading and bio run full width under it.
-   The hgroup steps aside (display:contents) so its h1 and dek can sit in different rows of the grid. */
-.intro{padding-top:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vw,72px);display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "dek dek" "bio bio";column-gap:clamp(16px,2vw,24px);align-items:center}
-.intro .hi{display:contents}
-.intro h1{grid-area:h1;margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
-.intro .dek{grid-area:dek;margin:clamp(16px,1.8vw,24px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.intro{padding-top:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "bio";gap:clamp(24px,3vw,36px);align-items:start}
+.intro .hi{grid-area:h;margin:0}
+.intro h1{margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
 .intro .dek a{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em;text-decoration-color:var(--muted);border-radius:3px}
 .intro .dek a:hover{text-decoration-color:currentColor;background:var(--surface)}
 .intro h1 cite{font-style:normal}
-.bio{grid-area:bio;margin-top:clamp(24px,3vw,36px)}
+.bio{grid-area:bio}
 .bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
 .yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
 .yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
 /* portrait: a clipped-corner card like the story cards. With a photo, the photo shows and hover, focus or tap
    reprints it as a blue halftone. Without one, a halftone field rises from the top right corner over a crisp monogram. */
-.me{grid-area:me;position:relative;margin:0;width:96px;aspect-ratio:1;--cut:10px}
+/* the portrait sits at the left of the Elsewhere band (see .contact-in) */
+.me{grid-area:me;position:relative;margin:0;width:clamp(120px,11vw,150px);aspect-ratio:4/5;--cut:12px}
 .me-frame,.me-in{position:absolute;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
 .me-frame{inset:0;background:var(--ink)}
 .me-in{inset:1.5px;container-type:size;background:var(--impact-field);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
@@ -308,7 +307,7 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
 @media (hover:none){.tilt:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}.tilt:active>.sh{transition-duration:.12s}}
 .me:has(.me-flip:focus:not(:focus-visible)){outline:none}
-@media (max-width:719px){.me{width:72px;--cut:8px}}
+
 </style>
 <header class="wrap">
   <a class="mark" href="#top" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
@@ -340,21 +339,6 @@ a.tilt:focus-visible,.me.tilt:has(:focus-visible){translate:-4px -4px;--sh:9px}
     <p>I bring scientific rigor to product decisions and get people excited to use their data. I build data tools that help teams measure the impact of their work, and I've helped product leads turn hunches into experiments that answer real questions. I built MCP servers so colleagues can design experiments, review past work, and understand results with their favorite AI agent. Now I'm building data governance so a metric means the same thing in every conversation and every tool.</p>
     <p>I work remotely from Hawaii, with teammates around the world. When I'm not wrangling data, you'll find me at the gym or slaying noobs in Dota 2. On here, you'll find data stories and my written thoughts.</p>
   </div>
-  <!-- PHOTO: put aaron.jpg next to index.html (portrait, ideally 800x1000, face in the middle third).
-       For the single-file artifact, swap src for a data: URI instead (base64 of the same JPEG, keep it under ~150 KB).
-       When it loads, the photo shows; hover, focus or tap reprints it as a blue halftone with one yellow dot for you.
-       If it is missing, the frame shows a halftone field over an "AY" monogram instead (class no-photo). -->
-  <figure class="me tilt">
-    <i class="sh" aria-hidden="true"></i>
-    <div class="me-frame"></div>
-    <div class="me-in">
-      <img src="aaron.jpg" alt="Aaron Yan" width="800" height="1000" decoding="async" onload="this.closest('.me').classList.add('has-photo')" onerror="this.closest('.me').classList.add('no-photo')">
-      <canvas aria-hidden="true"></canvas>
-      <div class="me-mono" aria-hidden="true">AY</div>
-      <figcaption class="me-cap">Aaron Yan, Hawaii</figcaption>
-    </div>
-    <button class="me-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
-  </figure>
 </section>
 
 <style>
@@ -470,13 +454,16 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <style>
 .contact{background:var(--surface);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
-.contact-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.contact-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px);align-items:end}
+.ct-txt{grid-area:txt}.ct-act{grid-area:act}
 /* Elsewhere spacing, set here on purpose (not inherited): heading to quote 12px, quote to caption 5px, buttons to the
    time line 16px. The quote reserves no space: it sits right under the heading, and the band goes to one column below
-   1181px, so at every width all four lines wrap to the same number of lines and rotating them never moves anything. */
+   1181px, so at every width all four lines wrap to the same number of lines and rotating them never moves anything.
+   The quote's measure is 28em everywhere, which makes all four take two lines; the photo shrinks to 120px at 900px and
+   below so the text column never gets narrower than that measure. */
 .contact h2{margin:0 0 12px;font-size:clamp(32px,2rem + 1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:750}
 .contact p{margin:0}
-.verse{display:flex;flex-direction:column;font-size:18px;line-height:1.45}
+.verse{display:flex;flex-direction:column;font-size:18px;line-height:1.45;max-width:28em}
 .verse span{text-wrap:balance}
 .contact .verse-note{margin:5px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .verse-note cite{font-style:normal}
@@ -488,20 +475,36 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .links a:hover{background:var(--ink);color:var(--paper)}
 .contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:1180px){.contact-in{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.contact .addr{text-align:left}}
+@media (max-width:1180px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act";row-gap:20px}.links{justify-content:flex-start}.contact .addr{text-align:left}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
 @media (max-width:899px){.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}.links a{justify-content:center;padding:0 8px}.verse{font-size:17px}}
 @media (max-width:420px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* between phone and tablet some lines fit on one line and some need two; a measure of 28em makes all four take two, and
    below 360px a slightly smaller quote keeps them all at two, so the rotation never changes the band's height */
-@media (max-width:719px){.verse{max-width:28em}}
+@media (max-width:900px){.me{width:120px}}
+@media (max-width:719px){.contact-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}}
 @media (max-width:359px){.verse{font-size:16px}}
 </style>
 <section class="contact wrap" aria-labelledby="c-h">
   <div class="contact-in">
-    <div><h2 id="c-h">Elsewhere</h2><p class="verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="verse-note">Inspired by my favorite movie, <a href="your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
-    <div>
+    <!-- PHOTO: put aaron.jpg next to index.html (portrait, ideally 800x1000, face in the middle third).
+         For the single-file artifact, swap src for a data: URI instead (base64 of the same JPEG, keep it under ~150 KB).
+         When it loads, the photo shows; hover, focus or tap reprints it as a blue halftone with one yellow dot for you.
+         If it is missing, the frame shows a halftone field over an "AY" monogram instead (class no-photo). -->
+      <figure class="me tilt">
+        <i class="sh" aria-hidden="true"></i>
+        <div class="me-frame"></div>
+        <div class="me-in">
+          <img src="aaron.jpg" alt="Aaron Yan" width="800" height="1000" decoding="async" onload="this.closest('.me').classList.add('has-photo')" onerror="this.closest('.me').classList.add('no-photo')">
+          <canvas aria-hidden="true"></canvas>
+          <div class="me-mono" aria-hidden="true">AY</div>
+          <figcaption class="me-cap">Aaron Yan, Hawaii</figcaption>
+        </div>
+        <button class="me-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
+      </figure>
+    <div class="ct-txt"><h2 id="c-h">Elsewhere</h2><p class="verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="verse-note">Inspired by my favorite movie, <a href="your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div class="ct-act">
       <div class="links"><a href="#" data-mail>Email</a><a href="https://github.com/aaronyan" rel="me">GitHub</a><a href="https://www.linkedin.com/in/aaronmyan/" rel="me">LinkedIn</a><a href="https://x.com/aaronyan" rel="me">X</a></div>
       <p class="addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
     </div>

@@ -50,7 +50,7 @@ Scene changes should feel continuous: elements that persist between scenes (the 
 
 ## Homepage
 
-"Hi there!" as the heading, then one linked line (data scientist at Automattic, co-creator of its experimentation platform, proud dad) and two short paragraphs in Aaron's words, ending "On here, you'll find data stories and my written thoughts." The portrait is a small square avatar beside "Hi there!" (96px, 72px on phones), like a byline, in a clipped-corner frame; hover, focus or tap reprints it as a blue halftone of bits with the reader's yellow dot. Then the Stories cards (generated from `data/stories.json`), the Writing list, and the Elsewhere band: a rotating quote with its credit, Email, GitHub, LinkedIn and X buttons, and "It's <time> for me in Hawaii right now." The site footer ends every page.
+"Hi there!" as the heading, then one linked line (data scientist at Automattic, co-creator of its experimentation platform, proud dad) and two short paragraphs in Aaron's words, ending "On here, you'll find data stories and my written thoughts." Then the Stories cards (generated from `data/stories.json`), the Writing list, and the Elsewhere band: the portrait on the left (a 4:5 clipped-corner frame, 120 to 150px wide; hover, focus or tap reprints it as a blue halftone of bits with the reader's yellow dot), the heading with a rotating quote and its credit, then Email, GitHub, LinkedIn and X buttons and "It's <time> for me in Hawaii right now." Every quote takes exactly two lines (a 28em measure), so rotating them never moves the band. The site footer ends every page.
 
 ## Voice
 
