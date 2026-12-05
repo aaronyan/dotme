@@ -864,10 +864,19 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 #elsewhere .ew-act{grid-area:act;display:block;align-self:start}
 #elsewhere .ew-links{list-style:none;display:flex;gap:2px;margin:-7px 0 -7px -11px;padding:0}
 #elsewhere .ew-links li{display:block;margin:0;padding:0}
-#elsewhere .ew-links a{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .15s var(--ew-ease)}
-#elsewhere .ew-links a:hover,#elsewhere .ew-links a:focus-visible{color:var(--ink)}
+#elsewhere .ew-links a{--spring:cubic-bezier(.25,1.5,.45,1);position:relative;isolation:isolate;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);text-decoration:none;cursor:pointer;translate:0 0;transition:color .15s var(--ew-ease),translate .42s var(--spring)}
+/* hover and focus: the site's tactile button. A square with a 1.5px ink edge on --raised fades in behind the glyph and
+   lifts toward you over a hard ink offset (a zero-blur box-shadow, never a blurred one), like the portrait and the story
+   cards; a press pushes it back down. At rest there is no box at all. */
+#elsewhere .ew-links a::before{content:"";position:absolute;inset:0;z-index:-1;display:block;background:var(--raised);border:1.5px solid var(--ink);box-shadow:0 0 0 var(--ink);opacity:0;transition:opacity .15s var(--ew-ease),box-shadow .42s var(--spring)}
+#elsewhere .ew-links a:hover,#elsewhere .ew-links a:focus-visible{color:var(--ink);translate:-3px -3px}
+#elsewhere .ew-links a:hover::before,#elsewhere .ew-links a:focus-visible::before{opacity:1;box-shadow:6px 6px 0 var(--ink)}
+#elsewhere .ew-links a:hover:active{translate:1px 1px;transition-duration:.09s}
+#elsewhere .ew-links a:hover:active::before{box-shadow:2px 2px 0 var(--ink);transition-duration:.09s}
 #elsewhere .ew-links svg{display:block;width:30px;height:30px;fill:currentColor;stroke:none}
 #elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* beside the text (from 1140px) the icons sit at the bottom right, their glyphs' bottom level with the photo's */
+@media (min-width:1140px){#elsewhere .ew-act{align-self:end}}
 /* under the text, the photo spans both rows: its fallback height adds the 24px row gap and the 30px icons */
 @media (max-width:1139px){#elsewhere .ew-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act"}#elsewhere .ew-me{--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px)}}
 @media (max-width:899px){#elsewhere{--ew-qf:17px}}
