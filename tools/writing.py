@@ -347,10 +347,10 @@ def index(tpl, posts, list_tpl, nav_html, more_html):
   <header class="wi-h">
     <p class="kick"><i class="g-writing" aria-hidden="true"></i>Writing</p>
     <h1>Essays and notes</h1>
-    <p class="art-dek">Regular posts: words first, with the odd picture or table. Most of them first ran on my old blog, Aaron the Intern.</p>
+    <p class="art-dek">Mostly words, with the odd picture or table.</p>
     <ul class="legend" aria-label="Two kinds of pages on this site">
-      <li><i class="g-story" aria-hidden="true"></i><span><b>Stories</b> are scroll-driven data stories, on the <a href="{{HOME}}">front page</a>.</span></li>
-      <li><i class="g-writing" aria-hidden="true"></i><span><b>Writing</b> is essays and notes, read top to bottom.</span></li>
+      <li><i class="g-story" aria-hidden="true"></i><span><b>Stories</b> are data stories you scroll through. They live on the <a href="{{HOME}}">front page</a>.</span></li>
+      <li><i class="g-writing" aria-hidden="true"></i><span><b>Writing</b> is essays and notes you read top to bottom.</span></li>
     </ul>
   </header>
   {list_html(posts, list_tpl, "wl-big")}
