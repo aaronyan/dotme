@@ -222,20 +222,16 @@ body[data-w=index] .rp{display:none}
 ::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
 </style>
 <script>
-/* Which element carries the square: on the way out, the colour square of the link you used (a card or a
-   menu item), else the wordmark square; on the way in, the wordmark square, else the square on the card of
-   the story you came from (for Back, when the page is restored mid-scroll). Only on-screen squares travel. */
+/* Which element carries the square: the wordmark's yellow square, on both pages, so it simply moves from where it
+   was on the old page to where it is on the new one (homepage to a story: a short slide left). If the wordmark
+   square is off screen (a page restored mid-scroll), nothing travels. */
 (() => {
-  const SQ = '.mark-sq,.sn-sq', SW = '.meta i,.mo-sw,.sn-sw,.hn-sw,.mo-home-sq';
+  const SQ = '.mark-sq,.sn-sq';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
   const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
-  const swatchOf = (url, first) => { const k = key(url);
-    for (const a of [first, ...document.querySelectorAll('a[href]')]) { if (!a || key(a.href) !== k) continue; const s = a.querySelector(SW); if (seen(s)) return s; }
-    return null; };
   const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
-  let last = null, named = null;
-  addEventListener('click', e => { last = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  let named = null;
   const assign = el => {
     if (named) named.style.viewTransitionName = '';
     document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
@@ -248,16 +244,13 @@ body[data-w=index] .rp{display:none}
     if (!e.viewTransition) return;
     const to = e.activation && e.activation.entry && e.activation.entry.url;
     if (!to) return;
-    const mine = last && key(last.href) === key(to) ? last : null;
-    const s = mine && mine.querySelector(SW);
-    assign(seen(s) ? s : (own() || swatchOf(to, null)));
+    assign(own());
   });
   addEventListener('pagereveal', e => {
     if (!e.viewTransition || !document.body) return;
     const b = document.body, top = scrollY < innerHeight * .6;
     document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
-    const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
-    assign(own() || (from ? swatchOf(from, null) : null));
+    assign(own());
     e.viewTransition.finished.finally(reset);
   });
   addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
@@ -288,7 +281,7 @@ body[data-w=index] .rp{display:none}
       tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
       document.body.appendChild(tint);
       tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
-      const s = a.querySelector(SW), src = seen(s) ? s : own();
+      const src = own();
       if (src) {
         const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
         sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
