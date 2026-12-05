@@ -779,20 +779,14 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .verse-note a{color:inherit;text-underline-offset:3px}
 .verse span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .verse span.out{opacity:0;transform:translateY(6px)}
-/* Words only: a small ruled list in the same voice as the Writing list above (ink rule on top, hairlines between).
-   Each name carries the site's "go" line right after it, exactly like "All writing" and the story cards, and the line
-   grows on hover and focus. The whole row is the 44px target. */
-.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
-.links li{border-bottom:1px solid var(--rule)}
-.links li:nth-child(-n+2){border-top:1.5px solid var(--ink)}
-.links a{display:flex;align-items:center;gap:8px;min-height:44px;font:600 15px/1.2 var(--display);color:var(--ink);text-decoration:none}
-.links a::after{content:"";flex:none;width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
-.links a:hover::after,.links a:focus-visible::after{width:34px}
-.links a:hover .lb,.links a:focus-visible .lb{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* the links are buttons like the stories' "Back to the front page": a 1.5px ink border, no fill until hover */
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;font:600 15px/1 var(--display);color:var(--ink);text-decoration:none}
+.links a:hover{background:var(--ink);color:var(--paper)}
+.links a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* beside the text, the list's top rule lines up with the top of the photo and the time line shares the caption's baseline */
+/* beside the text, the buttons' top edge lines up with the top of the photo and the time line shares the caption's baseline */
 @media (min-width:1140px){.ct-act{align-self:stretch;justify-content:space-between}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
