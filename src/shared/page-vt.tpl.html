@@ -22,7 +22,7 @@
   const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
   const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
   const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
-  let named = null;
+  let named = null, pinned = null;
   const assign = el => {
     if (named) named.style.viewTransitionName = '';
     document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
@@ -35,6 +35,13 @@
     if (!e.viewTransition) return;
     const to = e.activation && e.activation.entry && e.activation.entry.url;
     if (!to) return;
+    /* the homepage header scrolls away, so after scrolling down its square is off screen and nothing could travel.
+       Pin it, just for the transition, to where it sits at the top of the page: it stays put at the top left and
+       glides to the next page's square, the same as leaving a page whose nav is fixed */
+    const s = document.querySelector(SQ);
+    if (s && !seen(s)) { const r = s.getBoundingClientRect(), top = r.top + scrollY;
+      if (top >= 0 && top < innerHeight) { pinned = [s, s.style.cssText];
+        s.style.cssText += `;position:fixed;left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:2147483647`; } }
     assign(own());
   });
   addEventListener('pagereveal', e => {
@@ -44,7 +51,7 @@
     assign(own());
     e.viewTransition.finished.finally(reset);
   });
-  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+  addEventListener('pageshow', e => { if (e.persisted) { if (pinned) { pinned[0].style.cssText = pinned[1]; pinned = null; } reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
 
   /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
      page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */

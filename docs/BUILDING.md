@@ -133,7 +133,7 @@ Write tenure as `<span data-tenure>10+</span> years`. `src/shared/tenure.tpl.htm
 
 ## Page transitions
 
-`src/shared/page-vt.tpl.html` is added to every page's head. Moving between pages, the yellow wordmark square moves from its spot on the old page to its spot on the next page (homepage to a story: a short slide left) while the background washes to the destination's colour (cross-document View Transitions; a short JS fallback elsewhere; nothing under reduced motion). It only shows on the deployed site, where all pages share one origin.
+`src/shared/page-vt.tpl.html` is added to every page's head. Moving between pages, the yellow wordmark square moves from its spot on the old page to its spot on the next page (homepage to a story: a short slide left). The homepage header scrolls away, so if you leave from further down the page, its square is pinned to its top-left spot just for the transition, so it still starts where you last saw it while the background washes to the destination's colour (cross-document View Transitions; a short JS fallback elsewhere; nothing under reduced motion). It only shows on the deployed site, where all pages share one origin.
 
 ## Your photo
 

@@ -152,7 +152,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--s
   const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
   const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
   const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
-  let named = null;
+  let named = null, pinned = null;
   const assign = el => {
     if (named) named.style.viewTransitionName = '';
     document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
@@ -165,6 +165,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--s
     if (!e.viewTransition) return;
     const to = e.activation && e.activation.entry && e.activation.entry.url;
     if (!to) return;
+    /* the homepage header scrolls away, so after scrolling down its square is off screen and nothing could travel.
+       Pin it, just for the transition, to where it sits at the top of the page: it stays put at the top left and
+       glides to the next page's square, the same as leaving a page whose nav is fixed */
+    const s = document.querySelector(SQ);
+    if (s && !seen(s)) { const r = s.getBoundingClientRect(), top = r.top + scrollY;
+      if (top >= 0 && top < innerHeight) { pinned = [s, s.style.cssText];
+        s.style.cssText += `;position:fixed;left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:2147483647`; } }
     assign(own());
   });
   addEventListener('pagereveal', e => {
@@ -174,7 +181,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--s
     assign(own());
     e.viewTransition.finished.finally(reset);
   });
-  addEventListener('pageshow', e => { if (e.persisted) { reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+  addEventListener('pageshow', e => { if (e.persisted) { if (pinned) { pinned[0].style.cssText = pinned[1]; pinned = null; } reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
 
   /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
      page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
@@ -2382,13 +2389,15 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 /* Elsewhere: the band at the bottom of every page, right above the site footer line. The build adds it with the footer
    (fill() in build.py and in assemble.py), so no page brings its own copy. Portrait at left, the heading, a rotating
    multiverse quote, a link to the film story, a row of four bare icons (Email, GitHub, LinkedIn, X) and the time in Hawaii.
+   Each icon is its own file in src/shared/icons/, inlined by the build at its ICON marker in the markup below.
    Sealed off from the page it lands on: the section resets everything it would inherit (all:initial) and everything inside
    it starts from the browser defaults (all:revert), so a page's own p, a, h2, figure or .wrap rules never reach in; every
    rule here is under #elsewhere and every class starts with ew-, so nothing leaks out. Theme tokens only (--surface, --ink,
    --muted, --paper, --impact-field), so it follows light and dark and each story's paper. Its own box: 1240px of content,
    centred, like the homepage's .wrap. The quote runs the full width of its column, so the four quotes can take different
    numbers of lines: the script below measures all four and reserves the tallest (--ew-fit), so rotating them never moves
-   the band, and the photo is exactly as tall as that text block. */
+   the band, and the photo is exactly as tall as that text block. The icons and the clock line are one unit: at the bottom
+   right of the band when there is room (the clock on the caption's baseline), under the caption, flush left, when not. */
 #elsewhere{all:initial;display:block;box-sizing:border-box;
   --ew-display:"Geist","Helvetica Neue",Arial,sans-serif;--ew-mono:"Geist Mono",ui-monospace,Menlo,monospace;--ew-body:"Newsreader",Georgia,"Times New Roman",serif;
   --ew-ease:cubic-bezier(.2,.7,.2,1);--ew-h2:clamp(32px,32px + 1vw,48px);--ew-qf:18px;
@@ -2400,8 +2409,8 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 /* the reset skips what is inside an svg, since a path's shape (d, x, y) is CSS too; the icons' fill and stroke are set on the svg below */
 #elsewhere *:not(svg *),#elsewhere *:not(svg *)::before,#elsewhere *:not(svg *)::after{all:revert;box-sizing:border-box;min-width:0}
 #elsewhere :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-/* three columns from 1140px: portrait, text, icons. Below that the icons drop under the text (not under the photo), so
-   they line up with the heading. Below 720px everything stacks. */
+/* three columns from 1140px: portrait, text, and the icons with the clock at the bottom right. Below that the unit drops
+   under the text (not under the photo), flush left with the heading. Below 720px everything stacks. */
 #elsewhere .ew-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px)}
 /* the portrait: a clipped-corner card, exactly as tall as the text block beside it (heading top to caption bottom with the
    tallest quote): --ew-fit, measured by the script below. Without the script it falls back to --ew-ph, the heading
@@ -2442,37 +2451,46 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 }
 #elsewhere .ew-me:has(:focus-visible){translate:-4px -4px;--sh:9px}
 @media (hover:none){#elsewhere .ew-me:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}#elsewhere .ew-me:active>.ew-sh{transition-duration:.12s}}
-/* the text: heading to quote 12px, quote to caption 5px. The block keeps the height of its tallest quote (min-height, set by
-   the script below), so the heading, the quote's first line and the icons never move as the quotes rotate; the caption
-   follows the quote, and any spare room sits under the caption. */
-#elsewhere .ew-txt{grid-area:txt;display:block;align-self:start}
+/* the text: heading to quote 12px, quote to caption at least 5px. The block keeps the height of its tallest quote
+   (min-height, set by the script below), so the heading, the quote's first line, the caption and the icons never move as
+   the quotes rotate: beside the photo the caption sits at the bottom of that room, on the photo's bottom edge and on the
+   clock's baseline, and a shorter quote leaves its spare room above the caption. On phones the caption follows the quote. */
+#elsewhere .ew-txt{grid-area:txt;display:flex;flex-direction:column;align-self:start}
 #elsewhere .ew-h{display:block;margin:0 0 12px;padding:0;font:750 var(--ew-h2)/1.05 var(--ew-display);letter-spacing:-.02em;color:var(--ink)}
-#elsewhere .ew-verse{display:flex;flex-direction:column;margin:0;font-size:var(--ew-qf);line-height:1.45;font-variation-settings:"opsz" 18}
+#elsewhere .ew-verse{display:flex;flex-direction:column;margin:0 0 5px;font-size:var(--ew-qf);line-height:1.45;font-variation-settings:"opsz" 18}
 #elsewhere .ew-verse span{display:inline-block;text-wrap:balance;transition:opacity .45s var(--ew-ease),transform .45s var(--ew-ease)}
 #elsewhere .ew-verse span.out{opacity:0;transform:translateY(6px)}
-#elsewhere .ew-note{display:block;margin:5px 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
+#elsewhere .ew-note{display:block;margin:auto 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
 #elsewhere .ew-note cite{font-style:normal}
 #elsewhere .ew-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-/* the links: a quiet row of bare icons (generic glyphs, not brand logos), no border, no fill, no box. Each is a 44px
-   target, muted at rest and ink on hover and focus, with its name in a title tooltip and in a visually hidden span.
-   The row sits 11px to the left so the first glyph lines up with the text above or the time line below it. */
-#elsewhere .ew-act{grid-area:act;display:flex;flex-direction:column;align-items:flex-start}
-#elsewhere .ew-links{list-style:none;display:flex;gap:4px;margin:-10px 0 0 -11px;padding:0}
+/* the links: a quiet row of bare icons, no border, no box, no background. Each glyph is a file in src/shared/icons/ (a
+   placeholder until the official logo goes in), inlined by the build, every colour turned into currentColor and drawn in
+   a 22px box (its viewBox kept, centred), so any SVG dropped in fits. Each link is a 44px target, muted at rest and ink on
+   hover and focus, with its name in a title tooltip and in a visually hidden span.
+   The icons and the clock line are one unit (.ew-unit), exactly as wide as the clock line: the row is spread across it
+   (space-between), its first glyph over the line's first letter and its last glyph over the full stop. The row reaches
+   11px past the unit on each side, the inset of a 22px glyph in its 44px target, so the glyphs, not the targets, line up. */
+#elsewhere .ew-act{grid-area:act;display:block;align-self:end}
+#elsewhere .ew-unit{display:flex;flex-direction:column;width:fit-content;max-width:100%;margin:0 0 0 auto}
+#elsewhere .ew-links{list-style:none;display:flex;justify-content:space-between;margin:0 -11px;padding:0}
 #elsewhere .ew-links li{display:block;margin:0;padding:0}
 #elsewhere .ew-links a{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .15s var(--ew-ease)}
 #elsewhere .ew-links a:hover,#elsewhere .ew-links a:focus-visible{color:var(--ink)}
-#elsewhere .ew-links svg{display:block;width:24px;height:24px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
-#elsewhere .ew-x{display:block;font:600 20px/1 var(--ew-display);letter-spacing:0}
+#elsewhere .ew-links svg{display:block;width:22px;height:22px;overflow:visible}
 #elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-#elsewhere .ew-addr{display:block;margin:16px 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
-#elsewhere .ew-addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* beside the text, the icons sit at the top of the photo and the time line shares the caption's baseline; the column has a
-   fixed width, so the ticking clock never nudges the text column */
-@media (min-width:1140px){#elsewhere .ew-act{align-self:stretch;justify-content:space-between;width:280px}}
-@media (max-width:1139px){#elsewhere .ew-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" ". act"}}
+#elsewhere .ew-addr,#elsewhere .ew-ghost{display:block;margin:2px 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
+#elsewhere .ew-addr time,#elsewhere .ew-ghost i{font:inherit;font-style:normal;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* beside the text, the unit sits at the bottom right: the clock line on the caption's baseline, the row right above it.
+   The column is as wide as the longest the clock line can get (.ew-ghost holds it, with no height), so the ticking clock
+   never moves the text column, and the unit sits flush right in it. */
+#elsewhere .ew-ghost{height:0;margin:0;overflow:hidden;visibility:hidden;white-space:nowrap}
+#elsewhere .ew-ghost span{display:block}
+@media (min-width:1140px){#elsewhere .ew-addr{white-space:nowrap}}
+/* under the text: the unit is flush left with the heading, 24px under the caption (the row's top 10px is target, not glyph) */
+@media (max-width:1139px){#elsewhere .ew-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" ". act"}#elsewhere .ew-act{align-self:start}#elsewhere .ew-unit{margin:-10px 0 0}#elsewhere .ew-ghost{display:none}}
 @media (max-width:899px){#elsewhere{--ew-qf:17px}}
 /* a slightly smaller quote on small phones */
-@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}}
+@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}#elsewhere .ew-note{margin-top:0}}
 @media (max-width:359px){#elsewhere{--ew-qf:16px}}
 @media (prefers-reduced-motion:reduce){#elsewhere *{transition:none!important}}
 @media print{#elsewhere{background:none}#elsewhere .ew-me{display:none}}
@@ -2492,13 +2510,16 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
     </figure>
     <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie, <a href="../your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
     <div class="ew-act">
-      <ul class="ew-links">
-        <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span class="ew-vh">Email</span></a></li>
-        <li><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg><span class="ew-vh">GitHub</span></a></li>
-        <li><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="7.5" width="18" height="12"/><path d="M9 7.5V4.5h6v3M3 12.5h18"/></svg><span class="ew-vh">LinkedIn</span></a></li>
-        <li><a href="https://x.com/aaronyan" rel="me" title="X"><span class="ew-x" aria-hidden="true">X</span><span class="ew-vh">X</span></a></li>
-      </ul>
-      <p class="ew-addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
+      <div class="ew-unit">
+        <ul class="ew-links">
+          <li><a href="#" data-mail title="Email"><svg class="ew-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></g></svg><span class="ew-vh">Email</span></a></li>
+          <li><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg class="ew-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></g></svg><span class="ew-vh">GitHub</span></a></li>
+          <li><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg class="ew-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="7.5" width="18" height="12"/><path d="M9 7.5V4.5h6v3M3 12.5h18"/></g></svg><span class="ew-vh">LinkedIn</span></a></li>
+          <li><a href="https://x.com/aaronyan" rel="me" title="X"><svg class="ew-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><text x="12" y="19.2" text-anchor="middle" font-family="Geist, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="600">X</text></g></svg><span class="ew-vh">X</span></a></li>
+        </ul>
+        <p class="ew-addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
+      </div>
+      <span class="ew-ghost" aria-hidden="true"><span>It's <i>10:00 AM</i> for me in Hawaii right now.</span><span>It's <i>10:00 PM</i> for me in Hawaii right now.</span></span>
     </div>
   </div>
 </section>
@@ -2512,11 +2533,12 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
     const lines = ['In another universe I answer email instantly. In this one, give me a day or two.', 'Somewhere in the multiverse I’m a kung fu master. In this one, I’m happy to talk data.', 'Every version of me likes hearing from you. This one actually replies.', 'In one universe we have hot dog fingers. In this one, we have email. Say hi.'];
     const el = ew.querySelector('[data-verse]'); let i = Math.floor(Math.random() * lines.length); el.textContent = lines[i];
     /* keep the room of the tallest quote at this width: try each line in place (no paint happens in between), measure the
-       text from the heading's top to the caption's bottom, and hold the tallest as the block's min-height and the photo's
+       text from the heading's top to the caption's bottom (with the old min-height cleared, so the caption sits right under
+       the quote and the room can shrink as well as grow), and hold the tallest as the block's min-height and the photo's
        height (--ew-fit). The photo's width follows its height and shapes the text column, so it settles in a pass or two.
        Again on resize and once fonts load. */
     { const txt = ew.querySelector('.ew-txt'), head = ew.querySelector('.ew-h'), note = ew.querySelector('.ew-note'); let w = 0;
-      const fit = () => { const keep = el.textContent; let tall = 0;
+      const fit = () => { const keep = el.textContent; let tall = 0; txt.style.minHeight = '';
         for (let k = 0; k < 4; k++) { let h = 0;
           for (const l of lines) { el.textContent = l; h = Math.max(h, note.getBoundingClientRect().bottom - head.getBoundingClientRect().top); }
           h = Math.ceil(h * 2) / 2; if (h === tall) break; tall = h; ew.style.setProperty('--ew-fit', tall + 'px'); }
