@@ -545,16 +545,16 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 /* the reset skips what is inside an svg, since a path's shape (d, x, y) is CSS too; the icons' fill and stroke are set on the svg below */
 #elsewhere *:not(svg *),#elsewhere *:not(svg *)::before,#elsewhere *:not(svg *)::after{all:revert;box-sizing:border-box;min-width:0}
 #elsewhere :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-/* three columns from 1140px: portrait, text, icons. Below that the icons drop under the text (not under the photo), so
-   they line up with the heading, and the photo grows to span both rows. Below 720px everything stacks. */
-#elsewhere .ew-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px)}
+/* one layout at every width from 720px: the portrait at left, and beside it the text with the icons under it, left
+   aligned with the heading; the photo spans both rows. Below 720px everything stacks. */
+#elsewhere .ew-in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act";gap:24px clamp(28px,3.4vw,48px)}
 /* the portrait: a clipped-corner card, exactly as tall as the content beside it (heading top to caption bottom with the
    tallest quote, or to the icons' bottom when they sit under the text): --ew-fit, measured by the script below. Without
    the script it falls back to --ew-ph, the heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the quote
    size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. On the homepage, hover, focus or tap reprints it as a
    blue halftone (the homepage script draws it and adds .ht); everywhere else it is the plain photo, with no canvas and no
    button. Without a photo, an "AY" monogram stands in. */
-#elsewhere .ew-me{grid-area:me;position:relative;display:block;margin:0;--cut:12px;--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px);height:var(--ew-fit,var(--ew-ph));width:calc(var(--ew-fit,var(--ew-ph)) * .8);aspect-ratio:4/5;align-self:start}
+#elsewhere .ew-me{grid-area:me;position:relative;display:block;margin:0;--cut:12px;--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px);height:var(--ew-fit,var(--ew-ph));width:calc(var(--ew-fit,var(--ew-ph)) * .8);aspect-ratio:4/5;align-self:start}
 #elsewhere .ew-frame,#elsewhere .ew-pic{position:absolute;display:block;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
 #elsewhere .ew-frame{inset:0;background:var(--ink)}
 #elsewhere .ew-pic{inset:1.5px;container-type:size;background:var(--impact-field);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
@@ -618,10 +618,6 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 #elsewhere .ew-links a:hover:active::before{box-shadow:2px 2px 0 var(--ink);transition-duration:.09s}
 #elsewhere .ew-links svg{display:block;width:30px;height:30px;fill:currentColor;stroke:none}
 #elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-/* beside the text (from 1140px) the icons sit at the bottom right, their glyphs' bottom level with the photo's */
-@media (min-width:1140px){#elsewhere .ew-act{align-self:end}}
-/* under the text, the photo spans both rows: its fallback height adds the 24px row gap and the 30px icons */
-@media (max-width:1139px){#elsewhere .ew-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act"}#elsewhere .ew-me{--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px)}}
 @media (max-width:899px){#elsewhere{--ew-qf:17px}}
 /* a slightly smaller quote on small phones */
 @media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}}
