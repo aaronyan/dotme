@@ -4,7 +4,7 @@
    "here" with a strength 0..1; PULL.key forces one task), crowdXY(st, j) / crowdYou(st) /
    crowdR(st) (the find crowd as rocks hands it over), framesGeo, perim, land, hopXY, hopTrail.
    Pool ids: 0..143 the day's slots (hero ring, the tabs ring, frame outlines; 0..99 the genre
-   clusters), 144..243 the mind-wandering strip, 200..399 the crowd (rocks' quote step only),
+   clusters), 200..399 the crowd (rocks' quote step only),
    0..199 + 400..709 the rocks.
    ===================================================================== */
 const N_DAY = 144, A_TAU = Math.PI * 2, A_GA = 2.399963;
@@ -125,21 +125,18 @@ const PULL = {
 
 
 /* ---------- 3. tabs: v1's pull. Six tasks tug you around on springs; the readout keeps your longest stay ---------- */
-const SCR = () => (DATA.attention && DATA.attention.screen) || [];
 registerScene('tabs', { live: true, polar: true, td: 1000, dur: 1400,
   enter() { PULL.reset(0); },
   leave() { PULL.avoid = null; if (PULL.key >= 0) { PULL.key = -1; tabsSay(); } },
   tick(st, dt, el) { const g = PULL.geo(st), y = g.cy + g.R * .3; PULL.avoid = RM.matches ? null : { x0: g.cx - 76, x1: g.cx + 76, y0: y - 14, y1: y + 32 }; PULL.tick(st, dt, el, seg(el, 500, 500)); },
   layout(st) { const g = PULL.geo(st), r = ringDotR(g.R, N_DAY), Q = quiet(); for (let i = 0; i < N_DAY; i++) { const [x, y] = ringXY(g, i, N_DAY); put(i, x, y, r, Q.c, { a: Q.a }); } },
   draw(st, a, t, p, el) { PULL.draw(st, a * seg(el, 300, 500), el); },
-  /* the readout sits inside the ring on a halo, so the tug lines never cut it; the 47 s average only where it fits */
+  /* the readout sits inside the ring on a halo, so the tug lines never cut it */
   over(st, a, t, p, el) { if (RM.matches) return; const g = PULL.geo(st), e = a * (el > 1e8 ? 1 : seg(el, 700, 500)); if (e <= 0) return; const y = g.cy + g.R * .3;
     txt('Longest on one thing', g.cx, y, { s: 13, w: 500, al: 'center', c: 'muted', a: e });
-    txt(PULL.longest(el).toFixed(1) + 's', g.cx, y + 26, { s: 22, w: 600, mono: 1, al: 'center', a: e });
-    const avg = (SCR()[2] || [0, 47])[1], lab = 'average on a screen: ' + avg + ' s', lw = tw(lab, FONT(13, 500)), yy = y + 45, room = 2 * Math.sqrt(Math.max(0, g.R * g.R - (yy - g.cy + 4) ** 2)) - 16;
-    if (lw <= room && fits(g.cx - lw / 2, yy - 12, lw, 16)) txt(lab, g.cx, yy, { s: 13, w: 500, al: 'center', c: 'muted', a: e }); },
+    txt(PULL.longest(el).toFixed(1) + 's', g.cx, y + 26, { s: 22, w: 600, mono: 1, al: 'center', a: e }); },
   hit(st, x, y) { const d = PULL.hit(st, x, y, EL); if (d) return d; const h = hitYou(x, y, 'Getting pulled around.'); if (h) return h;
-    const g = PULL.geo(st); if (Math.abs(y - (g.cy + g.R * .3 + 14)) < 34 && Math.abs(x - g.cx) < 90) return { id: 'ro', keep: () => false, html: '<b>Longest on one thing</b>How long you stayed on one task before another one won. The average time on one screen before switching is about 47 s.<span class="m">' + (DATA.attention.screenSource || '') + '.</span>' };
+    const g = PULL.geo(st); if (Math.abs(y - (g.cy + g.R * .3 + 14)) < 34 && Math.abs(x - g.cx) < 90) return { id: 'ro', keep: () => false, html: '<b>Longest on one thing</b>How long you stayed on one task before another one won.' };
     return null; }
 });
 function tabsSay() { say('tabs-out', 'Longest on one thing: ' + PULL.longest(EL).toFixed(1) + ' s.'); }
@@ -152,17 +149,11 @@ document.querySelectorAll('#tabs-tasks button[data-task]').forEach(b => { const 
   b.addEventListener('keydown', e => { if (e.key === 'Escape') off(); }); });
 
 const FR = DATA.frames || [];
-const STRIP_N = 100, STRIP0 = 144;
-const WANDER = () => (DATA.attention && DATA.attention.wanderPct) || 46.9;
-const stripBand = () => isPhone() ? 40 : 34;
-function stripGeo(st) { const ph = isPhone(), rows = ph ? 2 : 1, per = STRIP_N / rows, w = Math.min(st.w - 4, ph ? 999 : 900), dx = w / per, r = cl(dx * .32, 2.2, 3.2), x0 = st.x + (st.w - w) / 2 + dx / 2, yb = st.y + st.h - r - 2;
-  return { rows, per, dx, r, x0, y0: yb - (rows - 1) * (r * 2 + 4), rowH: r * 2 + 4, top: yb - (rows - 1) * (r * 2 + 4) - r - 20 }; }
-function stripXY(G, k) { const row = Math.floor(k / G.per), c = k % G.per; return [G.x0 + c * G.dx, G.y0 + row * G.rowH]; }
 /* the four frames, 2 by 2, named: the rest state on every screen (phones too, smaller) */
 let FG_KEY = '', FG = null;
 /* memoised per stage size: restXY asks for it once per dot */
 function framesGeo(st) { const key = st.x + ',' + st.y + ',' + st.w + ',' + st.h + ',' + W + ',' + SANS; if (key !== FG_KEY) { FG_KEY = key; FG = framesGeo0(st); } return FG; }
-function framesGeo0(st) { const ph = isPhone(), gap = st.wide ? 44 : ph ? 18 : 22, edge = st.wide ? 0 : ph ? 4 : 12, avail = st.h - stripBand() - 12, fs = st.wide ? 24 : ph ? 16 : 20, lab = fs + 30, chMax = (avail - 6 - gap - 2 * lab) / 2,
+function framesGeo0(st) { const ph = isPhone(), gap = st.wide ? 44 : ph ? 18 : 22, edge = st.wide ? 0 : ph ? 4 : 12, avail = st.h - 12, fs = st.wide ? 24 : ph ? 16 : 20, lab = fs + 30, chMax = (avail - 6 - gap - 2 * lab) / 2,
     fh = Math.max(30, Math.min(chMax, (st.w - gap - 2 * edge) / 2 / 2.39, st.wide ? 210 : 999)), cw = fh * 2.39, x0 = st.x + (st.w - 2 * cw - gap) / 2, used = 2 * fh + 2 * lab + gap, y0 = st.y + 6 + Math.max(0, (avail - 6 - used) / 2);
   if (ph) { /* phones pack each row by its own widths, so the frames come out about 15% bigger */
     const rw = [0, 1].map(r => FR.slice(r * 2, r * 2 + 2).reduce((s, R) => s + R.r, 0)), fp = Math.max(30, Math.min(chMax, (st.w - gap - 2 * edge) / Math.max(...rw))), usedP = 2 * fp + 2 * lab + gap + 8, yP = st.y + 6 + Math.max(0, (avail - 6 - usedP) / 2);
@@ -189,7 +180,7 @@ function frameIcon(f, a) { const s = f.h * .42, cx = f.cx, cy = f.cy, gap = Math
 const hopXY = (A, B, e) => { const dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1, hh = Math.min(70, d * .28) * Math.sin(Math.PI * e), s = dx < 0 ? -1 : 1;
   return [lerp(A[0], B[0], e) + s * dy / d * hh, lerp(A[1], B[1], e) - s * dx / d * hh]; };
 function hopTrail(A, B, upto, r) { const d = Math.hypot(B[0] - A[0], B[1] - A[1]) * 1.3, n = Math.max(2, Math.floor(d / 11)); for (let j = 1; j < n; j++) { const e = j / n; if (e > upto) break; const [x, y] = hopXY(A, B, e); dot(x, y, r, 'you'); } }
-/* ---------- 4. jump: four still frames, named; the dot hops between them; the strip of 100 moments ---------- */
+/* ---------- 4. jump: four still frames, named; the dot hops between them ---------- */
 const JUMP = { cur: 1, from: -1, fromXY: null, t0: 0, n: 0, user: -1e9, hist: [],
   go(k, el, user) { if (k === this.cur && this.n) return; this.hist.push([this.fromXY || [YOU.x, YOU.y], this.cur]); if (this.hist.length > 3) this.hist.shift();
     this.fromXY = [YOU.x, YOU.y]; this.from = this.cur; this.cur = k; this.t0 = el; this.n++; if (user) { this.user = el; announceJump(k); } kick(); } };
@@ -203,21 +194,16 @@ registerScene('jump', { live: true, td: 1000, dur: 1500,
     /* left alone for a few seconds, the dot wanders off by itself */
     if (!rm && sub < 1 && el > 1500 && el - Math.max(JUMP.t0, JUMP.user) > 3000) JUMP.go((JUMP.cur + 1 + Math.floor(rnd() * 3)) % 4, el, false);
     const e = rm ? 1 : ease(cl((el - JUMP.t0) / 650)), A = JUMP.fromXY || restYou(st), B = restYou(st), [x, y] = hopXY(A, B, e); YOU.x = x; YOU.y = y; },
-  layout(st) { const G = stripGeo(st), Fs = framesGeo(st);
-    for (let i = 0; i < N_DAY; i++) { const [x, y] = restXY(st, i), [k] = frameOf(i), f = Fs[k]; put(i, x, y, cl(2 * (f.w + f.h) / FRAME_N[k] * .3, 1.7, 3.6), 'p2'); }
-    /* the strip: 100 moments, the share where minds were elsewhere hollow */
-    const nH = Math.round(WANDER()); for (let k = 0; k < STRIP_N; k++) { const [x, y] = stripXY(G, k); put(STRIP0 + k, x, y, G.r, 'ink', { h: k < nH ? 1 : 0 }); } },
+  layout(st) { const Fs = framesGeo(st);
+    for (let i = 0; i < N_DAY; i++) { const [x, y] = restXY(st, i), [k] = frameOf(i), f = Fs[k]; put(i, x, y, cl(2 * (f.w + f.h) / FRAME_N[k] * .3, 1.7, 3.6), 'p2'); } },
   under(st, a) { for (const f of framesGeo(st)) frameIcon(f, a * .8); },
-  draw(st, a, t, p, el) { const G = stripGeo(st), rm = RM.matches;
+  draw(st, a, t, p, el) { const rm = RM.matches;
     /* hop trails between the frames (none under reduced motion: the dot just moves) */
     if (!rm) { ctx.globalAlpha = a; JUMP.hist.forEach(([A, k], i) => { if (k !== JUMP.cur) hopTrail(A, land(framesGeo(st)[k]), 1, 1 + i * .4); });
       if (el < 1e8 && JUMP.fromXY && JUMP.from >= 0) hopTrail(JUMP.fromXY, restYou(st), ease(cl((el - JUMP.t0) / 650)), 2.1); ctx.globalAlpha = 1; }
     /* names big, ratios small and grey, under each frame */
-    for (const f of framesGeo(st)) { const on = f.k === JUMP.cur; txt(f.short, f.cx, f.y + f.h + f.fs + 6, { s: f.fs, w: 700, al: 'center', a: a * (on ? 1 : .8) }); txt(f.label, f.cx, f.y + f.h + f.fs + f.ry, { s: 13, w: 500, mono: 1, al: 'center', c: 'muted', a }); }
-    const nH = Math.round(WANDER()), cap = isPhone() ? nH + ' of 100 moments: mind elsewhere' : nH + ' of 100 moments, the mind is somewhere else';
-    txt(cap, G.x0 - G.r, G.top + 13, { s: 13, w: 500, mono: 1, c: 'muted', a }); },
-  hit(st, x, y) { const G = stripGeo(st);
-    if (y > G.top - 2 && y < st.y + st.h + 4) { const nH = Math.round(WANDER()); return { id: 'strip', keep: i => i >= STRIP0 && i < STRIP0 + nH, html: '<b>Minds somewhere else</b>Minds were somewhere else in ' + WANDER() + '% of moments sampled. Each dot is 1 in 100 moments; ' + nH + ' are hollow.<span class="m">' + (DATA.attention.wanderSource || 'Killingsworth and Gilbert, 2010') + '.</span>' }; }
+    for (const f of framesGeo(st)) { const on = f.k === JUMP.cur; txt(f.short, f.cx, f.y + f.h + f.fs + 6, { s: f.fs, w: 700, al: 'center', a: a * (on ? 1 : .8) }); txt(f.label, f.cx, f.y + f.h + f.fs + f.ry, { s: 13, w: 500, mono: 1, al: 'center', c: 'muted', a }); } },
+  hit(st, x, y) {
     const h = hitYou(x, y, 'Your attention, hopping from frame to frame.'); if (h) return h;
     const f = frameAt(st, x, y); if (!f) return null; let s = 0; for (let k = 0; k < f.k; k++) s += FRAME_N[k]; const lo = s, hi = s + FRAME_N[f.k];
     return { id: 'f' + f.k, rect: [f.x - 6, f.y - 6, f.w + 12, f.h + 12], keep: i => i >= lo && i < hi, html: '<b>' + f.name + '</b><span class="n">' + f.label + '</span>' + f.note + '<span class="m">' + (touchy() ? 'Tap' : 'Click') + ' to jump here.</span>' }; },
