@@ -17,6 +17,3 @@ Thumbs.db
 .env
 .env.*
 
-# the islands bake: solver states and snapshots (tools/islands_bake/pack.py has the recipe)
-tools/islands_bake/out/
-tools/islands_bake/map.json
