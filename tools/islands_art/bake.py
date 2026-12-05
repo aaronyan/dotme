@@ -399,6 +399,19 @@ def cloud_arcs(step=2.0):
 
 
 # ------------------------------------------------------------------------------------------------------------------
+def cloud_groups():
+    """how many arcs cloud_arcs() makes for each cloud, in order, so the page can move each cloud as one body"""
+    global CLOUDS
+    every, cg = list(CLOUDS), []
+    try:
+        for c in every:
+            CLOUDS = [c]
+            cg.append(len(cloud_arcs()[0]))
+    finally:
+        CLOUDS = every
+    return cg
+
+
 def bake():
     im = load()
     H, W = im.shape
@@ -452,7 +465,9 @@ def bake():
         'bub': enc(bv),
         'honu': [hx, hy, round(hang)],
         'you': list(YOU),
+        'cg': cloud_groups(),
     }
+    assert sum(data['cg']) == len(data['cloud'][0]), (data['cg'], len(data['cloud'][0]))
     stats = {'currents': {i: round(sum(np.hypot(*np.diff(P, axis=0).T).sum() for l, P in cur if l == i)) for i in range(len(LEVELS))},
              'clouds': round(sum(np.hypot(*np.diff(P, axis=0).T).sum() for l, P in clouds)), 'bubbles': len(B)}
     return data, stats
