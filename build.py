@@ -52,14 +52,18 @@ def theme(text):
 def fill(text, urls):
     """Fill page links, inline the theme, and add the site footer and the self-updating years-at-Automattic script.
 
-    Every page goes through here, so every page gets the shared site footer (src/shared/site-footer.tpl.html),
-    last in <body>: after a story's credits, a post's More writing band or the homepage's Elsewhere band.
+    Every page goes through here, so every page ends the same way, last in <body>: the shared Elsewhere band
+    (src/shared/elsewhere.tpl.html), then the site footer line (src/shared/site-footer.tpl.html). They come after
+    the page's own ending: a story's More stories band and credits, a post's More writing and More stories bands.
     """
     assert text.count("</body>") == 1
-    # the footer template is the only source of the footer and of [data-year]: no page brings its own
+    # the footer templates are the only source of the footer, of [data-year] and of the Elsewhere band: no page brings its own
     assert "data-year" not in text and 'class="sitefoot"' not in text, "the site footer comes from src/shared/site-footer.tpl.html only"
+    assert 'id="elsewhere"' not in text and "data-verse" not in text, "the Elsewhere band comes from src/shared/elsewhere.tpl.html only"
+    # the portrait is one cached file at the site root (src/home/aaron.jpg, copied to site/aaron.jpg), linked relative to each page
+    ew = (SRC / "shared/elsewhere.tpl.html").read_text().replace("{PHOTO}", "{HOME}aaron.jpg")
     foot = (SRC / "shared/site-footer.tpl.html").read_text()
-    text = text.replace("</body>", foot + (SRC / "shared/tenure.tpl.html").read_text() + "</body>", 1)
+    text = text.replace("</body>", ew + foot + (SRC / "shared/tenure.tpl.html").read_text() + "</body>", 1)
     assert text.count("</head>") == 1
     text = text.replace("</head>", (SRC / "shared/page-vt.tpl.html").read_text() + "</head>", 1)
     for key, value in urls.items():
@@ -71,14 +75,19 @@ def fill(text, urls):
 
 
 def story(page, key):
-    """Add the shared site nav, the "next section" arrow and the background texture after <body>, and the 'More stories' band before <footer>."""
+    """Add the shared site nav, the "next section" arrow and the background texture after <body>, and the 'More stories' band.
+
+    The More band goes before the story's own credits <footer> if it has one (compounding, impact), else at the end of
+    <body> (the film story has none). fill() then adds the Elsewhere band and the site footer after it.
+    """
     nav, more = shared_nav(), more_band(key)
     # the arrow comes right after the nav, so it is next in tab order
     arrows = (SRC / "shared/story-arrows.tpl.html").read_text()
     # the background texture that drifts as you scroll, one per story (see docs/STORY-GUIDE.md)
     texture = (SRC / "shared/story-texture.tpl.html").read_text()
-    assert page.count("<body>") == 1 and "<footer" in page
-    page = page.replace("<footer", more + "\n<footer", 1)
+    assert page.count("<body>") == 1 and page.count("</body>") == 1
+    # the credits footer is optional (docs/STORY-GUIDE.md): with one, More stories comes just before it
+    page = page.replace("<footer", more + "\n<footer", 1) if "<footer" in page else page.replace("</body>", more + "\n</body>", 1)
     page = page.replace("<body>", f'<body data-story="{key}">\n' + nav + arrows + texture, 1)
     # the story key also goes on <html>, so its accent scope in themes.css reaches the root background
     page, n = re.subn(r'<html lang="en"', f'<html lang="en" data-story="{key}"', page, count=1)

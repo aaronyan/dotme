@@ -20,8 +20,8 @@ A story page, top to bottom:
 3. **Part openers.** For a long story, a full-screen `.part` between groups of steps (the film story tried Part 1, 2 and 3, then dropped them for one continuous scroll). The arrow and the rail treat every `.part` as a stop.
 4. **The end.** A last step that brings the reader's dot home and signs off ("Happy compounding!").
 5. **About the numbers.** A `<section class="notes">` with `<h2>About the numbers</h2>`: one short heading per figure, where it is from (a link), what it can and cannot tell you. Simulated parts are described here too. Money content says "not financial advice".
-6. **Credits.** End the page with one `<footer>` of its own: the story's credits in a line ("The Power of Compounding, by Aaron Yan. Not financial advice.").
-7. **More stories band and site footer.** Added by the build; do not write them into the page. The band goes just before your credits. The site footer (`src/shared/site-footer.tpl.html`: "&copy; year Aaron Yan. Made with data and curiosity." and its year script) goes last in `<body>`, below your credits and outside the sticky graphic, on the page's `--paper`. No `data-year` and no copyright line in the page: the build stops if it finds one.
+6. **Credits (optional).** A story may end with one `<footer>` of its own: the story's credits in a line ("The Power of Compounding, by Aaron Yan. Not financial advice."). It is optional: the film story has none, since the shared Elsewhere band and the site footer already close every page.
+7. **More stories band, Elsewhere band and site footer.** Added by the build; do not write them into the page. The More stories band goes just before your credits if you have them, else at the end of `<body>`. Then the shared Elsewhere band (`src/shared/elsewhere.tpl.html`) and the site footer (`src/shared/site-footer.tpl.html`: "&copy; year Aaron Yan. Made with data and curiosity." and its year script) go last in `<body>`, below your credits and outside the sticky graphic, on the page's `--paper`. No `data-year` and no copyright line in the page: the build stops if it finds one.
 
 ## 3. A palette of its own
 
@@ -103,7 +103,7 @@ To add one for a new story:
 ## 10. Build and publish
 
 1. Put the source in `src/<folder>/`. Copy the closest story as a starting point.
-2. Add the page to `build.py`: a placeholder key (for example `{LEARN}`) in `FROM_HOME`, `FROM_STORY` and `FROM_ARTICLE`, and the page in `pages` with `story(page, "<key>")`. That call adds `data-story`, the nav, the arrow and rail, the texture, the More stories band, the theme, the page transition and the site footer.
+2. Add the page to `build.py`: a placeholder key (for example `{LEARN}`) in `FROM_HOME`, `FROM_STORY` and `FROM_ARTICLE`, and the page in `pages` with `story(page, "<key>")`. That call adds `data-story`, the nav, the arrow and rail, the texture, the More stories band, the theme, the page transition, the Elsewhere band and the site footer.
 3. Write links between pages as placeholders (`{HOME}`, `{IMPACT}`, `{MONEY}`, `{MOVIE}`, `{WRITING}`, `{W_<slug>}` and your new key). The build fills them and stops if one is left.
 4. Add the story to `data/stories.json` with `"status": "hidden"` while you work: key, title, section, minutes, dek (and `dek_short` if the More band needs a shorter one), colour and preview. The homepage card, the header menu, the story nav menu and the More stories band are all generated from it (`tools/stories.py`), so do not write them into a template. Then add:
    - the More stories art for its card in `src/shared/more.tpl.html` (`.mo-<key> .mo-art` and `--mo-c`), and a homepage preview kind if none of `flip`, `grow`, `ring` or `walk` fits,
@@ -126,6 +126,6 @@ To add one for a new story:
 - [ ] Screenshots at 1440x900 and 390x844, light and dark: toggle at runtime, reload, follow a link.
 - [ ] No console errors, no horizontal scroll at 360px, about 60fps while scrolling on a mid phone.
 - [ ] No em or en dashes; the humanizer pass is done.
-- [ ] Scrolled to the very bottom: your credits, then the site footer once with this year, nothing under the arrow or the rail.
+- [ ] Scrolled to the very bottom: More stories, your credits (if any), the Elsewhere band, then the site footer once with this year, nothing under the arrow or the rail.
 - [ ] Status set to `live` in `data/stories.json` (that lists it on the homepage, in both menus and in the More stories band), and its colour in the page transition.
 - [ ] Aaron has read it and said yes. Deploy only `site/`.

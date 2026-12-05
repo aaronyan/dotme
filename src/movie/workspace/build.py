@@ -3,12 +3,12 @@
 Inlines src/data.js, src/engine.js, src/scenes-a.js and src/scenes-b.js into src/page.html at the
 /*DATA*/ /*ENGINE*/ /*SCENES_A*/ /*SCENES_B*/ markers (data first) and writes index.tpl.html (link
 placeholders {HOME} {MOVIE} {W_lessons-from-laundry-taxes-and-bagels} kept for the site build).
-Also writes test.html: the shared theme, nav, arrow and More stories band injected the way
+Also writes test.html: the shared theme, nav, arrow, More stories band, Elsewhere band and footer injected the way
 the package's build.py does it, with every placeholder replaced by '#'.
 
 Fails on: em or en dashes; light-dark(; "illustrative" or "paperwork" in the steps; a $ followed by
 a digit in the steps; a quote step over 14 words; a missing control id; an unknown {PLACEHOLDER};
-DATA.day slots not summing to 144.
+DATA.day slots not summing to 144; a credits <footer> (the page ends with the shared bands now).
 """
 import os, re, json, subprocess, sys
 
@@ -64,8 +64,11 @@ for bad, nm in [('—', 'em dash'), ('–', 'en dash')]:
         i = page.index(bad); fail('%s found near: %r' % (nm, page[max(0, i - 40):i + 20]))
 if 'light-dark(' in page:
     fail('light-dark( found')
-if not (page.count('<body>') == 1 and '<footer' in page and '<html lang="en"' in page and page.count('<meta charset="utf-8">') == 1):
-    fail('page shape: need <html lang="en", one <meta charset="utf-8">, one <body> and a <footer')
+if not (page.count('<body>') == 1 and page.count('</body>') == 1 and '<html lang="en"' in page and page.count('<meta charset="utf-8">') == 1):
+    fail('page shape: need <html lang="en", one <meta charset="utf-8">, one <body> and one </body>')
+# no credits footer of its own: the site build puts More stories, the Elsewhere band and the footer line at the end of <body>
+if '<footer' in page or 'Your attention is everything, by Aaron Yan' in page:
+    fail('the credits footer is back; the shared Elsewhere band and site footer end the page now')
 
 m = re.search(r'<!-- steps -->(.*?)<!-- /steps -->', page, re.S)
 if not m:
@@ -159,9 +162,13 @@ try:
     ST = stories.load(os.path.join(D, '..', '..', '..', 'data', 'stories.json'), {'IMPACT', 'MONEY', 'MOVIE'})
     nav, more = stories.nav(nav, ST).replace('<!--WRITING-MENU-->', ''), stories.more(more, ST, 'movie')
     arrows = read(SITE + 'story-arrows.tpl.html') if os.path.exists(SITE + 'story-arrows.tpl.html') else ''
-    test = test.replace('<footer', more + '\n<footer', 1)
+    # as story() does: More stories before a credits <footer> if there is one, else at the end of <body>
+    test = test.replace('<footer', more + '\n<footer', 1) if '<footer' in test else test.replace('</body>', more + '\n</body>', 1)
     test = test.replace('<body>', '<body data-story="movie">\n' + nav + arrows, 1)
     foot = read(SITE + 'site-footer.tpl.html') if os.path.exists(SITE + 'site-footer.tpl.html') else ''
+    # the shared Elsewhere band, just above the footer line, as fill() adds it (the photo from src/home)
+    if os.path.exists(SITE + 'elsewhere.tpl.html'):
+        foot = read(SITE + 'elsewhere.tpl.html').replace('{PHOTO}', os.path.abspath(os.path.join(D, '..', '..', 'home', 'aaron.jpg'))) + foot
     test = test.replace('</body>', foot + ten + '</body>', 1)
     THEMES = read(SITE + 'themes.css')
     THEAD = read(SITE + 'theme-head.tpl.html')

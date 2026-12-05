@@ -1,6 +1,7 @@
 <style>
 .mo{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(40px,6vw,80px) max(24px,5vw) clamp(40px,5vw,64px);font-family:var(--display,"Geist",Arial,sans-serif)}
-.mo-in{max-width:1180px}
+/* the cards sit in a centred 1180px box, the same column as the writing pages and the story notes; 16px sides on phones */
+.mo-in{max-width:1180px;margin-inline:auto}
 .mo-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
 .mo h2{margin:0;font:700 clamp(28px,1.6rem + 1vw,40px)/1.05 var(--display,"Geist",Arial,sans-serif);letter-spacing:-.02em;color:var(--ink)}
 .mo-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font:600 15px/1 var(--display,"Geist",Arial,sans-serif);text-decoration:none;background:transparent}
@@ -33,7 +34,7 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 /* a story that is not out yet ("soon" in data/stories.json): the same card, not a link, with a Coming soon tag and no lift */
 .mo-tag{padding:4px 6px;border:1.5px solid var(--muted);font:600 12px/1 var(--display,"Geist",Arial,sans-serif);color:var(--muted)}
 @media (prefers-reduced-motion:reduce){a.mo-card{transition:none}}
-@media (max-width:719px){.mo-grid{grid-template-columns:minmax(0,1fr)}.mo-card{grid-template-columns:96px minmax(0,1fr);min-height:0}}
+@media (max-width:719px){.mo{padding-left:16px;padding-right:16px}.mo-grid{grid-template-columns:minmax(0,1fr)}.mo-card{grid-template-columns:96px minmax(0,1fr);min-height:0}}
 </style>
 <section class="mo" aria-labelledby="mo-h">
   <div class="mo-in">

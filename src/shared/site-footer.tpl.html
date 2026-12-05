@@ -1,7 +1,8 @@
 <style>
 /* Site footer: the one copyright line at the very bottom of every page. The build adds it just before </body>
-   (fill() in assemble.py and in pkg/aaron-site/build.py), so it always comes after the page's own ending:
-   a story's credits, an article's sign-off, the homepage's Elsewhere band. Never inside a story's sticky graphic.
+   (fill() in assemble.py and in pkg/aaron-site/build.py), so it always comes after the page's own ending
+   (a story's More stories band and credits, an article's More bands) and right after the shared Elsewhere band
+   (elsewhere.tpl.html), which fill() adds just above it. Never inside a story's sticky graphic.
    It is a div, not a <footer>: several pages already have a <footer> of their own (story credits, the article
    sign-off) with plain `footer{}` styles, and a second footer would also be a second page landmark.
    Theme tokens only, so it follows light and dark and each story's paper. Centred, so it sits well under any

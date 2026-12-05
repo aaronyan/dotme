@@ -291,9 +291,31 @@ const SEED = [], SEEDN = []; let N_SEED = 0; for (let i = 0; i < NB; i++) { let 
    BSW.ph only advances while the picture is a full bagel, and sw fades the offset out on the way to the googly eye,
    so scrubbing never spins the dots. Callers that pass no sw are unchanged. */
 const BSW = { ph: 0, t: 0 };
-function eyeDot(i, cx, cy, R, q, ox, oy, sy, sw = 0) { const Rin = R * .4, Rp = R * .47, f = (i + .5) / NB, rb0 = Math.sqrt(Rin * Rin + (R * R - Rin * Rin) * f),
-    a = i * GA + (sw ? wrapPi(BSW.ph * Math.pow(Rin / rb0, 1.5)) * sw : 0),
-    rb = sw ? cl(rb0 + Math.sin(BSW.t * .8 + i * 2.399) * R * .014 * sw, Rin * 1.02, R) : rb0, tw2 = Math.sin(Math.PI * q) * .8 * (rb / R),
+/* the bagel as floating debris (Aaron, round 8: the golden-angle lattice read as strings, and the orbit's shear wound it into arms).
+   Each dot gets its own seeded spot in the ring, scattered evenly but at random (best of 12 candidates, with the rims
+   counted as neighbours so dots don't pile up on them; the seeds are scattered first so they never clump). The spots
+   are handed out in angle order, so every dot's bagel angle sits next to its googly eye angle and the flip stays a
+   radial squeeze. Each dot also gets its own orbit speed (about r^-1.5, give or take 12%), bob and arrival. Seeded:
+   the same debris on every load, and nothing changes between frames but the orbit. In units of R. */
+const BG = (() => { let s = 0x2545f491; const rnd = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  /* a 20 by 20 grid (cells of .1, wider than the dots' spacing) keeps the search to the 3 by 3 cells round a candidate */
+  const r0 = .4, px = [], py = [], grid = Array.from({ length: 400 }, () => []), cell = v => Math.min(19, Math.max(0, Math.floor((v + 1) * 10)));
+  const near = (x, y) => { const r = Math.hypot(x, y), gx = cell(x), gy = cell(y); let m = Math.min(.01, Math.min(2 * (r - r0), 2 * (1 - r)) ** 2);
+    for (let u = Math.max(0, gx - 1); u <= Math.min(19, gx + 1); u++) for (let v = Math.max(0, gy - 1); v <= Math.min(19, gy + 1); v++) for (const k of grid[v * 20 + u]) { const dx = px[k] - x, dy = py[k] - y, d = dx * dx + dy * dy; if (d < m) m = d; } return m; };
+  const scatter = n => { const out = []; for (let j = 0; j < n; j++) { let bx = 0, by = 0, bd = -1; for (let c = 0; c < 12; c++) { const a = rnd() * TAU, r = Math.sqrt(r0 * r0 + (1 - r0 * r0) * rnd()), x = Math.cos(a) * r, y = Math.sin(a) * r, d = near(x, y); if (d > bd) { bd = d; bx = x; by = y; } } grid[cell(by) * 20 + cell(bx)].push(px.length); px.push(bx); py.push(by); out.push([Math.atan2(by, bx), Math.hypot(bx, by)]); } return out; };
+  const A = new Float32Array(NB), Rr = new Float32Array(NB), D = new Float32Array(NB), Wv = new Float32Array(NB), BP = new Float32Array(NB), BF = new Float32Array(NB), DA = new Float32Array(NB), DP = new Float32Array(NB), DF = new Float32Array(NB), DL = new Float32Array(NB), FC = new Float32Array(NB), FS = new Float32Array(NB);
+  const deal = (pts, ids) => { const ang = i => ((i * GA) % TAU + TAU) % TAU; pts.sort((a, b) => ((a[0] + TAU) % TAU) - ((b[0] + TAU) % TAU)); ids.sort((a, b) => ang(a) - ang(b)); ids.forEach((i, k) => { A[i] = pts[k][0]; Rr[i] = pts[k][1]; }); };
+  const seeds = [], rest = []; for (let i = 0; i < NB; i++) (SEED[i] ? seeds : rest).push(i);
+  deal(scatter(seeds.length), seeds); deal(scatter(rest.length), rest);
+  for (let i = 0; i < NB; i++) { D[i] = wrapPi(A[i] - i * GA); Wv[i] = Math.pow(r0 / Rr[i], 1.5) * (.88 + .24 * rnd()); BP[i] = rnd() * TAU; BF[i] = .5 + .6 * rnd(); DL[i] = rnd();
+    /* a slow wander in and out as well, never past the rims, so the shear can't keep lining up the same neighbours */
+    DA[i] = Math.max(0, Math.min(.04, Rr[i] - r0 - .03, .985 - Rr[i])); DP[i] = rnd() * TAU; DF[i] = .07 + .1 * rnd();
+    /* arrival: from a little further out and a little behind on its orbit, so the debris drifts in and settles */
+    const b = .3 + .45 * rnd(), k = 1.04 + .14 * rnd(); FC[i] = Math.cos(-b) * k; FS[i] = Math.sin(-b) * k; }
+  return { D, R: Rr, W: Wv, BP, BF, DA, DP, DF, DL, FC, FS }; })();
+function eyeDot(i, cx, cy, R, q, ox, oy, sy, sw = 0) { const Rin = R * .4, Rp = R * .47, f = (i + .5) / NB, rb0 = BG.R[i] * R,
+    a = i * GA + BG.D[i] * (1 - q) + (sw ? wrapPi(BSW.ph * BG.W[i]) * sw : 0),
+    rb = sw ? cl(rb0 + (Math.sin(BSW.t * BG.BF[i] + BG.BP[i]) * .012 + Math.sin(BSW.t * BG.DF[i] + BG.DP[i]) * BG.DA[i]) * R * sw, Rin * 1.02, R) : rb0, tw2 = Math.sin(Math.PI * q) * .8 * (rb / R),
     px = cx + ox * q, py = cy + oy * q, rB = R * .0262 * Math.sqrt(720 / NB); let x, y, r, c;
   if (SEED[i]) { const s = SEEDN[i], Rh = Rp * .25, hr = Rh * Math.sqrt((s + .5) / N_SEED), ha = s * GA; x = lerp(cx + Math.cos(a + tw2) * rb, px - Rp * .34 + Math.cos(ha) * hr, q); y = lerp(cy + Math.sin(a + tw2) * rb, py - Rp * .34 + Math.sin(ha) * hr, q); r = lerp(rB * .8, Rh * .21, q); c = EYE_W_RGB; }
   else { const rr = lerp(rb, Rp * .95 * Math.sqrt(f), q), an = a + tw2; x = px + Math.cos(an) * rr; y = py + Math.sin(an) * rr; r = lerp(rB, Rp * .042, q); c = EYE_K_RGB; }
@@ -357,13 +379,16 @@ if (flipBtn) { flipBtn.setAttribute('aria-pressed', 'false'); flipBtn.addEventLi
 regB('bagel', { field: true, scrub: true, live: true, td: 1200,
   /* the drum's slots swing round the drum's own center on their way into the bagel, so none bulges up or down */
   polar: () => { const g = bagGeo(safeSt(ST)); return [g.cx, g.cy]; },
-  stagger(d, f) { return 100 + (d.i / NB) * 650; },
+  /* into the bagel each dot sets off at its own random moment, so nothing arrives in rows; into the eye (from below) the old
+     centre-out order stays */
+  stagger(d, f) { return d.i < NB && bagQ(sp) < .5 ? 60 + BG.DL[d.i] * 700 : 100 + (d.i / NB) * 650; },
   enter() { PUP.ox = PUP.oy = PUP.vx = PUP.vy = 0; PUP.ly = null; if (bagThumb) { bagThumb.style.opacity = '1'; bagThumb.style.pointerEvents = 'auto'; } },
   leave() { BAG.drag = false; if (bagThumb) { bagThumb.style.opacity = '0'; bagThumb.style.pointerEvents = 'none'; } },
   tick(st, dt, el, p) { BAG.st = st; const g = bagGeo(st); PUP.tick(dt, g.cx, g.cy, g.R); bagSync(p);
     if (!RM.matches) { if (bagQ(p) < .05) BSW.ph += dt / 1000 * .38; BSW.t += dt / 1000; } },
   tap(st, x, y) { const g = bagGeo(st); if (Math.hypot(x - g.cx, y - g.cy) < g.R + 8) flip(); },
-  layout(st, p) { const g = bagGeo(st), q = bagQ(p), sw = RM.matches ? 0 : 1 - ease(cl((q - .05) / .45)); for (let i = 0; i < NB; i++) { const [x, y, r, c] = eyeDot(i, g.cx, g.cy, g.R, q, PUP.ox, PUP.oy, 1, sw); put(i, x, y, r, c, { from: [g.cx, g.cy] }); }
+  layout(st, p) { const g = bagGeo(st), q = bagQ(p), sw = RM.matches ? 0 : 1 - ease(cl((q - .05) / .45)); for (let i = 0; i < NB; i++) { const [x, y, r, c] = eyeDot(i, g.cx, g.cy, g.R, q, PUP.ox, PUP.oy, 1, sw), dx = x - g.cx, dy = y - g.cy;
+      put(i, x, y, r, c, { from: q < .5 ? [g.cx + dx * BG.FC[i] - dy * BG.FS[i], g.cy + dx * BG.FS[i] + dy * BG.FC[i]] : [g.cx, g.cy] }); }
     /* the handle is the yellow dot: its place on the scale is the step's progress */
     const s = scaleGeo(st), yx = lerp(s.x0, s.x1, cl(p)); you(yx, s.y, 7); put(OTH, yx, s.y - 17, 6, 'bit'); },
   under(st, a, t, p) { const g = bagGeo(st); eyeUnder(g.cx, g.cy, g.R, bagQ(p), PUP.ox, PUP.oy, 1, a, 1); },
