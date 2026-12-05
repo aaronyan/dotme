@@ -758,44 +758,50 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <style>
 .contact{--h2:clamp(32px,2rem + 1vw,48px);--qf:18px;background:var(--surface);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
-.contact-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px);align-items:end}
-.ct-txt{grid-area:txt}.ct-act{grid-area:act}
+/* Three columns from 1140px: portrait, text, links. Below that the links drop under the text (not under the photo), so
+   their left edge always lines up with the heading. Below 720px everything stacks. */
+.contact-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px)}
+.ct-txt{grid-area:txt}
+/* the links block is the same object at every width: a 2 by 2 ruled list, 20rem wide, with the time line under it */
+.ct-act{grid-area:act;display:flex;flex-direction:column;width:min(100%,20rem)}
 /* the photo is exactly as tall as the text beside it: heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the
    quote size) + 5px + one caption line (14px x 1.4). Every quote takes two lines, so this never changes as they rotate. */
 .contact .me{--ph:calc(1.05 * var(--h2) + 12px + 2.9 * var(--qf) + 5px + 19.6px);height:var(--ph);width:calc(var(--ph) * .8);align-self:start}
-/* Elsewhere spacing, set here on purpose (not inherited): heading to quote 12px, quote to caption 5px, buttons to the
-   time line 16px. The quote reserves no space: it sits right under the heading, and the band goes to one column below
-   1181px, so at every width all four lines wrap to the same number of lines and rotating them never moves anything.
-   The quote's measure is 28em everywhere, which makes all four take two lines. */
+/* Elsewhere spacing, set here on purpose (not inherited): heading to quote 12px, quote to caption 5px, links to the time
+   line at least 16px. The quote reserves no space: it sits right under the heading, and its measure is 26em everywhere,
+   which makes all four quotes take two lines, so rotating them never moves anything. */
 .contact h2{margin:0 0 12px;font-size:var(--h2);line-height:1.05;letter-spacing:-.02em;font-weight:750}
 .contact p{margin:0}
-.verse{display:flex;flex-direction:column;font-size:var(--qf);line-height:1.45;max-width:28em}
+.verse{display:flex;flex-direction:column;font-size:var(--qf);line-height:1.45;max-width:26em;font-variation-settings:"opsz" 18}
 .verse span{text-wrap:balance}
 .contact .verse-note{margin:5px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .verse-note cite{font-style:normal}
 .verse-note a{color:inherit;text-underline-offset:3px}
 .verse span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .verse span.out{opacity:0;transform:translateY(6px)}
-.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.links a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);font:600 15px/1 var(--display);text-decoration:none}
-.links a:hover{background:var(--ink);color:var(--paper)}
-/* each button carries an icon and a label; the label shows at full width, the icon when space is short (below) */
-.links .ic{display:none;flex:none}
-.links .ic-x{font:600 18px/1 var(--display)}
-.contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted);text-align:right}
+/* Words only: a small ruled list in the same voice as the Writing list above (ink rule on top, hairlines between).
+   Each name carries the site's "go" line right after it, exactly like "All writing" and the story cards, and the line
+   grows on hover and focus. The whole row is the 44px target. */
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.links li{border-bottom:1px solid var(--rule)}
+.links li:nth-child(-n+2){border-top:1.5px solid var(--ink)}
+.links a{display:flex;align-items:center;gap:8px;min-height:44px;font:600 15px/1.2 var(--display);color:var(--ink);text-decoration:none}
+.links a::after{content:"";flex:none;width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
+.links a:hover::after,.links a:focus-visible::after{width:34px}
+.links a:hover .lb,.links a:focus-visible .lb{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.contact .addr{margin:16px 0 0;font:500 14px/1.4 var(--display);color:var(--muted)}
 .addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* When the labelled buttons would have to drop below the text, they turn into square icons instead (the name stays
-   in the link for screen readers and shows on hover). From 1080 to 1180px the icons still fit in the row; below
-   1080px they sit under the photo and text, still as icons. */
-@media (max-width:1180px){.links{display:flex;gap:8px;justify-content:flex-end}.links a{width:44px;padding:0;justify-content:center}.links .ic{display:block}
-  .links .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-@media (max-width:1079px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "act act";row-gap:24px}.links{justify-content:flex-start}.contact .addr{text-align:left}}
+/* beside the text, the list's top rule lines up with the top of the photo and the time line shares the caption's baseline */
+@media (min-width:1140px){.ct-act{align-self:stretch;justify-content:space-between}}
 .copy{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:600 14px/1 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .copy:hover{color:var(--ink)}
+@media (max-width:1139px){.contact-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" ". act"}}
 @media (max-width:899px){.contact{--qf:17px}}
-/* between phone and tablet some lines fit on one line and some need two; a measure of 28em makes all four take two, and
+/* between phone and tablet some lines fit on one line and some need two; a measure of 26em makes all four take two, and
    below 360px a slightly smaller quote keeps them all at two, so the rotation never changes the band's height */
 @media (max-width:719px){.contact-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}.contact .me{height:auto;width:120px}}
+@media (max-width:419px){.ct-act{width:100%}}
 @media (max-width:359px){.contact{--qf:16px}}
 </style>
 <section class="contact wrap" aria-labelledby="c-h">
@@ -817,7 +823,12 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
       </figure>
     <div class="ct-txt"><h2 id="c-h">Elsewhere</h2><p class="verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="verse-note">Inspired by my favorite movie, <a href="your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
     <div class="ct-act">
-      <div class="links"><a href="#" data-mail title="Email"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span class="lb">Email</span></a><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg><span class="lb">GitHub</span></a><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="7.5" width="18" height="12"/><path d="M9 7.5V4.5h6v3M3 12.5h18"/></svg><span class="lb">LinkedIn</span></a><a href="https://x.com/aaronyan" rel="me" title="X"><span class="ic ic-x" aria-hidden="true">X</span><span class="lb">X</span></a></div>
+      <ul class="links">
+        <li><a href="#" data-mail><span class="lb">Email</span></a></li>
+        <li><a href="https://github.com/aaronyan" rel="me"><span class="lb">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/aaronmyan/" rel="me"><span class="lb">LinkedIn</span></a></li>
+        <li><a href="https://x.com/aaronyan" rel="me"><span class="lb">X</span></a></li>
+      </ul>
       <p class="addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
     </div>
   </div>
