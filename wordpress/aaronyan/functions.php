@@ -73,9 +73,13 @@ add_filter(
 add_action( 'after_switch_theme', 'flush_rewrite_rules' );
 
 /**
- * Make room for the admin bar only when it is really on the page. WordPress's own bump pushes the
- * whole page down 32px whenever it thinks the bar is showing, and on this host it can think so for a
- * logged-out visitor who never gets a bar, which left an empty strip above every page.
+ * Make room for the admin bar. WordPress calls this only when it draws the bar (logged in, or through the
+ * Automattic proxy), in <head>, so the room is there before the stories' scripts measure the window.
+ *
+ * Pushing the page down moves what scrolls with it, but not what the stories and writing pages pin to
+ * the window: the nav, the reading rails and a story's sticky graphic. Those move down by the bar's
+ * height too (--wpbar). On phones (600px and less) WordPress lets the bar scroll away with the page,
+ * so nothing pinned needs to move there.
  */
 add_action(
 	'after_setup_theme',
@@ -84,8 +88,16 @@ add_action(
 	}
 );
 function ay_admin_bar_bump() {
-	echo '<style id="ay-admin-bar-bump">@media screen{html:has(#wpadminbar){margin-top:32px!important}}'
-		. '@media screen and (max-width:782px){html:has(#wpadminbar){margin-top:46px!important}}</style>' . "\n";
+	echo <<<'HTML'
+<style id="ay-admin-bar-bump">
+@media screen{html{margin-top:32px!important;--wpbar:32px}}
+@media screen and (max-width:782px){html{margin-top:46px!important;--wpbar:46px}}
+@media screen and (max-width:600px){html{--wpbar:0px}}
+:is(.sn,.rp,#rail){translate:0 var(--wpbar)}
+.scrolly .graphic{top:var(--wpbar);height:calc(100svh - var(--wpbar))}
+</style>
+
+HTML;
 }
 
 /**
