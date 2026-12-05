@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>IslesFlow lab</title>
+<style>
+  body{margin:16px;font:13px/1.5 ui-monospace,Menlo,monospace;background:#f4f1ea;color:#222}
+  canvas{display:block;image-rendering:pixelated;border:1px solid #bbb;background:#fff;cursor:crosshair}
+  #hud{white-space:pre;margin:10px 0}
+  kbd{background:#fff;border:1px solid #bbb;border-radius:3px;padding:0 4px}
+</style>
+<p>IslesFlow lab: the solver on its own. Query flags: <code>?size=desktop|phone|band|WxH&amp;re=120&amp;drive=0.03&amp;u=0.1&amp;wander=1&amp;view=vort|speed|mask&amp;z=3</code>.
+Keys: <kbd>v</kbd> view, <kbd>r</kbd>/<kbd>R</kbd> Reynolds down/up, <kbd>d</kbd>/<kbd>D</kbd> lee drive, <kbd>u</kbd>/<kbd>U</kbd> wind speed, <kbd>t</kbd> tracers, <kbd>space</kbd> pause, <kbd>0</kbd> reset to the warm state. The mouse is the soft rock.</p>
+<div id="hud"></div>
+<canvas id="cv"></canvas>
+<script type="application/json" id="map">{"w":5195,"h":3450,"isles":[[174,300,207,293,225,299,233,317,206,362,213,389,201,407,120,451,95,516,83,520,60,507,51,449,61,425,98,388,165,344],[935,149,943,154,941,192,919,242,905,250,904,342,881,347,891,363,886,370,875,369,808,431,664,398,651,408,593,349,506,322,495,295,480,281,481,234,528,185,531,159,546,143,591,131,694,67,741,92,749,91,749,76,766,70,816,79,843,65,882,77,925,116],[2427,948,2483,994,2430,1041,2419,1018,2330,1046,2311,1023,2265,1002,2251,968,2232,983,2242,994,2203,997,2209,989,2187,984,2183,952,2217,928,2190,911,2182,928,2161,909,2163,941,2134,917,2176,966,2171,982,2065,1006,2045,995,2027,934,1988,896,1978,855,1961,841,1940,817,1938,767,1892,725,1932,715,2040,714,2047,696,2091,664,2106,629,2139,599,2181,591,2215,622,2232,655,2228,672,2274,742,2290,744,2306,766,2306,789,2294,795,2301,839,2321,847,2337,871,2362,887,2377,867,2363,857,2365,846,2410,841,2399,862,2398,895,2425,916],[3324,1129,3364,1143,3347,1176,3282,1224,3211,1247,3138,1236,3021,1201,2833,1213,2815,1205,2804,1172,2822,1144,2854,1120,2858,1100,2846,1078,2856,1078,2905,1083,2912,1095,3099,1117,3112,1089,3121,1087,3138,1122,3185,1135,3276,1122],[3231,1423,3273,1487,3247,1536,3170,1565,3124,1568,3101,1517,3096,1454,3041,1429,3030,1410,3037,1389,3098,1373,3189,1386],[3499,1702,3523,1729,3510,1759,3525,1768,3515,1787,3464,1783,3420,1792,3389,1795,3369,1775,3381,1760,3455,1709],[4023,1500,4044,1543,4039,1582,4022,1614,3999,1621,3980,1649,3954,1649,3904,1675,3834,1674,3742,1719,3695,1708,3643,1713,3602,1664,3611,1639,3590,1519,3570,1503,3556,1504,3525,1526,3458,1492,3445,1493,3384,1418,3374,1384,3383,1336,3401,1297,3413,1295,3430,1273,3465,1267,3517,1297,3574,1396,3591,1394,3601,1382,3671,1376,3716,1349,3761,1350,3813,1368,3871,1437,3890,1433,3913,1464],[5055,2733,5105,2755,5135,2793,5132,2820,5078,2887,5037,2903,4978,2961,4938,2972,4936,2984,4903,2992,4874,3014,4771,3044,4732,3035,4689,3041,4620,3096,4587,3106,4490,3162,4450,3202,4444,3254,4398,3303,4382,3344,4329,3394,4321,3389,4322,3367,4302,3351,4196,3287,4139,3271,4127,3234,4115,3230,4100,3161,4130,2940,4066,2786,4068,2764,4052,2720,4026,2668,3991,2632,3969,2569,3989,2517,4028,2486,4055,2446,4094,2431,4144,2349,4165,2325,4179,2324,4190,2280,4135,2195,4121,2151,4119,2083,4149,2037,4183,2037,4270,2056,4295,2104,4354,2132,4412,2177,4468,2174,4567,2210,4804,2353,4880,2440,4881,2573,4907,2572,4944,2554,4971,2573,4983,2594,4980,2637,4992,2664]],"peaks":[[4521,2480,4207],[4392,2825,4169],[4147,2610,2521],[4290,2214,1670],[4690,2880,1247],[3791,1590,3055],[3477,1410,1764],[3213,1194,1512],[3208,1488,1026],[3492,1740,450],[2019,793,1220],[2350,950,960],[752,242,1598],[206,360,381]]}</script>
+<script src="../sim.js"></script>
+<script>
+(function () {
+  const MAP = JSON.parse(document.getElementById('map').textContent), q = new URLSearchParams(location.search);
+  const SIZES = { desktop: [500, 486, 26], phone: [358, 215, 20], band: [944, 410, 26] };
+  const sz = q.get('size') || 'desktop', dim = SIZES[sz] || sz.split('x').map(Number).concat(26);
+  const W = dim[0], H = dim[1], speed = dim[2], z = +q.get('z') || (W > 600 ? 1.5 : 3);
+  const P = { re: +q.get('re') || undefined, drive: q.get('drive') === null ? undefined : +q.get('drive'), u: +q.get('u') || undefined, wander: q.get('wander') === null ? undefined : +q.get('wander') };
+  const VIEWS = ['vort', 'speed', 'mask']; let view = Math.max(0, VIEWS.indexOf(q.get('view') || 'vort')), paused = false, dots = true;
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), hud = document.getElementById('hud');
+  let sim, img, off, octx, ms = 0, acc = 0, last = 0, mouse = null, X = [], Y = [], em = [];
+
+  function inside(p, x, y) { let ins = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const x1 = p[j], y1 = p[j + 1], x2 = p[i], y2 = p[i + 1]; if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) ins = !ins; } return ins; }
+  function build() {
+    /* the same fit as the page: the biggest map that fits the box, a little above the middle */
+    const s = Math.min(0.128, (W - 30) / MAP.w, (H - 64) / MAP.h), ox = (W - MAP.w * s) / 2, oy = Math.max(30, (H - MAP.h * s) * 0.42);
+    const islands = MAP.isles.map(r => { const p = new Float32Array(r.length); for (let i = 0; i < r.length; i += 2) { p[i] = ox + r[i] * s; p[i + 1] = oy + r[i + 1] * s; } return { p, peak: 0 }; });
+    for (const pk of MAP.peaks) for (const I of islands) if (inside(I.p, ox + pk[0] * s, oy + pk[1] * s)) I.peak = Math.max(I.peak, pk[2]);
+    const o = { width: W, height: H, islands, windDeg: 17, speed }; for (const k in P) if (P[k] !== undefined) o[k] = P[k];
+    sim = IslesFlow.create(o); while (!sim.warm(8).done);
+    const g = sim.grid; off = document.createElement('canvas'); off.width = g.nx; off.height = g.ny; octx = off.getContext('2d'); img = octx.createImageData(g.nx, g.ny);
+    cv.width = Math.round(g.nx * g.cell * z); cv.height = Math.round(g.ny * g.cell * z);
+    X = []; Y = []; em = [];
+    const a = 17 * Math.PI / 180, wx = -Math.cos(a), wy = Math.sin(a);
+    for (let j = -80; j < 80; j++) for (let u = -(W + H); u < W + H; u += 2) { const x = W + u * wx + j * 13 * wy, y = u * wy - j * 13 * wx; if (x > -12 && x < W + 12 && y > -12 && y < H + 12) { em.push(x, y); break; } }
+  }
+  function paint() {
+    const g = sim.grid, n = g.nx * g.ny, d = img.data, solid = sim.field('solid'), ux = sim.field('ux'), uy = sim.field('uy'), u0 = sim.uInf / sim.cell;
+    const f = VIEWS[view] === 'vort' ? sim.field('vort') : sim.field('drive');
+    for (let k = 0; k < n; k++) {
+      let r, gr, b;
+      if (solid[k]) { r = 60; gr = 110; b = 70; }
+      else if (view === 0) { const v = Math.max(-1, Math.min(1, f[k] / (u0 * 0.35))); r = 255 * (1 - Math.max(0, -v)); b = 255 * (1 - Math.max(0, v)); gr = 255 * (1 - Math.abs(v)); }
+      else if (view === 1) { const s = Math.hypot(ux[k], uy[k]) / u0, t = Math.min(1, s / 1.8); r = 255 * Math.min(1, 2 * t); gr = r * (1 - Math.max(0, 2 * t - 1)); b = 255 * (1 - t) * 0.6 + 40; if (s < 0.4) { r = 20; gr = 20; b = 90 + 300 * s; } }
+      else { const t = Math.min(1, f[k] / 0.03); r = 235; gr = 235 - 110 * t; b = 235 - 190 * t; }
+      d[4 * k] = r; d[4 * k + 1] = gr; d[4 * k + 2] = b; d[4 * k + 3] = 255;
+    }
+    octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(off, 0, 0, cv.width, cv.height);
+    const s = z, x0 = g.padL * s, y0 = g.padT * s;
+    ctx.strokeStyle = '#777'; ctx.strokeRect(x0 + 0.5, y0 + 0.5, W * s, H * s);
+    if (dots) { ctx.fillStyle = '#111'; for (let i = 0; i < X.length; i++) ctx.fillRect(x0 + X[i] * s - 1, y0 + Y[i] * s - 1, 2, 2); }
+  }
+  const o2 = [0, 0];
+  function advance(n) {
+    const t0 = performance.now(); sim.step(n); ms = ms * 0.95 + 0.05 * (performance.now() - t0) / n;
+    if ((sim.time % 18) < n) for (let e = 0; e < em.length; e += 2) { X.push(em[e]); Y.push(em[e + 1]); }
+    for (let i = X.length - 1; i >= 0; i--) {
+      sim.sample(X[i], Y[i], o2); sim.sample(X[i] + o2[0] * n / 2, Y[i] + o2[1] * n / 2, o2); X[i] += o2[0] * n; Y[i] += o2[1] * n;
+      if (X[i] < -14 || X[i] > W + 14 || Y[i] < -14 || Y[i] > H + 14) { X[i] = X[X.length - 1]; Y[i] = Y[Y.length - 1]; X.pop(); Y.pop(); }
+    }
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; if (paused) return;
+    acc += dt * sim.stepsPerSec; const n = Math.min(4, Math.floor(acc)); acc -= n; if (!n) return;
+    if (mouse) { sim.push(mouse.x, mouse.y, mouse.vx, mouse.vy, 22, 0.25); mouse.vx *= 0.7; mouse.vy *= 0.7; } else sim.push(0, 0, 0, 0, 22, 0);
+    advance(n); paint();
+    const st = sim.stats(), g = sim.grid;
+    hud.textContent = 'grid ' + g.nx + ' x ' + g.ny + '  cell ' + g.cell + ' px  steps/s ' + sim.stepsPerSec.toFixed(1) + '  ' + ms.toFixed(2) + ' ms/step  step ' + sim.time +
+      '\nRe ' + sim.info.re + '  nu ' + sim.info.nu.toFixed(4) + '  tau ' + sim.info.tau.toFixed(3) + '  D ' + sim.info.D.toFixed(1) + ' cells  view ' + VIEWS[view] +
+      '\nmaxU ' + st.maxU.toFixed(3) + '  rho ' + st.minRho.toFixed(3) + ' to ' + st.maxRho.toFixed(3) + (st.nan ? '  NaN!' : '');
+  }
+  cv.addEventListener('mousemove', e => {
+    const g = sim.grid, b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / z - g.padL, y = (e.clientY - b.top) / z - g.padT;
+    const k = 1 / Math.max(1, sim.stepsPerSec / 60), vx = mouse ? (x - mouse.x) * k : 0, vy = mouse ? (y - mouse.y) * k : 0;
+    mouse = { x, y, vx, vy };
+  });
+  cv.addEventListener('mouseleave', () => { mouse = null; });
+  addEventListener('keydown', e => {
+    const k = e.key, I = sim.info;
+    if (k === 'v') view = (view + 1) % 3; else if (k === ' ') { paused = !paused; e.preventDefault(); } else if (k === 't') dots = !dots; else if (k === '0') sim.reset();
+    else if (k === 'r' || k === 'R') { P.re = Math.round(I.re * (k === 'r' ? 0.9 : 1.1)); build(); }
+    else if (k === 'd' || k === 'D') { P.drive = Math.max(0, (P.drive === undefined ? 0.03 : P.drive) + (k === 'd' ? -0.01 : 0.01)); build(); }
+    else if (k === 'u' || k === 'U') { P.u = Math.max(0.03, Math.min(0.16, I.u + (k === 'u' ? -0.01 : 0.01))); build(); }
+  });
+  build(); window.__lab = { get sim() { return sim; } }; requestAnimationFrame(frame);
+})();
+</script>
