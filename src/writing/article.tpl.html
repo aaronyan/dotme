@@ -80,7 +80,9 @@ body[data-w=index] .rp{display:none}
 .code-more .code{margin-top:12px}
 
 /* end of the post: the companion story, where it first ran, and what it was filed under */
-.art-f{margin-top:44px;padding:22px 0 clamp(48px,7vw,88px);border-top:1.5px solid var(--ink);font:500 15px/1.5 var(--display);color:var(--muted)}
+/* the footer keeps the column's own font, so its 65ch is the same width as the post; its contents get the smaller one */
+.art-f{margin-top:44px;padding:22px 0 clamp(48px,7vw,88px);border-top:1.5px solid var(--ink);color:var(--muted)}
+.art-f>*{font:500 15px/1.5 var(--display)}
 .art-f p{margin:0 0 8px}
 .orig-k{color:var(--ink);font-weight:600}
 .orig a{font:500 13px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;text-underline-offset:3px}
