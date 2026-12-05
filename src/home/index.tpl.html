@@ -70,8 +70,10 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .intro .hi{grid-area:h;margin:0}
 
 .intro h1{margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
-.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
 .intro .dek a{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em;text-decoration-color:var(--muted);border-radius:3px}
+/* text only for screen readers, such as a link's "(opens in a new tab)" */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .intro .dek a:hover{text-decoration-color:currentColor;background:var(--surface)}
 .intro h1 cite{font-style:normal}
 .bio{grid-area:bio}
@@ -79,6 +81,8 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
    Phones keep a ragged edge, since a narrow justified column opens wide gaps between words. */
 .bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
 @media (min-width:720px){.bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+/* the intro line runs the bio's full column, justified like it; whole words only, as a hyphen in type this big (or in its links) reads as a break */
+@media (min-width:720px){.intro .dek{text-align:justify}}
 /* the picture beside the bio: Aaron's own ink drawing of the islands, redrawn as lines on one canvas
    (tools/islands_art/bake.py traces source.png and bakes its currents as polylines between the ISLES markers; the
    script after the intro lays them out at the size of the box and strokes them). Currents swirl past the islands as
@@ -103,7 +107,7 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
 .yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
 /* the portrait lives in the shared Elsewhere band (src/shared/elsewhere.tpl.html), which the build adds to every page;
-   the script below gives it the halftone and the tilt here on the homepage */
+   the script below gives it the tilt here on the homepage */
 /* tactile: the story cards lift toward you and tilt after the pointer (max 6deg).
    Depth is a hard offset block underneath (.sh), never a blurred shadow. Lift uses the translate property and tilt uses
    transform, so each eases on its own curve; at rest there is no transform at all, so text stays crisp. */
@@ -121,7 +125,7 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
 
 </style>
 <header class="wrap">
-  <a class="mark" href="#top" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
+  <a class="mark" href="{HOME}" aria-current="page" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
   <div class="hd-r">
   <button class="tt" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
   <nav class="hn" aria-label="Stories">
@@ -142,7 +146,7 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
 <section class="intro wrap" aria-labelledby="hi">
   <hgroup class="hi">
     <h1 id="hi">Hi there!</h1>
-    <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/">Automattic</a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/">experimentation platform</a>, and proud dad.</p>
+    <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/" target="_blank" rel="noopener">Automattic<span class="vh"> (opens in a new tab)</span></a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/" target="_blank" rel="noopener">experimentation platform<span class="vh"> (opens in a new tab)</span></a>, and proud dad.</p>
   </hgroup>
   <div class="bio">
     <p>I bring scientific rigor to product decisions and get people excited to use their data. I help teams turn hunches into experiments and build tools to measure their impact. Now I'm building data governance so a metric means the same thing everywhere, and teams can use AI agents to understand performance and find opportunities.</p>
@@ -1059,94 +1063,9 @@ function tactile(el) {
 document.querySelectorAll('.tilt').forEach(tactile);
 document.addEventListener('touchstart', () => {}, { passive: true }); /* lets :active show on iOS */
 
-/* portrait: a print halftone in Automattic Blue, round dots on an even grid whose size follows the tone, plus one
-   yellow dot for you. With a photo, the dots reprint it (shown on hover, focus or tap). Without one, the dots form a
-   smooth field rising from the top right corner. The backing store matches the device pixels exactly and redraws on
-   resize, zoom and theme change. On file:// the browser blocks reading the pixels, so the plain photo stays (class plain).
-   The portrait is in the shared Elsewhere band (src/shared/elsewhere.tpl.html), which the build adds after this script,
-   so this waits for the whole page. .ht tells the band's CSS that the halftone canvas and the flip button are live. */
-function portrait() {
-  const me = document.querySelector('#elsewhere .ew-me'); if (!me) return;
-  me.classList.add('ht'); tactile(me);
-  const img = me.querySelector('img'), pc = me.querySelector('canvas'), flip = me.querySelector('.ew-flip');
-  const youAt = fnv(uid + ':portrait');
-  const photoOK = () => me.classList.contains('has-photo') && img.naturalWidth > 0;
-  let devW = 0, devH = 0;
-  const RING = HUE.flip.a;
-  function you(g, x, y, r, field) {
-    g.fillStyle = field; g.beginPath(); g.arc(x, y, r + 3.5, 0, 7); g.fill();
-    g.strokeStyle = RING; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.stroke();
-    g.fillStyle = YOU; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-  }
-  /* tone per grid cell from the photo, auto-levelled; null when the pixels cannot be read */
-  function photoTone(c, r) {
-    const o = document.createElement('canvas'); o.width = c * 2; o.height = r * 2;
-    const q = o.getContext('2d', { willReadFrequently: true }); q.imageSmoothingQuality = 'high';
-    const s = Math.max(o.width / img.naturalWidth, o.height / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-    q.drawImage(img, (o.width - iw) / 2, (o.height - ih) / 2, iw, ih);
-    let d; try { d = q.getImageData(0, 0, o.width, o.height).data; } catch (e) { return null; }
-    const L = new Float32Array(c * r), lum = k => (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255;
-    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { const k = (y * 2 * o.width + x * 2) * 4, k2 = k + o.width * 4;
-      L[y * c + x] = (lum(k) + lum(k + 4) + lum(k2) + lum(k2 + 4)) / 4; }
-    const srt = Float32Array.from(L).sort(); let lo = srt[Math.floor(srt.length * .03)], hi = srt[Math.floor(srt.length * .97)];
-    if (hi - lo < .05) { lo = 0; hi = 1; }
-    for (let i = 0; i < L.length; i++) L[i] = cl((L[i] - lo) / (hi - lo));
-    /* local contrast: push each cell away from its neighbourhood mean (an unsharp mask), so eyes, brows and the smile
-       read in the dots even against a bright background; then a gentle gamma keeps skin mid-tones from washing out */
-    const B = new Float32Array(L.length), rad = Math.max(2, Math.round(c / 9));
-    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { let s = 0, n = 0;
-      for (let j = Math.max(0, y - rad); j <= Math.min(r - 1, y + rad); j++) for (let i = Math.max(0, x - rad); i <= Math.min(c - 1, x + rad); i++) { s += L[j * c + i]; n++; }
-      B[y * c + x] = s / n; }
-    for (let i = 0; i < L.length; i++) L[i] = cl(L[i] + 1.1 * (L[i] - B[i])) ** 1.35;
-    return L;
-  }
-  function paintMe() {
-    const w = pc.clientWidth ? pc.getBoundingClientRect().width : 0, h = pc.getBoundingClientRect().height; if (!w || !h) return;
-    const dpr = devicePixelRatio || 1;
-    pc.width = devW || Math.round(w * dpr); pc.height = devH || Math.round(h * dpr);
-    const sx = pc.width / w, sy = pc.height / h, g = pc.getContext('2d'); g.setTransform(sx, 0, 0, sy, 0, 0);
-    const field = HUE.flip.f[+dark()], snap = v => Math.round(v * sx) / sx;
-    g.fillStyle = field; g.fillRect(0, 0, w, h);
-    g.fillStyle = HUE.flip.bit; g.beginPath();
-    if (photoOK()) {
-      /* the photo: a fine full-bleed screen, dot area proportional to lightness */
-      const c = Math.max(32, Math.min(60, Math.round(w / 5.5))), p = w / c, r = Math.ceil(h / p), L = photoTone(c, r);
-      if (!L) { me.classList.add('plain'); return; }
-      for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
-        const rad = .5 * p * Math.sqrt(L[y * c + x]); if (rad < .35) continue;
-        const cx = snap((x + .5) * p), cy = snap((y + .5) * p); g.moveTo(cx + rad, cy); g.arc(cx, cy, rad, 0, 7);
-      }
-      g.fill();
-      /* your dot: in the top right, where a portrait's background usually is */
-      const yx = Math.floor(c * (.68 + (youAt % 97) / 97 * .2)), yy = Math.max(2, Math.floor(r * (.06 + (youAt >>> 8) % 89 / 89 * .08)));
-      you(g, snap((yx + .5) * p), snap((yy + .5) * p), p * .9, field);
-      return;
-    }
-    /* no photo: a coarser screen inside the same 8% margin as the monogram, the tone a smooth radial falloff from
-       the top right corner that has faded to nothing before it reaches the letters */
-    const pad = w * .08, inner = w - 2 * pad, c = Math.max(11, Math.round(inner / (w < 260 ? 12 : 15.5))), p = inner / c;
-    const r = Math.floor((h - 2 * pad) / p), rmax = p * .4, ox = w - pad, oy = pad * .4, R = w * .9, cells = [];
-    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
-      const cx = pad + (x + .5) * p, cy = pad + (y + .5) * p, d = cl(Math.hypot(cx - ox, cy - oy) / R), s = 1 - d * d * (3 - 2 * d);
-      if (s > .5 && s < .8 && x > 0 && x < c - 1 && y > 0) cells.push([cx, cy]);
-      const rad = rmax * Math.sqrt(s); if (rad < .8) continue;
-      g.moveTo(snap(cx) + rad, snap(cy)); g.arc(snap(cx), snap(cy), rad, 0, 7);
-    }
-    g.fill();
-    if (cells.length) { const [cx, cy] = cells[youAt % cells.length]; you(g, snap(cx), snap(cy), rmax, field); }
-  }
-  img.addEventListener('load', () => { me.classList.add('has-photo'); paintMe(); });
-  img.addEventListener('error', () => { me.classList.add('no-photo'); paintMe(); });
-  if (img.complete && img.naturalWidth === 0) me.classList.add('no-photo');
-  if (img.complete && img.naturalWidth > 0) me.classList.add('has-photo');
-  flip.addEventListener('click', () => { const on = me.classList.toggle('shown'); flip.setAttribute('aria-pressed', on);
-    flip.setAttribute('aria-label', on ? 'Show the original photo' : 'Show the photo as blue dots'); });
-  /* exact device pixels where the browser reports them, so the dots stay sharp at any zoom */
-  new ResizeObserver(es => { const e = es[es.length - 1], b = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
-    const k = devicePixelRatio || 1, ok = b && Math.abs(b.inlineSize - e.contentRect.width * k) < 2 && Math.abs(b.blockSize - e.contentRect.height * k) < 2;
-    devW = ok ? b.inlineSize : 0; devH = ok ? b.blockSize : 0; paintMe(); }).observe(pc);
-  document.addEventListener('themechange', paintMe);
-}
+/* portrait: the photo in the shared Elsewhere band (src/shared/elsewhere.tpl.html) lifts and tilts after the pointer,
+   like the story cards. The build adds the band after this script, so this waits for the page. */
+function portrait() { const me = document.querySelector('#elsewhere .ew-me'); if (me) tactile(me); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', portrait); else portrait();
 /* header Stories menu */
 { const btn = document.querySelector('.hn-btn'), panel = document.getElementById('hn-panel'), nav = document.querySelector('.hn');
