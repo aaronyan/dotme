@@ -14,6 +14,7 @@ working material for you and for future agents, and docs/voice.md is private.
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -43,7 +44,8 @@ FROM_STORY.update(writing.urls(POSTS, 1))
 FROM_ARTICLE.update(writing.urls(POSTS, 2))
 if WP:
     # one site root for every page; {W_<slug>} stays for the theme, which knows each post's permalink
-    FROM_HOME = {"HOME": "/", "IMPACT": "/impact-machine/", "MONEY": "/compounding/", "MOVIE": "/your-attention-is-everything/", "WRITING": "/writing/"}
+    # stories live under /story/ on WordPress (the theme redirects their old root addresses)
+    FROM_HOME = {"HOME": "/", "IMPACT": "/story/impact-machine/", "MONEY": "/story/compounding/", "MOVIE": "/story/your-attention-is-everything/", "WRITING": "/writing/"}
     FROM_STORY = FROM_ARTICLE = FROM_HOME
 # Every story's status (live, soon or hidden) and card text: the one source for the homepage, both menus and the More band.
 STORIES = stories.load(ROOT / "data/stories.json", FROM_HOME)
@@ -167,6 +169,15 @@ def wordpress():
         writing.check_dashes(text, rel)
         (out / rel).write_text(wp_assets(text))
         print("wrote", (out / rel).relative_to(ROOT))
+    # the 2015 site's pages (site/archive/2015/, which the build never writes): files without an extension, which the
+    # web server would send as downloads, so the theme serves them at /archive/2015/. Its other files (css, js,
+    # images, fonts) go to the web root as they are (tools/wp_deploy.sh), where the server sends them itself.
+    archive = WP_THEME / "archive/2015"
+    shutil.rmtree(archive, ignore_errors=True)
+    for f in (OUT / "archive/2015").rglob("*"):
+        if f.is_file() and "." not in f.name:
+            (archive / f.relative_to(OUT / "archive/2015")).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, archive / f.relative_to(OUT / "archive/2015"))
     (WP_THEME / "assets").mkdir(exist_ok=True)
     for f in (SRC / "home").iterdir():
         if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"}:

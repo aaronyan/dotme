@@ -17,10 +17,13 @@ The stories, the homepage and the writing page shell are still designed and buil
 | Page | Served from |
 | --- | --- |
 | `/` | `templates/home.html`, with the writing list filled in |
-| `/impact-machine/`, `/compounding/`, `/your-attention-is-everything/` | `templates/<slug>.html` (a rewrite rule in `functions.php`) |
+| `/story/impact-machine/`, `/story/compounding/`, `/story/your-attention-is-everything/` | `templates/<slug>.html` (a rewrite rule in `functions.php`) |
+| `/impact-machine/` and the other old story addresses | a permanent redirect to `/story/<slug>/` (`/story/` itself goes to the front page) |
 | `/writing/` | the writing shell with every post listed (the site's posts page) |
 | a post | the writing shell with the post |
 | pages, archives, search, not found | the writing shell |
+| `/writing/<slug>/` (the static site's post addresses) | a permanent redirect to the post |
+| `/archive/2015/` | the 2015 site, as-is: its four pages from the theme (`archive/2015/`, copied by the build), its other files from the web root (uploaded by `tools/wp_deploy.sh`) |
 
 ## Writing a post
 
@@ -30,7 +33,7 @@ The repo's build checks (for example, no em or en dashes) do not run on posts wr
 
 ## Deploying the theme
 
-`tools/wp_deploy.sh` builds the templates, uploads the theme over SSH and clears the cache. It needs your SSH key attached to the site (WordPress.com, Hosting, Settings, SFTP/SSH) and loaded in your SSH agent.
+`tools/wp_deploy.sh` builds the templates, uploads the theme and the 2015 site's files over SSH, and clears the cache. The 2015 site's css, js, images and fonts live in the web root (`htdocs/archive/2015/`), because the web server answers requests for those file types itself and never passes them to WordPress. Its pages have no file extension, which the server would send as downloads, so the theme sends them as HTML. It needs your SSH key attached to the site (WordPress.com, Hosting, Settings, SFTP/SSH) and loaded in your SSH agent.
 
 ## Importing the repo's posts
 

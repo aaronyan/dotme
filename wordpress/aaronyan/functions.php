@@ -18,7 +18,7 @@
 
 const AY_MENU_LIMIT = 3;
 const AY_WORDS_PER_MINUTE = 230;
-const AY_REWRITE_VERSION = '1';
+const AY_REWRITE_VERSION = '3';
 
 /** The stories: pages of this theme, not WordPress posts. Slug => the key in data/stories.json. */
 const AY_STORIES = array(
@@ -28,9 +28,9 @@ const AY_STORIES = array(
 );
 /** A post's companion story ("story: MOVIE ..." in the old front matter): link and colour key. */
 const AY_STORY_LINKS = array(
-	'IMPACT' => array( '/impact-machine/', 'impact' ),
-	'MONEY'  => array( '/compounding/', 'money' ),
-	'MOVIE'  => array( '/your-attention-is-everything/', 'movie' ),
+	'IMPACT' => array( '/story/impact-machine/', 'impact' ),
+	'MONEY'  => array( '/story/compounding/', 'money' ),
+	'MOVIE'  => array( '/story/your-attention-is-everything/', 'movie' ),
 );
 
 /* ---------------------------------------------------------------- setup */
@@ -39,8 +39,10 @@ add_action(
 	'init',
 	function () {
 		foreach ( array_keys( AY_STORIES ) as $slug ) {
-			add_rewrite_rule( '^' . $slug . '/?$', 'index.php?ay_story=' . $slug, 'top' );
+			add_rewrite_rule( '^story/' . $slug . '/?$', 'index.php?ay_story=' . $slug, 'top' );
 		}
+		// the 2015 site, served as-is from the theme (ay_old_addresses)
+		add_rewrite_rule( '^archive/2015(/.*)?$', 'index.php?ay_archive=$matches[1]', 'top' );
 		// The post fields the old front matter had: editable in the editor's Custom Fields panel.
 		foreach ( array( 'section', 'story', 'story_title' ) as $key ) {
 			register_post_meta(
@@ -66,9 +68,95 @@ add_filter(
 	'query_vars',
 	function ( $vars ) {
 		$vars[] = 'ay_story';
+		$vars[] = 'ay_archive';
 		return $vars;
 	}
 );
+
+/**
+ * Addresses from the static aaronyan.me that WordPress would not know:
+ * - /writing/<slug>/, where every post lived, moves for good to the post's WordPress address.
+ * - A story's old root address (/compounding/) moves for good to /story/<slug>/, and /story/ itself
+ *   goes to the front page, where the stories are listed.
+ * - /archive/2015/ is the original 2015 site, kept as-is. Its pages are files without an extension,
+ *   which the web server would send as downloads, so build.py --wordpress copies them into the theme
+ *   and they are sent from here as HTML (as vercel.json did). Its css, js, images and fonts sit in the
+ *   web root at the same addresses (tools/wp_deploy.sh), where the server sends them itself. Its own
+ *   links are relative, so the folder address needs its slash.
+ * This runs before WordPress's own redirects, which would otherwise guess at these addresses.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		$path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( preg_match( '#^/writing/([a-z0-9-]+)/?$#', $path, $m ) ) {
+			$post = get_page_by_path( $m[1], OBJECT, 'post' );
+			if ( $post && 'publish' === $post->post_status ) {
+				wp_safe_redirect( get_permalink( $post ), 301 );
+				exit;
+			}
+		}
+		if ( preg_match( '#^/(' . implode( '|', array_map( 'preg_quote', array_keys( AY_STORIES ) ) ) . ')/?$#', $path, $m ) ) {
+			wp_safe_redirect( '/story/' . $m[1] . '/', 301 );
+			exit;
+		}
+		if ( preg_match( '#^/story/?$#', $path ) ) {
+			wp_safe_redirect( '/', 301 );
+			exit;
+		}
+		if ( preg_match( '#^/archive/2015(/.*)?$#', $path ) ) {
+			if ( '/archive/2015' === $path ) {
+				wp_safe_redirect( '/archive/2015/', 301 );
+				exit;
+			}
+			ay_archive_file( (string) get_query_var( 'ay_archive' ) );
+		}
+	},
+	0
+);
+
+/**
+ * Link previews (Jetpack's Open Graph tags). Jetpack describes a page from WordPress's own idea of it, which
+ * for a story is the Writing page. A story is a built template, so its preview takes the template's own
+ * <title> and description, and its /story/ address.
+ */
+add_filter(
+	'jetpack_open_graph_tags',
+	function ( $tags ) {
+		$slug = get_query_var( 'ay_story' );
+		if ( ! $slug || ! isset( AY_STORIES[ $slug ] ) ) {
+			return $tags;
+		}
+		$page  = ay_tpl( $slug . '.html' );
+		$title = preg_match( '#<title>([^<]*)</title>#', $page, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : '';
+		$desc  = preg_match( '#<meta name="description" content="([^"]*)"#', $page, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : '';
+		$tags['og:type']            = 'article';
+		$tags['og:title']           = $title;
+		$tags['og:description']     = $desc;
+		$tags['og:url']             = home_url( '/story/' . $slug . '/' );
+		$tags['twitter:text:title'] = $title;
+		return $tags;
+	}
+);
+
+/** Send one page of the 2015 site, or the not found page. */
+function ay_archive_file( $rel ) {
+	$base = realpath( get_theme_file_path( 'archive/2015' ) );
+	$rel  = trim( $rel, '/' );
+	$file = $base ? realpath( $base . '/' . ( '' === $rel ? 'index' : $rel ) ) : false;
+	// only the archive's own pages: files inside its folder
+	if ( ! $file || ! is_file( $file ) || 0 !== strpos( $file, $base . '/' ) ) {
+		status_header( 404 );
+		ay_render( ay_not_found(), 'sn' );
+		exit;
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/html; charset=utf-8' );
+	header( 'Content-Length: ' . filesize( $file ) );
+	header( 'Cache-Control: public, max-age=3600' );
+	readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	exit;
+}
 
 add_action( 'after_switch_theme', 'flush_rewrite_rules' );
 

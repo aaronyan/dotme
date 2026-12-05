@@ -258,8 +258,10 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .intro .hi{grid-area:h;margin:0}
 
 .intro h1{margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
-.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
 .intro .dek a{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em;text-decoration-color:var(--muted);border-radius:3px}
+/* text only for screen readers, such as a link's "(opens in a new tab)" */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .intro .dek a:hover{text-decoration-color:currentColor;background:var(--surface)}
 .intro h1 cite{font-style:normal}
 .bio{grid-area:bio}
@@ -267,6 +269,8 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
    Phones keep a ragged edge, since a narrow justified column opens wide gaps between words. */
 .bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
 @media (min-width:720px){.bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+/* the intro line runs the bio's full column, justified like it; whole words only, as a hyphen in type this big (or in its links) reads as a break */
+@media (min-width:720px){.intro .dek{text-align:justify}}
 /* the picture beside the bio: Aaron's own ink drawing of the islands, redrawn as lines on one canvas
    (tools/islands_art/bake.py traces source.png and bakes its currents as polylines between the ISLES markers; the
    script after the intro lays them out at the size of the box and strokes them). Currents swirl past the islands as
@@ -291,7 +295,7 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
 .yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
 /* the portrait lives in the shared Elsewhere band (src/shared/elsewhere.tpl.html), which the build adds to every page;
-   the script below gives it the halftone and the tilt here on the homepage */
+   the script below gives it the tilt here on the homepage */
 /* tactile: the story cards lift toward you and tilt after the pointer (max 6deg).
    Depth is a hard offset block underneath (.sh), never a blurred shadow. Lift uses the translate property and tilt uses
    transform, so each eases on its own curve; at rest there is no transform at all, so text stays crisp. */
@@ -309,7 +313,7 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
 
 </style>
 <header class="wrap">
-  <a class="mark" href="#top" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
+  <a class="mark" href="/" aria-current="page" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
   <div class="hd-r">
   <button class="tt" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
   <nav class="hn" aria-label="Stories">
@@ -317,7 +321,7 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
     <div class="hn-panel" id="hn-panel" hidden>
       <p class="hn-grp">Stories</p>
       <ul>
-        <li><a href="/your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="hn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+        <li><a href="/story/your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="hn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
         <li><a href="#stories" data-all><span class="hn-sw hn-sw-all" aria-hidden="true"></span>All stories</a></li>
       </ul>
       <p class="hn-grp hn-grp-w">Writing</p>
@@ -330,7 +334,7 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
 <section class="intro wrap" aria-labelledby="hi">
   <hgroup class="hi">
     <h1 id="hi">Hi there!</h1>
-    <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/">Automattic</a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/">experimentation platform</a>, and proud dad.</p>
+    <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/" target="_blank" rel="noopener">Automattic<span class="vh"> (opens in a new tab)</span></a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/" target="_blank" rel="noopener">experimentation platform<span class="vh"> (opens in a new tab)</span></a>, and proud dad.</p>
   </hgroup>
   <div class="bio">
     <p>I bring scientific rigor to product decisions and get people excited to use their data. I help teams turn hunches into experiments and build tools to measure their impact. Now I'm building data governance so a metric means the same thing everywhere, and teams can use AI agents to understand performance and find opportunities.</p>
@@ -913,7 +917,7 @@ a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <section class="stories wrap" id="stories">
   <div class="shelf-h"><h2><i class="g-story" aria-hidden="true"></i>Stories</h2><span>Scroll-driven data stories, 1 live, 1 coming soon</span></div>
   <div class="grid">
-    <a class="st tilt" href="/your-attention-is-everything/" data-pv="ring">
+    <a class="st tilt" href="/story/your-attention-is-everything/" data-pv="ring">
       <i class="sh" aria-hidden="true"></i>
       <span class="pv"><canvas aria-hidden="true"></canvas></span>
       <div class="txt">
@@ -1265,94 +1269,9 @@ function tactile(el) {
 document.querySelectorAll('.tilt').forEach(tactile);
 document.addEventListener('touchstart', () => {}, { passive: true }); /* lets :active show on iOS */
 
-/* portrait: a print halftone in Automattic Blue, round dots on an even grid whose size follows the tone, plus one
-   yellow dot for you. With a photo, the dots reprint it (shown on hover, focus or tap). Without one, the dots form a
-   smooth field rising from the top right corner. The backing store matches the device pixels exactly and redraws on
-   resize, zoom and theme change. On file:// the browser blocks reading the pixels, so the plain photo stays (class plain).
-   The portrait is in the shared Elsewhere band (src/shared/elsewhere.tpl.html), which the build adds after this script,
-   so this waits for the whole page. .ht tells the band's CSS that the halftone canvas and the flip button are live. */
-function portrait() {
-  const me = document.querySelector('#elsewhere .ew-me'); if (!me) return;
-  me.classList.add('ht'); tactile(me);
-  const img = me.querySelector('img'), pc = me.querySelector('canvas'), flip = me.querySelector('.ew-flip');
-  const youAt = fnv(uid + ':portrait');
-  const photoOK = () => me.classList.contains('has-photo') && img.naturalWidth > 0;
-  let devW = 0, devH = 0;
-  const RING = HUE.flip.a;
-  function you(g, x, y, r, field) {
-    g.fillStyle = field; g.beginPath(); g.arc(x, y, r + 3.5, 0, 7); g.fill();
-    g.strokeStyle = RING; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.stroke();
-    g.fillStyle = YOU; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-  }
-  /* tone per grid cell from the photo, auto-levelled; null when the pixels cannot be read */
-  function photoTone(c, r) {
-    const o = document.createElement('canvas'); o.width = c * 2; o.height = r * 2;
-    const q = o.getContext('2d', { willReadFrequently: true }); q.imageSmoothingQuality = 'high';
-    const s = Math.max(o.width / img.naturalWidth, o.height / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-    q.drawImage(img, (o.width - iw) / 2, (o.height - ih) / 2, iw, ih);
-    let d; try { d = q.getImageData(0, 0, o.width, o.height).data; } catch (e) { return null; }
-    const L = new Float32Array(c * r), lum = k => (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255;
-    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { const k = (y * 2 * o.width + x * 2) * 4, k2 = k + o.width * 4;
-      L[y * c + x] = (lum(k) + lum(k + 4) + lum(k2) + lum(k2 + 4)) / 4; }
-    const srt = Float32Array.from(L).sort(); let lo = srt[Math.floor(srt.length * .03)], hi = srt[Math.floor(srt.length * .97)];
-    if (hi - lo < .05) { lo = 0; hi = 1; }
-    for (let i = 0; i < L.length; i++) L[i] = cl((L[i] - lo) / (hi - lo));
-    /* local contrast: push each cell away from its neighbourhood mean (an unsharp mask), so eyes, brows and the smile
-       read in the dots even against a bright background; then a gentle gamma keeps skin mid-tones from washing out */
-    const B = new Float32Array(L.length), rad = Math.max(2, Math.round(c / 9));
-    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { let s = 0, n = 0;
-      for (let j = Math.max(0, y - rad); j <= Math.min(r - 1, y + rad); j++) for (let i = Math.max(0, x - rad); i <= Math.min(c - 1, x + rad); i++) { s += L[j * c + i]; n++; }
-      B[y * c + x] = s / n; }
-    for (let i = 0; i < L.length; i++) L[i] = cl(L[i] + 1.1 * (L[i] - B[i])) ** 1.35;
-    return L;
-  }
-  function paintMe() {
-    const w = pc.clientWidth ? pc.getBoundingClientRect().width : 0, h = pc.getBoundingClientRect().height; if (!w || !h) return;
-    const dpr = devicePixelRatio || 1;
-    pc.width = devW || Math.round(w * dpr); pc.height = devH || Math.round(h * dpr);
-    const sx = pc.width / w, sy = pc.height / h, g = pc.getContext('2d'); g.setTransform(sx, 0, 0, sy, 0, 0);
-    const field = HUE.flip.f[+dark()], snap = v => Math.round(v * sx) / sx;
-    g.fillStyle = field; g.fillRect(0, 0, w, h);
-    g.fillStyle = HUE.flip.bit; g.beginPath();
-    if (photoOK()) {
-      /* the photo: a fine full-bleed screen, dot area proportional to lightness */
-      const c = Math.max(32, Math.min(60, Math.round(w / 5.5))), p = w / c, r = Math.ceil(h / p), L = photoTone(c, r);
-      if (!L) { me.classList.add('plain'); return; }
-      for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
-        const rad = .5 * p * Math.sqrt(L[y * c + x]); if (rad < .35) continue;
-        const cx = snap((x + .5) * p), cy = snap((y + .5) * p); g.moveTo(cx + rad, cy); g.arc(cx, cy, rad, 0, 7);
-      }
-      g.fill();
-      /* your dot: in the top right, where a portrait's background usually is */
-      const yx = Math.floor(c * (.68 + (youAt % 97) / 97 * .2)), yy = Math.max(2, Math.floor(r * (.06 + (youAt >>> 8) % 89 / 89 * .08)));
-      you(g, snap((yx + .5) * p), snap((yy + .5) * p), p * .9, field);
-      return;
-    }
-    /* no photo: a coarser screen inside the same 8% margin as the monogram, the tone a smooth radial falloff from
-       the top right corner that has faded to nothing before it reaches the letters */
-    const pad = w * .08, inner = w - 2 * pad, c = Math.max(11, Math.round(inner / (w < 260 ? 12 : 15.5))), p = inner / c;
-    const r = Math.floor((h - 2 * pad) / p), rmax = p * .4, ox = w - pad, oy = pad * .4, R = w * .9, cells = [];
-    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
-      const cx = pad + (x + .5) * p, cy = pad + (y + .5) * p, d = cl(Math.hypot(cx - ox, cy - oy) / R), s = 1 - d * d * (3 - 2 * d);
-      if (s > .5 && s < .8 && x > 0 && x < c - 1 && y > 0) cells.push([cx, cy]);
-      const rad = rmax * Math.sqrt(s); if (rad < .8) continue;
-      g.moveTo(snap(cx) + rad, snap(cy)); g.arc(snap(cx), snap(cy), rad, 0, 7);
-    }
-    g.fill();
-    if (cells.length) { const [cx, cy] = cells[youAt % cells.length]; you(g, snap(cx), snap(cy), rmax, field); }
-  }
-  img.addEventListener('load', () => { me.classList.add('has-photo'); paintMe(); });
-  img.addEventListener('error', () => { me.classList.add('no-photo'); paintMe(); });
-  if (img.complete && img.naturalWidth === 0) me.classList.add('no-photo');
-  if (img.complete && img.naturalWidth > 0) me.classList.add('has-photo');
-  flip.addEventListener('click', () => { const on = me.classList.toggle('shown'); flip.setAttribute('aria-pressed', on);
-    flip.setAttribute('aria-label', on ? 'Show the original photo' : 'Show the photo as blue dots'); });
-  /* exact device pixels where the browser reports them, so the dots stay sharp at any zoom */
-  new ResizeObserver(es => { const e = es[es.length - 1], b = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
-    const k = devicePixelRatio || 1, ok = b && Math.abs(b.inlineSize - e.contentRect.width * k) < 2 && Math.abs(b.blockSize - e.contentRect.height * k) < 2;
-    devW = ok ? b.inlineSize : 0; devH = ok ? b.blockSize : 0; paintMe(); }).observe(pc);
-  document.addEventListener('themechange', paintMe);
-}
+/* portrait: the photo in the shared Elsewhere band (src/shared/elsewhere.tpl.html) lifts and tilts after the pointer,
+   like the story cards. The build adds the band after this script, so this waits for the page. */
+function portrait() { const me = document.querySelector('#elsewhere .ew-me'); if (me) tactile(me); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', portrait); else portrait();
 /* header Stories menu */
 { const btn = document.querySelector('.hn-btn'), panel = document.getElementById('hn-panel'), nav = document.querySelector('.hn');
@@ -1392,30 +1311,20 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 /* the portrait: a clipped-corner card, exactly as tall as the content beside it (heading top to caption bottom with the
    tallest quote, or to the icons' bottom when they sit under the text): --ew-fit, measured by the script below. Without
    the script it falls back to --ew-ph, the heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the quote
-   size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. On the homepage, hover, focus or tap reprints it as a
-   blue halftone (the homepage script draws it and adds .ht); everywhere else it is the plain photo, with no canvas and no
-   button. Without a photo, an "AY" monogram stands in. */
+   size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. Without a photo, an "AY" monogram stands in. */
 #elsewhere .ew-me{grid-area:me;position:relative;display:block;margin:0;--cut:12px;--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px);height:var(--ew-fit,var(--ew-ph));width:calc(var(--ew-fit,var(--ew-ph)) * .8);aspect-ratio:4/5;align-self:start}
 #elsewhere .ew-frame,#elsewhere .ew-pic{position:absolute;display:block;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
 #elsewhere .ew-frame{inset:0;background:var(--ink)}
 #elsewhere .ew-pic{inset:1.5px;container-type:size;background:var(--impact-field);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
-#elsewhere .ew-pic img,#elsewhere .ew-pic canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;margin:0;padding:0;border:0;object-fit:cover}
+#elsewhere .ew-pic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;margin:0;padding:0;border:0;object-fit:cover}
 #elsewhere .ew-pic img{z-index:1;opacity:0;transition:opacity .25s var(--ew-ease)}
 #elsewhere .ew-me.no-photo img{display:none}
 #elsewhere .ew-me.has-photo img{opacity:1}
-#elsewhere .ew-me:not(.ht) canvas,#elsewhere .ew-me.plain canvas{display:none}
-@media (hover:hover){#elsewhere .ew-me.ht.has-photo:not(.plain):hover img{opacity:0}}
-#elsewhere .ew-me.ht.has-photo:not(.plain):has(.ew-flip:focus-visible) img,#elsewhere .ew-me.ht.has-photo.shown:not(.plain) img{opacity:0}
 /* the monogram and caption sit on the same left edge as the dot grid (8% in) */
 #elsewhere .ew-mono,#elsewhere .ew-cap{position:absolute;display:block;left:8cqw;margin:0;color:var(--impact-bit);pointer-events:none}
 #elsewhere .ew-mono{bottom:calc(8cqw + 1.15 * clamp(10px,4.4cqw,13px) + 3cqw);font:700 38cqw/.72 var(--ew-display);letter-spacing:-.04em;translate:-.035em 0}
 #elsewhere .ew-cap{bottom:8cqw;right:8cqw;font:500 clamp(10px,4.4cqw,13px)/1.15 var(--ew-mono);letter-spacing:.01em;color:#c4e2f5;white-space:nowrap}
 #elsewhere .ew-me.has-photo .ew-mono,#elsewhere .ew-me.has-photo .ew-cap{display:none}
-#elsewhere .ew-flip{position:absolute;inset:0;z-index:2;display:none;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-#elsewhere .ew-me.ht.has-photo:not(.plain) .ew-flip{display:block}
-#elsewhere .ew-me:focus-within{outline:3px solid var(--ink);outline-offset:3px}
-#elsewhere .ew-me:has(.ew-flip:focus:not(:focus-visible)){outline:none}
-#elsewhere .ew-flip:focus-visible{outline:0}
 /* tactile: the portrait lifts toward you on hover (CSS, every page), over a hard offset block (.ew-sh), never a blurred
    shadow. On the homepage the script also tilts it after the pointer (max 6deg) with .live and .track. */
 #elsewhere .ew-me{--sh:0px;--rx:0deg;--ry:0deg;--spring:cubic-bezier(.25,1.5,.45,1);isolation:isolate;translate:0 0;transition:translate .42s var(--spring),transform .6s var(--spring)}
@@ -1427,7 +1336,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   #elsewhere .ew-me.has-photo:hover:active{translate:1px 1px;--sh:2px;transition-duration:.09s}
   #elsewhere .ew-me.has-photo:hover:active>.ew-sh{transition-duration:.09s}
 }
-#elsewhere .ew-me:has(:focus-visible){translate:-4px -4px;--sh:9px}
 @media (hover:none){#elsewhere .ew-me:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}#elsewhere .ew-me:active>.ew-sh{transition-duration:.12s}}
 /* the text: heading to quote 12px, quote to caption 5px. The block keeps the height of its tallest quote (min-height, set by
    the script below), so the heading, the quote's first line and the icons never move as the quotes rotate; the caption
@@ -1476,13 +1384,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       <div class="ew-frame"></div>
       <div class="ew-pic">
         <img src="/wp-content/themes/aaronyan/assets/aaron.jpg" alt="Aaron Yan" width="800" height="1000" decoding="async" onload="this.closest('.ew-me').classList.add('has-photo')" onerror="this.closest('.ew-me').classList.add('no-photo')">
-        <canvas aria-hidden="true"></canvas>
         <div class="ew-mono" aria-hidden="true">AY</div>
         <figcaption class="ew-cap">Aaron Yan, Hawaii</figcaption>
       </div>
-      <button class="ew-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
     </figure>
-    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="/your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Let’s chat</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="/story/your-attention-is-everything/" target="_blank" rel="noopener"><cite>Everything Everywhere All at Once</cite><span class="ew-vh"> (opens in a new tab)</span></a>.</p></div>
     <div class="ew-act">
       <ul class="ew-links">
         <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19,5H5c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-1.1-.9-2-2-2zm.5,12c0,.3-.2.5-.5.5H5c-.3,0-.5-.2-.5-.5V9.8l7.5,5.6,7.5-5.6V17zm0-9.1L12,13.6,4.5,7.9V7c0-.3.2-.5.5-.5h14c.3,0,.5.2.5.5v.9z"/></svg><span class="ew-vh">Email</span></a></li>
@@ -1495,8 +1401,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 </section>
 <script>
 /* Elsewhere: the rotating multiverse quote, the room it keeps and the email link. The only copy of this code on
-   the site; it runs once per page (the band is added once, and a second run would find data-on set). The homepage script adds the halftone
-   portrait on top (it looks for #elsewhere .ew-me once the page has loaded). */
+   the site; it runs once per page (the band is added once, and a second run would find data-on set). The homepage script adds the portrait's
+   tilt (it looks for #elsewhere .ew-me once the page has loaded). */
 { const ew = document.getElementById('elsewhere');
   if (ew && !ew.dataset.on) { ew.dataset.on = '1';
     /* multiverse lines (original lines, a nod to Everything Everywhere All at Once) */
@@ -1542,11 +1448,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 @media (min-width:720px){body:has(.mo,.mw) .sitefoot{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
 @media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;flex-direction:column;align-items:center;text-align:center}}
 .sitefoot p{margin:0}
+.sitefoot .sf-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .sitefoot a:hover{color:var(--ink);text-decoration-color:currentColor}
 @media print{.sitefoot{background:none}}
 </style>
-<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.com/">WordPress</a>.</p></div>
+<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.com/" target="_blank" rel="noopener">WordPress<span class="sf-vh"> (opens in a new tab)</span></a>.</p></div>
 
 <script>
 /* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */

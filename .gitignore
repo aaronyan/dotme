@@ -19,3 +19,5 @@ Thumbs.db
 
 # tools/wp_import.py --dry-run output
 /wordpress/import/
+# build.py --wordpress copies site/archive/2015/ into the theme
+/wordpress/aaronyan/archive/

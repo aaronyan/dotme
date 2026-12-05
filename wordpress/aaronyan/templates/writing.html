@@ -366,7 +366,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
   <div class="sn-panel" id="sn-panel" hidden>
     <p class="sn-grp">Stories</p>
     <ul>
-      <li><a href="/your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+      <li><a href="/story/your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
       <li><a href="/#stories"><span class="sn-sw sn-sw-all" aria-hidden="true"></span>All stories</a></li>
     </ul>
     <p class="sn-grp sn-grp-w">Writing</p>
@@ -460,7 +460,7 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
   <div class="mo-in">
     <div class="mo-top"><h2 id="mo-h">More stories</h2><a class="mo-home" href="/"><span class="mo-home-sq" aria-hidden="true"></span>Back to the front page</a></div>
     <div class="mo-grid">
-      <a class="mo-card mo-movie" href="/your-attention-is-everything/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Film, 11 minute read</span><h3>Your attention is everything</h3><p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p><span class="mo-go">Read the story</span></div></a>
+      <a class="mo-card mo-movie" href="/story/your-attention-is-everything/"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Film, 11 minute read</span><h3>Your attention is everything</h3><p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p><span class="mo-go">Read the story</span></div></a>
       <div class="mo-card mo-learn mo-soon" role="group" aria-label="What I&#x27;m learning, coming soon"><div class="mo-art" aria-hidden="true"></div><div class="mo-txt"><span class="mo-meta"><i class="mo-sw" aria-hidden="true"></i>Notes<span class="mo-tag">Coming soon</span></span><h3>What I'm learning</h3><p>Short notes on what I'm reading, testing and getting wrong, kept when something sticks.</p></div></div>
     </div>
   </div>
@@ -513,30 +513,20 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 /* the portrait: a clipped-corner card, exactly as tall as the content beside it (heading top to caption bottom with the
    tallest quote, or to the icons' bottom when they sit under the text): --ew-fit, measured by the script below. Without
    the script it falls back to --ew-ph, the heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the quote
-   size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. On the homepage, hover, focus or tap reprints it as a
-   blue halftone (the homepage script draws it and adds .ht); everywhere else it is the plain photo, with no canvas and no
-   button. Without a photo, an "AY" monogram stands in. */
+   size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. Without a photo, an "AY" monogram stands in. */
 #elsewhere .ew-me{grid-area:me;position:relative;display:block;margin:0;--cut:12px;--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px);height:var(--ew-fit,var(--ew-ph));width:calc(var(--ew-fit,var(--ew-ph)) * .8);aspect-ratio:4/5;align-self:start}
 #elsewhere .ew-frame,#elsewhere .ew-pic{position:absolute;display:block;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
 #elsewhere .ew-frame{inset:0;background:var(--ink)}
 #elsewhere .ew-pic{inset:1.5px;container-type:size;background:var(--impact-field);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
-#elsewhere .ew-pic img,#elsewhere .ew-pic canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;margin:0;padding:0;border:0;object-fit:cover}
+#elsewhere .ew-pic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;margin:0;padding:0;border:0;object-fit:cover}
 #elsewhere .ew-pic img{z-index:1;opacity:0;transition:opacity .25s var(--ew-ease)}
 #elsewhere .ew-me.no-photo img{display:none}
 #elsewhere .ew-me.has-photo img{opacity:1}
-#elsewhere .ew-me:not(.ht) canvas,#elsewhere .ew-me.plain canvas{display:none}
-@media (hover:hover){#elsewhere .ew-me.ht.has-photo:not(.plain):hover img{opacity:0}}
-#elsewhere .ew-me.ht.has-photo:not(.plain):has(.ew-flip:focus-visible) img,#elsewhere .ew-me.ht.has-photo.shown:not(.plain) img{opacity:0}
 /* the monogram and caption sit on the same left edge as the dot grid (8% in) */
 #elsewhere .ew-mono,#elsewhere .ew-cap{position:absolute;display:block;left:8cqw;margin:0;color:var(--impact-bit);pointer-events:none}
 #elsewhere .ew-mono{bottom:calc(8cqw + 1.15 * clamp(10px,4.4cqw,13px) + 3cqw);font:700 38cqw/.72 var(--ew-display);letter-spacing:-.04em;translate:-.035em 0}
 #elsewhere .ew-cap{bottom:8cqw;right:8cqw;font:500 clamp(10px,4.4cqw,13px)/1.15 var(--ew-mono);letter-spacing:.01em;color:#c4e2f5;white-space:nowrap}
 #elsewhere .ew-me.has-photo .ew-mono,#elsewhere .ew-me.has-photo .ew-cap{display:none}
-#elsewhere .ew-flip{position:absolute;inset:0;z-index:2;display:none;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-#elsewhere .ew-me.ht.has-photo:not(.plain) .ew-flip{display:block}
-#elsewhere .ew-me:focus-within{outline:3px solid var(--ink);outline-offset:3px}
-#elsewhere .ew-me:has(.ew-flip:focus:not(:focus-visible)){outline:none}
-#elsewhere .ew-flip:focus-visible{outline:0}
 /* tactile: the portrait lifts toward you on hover (CSS, every page), over a hard offset block (.ew-sh), never a blurred
    shadow. On the homepage the script also tilts it after the pointer (max 6deg) with .live and .track. */
 #elsewhere .ew-me{--sh:0px;--rx:0deg;--ry:0deg;--spring:cubic-bezier(.25,1.5,.45,1);isolation:isolate;translate:0 0;transition:translate .42s var(--spring),transform .6s var(--spring)}
@@ -548,7 +538,6 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
   #elsewhere .ew-me.has-photo:hover:active{translate:1px 1px;--sh:2px;transition-duration:.09s}
   #elsewhere .ew-me.has-photo:hover:active>.ew-sh{transition-duration:.09s}
 }
-#elsewhere .ew-me:has(:focus-visible){translate:-4px -4px;--sh:9px}
 @media (hover:none){#elsewhere .ew-me:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}#elsewhere .ew-me:active>.ew-sh{transition-duration:.12s}}
 /* the text: heading to quote 12px, quote to caption 5px. The block keeps the height of its tallest quote (min-height, set by
    the script below), so the heading, the quote's first line and the icons never move as the quotes rotate; the caption
@@ -597,13 +586,11 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
       <div class="ew-frame"></div>
       <div class="ew-pic">
         <img src="/wp-content/themes/aaronyan/assets/aaron.jpg" alt="Aaron Yan" width="800" height="1000" decoding="async" onload="this.closest('.ew-me').classList.add('has-photo')" onerror="this.closest('.ew-me').classList.add('no-photo')">
-        <canvas aria-hidden="true"></canvas>
         <div class="ew-mono" aria-hidden="true">AY</div>
         <figcaption class="ew-cap">Aaron Yan, Hawaii</figcaption>
       </div>
-      <button class="ew-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
     </figure>
-    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="/your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Let’s chat</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="/story/your-attention-is-everything/" target="_blank" rel="noopener"><cite>Everything Everywhere All at Once</cite><span class="ew-vh"> (opens in a new tab)</span></a>.</p></div>
     <div class="ew-act">
       <ul class="ew-links">
         <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19,5H5c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-1.1-.9-2-2-2zm.5,12c0,.3-.2.5-.5.5H5c-.3,0-.5-.2-.5-.5V9.8l7.5,5.6,7.5-5.6V17zm0-9.1L12,13.6,4.5,7.9V7c0-.3.2-.5.5-.5h14c.3,0,.5.2.5.5v.9z"/></svg><span class="ew-vh">Email</span></a></li>
@@ -616,8 +603,8 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 </section>
 <script>
 /* Elsewhere: the rotating multiverse quote, the room it keeps and the email link. The only copy of this code on
-   the site; it runs once per page (the band is added once, and a second run would find data-on set). The homepage script adds the halftone
-   portrait on top (it looks for #elsewhere .ew-me once the page has loaded). */
+   the site; it runs once per page (the band is added once, and a second run would find data-on set). The homepage script adds the portrait's
+   tilt (it looks for #elsewhere .ew-me once the page has loaded). */
 { const ew = document.getElementById('elsewhere');
   if (ew && !ew.dataset.on) { ew.dataset.on = '1';
     /* multiverse lines (original lines, a nod to Everything Everywhere All at Once) */
@@ -663,11 +650,12 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 @media (min-width:720px){body:has(.mo,.mw) .sitefoot{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
 @media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;flex-direction:column;align-items:center;text-align:center}}
 .sitefoot p{margin:0}
+.sitefoot .sf-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .sitefoot a:hover{color:var(--ink);text-decoration-color:currentColor}
 @media print{.sitefoot{background:none}}
 </style>
-<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.com/">WordPress</a>.</p></div>
+<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.com/" target="_blank" rel="noopener">WordPress<span class="sf-vh"> (opens in a new tab)</span></a>.</p></div>
 
 <script>
 /* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
