@@ -133,7 +133,8 @@ regB('find', { scrub: true, td: 1000,
 const N = 144;
 /* four fills, each a token, validated with the dataviz checker in both themes (see NOTES-B) */
 /* dark mode swaps the pale chores fill for p2 (validated: every pair dE 17.4 or more, all four 3:1 against paper) */
-const GROUPS = [{ name: 'Sleep and personal care', short: 'Sleep', c: 'p3' }, { name: 'Work and school', short: 'Work', c: 'open' }, { name: 'Chores, meals and the rest', short: 'Chores', get c() { return DARK ? 'p2' : 'quiet'; } }, { name: 'TV and free time', short: 'Free time', c: 'p1' }];
+/* no legend on the picture (Aaron, round 7): each slot's group is named in its tooltip and in the day table */
+const GROUPS = [{ name: 'Sleep and personal care', c: 'p3' }, { name: 'Work and school', c: 'open' }, { name: 'Chores, meals and the rest', get c() { return DARK ? 'p2' : 'quiet'; } }, { name: 'TV and free time', c: 'p1' }];
 const DAYD = () => (typeof DATA !== 'undefined' && DATA.day) || { rows: [] };
 const DAY = (() => { const D = DAYD(), rows = (D.rows || []).filter(r => r && r.slots > 0), by = {}; rows.forEach(r => { by[r.key] = r; });
   const g = r => { const s = ((r.group || '') + ' ' + r.key + ' ' + (r.label || '')).toLowerCase();
@@ -156,10 +157,24 @@ function slotHTML(j) { const s = DAY.slot[j]; if (!s) return null; const r = s.r
   if (r.key === D.adminKey && D.adminNote) h += '<span class="m">' + D.adminNote + '</span>';
   if (r.key === D.socialKey && D.socialNote) h += '<span class="m">' + D.socialNote + '</span>';
   return h + '<span class="m">' + GROUPS[s.g].name + '. ' + (D.source || 'American Time Use Survey 2025, BLS') + '.</span>'; }
+/* one circle for the whole laundry run (the ordinary card, the Waymond quote and the bagel): Aaron, round 7, the drum rode up
+   and down because each step sized it from its own stage, and the cards differ in height. Now all three use the smallest of
+   their stages, so the drum keeps one center and one radius and becomes the bagel in place. Cached per screen and card tops. */
+const LAUN = { key: '', g: null };
+function launGeo(st) { const ks = []; steps.forEach((s, k) => { if (s.dataset.scene === 'cycle' || s.dataset.scene === 'bagel') ks.push(k); });
+  const key = W + ',' + H + ',' + ks.map(k => { const c = cardOf(steps[k]); return c ? c.style.top : ''; }).join(',');
+  if (key === LAUN.key && LAUN.g) return LAUN.g;
+  let F = null; for (const k of ks) { const s = safeSt(stageFor(k)); if (!F || s.h < F.h) F = s; } if (!F) F = st;
+  const wide = F.wide, labW = wide ? Math.min(210, F.w * .19) : 0;
+  /* the drum's room for its labels, and the bagel's room for its scale: the smaller wins */
+  const R = Math.max(50, Math.min(F.w / 2 - (wide ? labW : 18), F.h / 2 - (wide ? 48 : 34), (F.h - 46) / 2 - 8));
+  /* centred on the stage, but high enough that the bagel's rim clears the scale and the other dot riding on it */
+  const cy = Math.min(F.y + F.h / 2, F.y + F.h - 46 - (R * 1.035 + 3));
+  LAUN.key = key; return (LAUN.g = { cx: F.x + F.w / 2, cy, R }); }
 /* geometry: the strip, the coil it rolls out of, and the ring it bends into */
-function cyGeo(st) { const wide = st.wide, labW = wide ? Math.min(210, st.w * .19) : 0, R = Math.max(70, Math.min(st.w / 2 - (wide ? labW : 18), st.h / 2 - (wide ? 48 : 34)));
-  const pad = wide ? 22 : 12, sp = (st.w - 2 * pad) / N, Rc = N * sp / TAU, base = st.y + st.h / 2 - (wide ? 72 : 56); /* the line sits above the centre text, so its middle rises to the ring's top and its ends curl down round the text: nothing sweeps across it */
-  return { wide, R, sp, x0: st.x + pad + sp / 2, base, Rc, cx: st.x + st.w / 2, cy: st.y + st.h / 2, rS: cl(sp * .46, 1.5, 3), rR: cl(TAU * R / N * .36, 1.6, 4.4), mid: (N - 1) / 2 }; }
+function cyGeo(st) { const wide = st.wide, L = launGeo(st), R = L.R;
+  const pad = wide ? 22 : 12, sp = (st.w - 2 * pad) / N, Rc = N * sp / TAU, base = L.cy - (wide ? 72 : 56); /* the line sits above the centre text, so its middle rises to the ring's top and its ends curl down round the text: nothing sweeps across it */
+  return { wide, R, sp, x0: st.x + pad + sp / 2, base, Rc, cx: L.cx, cy: L.cy, rS: cl(sp * .46, 1.5, 3), rR: cl(TAU * R / N * .36, 1.6, 4.4), mid: (N - 1) / 2 }; }
 /* any slot j (fractional ok) at radial offset v (px, along the outward normal) and bend b (0 strip, 1 ring), turned by phi */
 function bendPos(G, j, v, b, phi) { const bl = b * b, /* curl first, then grow to the ring's spacing, so the ends stay on stage */ spB = lerp(G.sp, TAU * G.R / N, bl), u = (j - G.mid) * spB;
   let x, y, nx = 0, ny = -1;
@@ -186,8 +201,7 @@ function cyState(st, p, el, sub) { const g = cyGeo(st), s = subOf(sub), P = s > 
   /* the whole day is laid from the first frame: no coil any more (a0 = 1, k = N keep the shared label and hit code simple) */
   const a0 = 1, k = N, Rk = 0, off = 0, b = seg(P, CY_B0, CY_B1 - CY_B0), port = seg(P, CY_P0, CY_P1 - CY_P0), coil = { cx: g.cx, cy: g.cy, R: g.R, r: g.rS };
   const G = Object.assign({}, g, { ax: g.x0 + g.mid * g.sp + off, ay: g.base }), spin = P >= CY_P1 - 1e-6, phi = RM.matches ? 0 : CY.phi;
-  const T = RM.matches ? 0 : cl((Math.abs(CY.w) - .5) / 4);
-  return { g, G, P, s, a0, k, Rk, off, b, port, spin, phi, T, coil, la: 1 - cl((Math.abs(CY.w) - 1.2) / 1.5) }; }
+  return { g, G, P, s, a0, k, Rk, off, b, port, spin, phi, coil, la: 1 - cl((Math.abs(CY.w) - 1.2) / 1.5) }; }
 regB('cycle', { scrub: true, live: true, td: 1000,
   enter() { CY.ly = null; CY.w = 0; CY.lbl = {}; },
   stagger(d, f) { return d.i < N ? 0 : f * STAG; },
@@ -198,12 +212,10 @@ regB('cycle', { scrub: true, live: true, td: 1000,
       const S = CY.S, onRing = S && PTR && Math.abs(Math.hypot(PTR.x - S.G.cx, PTR.y - S.G.cy) - S.G.R) < 26;
       CY.w += cl(dy, -120, 120) * .03; const w0 = onRing ? 0 : .16; CY.w = w0 + (CY.w - w0) * Math.exp(-dt / (onRing ? 220 : 900)); CY.w = cl(CY.w, -9, 9); CY.phi += CY.w * dt / 1000; }
     else { CY.w = 0; CY.phi = wrapPi(CY.phi) * Math.exp(-dt / 260); if (Math.abs(CY.phi) < 1e-3) CY.phi = 0; } },
-  layout(st, p, t, el, sub) { const S = CY.S = cyState(st, p, el, sub), { g, G, a0, k, off, b, phi, T, coil } = S, rd = lerp(g.rS, g.rR, b);
+  layout(st, p, t, el, sub) { const S = CY.S = cyState(st, p, el, sub), { g, G, a0, k, off, b, phi, coil } = S, rd = lerp(g.rS, g.rR, b);
     for (let j = 0; j < N; j++) { const glow = isGlow(j), c = slotColour(j), big = glow ? 1.45 : 1;
-      if (j < k) { let [x, y, , ny] = bendPos(G, j, 0, b, phi);
-        /* spinning fast, the slots near the top fall in a little and are caught again on the way round */
-        if (T > 0 && ny < 0) { const f = T * g.R * .2 * (-ny) ** 3 * (.55 + .45 * hash(j + 31)); [x, y] = bendPos(G, j, -f, b, phi); }
-        put(j, x, y, rd * big, c); }
+      /* every slot stays on the ring, however fast it spins (round 7: the old tumble, slots falling in near the top, read as drift) */
+      if (j < k) { const [x, y] = bendPos(G, j, 0, b, phi); put(j, x, y, rd * big, c); }
       else { const [x, y] = cyAt(S, j, 0); put(j, x, y, coil.r * big, c); } }
     /* the pair: inside the ring at rest, at the strip's start while it rolls, then inside the drum */
     const r0 = youRad(st), iy = g.cy + g.R * (st.wide ? .42 : .45), sx = lerp(g.cx, Math.max(st.x + 16, g.x0 + off - 18), a0), sy = lerp(iy, g.base + 16, a0), e = ease(cl(b * 1.3 - .3));
@@ -233,8 +245,6 @@ regB('cycle', { scrub: true, live: true, td: 1000,
       ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(d.x, d.y, d.r + 3.5, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; lab.push([j, glowLabel(j), true]); }
     for (const [key, name] of DAY.big) { if (!st.wide) break; const j = DAY.mid(key); if (j < 0 || (j >= k - 1 && rest <= 0)) continue; lab.push([j, name, false]); }
     const la = a * S.la;
-    const lgName = G2 => st.wide ? G2.name : G2.short, lgW = GROUPS.reduce((w, G2) => w + 37 + tw(lgName(G2), FONT(13, 500)), 0) - 22, lgOn = st.wide || lgW <= st.w - 4;
-    if (lgOn) boxes.push([st.wide ? st.x : st.x + (st.w - lgW) / 2, st.y, lgW, 22]); /* the legend's strip */
     /* the centre text: decided once per stage size (on when the ring is big enough), always in the same place, and its box
        plus 12px is reserved, so no label can ever push it off. It never blinks. */
     const showC = st.wide || g.R >= 150, fsC = st.wide ? 20 : 17, t1 = 'An average day', t2 = '144 slots of 10 minutes', yC = g.cy - (st.wide ? 10 : 6), wC = Math.max(tw(t1, FONT(fsC, 700)), tw(t2, FONT(13, 500, 'mono')));
@@ -262,8 +272,6 @@ regB('cycle', { scrub: true, live: true, td: 1000,
       if (q.step > 0 || !q.out) { const [qx, qy] = cyAt(S, j, q.out ? (st.wide ? 7 : 6) : -7), ex = cl(q.x, cx, cx + w), ey = cl(q.y, cy - 12, cy + hh - 12); if (Math.hypot(ex - qx, ey - qy) > 10) { ctx.globalAlpha = A * .8; line(qx, qy, ex, ey, 'muted', 1); ctx.globalAlpha = 1; } }
       lines.forEach((l, i) => txt(l, cx + (q.al === 'right' ? w : q.al === 'center' ? w / 2 : 0), cy + i * 17, { s: glow ? 14 : 13, w: glow ? 700 : 600, al: q.al, a: A * (K && !K(j) ? .5 : 1), c: glow ? 'ink' : 'muted' })); }
     if (showC) { txt(t1, g.cx, yC, { s: fsC, w: 700, al: 'center', a }); txt(t2, g.cx, yC + 20, { s: 13, w: 500, mono: 1, al: 'center', c: 'muted', a }); }
-    /* legend (desktop): four fills, each named, so identity never rests on colour */
-    if (lgOn) { let x = st.wide ? st.x + 2 : st.x + (st.w - lgW) / 2; const y = st.y + 14, le = a * Math.max(rest, seg(k, 2, 6)); if (le > 0) for (const G2 of GROUPS) { ctx.globalAlpha = le; dot(x + 5, y - 4.5, 5, G2.c); if (G2.c === 'quiet') { ctx.strokeStyle = C.p1; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x + 5, y - 4.5, 5.4, 0, 7); ctx.stroke(); } ctx.globalAlpha = 1; txt(lgName(G2), x + 15, y, { s: 13, w: 500, c: 'muted', a: le }); x += 15 + tw(lgName(G2), FONT(13, 500)) + 22; } }
     if (DAY.laundry < 0 && DAY.admin < 0 && !DAY.slot[0]) txt('The day is loading', g.cx, g.cy, { s: 13, al: 'center', c: 'muted', a }); },
   over(st, a, t, p, el) { othLook(YOU.x, YOU.y); othDraw(a); },
   hit(st, x, y) { const S = CY.S; if (!S) return null; const ph = pairHit(x, y); if (ph === 'you') return youHit('Your day, going around like a load of laundry.'); if (ph === 'oth') return othHit();
@@ -315,7 +323,8 @@ const PUP = { ox: 0, oy: 0, vx: 0, vy: 0, ly: null,
    or a tap on the bagel) scrolls the page; the page's progress moves the handle and the picture.
    ===================================================================== */
 const flipBtn = document.getElementById('flip-btn');
-function bagGeo(st) { const sc = 46, R = Math.max(50, Math.min(st.w / 2 - 18, (st.h - sc) / 2 - 8)); return { cx: st.x + st.w / 2, cy: st.y + (st.h - sc) / 2 + 2, R, sy: st.y + st.h - 14 }; }
+/* the bagel sits exactly where the drum was (launGeo); the scale stays at the foot of its own stage */
+function bagGeo(st) { const L = launGeo(st); return { cx: L.cx, cy: L.cy, R: L.R, sy: st.y + st.h - 14 }; }
 const bagQ = p => { const q = ease(cl((p - .08) / .8)); return RM.matches ? (q < .5 ? 0 : 1) : q; };
 function scaleGeo(st) { const g = bagGeo(st), f = FONT(14, 600), wl = tw('bagel', f), wr = tw('googly eye', f), L = Math.min(st.w - wl - wr - 40, 360); return { x0: g.cx - L / 2 + (wl - wr) / 2, x1: g.cx + L / 2 + (wl - wr) / 2, y: g.sy - 5 }; }
 const BAG = { st: null, drag: false, id: -1, want: -1 };
@@ -345,7 +354,9 @@ function bagSync(p) { const v = String(Math.round(cl(p) * 100)), txt0 = bagText(
 /* flip: go to the other end through the scroll, so the picture and the page always agree */
 function flip() { const to = bagQ(sp) >= .5 ? 0 : 1; say('flip-out', to ? 'Googly eye.' : 'Bagel.'); bagTo(to, true); }
 if (flipBtn) { flipBtn.setAttribute('aria-pressed', 'false'); flipBtn.addEventListener('click', flip); }
-regB('bagel', { field: true, scrub: true, polar: true, live: true, td: 1200,
+regB('bagel', { field: true, scrub: true, live: true, td: 1200,
+  /* the drum's slots swing round the drum's own center on their way into the bagel, so none bulges up or down */
+  polar: () => { const g = bagGeo(safeSt(ST)); return [g.cx, g.cy]; },
   stagger(d, f) { return 100 + (d.i / NB) * 650; },
   enter() { PUP.ox = PUP.oy = PUP.vx = PUP.vy = 0; PUP.ly = null; if (bagThumb) { bagThumb.style.opacity = '1'; bagThumb.style.pointerEvents = 'auto'; } },
   leave() { BAG.drag = false; if (bagThumb) { bagThumb.style.opacity = '0'; bagThumb.style.pointerEvents = 'none'; } },

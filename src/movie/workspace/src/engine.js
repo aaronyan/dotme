@@ -12,6 +12,7 @@
      live    bool   redraw every frame while active. Otherwise the engine redraws only
                     while something moves (tweens, spring(), approach(), MOV = true).
      polar   bool   dots travel around the stage center (ring to ring) instead of in straight lines.
+                    Or a function returning [cx, cy]: they travel around that point instead.
      td      ms     how long dots take to travel in on enter (default 900; plus up to STAG stagger).
      dur     ms     intro length: t = el / dur, and the engine keeps drawing until it ends.
      stagger(d, f)  optional per-dot delay in ms (f = the dot's angle round the stage, 0..1).
@@ -219,7 +220,7 @@ function snapshot() { for (const d of DOTS) { d.sx = d.x; d.sy = d.y; d.sr = d.r
   YOU.sx = YOU.x; YOU.sy = YOU.y; YOU.sr = YOU.r; YOU.sa = YOU.a; YOU.free = false; }
 function delays() { const S = SC[scene], cx = ST.x + ST.w / 2, cy = ST.y + ST.h / 2;
   for (const d of DOTS) { const vis = d.sa > .02, x = vis ? d.sx : d.tx, y = vis ? d.sy : d.ty, f = ((Math.atan2(y - cy, x - cx) + Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2); d.del = S.stagger ? S.stagger(d, f) : f * STAG; } }
-function updateDots(el, td, pol) { let busy = false; const pcx = ST.x + ST.w / 2, pcy = ST.y + ST.h / 2;
+function updateDots(el, td, pol) { let busy = false; const pc = typeof pol === 'function' ? pol() : null, pcx = pc ? pc[0] : ST.x + ST.w / 2, pcy = pc ? pc[1] : ST.y + ST.h / 2;
   for (const d of DOTS) { const k = RM.matches ? 1 : ease(cl((el - d.del) / td)); if (k < 1 && (d.ta > 0 || d.sa > 0)) busy = true;
     let sx = d.sx, sy = d.sy, sr = d.sr, sc = d.sc, sh = d.sh, sz = d.sz, se = d.se, slx = d.slx, sly = d.sly;
     if (d.sa < .02) { if (d.fx !== null) { sx = d.fx; sy = d.fy; sr = d.tr * .6; } else { sx = d.tx; sy = d.ty; sr = 0; } sc = d.tc; sh = d.th; sz = d.tz; se = 0; slx = d.tlx; sly = d.tly; }
