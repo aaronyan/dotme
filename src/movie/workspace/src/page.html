@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* open on the hero's purple, not white, unless the browser is about to restore a scroll position */
+(function () { try { var n = performance.getEntriesByType('navigation')[0]; if (!location.hash && !(n && (n.type === 'reload' || n.type === 'back_forward'))) document.documentElement.classList.add('boot-field'); } catch (e) {} })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your attention is everything</title>
 <meta name="description" content="What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness. A scrolling story told in dots, by Aaron Yan.">
@@ -28,6 +30,7 @@
 @media (min-width:900px){:root{--gut:40px;--rail:50px}}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--paper);overflow-x:clip}
+html.boot-field,html.boot-field body{background:var(--field)}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
 @media (min-width:900px){body{font-size:18px}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}

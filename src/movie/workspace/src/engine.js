@@ -219,11 +219,11 @@ function you(x, y, r = 7, a = 1) { YOU.tx = x; YOU.ty = y; YOU.tr = r; YOU.ta = 
 function snapshot() { for (const d of DOTS) { d.sx = d.x; d.sy = d.y; d.sr = d.r; d.sc = [d.cr, d.cg, d.cb]; d.sa = d.a; d.sh = d.h; d.sz = d.z; d.se = d.e; d.slx = d.lx; d.sly = d.ly; }
   YOU.sx = YOU.x; YOU.sy = YOU.y; YOU.sr = YOU.r; YOU.sa = YOU.a; YOU.free = false; }
 function delays() { const S = SC[scene], cx = ST.x + ST.w / 2, cy = ST.y + ST.h / 2;
-  for (const d of DOTS) { const vis = d.sa > .02, x = vis ? d.sx : d.tx, y = vis ? d.sy : d.ty, f = ((Math.atan2(y - cy, x - cx) + Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2); d.del = S.stagger ? S.stagger(d, f) : f * STAG; } }
+  for (const d of DOTS) { const vis = d.sa > .02, x = vis ? d.sx : d.tx, y = vis ? d.sy : d.ty, f = ((Math.atan2(y - cy, x - cx) + Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2); d.del = FIRST ? 0 : S.stagger ? S.stagger(d, f) : f * STAG; } }
 function updateDots(el, td, pol) { let busy = false; const pc = typeof pol === 'function' ? pol() : null, pcx = pc ? pc[0] : ST.x + ST.w / 2, pcy = pc ? pc[1] : ST.y + ST.h / 2;
   for (const d of DOTS) { const k = RM.matches ? 1 : ease(cl((el - d.del) / td)); if (k < 1 && (d.ta > 0 || d.sa > 0)) busy = true;
     let sx = d.sx, sy = d.sy, sr = d.sr, sc = d.sc, sh = d.sh, sz = d.sz, se = d.se, slx = d.slx, sly = d.sly;
-    if (d.sa < .02) { if (d.fx !== null) { sx = d.fx; sy = d.fy; sr = d.tr * .6; } else { sx = d.tx; sy = d.ty; sr = 0; } sc = d.tc; sh = d.th; sz = d.tz; se = 0; slx = d.tlx; sly = d.tly; }
+    if (d.sa < .02) { if (d.fx !== null) { sx = d.fx; sy = d.fy; sr = FIRST ? d.tr : d.tr * .6; } else { sx = d.tx; sy = d.ty; sr = FIRST ? d.tr : 0; } sc = d.tc; sh = d.th; sz = d.tz; se = 0; slx = d.tlx; sly = d.tly; }
     if (pol && d.sa >= .02 && k < 1) { const r0 = Math.hypot(sx - pcx, sy - pcy), r1 = Math.hypot(d.tx - pcx, d.ty - pcy), a0 = Math.atan2(sy - pcy, sx - pcx), a1 = Math.atan2(d.ty - pcy, d.tx - pcx), da = ((a1 - a0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI, an = a0 + da * k, rr = r0 + (r1 - r0) * k;
       d.x = pcx + Math.cos(an) * rr; d.y = pcy + Math.sin(an) * rr; } else { d.x = sx + (d.tx - sx) * k; d.y = sy + (d.ty - sy) * k; }
     d.r = sr + (d.tr - sr) * k; d.a = d.sa + (d.ta - d.sa) * k; d.h = sh + (d.th - sh) * k; d.z = sz + (d.tz - sz) * k;
@@ -231,7 +231,7 @@ function updateDots(el, td, pol) { let busy = false; const pc = typeof pol === '
     d.cr = sc[0] + (d.tc[0] - sc[0]) * k; d.cg = sc[1] + (d.tc[1] - sc[1]) * k; d.cb = sc[2] + (d.tc[2] - sc[2]) * k; }
   return busy; }
 function updateYou(el, td) { if (YOU.free) return false; const k = RM.matches ? 1 : ease(cl(el / td)); let sx = YOU.sx, sy = YOU.sy, sr = YOU.sr;
-  if (YOU.sa < .02) { sx = YOU.tx; sy = YOU.ty; sr = 0; }
+  if (YOU.sa < .02) { sx = YOU.tx; sy = YOU.ty; sr = FIRST ? YOU.tr : 0; }
   YOU.x = sx + (YOU.tx - sx) * k; YOU.y = sy + (YOU.ty - sy) * k; YOU.r = sr + (YOU.tr - sr) * k; YOU.a = YOU.sa + (YOU.ta - YOU.sa) * k; return k < 1; }
 function drawDots() { const keep = HOVD && HA > 0 ? HOVD.keep : null, dk = keep ? .62 * HA : 0;
   for (const d of DOTS) { if (d.a < .004 || d.r < .15) continue; let al = d.a; if (dk && !keep(d.i)) al *= 1 - dk;
@@ -305,7 +305,9 @@ cv.addEventListener('click', e => { if (SWALLOW) { SWALLOW = false; return; } co
 document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target !== cv && PTR) { PTR = null; hover(); dirty = true; } });
 
 /* ---------- scroll: which step is on, and how far through a tall one ---------- */
-let scene = null, prev = null, OST = null, OP = 0, enterAt = 0, prog = 0, sp = 0, dirty = true, moving = false, lastNow = 0, needDel = false, FF = 0, FF0 = 0;
+let scene = null, prev = null, OST = null, OP = 0, enterAt = 0, prog = 0, sp = 0, dirty = true, moving = false, lastNow = 0, needDel = false, FF = 0, FF0 = 0, FIRST = false;
+/* the first scene after load opens on its own colour (no dissolve), with its dots fading in where they stand */
+const FADE_IN = 400;
 let SUB = 0, PSUB = -1, SUBEL = 0, subAt = 0;
 const kick = () => { dirty = true; };
 function measure() { const ln = H * .84; let k = 0;
@@ -319,7 +321,8 @@ function measure() { const ln = H * .84; let k = 0;
 function switchScene(name, now, p, ost) { const old = scene && SC[scene]; if (old && old.leave) old.leave(name);
   if (DRAG) dragEnd(null);
   if (PTR && PTR.type !== 'mouse') PTR = null; /* a finger's last tap does not follow you into the next scene */
-  prev = scene; OST = ost || ST; OP = sp; scene = name; enterAt = now; document.body.dataset.scene = name; snapshot(); FF0 = FF; needDel = true;
+  FIRST = !scene;
+  prev = scene; OST = ost || ST; OP = sp; scene = name; enterAt = now; document.body.dataset.scene = name; snapshot(); FF0 = FIRST ? (SC[name] && SC[name].field ? 1 : 0) : FF; needDel = true;
   HOV = HOVD = null; HA = 0; hideTip(); prog = sp = p; const S = SC[name]; if (S && S.enter) S.enter(prev); dirty = true; }
 
 function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matches ? 1e9 : now - enterAt; EL = el; SUBEL = RM.matches ? 1e9 : now - subAt; MOV = false;
@@ -331,7 +334,7 @@ function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matche
   for (const d of DOTS) { d.ta = 0; d.fx = null; } YOU.ta = 0;
   const tl0 = performance.now(); S.layout(ST, sp, t, el, SUB); const tl1 = performance.now();
   if (needDel) { delays(); needDel = false; }
-  const b1 = updateDots(el, S.td, S.polar), b2 = updateYou(el, S.td);
+  const b1 = updateDots(el, FIRST ? FADE_IN : S.td, S.polar), b2 = updateYou(el, FIRST ? FADE_IN : S.td);
   const P = prev && SC[prev], fo = P && !RM.matches && el < 440 ? 1 - ease(cl(el / 420)) : 0, a = RM.matches ? 1 : seg(el, 120, 420);
   cropInside();
   if (fo > 0 && P.under) { ctx.save(); P.under(OST || ST, fo, 1, OP, 1e9, -1); ctx.restore(); }
@@ -382,7 +385,9 @@ function boot() { pal(); resize(); addEventListener('resize', resize);
   if (document.fonts) document.fonts.ready.then(refresh);
   /* cards change height when fonts or copy settle; re-place them */
   if (window.ResizeObserver) { const ro = new ResizeObserver(() => { placeCards(); stage(false); dirty = true; }); steps.forEach(s => { const c = cardOf(s); if (c) ro.observe(c); }); }
-  requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+  /* the canvas paints the first scene's colour from here on, so the page itself goes back to paper */
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('boot-field'))); }
 /* scrollToP(scene, p, behavior): scroll so that the first tall step of `scene` has progress p (same formula as measure()).
    For B's perspective slider; returns the target scrollY, or null if the scene has no tall step */
 function scrollToP(sc, p, behavior) { const el = steps.find(s => s.dataset.scene === sc && s.classList.contains('tall')); if (!el) return null;
