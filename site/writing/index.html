@@ -331,15 +331,16 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 .sn-panel{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 16px));background:var(--sn-b);border:1.5px solid var(--sn-f);padding:6px 0}
 .sn-panel[hidden]{display:none}
 .sn-panel ul{list-style:none;margin:0;padding:0}
-.sn-panel li>a,.sn-soon,.sn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
-.sn-panel li>a:hover,.sn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.sn-panel li>a,.sn-soon{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;line-height:1.25}
+.sn-panel li>a:hover{text-decoration:underline;text-underline-offset:4px}
 .sn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--sn-f)}
 .sn-panel [aria-current=page]{font-weight:700}
 .sn-panel [aria-current=page] .sn-sw{background:var(--you,#f2d76b)}
 .sn-soon{opacity:.72}
 .sn-soon .sn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
 .sn-soon small{flex:none;margin-left:auto;padding-left:8px;font-size:13px;white-space:nowrap}
-.sn-all{border-top:1px solid color-mix(in srgb,var(--sn-f) 30%,transparent);margin-top:6px;font-size:14px}
+/* "All stories" is the last item of the stories list, with the Stories glyph (a 3x3 grid of bits) for its swatch */
+.sn-sw.sn-sw-all{background:radial-gradient(circle,var(--sn-f) 0 1.1px,transparent 1.5px) 0 0/4px 4px;outline:0}
 /* two groups: Stories (colour swatches) and Writing (a three-line glyph), each with its own "all" link */
 .sn-panel{max-height:calc(100vh - 80px);overflow-y:auto}
 .sn-grp{margin:0;padding:10px 14px 2px;font-size:13px;font-weight:600;opacity:.72}
@@ -362,11 +363,10 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
     <p class="sn-grp">Stories</p>
     <ul>
       <li><a href="../your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="sn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+      <li><a href="../#stories"><span class="sn-sw sn-sw-all" aria-hidden="true"></span>All stories</a></li>
     </ul>
-    <a class="sn-all" href="../">All stories and about me</a>
     <p class="sn-grp sn-grp-w">Writing</p>
-    <ul><li><a href="../writing/lessons-from-laundry-taxes-and-bagels/" data-w="lessons-from-laundry-taxes-and-bagels"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Lessons from Laundry, Taxes, and Bagels</span><small>2025</small></a></li><li><a href="../writing/working-remotely-qa/" data-w="working-remotely-qa"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Working remotely Q&amp;A</span><small>2020</small></a></li><li><a href="../writing/winning-the-reddit-lottery/" data-w="winning-the-reddit-lottery"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Winning the Reddit Lottery</span><small>2015</small></a></li></ul>
-    <a class="sn-all" href="../writing/" data-w="index">All writing</a>
+    <ul><li><a href="../writing/lessons-from-laundry-taxes-and-bagels/" data-w="lessons-from-laundry-taxes-and-bagels"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Lessons from Laundry, Taxes, and Bagels</span><small>2025</small></a></li><li><a href="../writing/working-remotely-qa/" data-w="working-remotely-qa"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Working remotely Q&amp;A</span><small>2020</small></a></li><li><a href="../writing/winning-the-reddit-lottery/" data-w="winning-the-reddit-lottery"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">Winning the Reddit Lottery</span><small>2015</small></a></li><li><a href="../writing/" data-w="index"><span class="sn-gl" aria-hidden="true"></span><span class="sn-wt">All writing</span></a></li></ul>
   </div>
 </nav>
 

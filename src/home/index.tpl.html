@@ -46,12 +46,13 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .hn-panel{position:absolute;right:0;top:calc(100% + 6px);width:min(320px,calc(100vw - 32px));background:var(--paper);border:1.5px solid var(--ink);padding:6px 0;box-shadow:6px 6px 0 var(--rule)}
 .hn-panel[hidden]{display:none}
 .hn-panel ul{list-style:none;margin:0;padding:0}
-.hn-panel li>a,.hn-soon,.hn-all{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;font:500 15px/1.25 var(--display);color:var(--ink);text-decoration:none}
-.hn-panel li>a:hover,.hn-all:hover{text-decoration:underline;text-underline-offset:4px}
+.hn-panel li>a,.hn-soon{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;font:500 15px/1.25 var(--display);color:var(--ink);text-decoration:none}
+.hn-panel li>a:hover{text-decoration:underline;text-underline-offset:4px}
 .hn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--ink)}
 .hn-soon{color:var(--muted)}.hn-soon small{flex:none;margin-left:auto;padding-left:8px;font-size:13px;white-space:nowrap}
 .hn-soon .hn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
-.hn-all{border-top:1px solid var(--rule);margin-top:6px;font-weight:600}
+/* "All stories" is the last item of the stories list, with the Stories glyph (a 3x3 grid of bits) for its swatch */
+.hn-sw.hn-sw-all{background:radial-gradient(circle,var(--ink) 0 1.1px,transparent 1.5px) 0 0/4px 4px;outline:0}
 /* Writing: its own header link on wider screens; on phones it lives in the menu, so the toggle keeps its room */
 .hn-link{display:flex;align-items:center;min-height:44px;padding:0 12px;font:500 15px/1 var(--display);color:var(--ink);text-decoration:none;border-radius:4px}
 .hn-link:hover{background:var(--surface)}
@@ -131,11 +132,10 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
       <p class="hn-grp">Stories</p>
       <ul>
         <!--STORY-MENU-->
+        <li><a href="#stories" data-all><span class="hn-sw hn-sw-all" aria-hidden="true"></span>All stories</a></li>
       </ul>
-      <a class="hn-all" href="#stories" data-all>All stories</a>
       <p class="hn-grp hn-grp-w">Writing</p>
-      <ul><!--WRITING-MENU--></ul>
-      <a class="hn-all" href="{WRITING}">All writing</a>
+      <ul><!--WRITING-MENU--><li><a href="{WRITING}"><span class="hn-gl" aria-hidden="true"></span><span class="hn-wt">All writing</span></a></li></ul>
     </div>
   </nav>
   </div>
