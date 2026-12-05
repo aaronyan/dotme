@@ -24,6 +24,8 @@ function youDot(x, y, r, a = 1) { if (a <= .01 || r <= .2) return; const ga = ct
 
 /* ---------- 0. hero: a slow drum of 144 dots on the field, you in the hole ---------- */
 registerScene('hero', { field: true, live: true, polar: true, td: 1100, dur: 1700,
+  /* read only, for the test hook (window.EEAAO.circle): the ring, already centered in the hero's stage */
+  circle(st) { const g = ringGeo(st, st.wide ? 26 : 18), e = g.R * 1.008 + ringDotR(g.R, N_DAY) * 1.08; return { cx: g.cx, cy: g.cy, R: g.R, up: e, down: e, kind: 'ring', y0: st.y, y1: st.y + st.h }; },
   layout(st, p, t, el) { const g = ringGeo(st, st.wide ? 26 : 18), r = ringDotR(g.R, N_DAY) * 1.08, rot = RM.matches ? 0 : el / 1000 * (A_TAU / 120);
     for (let i = 0; i < N_DAY; i++) { const wob = RM.matches ? 0 : Math.sin(el / 900 + i * .45) * g.R * .008 * cl(g.R / 320, .3, 1), [x, y] = ringXY(g, i, N_DAY, rot, g.R + wob); put(i, x, y, r, 'bit'); }
     you(g.cx, g.cy + (RM.matches ? 0 : Math.sin(el / 1100) * 3), youR(g) * 1.2); },
@@ -126,6 +128,7 @@ const PULL = {
 
 /* ---------- 3. tabs: v1's pull. Six tasks tug you around on springs; the readout keeps your longest stay ---------- */
 registerScene('tabs', { live: true, polar: true, td: 1000, dur: 1400,
+  circle(st) { const g = PULL.geo(st), e = g.R + ringDotR(g.R, N_DAY); return { cx: g.cx, cy: g.cy, R: g.R, up: e, down: e, kind: 'ring', y0: st.y, y1: st.y + st.h }; },
   enter() { PULL.reset(0); },
   leave() { PULL.avoid = null; if (PULL.key >= 0) { PULL.key = -1; tabsSay(); } },
   tick(st, dt, el) { const g = PULL.geo(st), y = g.cy + g.R * .3; PULL.avoid = RM.matches ? null : { x0: g.cx - 76, x1: g.cx + 76, y0: y - 14, y1: y + 32 }; PULL.tick(st, dt, el, seg(el, 500, 500)); },

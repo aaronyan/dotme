@@ -49,6 +49,11 @@
                             ('end' is called) and the page scrolls. A tap after a real drag is
                             swallowed, so tap() does not fire at the end of a drag.
      enter(prev), leave(next)  optional hooks. Only called when the scene NAME changes.
+     circle(st, sub, c)     optional (center lab). A round picture's centered place in stage st: {cx, cy, R, R2, pR, up,
+                            down, kind, y0, y1}, or null when the step has none. c = live {cx, cy, R, R2}: the same for
+                            the live picture. Feeds the glide (hand scenes) and the test hook window.EEAAO.circle.
+     hand   bool   draw the picture at cenFor(name): the engine glides it (GW spring) to each step's centered place,
+                   across a handover between two hand scenes too (concentric cross-fade, carried snapshot).
 
    SUB-STEPS
      Consecutive .step elements with the same data-scene are one visit: no leave, no enter, no
@@ -56,7 +61,7 @@
      visit (-1 right after enter), SUBEL = ms since SUB changed (1e9 under reduced motion).
      p is the scrub progress of the current step when it is .tall, else 0 (it eases, so a
      scene that holds its end state on a following quote step should use sub >= 1 ? 1 : p).
-     The stage eases between the sub-steps' card positions instead of jumping.
+     The stage glides between the sub-steps' card positions instead of jumping (the same spring as the circle).
 
    LAYOUT (MOTION section 4)
      Space under a card or quote: 86px + safe-area inset at every size (or C's --under through #probe if
@@ -71,7 +76,8 @@
      right edge for the section rail. CTL is retired: it is an empty rect and inCTL() is always false.
 
    MOTION HELPERS
-     ease, seg(t, start, dur), pop(t, start, dur), approach(cur, tgt, tauMs, eps).
+     ease, seg(t, start, dur), pop(t, start, dur), approach(cur, tgt, tauMs, eps), glide(c, target, snap) (the
+       critically damped spring the stage and the circle share; c = {x, v, t}).
      spring(s, target, k = 170, c = 12): a damped spring on a state object {x, v} (create it
        as {x: start, v: 0}; add eps to change the rest threshold, default .001). Steps by DT, sets
        MOV while moving, snaps to target under reduced motion, returns s.x. Call it once per
@@ -93,7 +99,7 @@
      RGB (arrays), DARK (bool), DATA, DOTS (pool, NDOT = 720; d.x d.y d.r d.a d.e are the
      drawn values), YOU, PTR (pointer {x, y, type} or null), EL, DT, SUB, PSUB, SUBEL, scene,
      prev, RM (reduced motion media query), FF (0..1 how much field is showing), kick().
-     window.EEAAO (alias __eng): handle for test tools (ST, CTL, scene, SUB, p, YOU; cost and dts per frame;
+     window.EEAAO (alias __eng): handle for test tools (ST, CTL, scene, SUB, p, YOU, circle; cost and dts per frame;
      perf[scene] = {n, layout, draw, worst} in ms totals) and scrollToP.
    scrollToP(scene, p, behavior): scrolls so the scene's tall step has progress p (for B's slider).
    There are no part openers (round 5): scenes change when the next card crosses 84% of the screen.
@@ -193,12 +199,56 @@ function placeCards() { const L = LAY();
 function stageFor(k) { const L = LAY(), wide = W >= 900, c = k >= 0 && steps[k] ? cardOf(steps[k]) : null;
   const T = c ? (parseFloat(c.style.top) || H * .6) : H * (wide ? .58 : .56), gx = wide ? Math.max(24, W * .05) : 16, gr = Math.max(gx, L.rail + L.sa.r), w = Math.min(W - gx - gr, 1120);
   return { x: gx + (W - gx - gr - w) / 2, y: L.top, w, h: Math.max(120, T - L.gut - L.top), wide, narrow: W < 560 }; }
-function stage(snap) { STT = stageFor(lastK); if (snap || !ST || ST.w !== STT.w) ST = Object.assign({}, STT); }
-/* the stage eases between sub-steps whose cards differ in height, so nothing jumps */
-function easeStage() { if (ST.y === STT.y && ST.h === STT.h) return; ST = Object.assign({}, STT, { y: approach(ST.y, STT.y, 120, .3), h: approach(ST.h, STT.h, 120, .3) }); }
+/* the one glide (center lab): a critically damped spring, w = 8 per second. A move of D peaks at about 4.9% of D a frame,
+   starts soft (the first frame is under 1% of D), never overshoots, is 90% there in about 490ms and within a pixel by about
+   830ms (a 100px move; 885ms for 150px). A new target mid-glide carries on from where it is: speed toward the new target is kept but capped (so it can
+   never overshoot or spike), speed away from it is dropped. Snaps under reduced motion and when asked (resize). c = {x, v, t}. */
+const GW = 8;
+function glide(c, tgt, snap) {
+  if (snap || RM.matches || c.x == null || !isFinite(c.x) || !isFinite(c.v) || !isFinite(tgt)) { c.x = c.t = tgt; c.v = 0; return c.x; }
+  if (tgt !== c.t) { const d = tgt - c.x, m = .25 * GW * Math.abs(d); if (c.v * d < 0) c.v = 0; else if (Math.abs(c.v) > m) c.v = Math.sign(c.v) * m; c.t = tgt; }
+  let e = c.x - tgt; if (Math.abs(e) < .05 && Math.abs(c.v) < 1) { c.x = tgt; c.v = 0; return c.x; }
+  const t = Math.min(DT, 64) / 1000, k = Math.exp(-GW * t), b = c.v + GW * e;
+  e = (e + b * t) * k; c.v = (c.v - GW * b * t) * k; c.x = tgt + e; MOV = true; return c.x; }
+const SG = { y: { x: null, v: 0, t: null }, h: { x: null, v: 0, t: null } };
+function stage(snap) { STT = stageFor(lastK); if (snap || !ST || ST.w !== STT.w) { ST = Object.assign({}, STT); glide(SG.y, ST.y, true); glide(SG.h, ST.h, true); } }
+/* the stage glides between sub-steps whose cards differ in height, so nothing jumps (same spring as the circle) */
+function easeStage() { if (ST.y === STT.y && ST.h === STT.h && !SG.y.v && !SG.h.v) return; ST = Object.assign({}, STT, { y: glide(SG.y, STT.y), h: glide(SG.h, STT.h) }); }
 const fits = (x, y, w, h) => x >= ST.x - .5 && y >= ST.y - .5 && x + w <= ST.x + ST.w + .5 && y + h <= ST.y + ST.h + .5;
 const inCTL = (x, y) => CTL.w > 0 && x >= CTL.x && y >= CTL.y;
-function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); placeCards(); stage(true); dirty = true; }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); placeCards(); stage(true); CEN.snap = true; dirty = true; }
+
+/* ---------- the circle (center lab): one center and radius that glide to the active step's centered place ----------
+   A scene with a round picture gives circle(st, sub, c): its centered place in stage st ({cx, cy, R, R2, up, down, kind,
+   y0, y1}; up/down = how far the picture reaches above and below cy; R2 = a second radius, the end's ring). With c = live
+   {cx, cy, R, R2} it gives the same for the live picture. Scenes with hand: true (cycle, bagel, letgo, here, end) draw at
+   cenFor(name): the engine glides that toward the target computed from the active step's stage (STT), within a scene
+   and across a handover between two of them, so the outgoing picture and the incoming one share the live center
+   while they cross-fade (the snapshot the dots travel from is carried along with it). Any other change snaps.
+   Read only, for the test tools: window.EEAAO.circle. */
+const CEN = { ok: false, sc: null, snap: true, hand: false, c0: null, out: null, tg: null, info: null, live: { cx: 0, cy: 0, R: 0, R2: 0 },
+  ch: { cx: { x: null, v: 0, t: null }, cy: { x: null, v: 0, t: null }, R: { x: null, v: 0, t: null }, R2: { x: null, v: 0, t: null } } };
+function cenFor(name) { if (CEN.ok && CEN.sc === name) return CEN.live; if (CEN.out && CEN.out.name === name) return CEN.hand && CEN.ok ? CEN.live : CEN.out; return null; }
+function cenUpdate(S) {
+  if (CEN.sc !== scene) { const was = CEN.sc && SC[CEN.sc], I = CEN.info;
+    CEN.out = CEN.ok ? Object.assign({ name: CEN.sc }, CEN.live) : I && I.scene === CEN.sc ? { name: CEN.sc, cx: I.cx, cy: I.cy, R: I.R, R2: I.R } : null;
+    CEN.hand = !!(CEN.ok && was && was.hand && S.hand && !RM.matches && !CEN.snap);
+    CEN.c0 = CEN.hand ? Object.assign({}, CEN.live) : null; if (!CEN.hand) CEN.ok = false; CEN.sc = scene; }
+  CEN.tg = S.circle ? S.circle(STT, SUB) : null;
+  if (!CEN.tg || !S.hand) { CEN.ok = false; CEN.snap = false; return; }
+  const snap = CEN.snap || !CEN.ok, L = CEN.live, T = CEN.tg; CEN.snap = false; CEN.ok = true;
+  L.cx = glide(CEN.ch.cx, T.cx, snap); L.cy = glide(CEN.ch.cy, T.cy, snap); L.R = glide(CEN.ch.R, T.R, snap); L.R2 = glide(CEN.ch.R2, T.R2 === undefined ? T.R : T.R2, snap); }
+/* where a snapshot point starts while the circle glides through a handover: carried with the center (and scaled with R) */
+const cenCarry = () => { if (!CEN.hand || !CEN.ok || !CEN.c0) return null; const c0 = CEN.c0, L = CEN.live, s = c0.R > 1 && L.R > 1 ? L.R / c0.R : 1;
+  return Math.abs(L.cx - c0.cx) < .01 && Math.abs(L.cy - c0.cy) < .01 && Math.abs(s - 1) < 1e-4 ? null : { x0: c0.cx, y0: c0.cy, x1: L.cx, y1: L.cy, s }; };
+/* the hook: the frame just drawn (fo = the outgoing scene's fade) */
+function cenInfo(S, fo) { const T = CEN.tg; if (!S.circle || !T) { CEN.info = null; return; }
+  const L = S.hand && CEN.ok ? S.circle(ST, SUB, CEN.live) : S.circle(ST, SUB), o = { scene, sub: SUB, kind: L.kind, cx: L.cx, cy: L.cy, R: L.pR === undefined ? L.R : L.pR, top: L.cy - L.up, bottom: L.cy + L.down,
+    box: { y0: T.y0, y1: T.y1 }, target: { cy: T.cy, R: T.pR === undefined ? T.R : T.pR } };
+  /* the outgoing picture while it fades: its own scene says where (the live center during a gliding handover) and how big */
+  const P = fo > 0 && prev && CEN.out && CEN.out.name === prev ? SC[prev] : null, Q = P && P.circle ? P.circle(OST || ST, -1, cenFor(prev) || CEN.out) : null;
+  if (Q && Q.fades !== false) o.out = { cx: Q.cx, cy: Q.cy, R: Q.pR === undefined ? Q.R : Q.pR, alpha: fo };
+  CEN.info = Object.freeze(o); }
 
 /* ring geometry shared by many scenes */
 function ringGeo(st, pad) { pad = pad === undefined ? (st.wide ? 30 : 22) : pad; const cx = st.x + st.w / 2, cy = st.y + st.h / 2; return { cx, cy, R: Math.max(40, Math.min(st.w, st.h) / 2 - pad) }; }
@@ -220,9 +270,11 @@ function snapshot() { for (const d of DOTS) { d.sx = d.x; d.sy = d.y; d.sr = d.r
   YOU.sx = YOU.x; YOU.sy = YOU.y; YOU.sr = YOU.r; YOU.sa = YOU.a; YOU.free = false; }
 function delays() { const S = SC[scene], cx = ST.x + ST.w / 2, cy = ST.y + ST.h / 2;
   for (const d of DOTS) { const vis = d.sa > .02, x = vis ? d.sx : d.tx, y = vis ? d.sy : d.ty, f = ((Math.atan2(y - cy, x - cx) + Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2); d.del = FIRST ? 0 : S.stagger ? S.stagger(d, f) : f * STAG; } }
-function updateDots(el, td, pol) { let busy = false; const pc = typeof pol === 'function' ? pol() : null, pcx = pc ? pc[0] : ST.x + ST.w / 2, pcy = pc ? pc[1] : ST.y + ST.h / 2;
+function updateDots(el, td, pol) { let busy = false; const pc = typeof pol === 'function' ? pol() : null; if (typeof pol === 'function' && !pc) pol = false; /* a polar function may return null: straight travel this frame */
+  const pcx = pc ? pc[0] : ST.x + ST.w / 2, pcy = pc ? pc[1] : ST.y + ST.h / 2, cc = cenCarry();
   for (const d of DOTS) { const k = RM.matches ? 1 : ease(cl((el - d.del) / td)); if (k < 1 && (d.ta > 0 || d.sa > 0)) busy = true;
     let sx = d.sx, sy = d.sy, sr = d.sr, sc = d.sc, sh = d.sh, sz = d.sz, se = d.se, slx = d.slx, sly = d.sly;
+    if (cc && k < 1) { sx = cc.x1 + (sx - cc.x0) * cc.s; sy = cc.y1 + (sy - cc.y0) * cc.s; }
     if (d.sa < .02) { if (d.fx !== null) { sx = d.fx; sy = d.fy; sr = FIRST ? d.tr : d.tr * .6; } else { sx = d.tx; sy = d.ty; sr = FIRST ? d.tr : 0; } sc = d.tc; sh = d.th; sz = d.tz; se = 0; slx = d.tlx; sly = d.tly; }
     if (pol && d.sa >= .02 && k < 1) { const r0 = Math.hypot(sx - pcx, sy - pcy), r1 = Math.hypot(d.tx - pcx, d.ty - pcy), a0 = Math.atan2(sy - pcy, sx - pcx), a1 = Math.atan2(d.ty - pcy, d.tx - pcx), da = ((a1 - a0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI, an = a0 + da * k, rr = r0 + (r1 - r0) * k;
       d.x = pcx + Math.cos(an) * rr; d.y = pcy + Math.sin(an) * rr; } else { d.x = sx + (d.tx - sx) * k; d.y = sy + (d.ty - sy) * k; }
@@ -230,7 +282,8 @@ function updateDots(el, td, pol) { let busy = false; const pc = typeof pol === '
     d.e = se + (d.te - se) * k; d.lx = slx + (d.tlx - slx) * k; d.ly = sly + (d.tly - sly) * k;
     d.cr = sc[0] + (d.tc[0] - sc[0]) * k; d.cg = sc[1] + (d.tc[1] - sc[1]) * k; d.cb = sc[2] + (d.tc[2] - sc[2]) * k; }
   return busy; }
-function updateYou(el, td) { if (YOU.free) return false; const k = RM.matches ? 1 : ease(cl(el / td)); let sx = YOU.sx, sy = YOU.sy, sr = YOU.sr;
+function updateYou(el, td) { if (YOU.free) return false; const k = RM.matches ? 1 : ease(cl(el / td)), cc = k < 1 ? cenCarry() : null; let sx = YOU.sx, sy = YOU.sy, sr = YOU.sr;
+  if (cc) { sx = cc.x1 + (sx - cc.x0) * cc.s; sy = cc.y1 + (sy - cc.y0) * cc.s; }
   if (YOU.sa < .02) { sx = YOU.tx; sy = YOU.ty; sr = FIRST ? YOU.tr : 0; }
   YOU.x = sx + (YOU.tx - sx) * k; YOU.y = sy + (YOU.ty - sy) * k; YOU.r = sr + (YOU.tr - sr) * k; YOU.a = YOU.sa + (YOU.ta - YOU.sa) * k; return k < 1; }
 function drawDots() { const keep = HOVD && HA > 0 ? HOVD.keep : null, dk = keep ? .62 * HA : 0;
@@ -326,7 +379,7 @@ function switchScene(name, now, p, ost) { const old = scene && SC[scene]; if (ol
   HOV = HOVD = null; HA = 0; hideTip(); prog = sp = p; const S = SC[name]; if (S && S.enter) S.enter(prev); dirty = true; }
 
 function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matches ? 1e9 : now - enterAt; EL = el; SUBEL = RM.matches ? 1e9 : now - subAt; MOV = false;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); sp = approach(sp, prog, 85, 2e-4); easeStage();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); sp = approach(sp, prog, 85, 2e-4); easeStage(); cenUpdate(S);
   const ft = S.field ? 1 : 0; FF = RM.matches ? ft : FF0 + (ft - FF0) * seg(el, 0, 700);
   ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (FF > .004) { ctx.fillStyle = FF > .996 ? C.field : dither(C.field, FF); ctx.fillRect(0, 0, W, H); }
   const t = cl(el / (S.dur || 1200)), dt = Math.min(DT, 50); CROP = null;
@@ -348,6 +401,7 @@ function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matche
   if (PTR) hover(); HA = approach(HA, HOV ? 1 : 0, 70, .01); if (!HOV && HA <= 0) HOVD = null;
   drawHover();
   if (DEBUG) debugStage();
+  cenInfo(S, fo);
   moving = MOV || b1 || b2 || el < Math.max(S.dur || 0, S.td + STAG, 760) + 80; }
 function debugStage() { ctx.save(); ctx.globalAlpha = 1; ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.strokeStyle = C.work; ctx.strokeRect(ST.x + 1, ST.y + 1, ST.w - 2, ST.h - 2); ctx.setLineDash([]);
   txt('ST ' + Math.round(ST.w) + 'x' + Math.round(ST.h) + ' sub ' + SUB, ST.x + 6, ST.y + 16, { s: 13, mono: 1, c: 'work' }); ctx.restore(); }
@@ -363,7 +417,7 @@ function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now
   if (dirty || moving || (S && S.live && !RM.matches)) { dirty = false; const t0 = performance.now(); render(now); if (DBG) { DBG.cost.push(performance.now() - t0); DBG.dts.push(DT); if (DBG.cost.length > 2000) { DBG.cost.shift(); DBG.dts.shift(); } } }
   requestAnimationFrame(frame); }
 /* window.EEAAO (alias __eng): a read-only handle for the test tools (stage, reserved zone, scene, sub, render cost per frame) */
-const DBG = (window.EEAAO = window.__eng = { get ST() { return ST; }, get CTL() { return CTL; }, get scene() { return scene; }, get SUB() { return SUB; }, get p() { return sp; }, get YOU() { return { x: YOU.x, y: YOU.y, r: YOU.r, a: YOU.a }; }, cost: [], dts: [], perf: {}, scrollToP: (sc, p, b) => scrollToP(sc, p, b) });
+const DBG = (window.EEAAO = window.__eng = { get ST() { return ST; }, get CTL() { return CTL; }, get scene() { return scene; }, get SUB() { return SUB; }, get p() { return sp; }, get YOU() { return { x: YOU.x, y: YOU.y, r: YOU.r, a: YOU.a }; }, get circle() { return CEN.info; }, cost: [], dts: [], perf: {}, scrollToP: (sc, p, b) => scrollToP(sc, p, b) });
 
 /* the googly eyes on the cards look at the cursor; they settle back to rest when it leaves, on touch, and stay still for reduced motion */
 { const eyes = [...document.querySelectorAll('.card .eye')], rest = e => { e.style.removeProperty('--ex'); e.style.removeProperty('--ey'); }; let raf = 0, last = null;
@@ -377,7 +431,7 @@ const DBG = (window.EEAAO = window.__eng = { get ST() { return ST; }, get CTL() 
   RM.addEventListener('change', () => eyes.forEach(rest)); }
 
 function boot() { pal(); resize(); addEventListener('resize', resize);
-  const refresh = () => { pal(); dcache.clear(); placeCards(); stage(true); dirty = true; };
+  const refresh = () => { pal(); dcache.clear(); placeCards(); stage(true); CEN.snap = true; dirty = true; };
   new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('themechange', refresh);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);

@@ -18,7 +18,7 @@ const TAU = Math.PI * 2, GA = 2.399963, OTH = 719, NB = 700;
    already keeps clear, it changes nothing. */
 const RAIL = () => W >= 900 ? 54 : 30, ARROW = 86;
 function safeSt(st) { if (!st) return st; const w = Math.min(st.w, W - RAIL() - st.x), h = Math.min(st.h, H - ARROW - 6 - st.y); return w >= st.w && h >= st.h ? st : Object.assign({}, st, { w, h }); }
-function regB(name, def) { for (const k of ['layout', 'tick', 'under', 'draw', 'over', 'hit', 'tap', 'drag']) { const f = def[k]; if (f) def[k] = function (st, ...a) { return f.call(this, safeSt(st), ...a); }; } registerScene(name, def); if (def.liveWhen) Object.defineProperty(SC[name], 'live', { get: def.liveWhen, configurable: true }); }
+function regB(name, def) { for (const k of ['layout', 'tick', 'under', 'draw', 'over', 'hit', 'tap', 'drag', 'circle']) { const f = def[k]; if (f) def[k] = function (st, ...a) { return f.call(this, safeSt(st), ...a); }; } registerScene(name, def); if (def.liveWhen) Object.defineProperty(SC[name], 'live', { get: def.liveWhen, configurable: true }); }
 const subOf = s => s !== undefined ? s : (typeof SUB !== 'undefined' ? SUB : 0);
 const hash = i => { let h = Math.imul((i + 1) ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 const wrapPi = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
@@ -27,6 +27,10 @@ const dimK = () => HOVD && HA > 0 && HOVD.keep ? HOVD.keep : null;
 function fitLines(t, max, font) { const ws = t.split(' '), out = []; let cur = ''; for (const w of ws) { const n = cur ? cur + ' ' + w : w; if (cur && tw(n, font) > max) { out.push(cur); cur = w; } else cur = n; } if (cur) out.push(cur); return out; }
 const inCTL = (x, y) => typeof CTL !== 'undefined' && CTL && x >= CTL.x && x <= CTL.x + CTL.w && y >= CTL.y && y <= CTL.y + CTL.h;
 const say = (id, t) => { const el = document.getElementById(id); if (el && el.textContent !== t) el.textContent = t; };
+/* center lab: every round picture sits at the vertical center of its step's box, and the engine glides it between steps.
+   A scene's nominal place comes from its own stage; while it is on screen it is drawn at cenFor(name), the engine's live
+   center and radius (the outgoing picture of a handover shares it, so the two stay concentric). */
+const liveGeo = (name, n) => { const c = cenFor(name); return c ? Object.assign({}, n, { cx: c.cx, cy: c.cy, R: c.R, R2: c.R2 }) : n; };
 /* the engine's googly spring (k 170, c 12 by default) */
 const spr = (s, target, k = 170, c = 12) => spring(s, target, k, c);
 
@@ -158,22 +162,23 @@ function slotHTML(j) { const s = DAY.slot[j]; if (!s) return null; const r = s.r
   if (r.key === D.adminKey && D.adminNote) h += '<span class="m">' + D.adminNote + '</span>';
   if (r.key === D.socialKey && D.socialNote) h += '<span class="m">' + D.socialNote + '</span>';
   return h + '<span class="m">' + GROUPS[s.g].name + '. ' + (D.source || 'American Time Use Survey 2025, BLS') + '.</span>'; }
-/* one circle for the whole laundry run (the ordinary card, the Waymond quote and the bagel): Aaron, round 7, the drum rode up
-   and down because each step sized it from its own stage, and the cards differ in height. Now all three use the smallest of
-   their stages, so the drum keeps one center and one radius and becomes the bagel in place. Cached per screen and card tops. */
-const LAUN = { key: '', g: null };
-function launGeo(st) { const ks = []; steps.forEach((s, k) => { if (s.dataset.scene === 'cycle' || s.dataset.scene === 'bagel') ks.push(k); });
+/* one radius for the whole laundry run (the ordinary card, the Waymond quote and the bagel): Aaron, round 7, the drum
+   changed size because each step sized it from its own stage. The radius is the largest that fits all three boxes: the
+   drum keeps room for its labels and porthole, the bagel for its scale (the bottom BAND px) and its rim 12px clear of the
+   top. The center is per step (Aaron, center lab: centered beats "doesn't move"): the drum at the middle of its box, the
+   bagel at the middle of its box minus the scale's band. The engine glides between them, and the drum becomes the bagel
+   while they glide together. The radius is cached per screen and card tops. */
+const BAND = 46, LAUN = { key: '', R: 0 };
+function launR() { const ks = []; steps.forEach((s, k) => { if (s.dataset.scene === 'cycle' || s.dataset.scene === 'bagel') ks.push(k); });
   const key = W + ',' + H + ',' + ks.map(k => { const c = cardOf(steps[k]); return c ? c.style.top : ''; }).join(',');
-  if (key === LAUN.key && LAUN.g) return LAUN.g;
-  let F = null; for (const k of ks) { const s = safeSt(stageFor(k)); if (!F || s.h < F.h) F = s; } if (!F) F = st;
-  const wide = F.wide, labW = wide ? Math.min(210, F.w * .19) : 0;
-  /* the drum's room for its labels, and the bagel's room for its scale: the smaller wins */
-  const R = Math.max(50, Math.min(F.w / 2 - (wide ? labW : 18), F.h / 2 - (wide ? 48 : 34), (F.h - 46) / 2 - 8));
-  /* centred on the stage, but high enough that the bagel's rim clears the scale and the other dot riding on it */
-  const cy = Math.min(F.y + F.h / 2, F.y + F.h - 46 - (R * 1.035 + 3));
-  LAUN.key = key; return (LAUN.g = { cx: F.x + F.w / 2, cy, R }); }
+  if (key === LAUN.key && LAUN.R) return LAUN.R;
+  let R = 1e9; for (const k of ks) { const F = safeSt(stageFor(k)), wide = F.wide, labW = wide ? Math.min(210, F.w * .19) : 0;
+    R = Math.min(R, F.w / 2 - (wide ? labW : 18), F.h / 2 - (wide ? 48 : 34)); if (steps[k].dataset.scene === 'bagel') R = Math.min(R, ((F.h - BAND) / 2 - 12 - 3) / 1.035); }
+  LAUN.key = key; return (LAUN.R = Math.max(50, R)); }
+const launNom = (st, bag) => ({ cx: st.x + st.w / 2, cy: bag ? st.y + (st.h - BAND) / 2 : st.y + st.h / 2, R: launR() });
+const launGeo = (st, name) => liveGeo(name, launNom(st, name === 'bagel'));
 /* geometry: the strip, the coil it rolls out of, and the ring it bends into */
-function cyGeo(st) { const wide = st.wide, L = launGeo(st), R = L.R;
+function cyGeo(st) { const wide = st.wide, L = launGeo(st, 'cycle'), R = L.R;
   const pad = wide ? 22 : 12, sp = (st.w - 2 * pad) / N, Rc = N * sp / TAU, base = L.cy - (wide ? 72 : 56); /* the line sits above the centre text, so its middle rises to the ring's top and its ends curl down round the text: nothing sweeps across it */
   return { wide, R, sp, x0: st.x + pad + sp / 2, base, Rc, cx: L.cx, cy: L.cy, rS: cl(sp * .46, 1.5, 3), rR: cl(TAU * R / N * .36, 1.6, 4.4), mid: (N - 1) / 2 }; }
 /* any slot j (fractional ok) at radial offset v (px, along the outward normal) and bend b (0 strip, 1 ring), turned by phi */
@@ -196,6 +201,13 @@ function cyAt(S, j, v) { if (j < S.k) return bendPos(S.G, j, v, S.b, S.b > 0 ? S
    the porthole closes .58 to .68, and after that scrolling spins the drum. */
 const CY_B0 = .36, CY_B1 = .58, CY_P0 = .58, CY_P1 = .68;
 const CY = { phi: 0, w: 0, ly: null, S: null, lbl: {} };
+/* what under and draw use: this frame's state, or, fading out after the scene changed (el > 1e8), the last frame's state
+   (rebuilt from the next scene's p it fell back to the straight strip, a bar across the drum), moved to the live center
+   while the handover glides, so the porthole and labels fade where the bagel is forming */
+function cyDraw(st, p, el) { const S = CY.S || cyState(st, p, el); if (el < 1e8) return S; const c = cenFor('cycle'); if (!c) return S;
+  const dx = c.cx - S.g.cx, dy = c.cy - S.g.cy; if (Math.abs(dx) < .01 && Math.abs(dy) < .01) return S;
+  const g = Object.assign({}, S.g, { cx: S.g.cx + dx, cy: S.g.cy + dy, x0: S.g.x0 + dx, base: S.g.base + dy });
+  return Object.assign({}, S, { g, G: Object.assign({}, S.G, { cx: g.cx, cy: g.cy, x0: g.x0, base: g.base, ax: S.G.ax + dx, ay: S.G.ay + dy }), coil: Object.assign({}, S.coil, { cx: g.cx, cy: g.cy }) }); }
 /* read-only, for the test tools: the cycle labels' fade state */
 window.EEAAO_B = { get cycleLabels() { return Object.entries(CY.lbl).map(([j, L]) => ({ j: +j, a: +L.a.toFixed(3), on: L.on })); } };
 function cyState(st, p, el, sub) { const g = cyGeo(st), s = subOf(sub), P = s > 0 || RM.matches ? 1 : p;
@@ -204,7 +216,11 @@ function cyState(st, p, el, sub) { const g = cyGeo(st), s = subOf(sub), P = s > 
   const G = Object.assign({}, g, { ax: g.x0 + g.mid * g.sp + off, ay: g.base }), spin = P >= CY_P1 - 1e-6, phi = RM.matches ? 0 : CY.phi;
   const T = RM.matches ? 0 : cl((Math.abs(CY.w) - .5) / 4);
   return { g, G, P, s, a0, k, Rk, off, b, port, spin, phi, T, coil, la: 1 - cl((Math.abs(CY.w) - 1.2) / 1.5) }; }
-regB('cycle', { scrub: true, live: true, td: 1000,
+regB('cycle', { scrub: true, live: true, td: 1000, hand: true,
+  /* the drum: the nominal ring of slots, out to the porthole once it closes (the drooping dots stay inside it) */
+  circle(st, sub, c) { const n = c || launNom(st, false), rR = cl(TAU * n.R / N * .36, 1.6, 4.4), P = subOf(sub) > 0 || RM.matches ? 1 : sp, b = seg(P, CY_B0, CY_B1 - CY_B0),
+      ext = n.R + rR + (seg(P, CY_P0, CY_P1 - CY_P0) > 0 ? (st.wide ? 17 : 12) : 0);
+    return { cx: n.cx, cy: n.cy, R: n.R, up: ext, down: ext, kind: b >= 1 ? 'drum' : b > 0 ? 'bend' : 'line', y0: st.y, y1: st.y + st.h }; },
   enter() { CY.ly = null; CY.w = 0; CY.lbl = {}; },
   stagger(d, f) { return d.i < N ? 0 : f * STAG; },
   tick(st, dt, el, p) { if (CY.ly === null) CY.ly = scrollY; const dy = scrollY - CY.ly; CY.ly = scrollY; const P = subOf() > 0 ? 1 : p;
@@ -227,7 +243,7 @@ regB('cycle', { scrub: true, live: true, td: 1000,
     you(lerp(sx - 9, g.cx - 9, e), lerp(sy, iy, e), r0); put(OTH, lerp(sx + 9, g.cx + 9, e), lerp(sy, iy, e), r0, 'bit'); },
   /* fading out after the scene has changed (el > 1e8) it keeps its last frame's state: rebuilt from the engine's p and SUB
      (the next scene's, so P was 0) it fell back to the straight strip, which phones drew as a bar across the drum */
-  under(st, a, t, p, el) { const S = CY.S || cyState(st, p, el), { G, b, port, phi } = S;
+  under(st, a, t, p, el) { const S = cyDraw(st, p, el), { G, b, port, phi } = S;
     /* the porthole closes over the ring once it is round */
     if (port > 0) { const R = G.R + G.rR + (st.wide ? 12 : 8); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.strokeStyle = C.rule; ctx.lineWidth = st.wide ? 6 : 4;
       ctx.beginPath(); ctx.arc(G.cx, G.cy, R, -Math.PI / 2 + phi, -Math.PI / 2 + phi + TAU * port); ctx.stroke(); ctx.strokeStyle = C.muted; ctx.lineWidth = 1;
@@ -243,7 +259,7 @@ regB('cycle', { scrub: true, live: true, td: 1000,
     if (!DARK) { ctx.globalAlpha = a * .8; ctx.strokeStyle = C.p1; ctx.lineWidth = 1;
       for (let j = 0; j < N; j++) { const s = DAY.slot[j]; if (!s || s.g !== 2) continue; const d = DOTS[j]; if (d.a < .1 || d.r < 1.4) continue; ctx.beginPath(); ctx.arc(d.x, d.y, d.r + .4, 0, 7); ctx.stroke(); } }
     ctx.globalAlpha = 1; },
-  draw(st, a, t, p, el) { const S = CY.S || cyState(st, p, el), { g, G, b, k, phi } = S, K = dimK(), boxes = [];
+  draw(st, a, t, p, el) { const S = cyDraw(st, p, el), { g, G, b, k, phi } = S, K = dimK(), boxes = [];
     /* the two slots that glow: an ink ring, then a plain label */
     const f13 = FONT(13, 600), f14 = FONT(14, 700), lab = [];
     /* labels show on the resting ring, fade while it rolls up, and return slot by slot as the strip is laid */
@@ -352,8 +368,8 @@ const PUP = { ox: 0, oy: 0, vx: 0, vy: 0, ly: null,
    or a tap on the bagel) scrolls the page; the page's progress moves the handle and the picture.
    ===================================================================== */
 const flipBtn = document.getElementById('flip-btn');
-/* the bagel sits exactly where the drum was (launGeo); the scale stays at the foot of its own stage */
-function bagGeo(st) { const L = launGeo(st); return { cx: L.cx, cy: L.cy, R: L.R, sy: st.y + st.h - 14 }; }
+/* the bagel has the drum's radius, centered in its box above the scale's band; the scale stays at the foot of its own stage */
+function bagGeo(st) { const L = launGeo(st, 'bagel'); return { cx: L.cx, cy: L.cy, R: L.R, sy: st.y + st.h - 14 }; }
 const bagQ = p => { const q = ease(cl((p - .08) / .8)); return RM.matches ? (q < .5 ? 0 : 1) : q; };
 function scaleGeo(st) { const g = bagGeo(st), f = FONT(14, 600), wl = tw('bagel', f), wr = tw('googly eye', f), L = Math.min(st.w - wl - wr - 40, 360); return { x0: g.cx - L / 2 + (wl - wr) / 2, x1: g.cx + L / 2 + (wl - wr) / 2, y: g.sy - 5 }; }
 const BAG = { st: null, drag: false, id: -1, want: -1 };
@@ -383,7 +399,8 @@ function bagSync(p) { const v = String(Math.round(cl(p) * 100)), txt0 = bagText(
 /* flip: go to the other end through the scroll, so the picture and the page always agree */
 function flip() { const to = bagQ(sp) >= .5 ? 0 : 1; say('flip-out', to ? 'Googly eye.' : 'Bagel.'); bagTo(to, true); }
 if (flipBtn) { flipBtn.setAttribute('aria-pressed', 'false'); flipBtn.addEventListener('click', flip); }
-regB('bagel', { field: true, scrub: true, live: true, td: 1200,
+regB('bagel', { field: true, scrub: true, live: true, td: 1200, hand: true,
+  circle(st, sub, c) { const n = c || launNom(st, true), ext = n.R * 1.035 + 3; return { cx: n.cx, cy: n.cy, R: n.R, up: ext, down: ext, kind: bagQ(sp) < .5 ? 'bagel' : 'eye', y0: st.y, y1: st.y + st.h }; },
   /* the drum's slots swing round the drum's own center on their way into the bagel, so none bulges up or down */
   polar: () => { const g = bagGeo(safeSt(ST)); return [g.cx, g.cy]; },
   /* into the bagel each dot sets off at its own random moment, so nothing arrives in rows; into the eye (from below) the old
@@ -428,6 +445,8 @@ function kindPos(g, i, P, el) { const a0 = -Math.PI / 2 + (i + .5) * TAU / NK + 
   const dir = i % 2 ? 1 : -1, an = ad + dir * .55 * Math.sin(Math.PI * tau), rad = lerp(rr, ro, tau);
   return { x: g.cx + Math.cos(an) * rad, y: g.cy + Math.sin(an) * rad, soft: tau }; }
 regB('kind', { scrub: true, live: true, td: 1000,
+  /* kind/0 has no circle yet (the eleven charge in from the edges); kind/1 is the ring of eyes, centered on its stage */
+  circle(st, sub) { if (subOf(sub) < 1) return null; const g = kindGeo(st), e = g.rO + g.r * 1.25; return { cx: g.cx, cy: g.cy, R: g.rO, up: e, down: e, kind: 'eyes', y0: st.y, y1: st.y + st.h }; },
   enter() { K_HOV = -1; },
   tick(st, dt, el, p) { const P = subOf() > 0 || RM.matches ? 1 : p; const h = HOVD && HA > 0 && /^k\d/.test(HOVD.id) ? +HOVD.id.slice(1) : -1;
     if (h !== K_HOV) { if (h >= 0) KW[h].w.v += 26; K_HOV = h; }
@@ -482,9 +501,17 @@ regB('oscars', { td: 1000,
    letgo: she starts tethered to you, straining toward the bagel's hole. The reader's press lets go: she falls in,
    circles once and comes back by herself. Pressing again (or tapping her) holds on again.
    ===================================================================== */
-const LG = { st: 'held', t0: 0, x: 0, y: 0, rr: 0, an: 0, ax: 0, ay: 0, anc: true, touched: false, drag: false, moved: false, was: false, ign: 0, ys: { x: 0, v: 0 }, xs: { x: 0, v: 0 }, fx: 0, fy: 0, fr: 0, fa: 0, played: false };
+const LG = { rx: null, ry: null, st: 'held', t0: 0, x: 0, y: 0, rr: 0, an: 0, ax: 0, ay: 0, anc: true, touched: false, drag: false, moved: false, was: false, ign: 0, ys: { x: 0, v: 0 }, xs: { x: 0, v: 0 }, fx: 0, fy: 0, fr: 0, fa: 0, played: false };
 const lgBtn = document.getElementById('letgo-btn');
-function lgGeo(st) { const cx = st.x + st.w / 2, R = Math.max(46, Math.min(st.w * (st.wide ? .2 : .3), st.h * .27)), cy = st.y + st.h * (st.wide ? .45 : .4), rest = [cx - (st.wide ? R + 110 : 12), st.wide ? cy + R * .5 : Math.min(st.y + st.h - 20, cy + R + 84)]; return { cx, cy, R, rest }; }
+/* centered in its box (center lab). Desktop: the bagel alone, since you rest beside it. Phones: the bagel plus the tether and
+   the resting dots under it, as one group. The radius grows on the quote (that beat stays); the engine glides both. */
+function lgNom(st) { const wide = st.wide, cx = st.x + st.w / 2, R = Math.max(46, Math.min(st.w * (wide ? .2 : .3), st.h * .27)), up = R * 1.035 + 3, mid = st.y + st.h / 2;
+  if (wide) return { cx, cy: mid, R };
+  /* the group runs from the rim to the resting dots, R + 84 under the center (or at the stage foot): its middle on the box's */
+  const yr = youRad(st) + 1, bot = st.y + st.h - 20; let cy = mid - (R + 84 + yr - up) / 2; if (cy + R + 84 > bot) cy = 2 * mid - bot - yr + up;
+  return { cx, cy, R }; }
+const lgRest = (st, n) => [n.cx - (st.wide ? n.R + 110 : 12), st.wide ? n.cy + n.R * .5 : Math.min(st.y + st.h - 20, n.cy + n.R + 84)];
+function lgGeo(st) { const n = liveGeo('letgo', lgNom(st)); return { cx: n.cx, cy: n.cy, R: n.R, rest: lgRest(st, n) }; }
 /* one label ("Let go", C's markup); aria-pressed is true once you have let go */
 function lgSync() { if (lgBtn) lgBtn.setAttribute('aria-pressed', LG.st === 'held' ? 'false' : 'true'); }
 function lgHold() { if (LG.st === 'held') return; const d = DOTS[OTH]; LG.st = 'held'; LG.anc = false; LG.ax = d.x; LG.ay = d.y; LG.t0 = EL; LG.touched = true; lgSync(); say('letgo-out', 'Holding on again.'); kick(); }
@@ -505,12 +532,20 @@ function lgOther(st, el) { const g = lgGeo(st), sub = subOf();
     return [lerp(s0[0], e[0], k), lerp(s0[1], e[1], k) - h, 0]; }
   /* drift: the bagel's slow pull */
   LG.rr = RM.matches ? g.R * 1.25 : approach(LG.rr, g.R * 1.22, 2600, .2); LG.an += RM.matches ? 0 : DT / 1000 * .35; return [g.cx + Math.cos(LG.an) * LG.rr, g.cy + Math.sin(LG.an) * LG.rr, 0]; }
-regB('letgo', { field: true, live: true, polar: true, td: 1100,
+regB('letgo', { field: true, live: true, td: 1100, hand: true,
+  /* the dots swing round the bagel only on a gliding handover (from here); from any other scene they travel straight, so
+     none swings wide into the nav or the arriving card (round 2) */
+  polar: () => { if (!CEN.hand) return null; const g = lgGeo(safeSt(ST)); return [g.cx, g.cy]; },
+  circle(st, sub, c) { const n = c || lgNom(st), up = n.R * 1.035 + 3, down = st.wide ? up : Math.max(up, lgRest(st, n)[1] + youRad(st) + 1 - n.cy);
+    return { cx: n.cx, cy: n.cy, R: n.R, up, down, kind: st.wide ? 'bagel' : 'bagel+dots', y0: st.y, y1: st.y + st.h }; },
   stagger(d, f) { return d.i < NB ? 100 + (d.i / NB) * 600 : 0; },
-  enter() { LG.st = 'held'; LG.anc = true; LG.touched = false; LG.played = false; LG.xs.x = YOU.x; LG.ys.x = YOU.y; LG.xs.v = LG.ys.v = 0; lgSync(); say('letgo-out', ''); },
+  enter() { LG.rx = LG.ry = null; LG.st = 'held'; LG.anc = true; LG.touched = false; LG.played = false; LG.xs.x = YOU.x; LG.ys.x = YOU.y; LG.xs.v = LG.ys.v = 0; lgSync(); say('letgo-out', ''); },
   tick(st, dt, el) { const g = lgGeo(st), sub = subOf();
     /* you follow the pointer, for the first time on the page (sub 1: still) */
     let tx = g.rest[0], ty = g.rest[1]; if (sub === 0 && PTR && (PTR.type === 'mouse' || LG.drag) && !inCTL(PTR.x, PTR.y)) { tx = cl(PTR.x, st.x + 8, st.x + st.w - 8); ty = cl(PTR.y, st.y + 8, st.y + st.h - 8); }
+    /* center lab, round 2: when the box changes, the resting spot moves with the gliding group, and so do you (rigidly, the
+       same offset from it): the spring is only for following the pointer, letting go and holding on, never for a box change */
+    const atRest = tx === g.rest[0] && ty === g.rest[1]; if (atRest && LG.rx !== null) { LG.xs.x += g.rest[0] - LG.rx; LG.ys.x += g.rest[1] - LG.ry; } LG.rx = g.rest[0]; LG.ry = g.rest[1];
     YOU.free = true; YOU.a = Math.min(1, YOU.a + dt / 300); YOU.r = youRad(st); if (RM.matches) { YOU.x = g.rest[0]; YOU.y = g.rest[1]; } else { YOU.x = spr(LG.xs, tx, 120, 16); YOU.y = spr(LG.ys, ty, 120, 16); }
     /* scroll plays the story once if nobody touches anything */
     /* it lets go once the card has been at rest for 55% of its stay, never under reduced motion, and never once the reader has touched anything */
@@ -570,7 +605,10 @@ cv.addEventListener('pointercancel', holdEnd);
 addEventListener('pointerup', () => { if (!RM.matches) holdEnd(); });
 addEventListener('scroll', () => { clearTimeout(HOLD.pend); }, { passive: true });
 function onField(fn) { const i = C.ink, m = C.muted; C.ink = C.onfield; C.muted = C.bit; try { fn(); } finally { C.ink = i; C.muted = m; } }
-function hereEye(st) { const g = PULL.geo(st); return { cx: g.cx, cy: g.cy, R: Math.max(40, Math.min(g.R, Math.min(g.rx, g.ry) - 52)) }; }
+function hereNom(st) { const g = PULL.geo(st); return { cx: g.cx, cy: g.cy, R: Math.max(40, Math.min(g.R, Math.min(g.rx, g.ry) - 52)) }; }
+const hereEye = st => liveGeo('here', hereNom(st));
+/* the six tasks swirl round the eye wherever it is: their stage moves with it while it glides */
+function hereSt(st) { const e = hereEye(st), dy = e.cy - (st.y + st.h / 2); return Math.abs(dy) < .01 ? st : Object.assign({}, st, { y: st.y + dy }); }
 /* the readout: a sticker on the eye's lower rim with your hold time */
 function holdPill(st, a) { const e = hereEye(st), h = holdNow(), t = HOLD.n || HOLD.on ? 'here for ' + fmtS(h) : RM.matches ? 'tap to stay here' : 'press and hold', fs = st.narrow && st.h < 320 ? 13 : st.narrow ? 14 : 15, f = FONT(fs, 600, 'mono'),
     w = tw(t, f) + 24, hh = fs + 14, x = e.cx - w / 2, y = e.cy + e.R - hh / 2 + 4; ctx.globalAlpha = a; ctx.fillStyle = C.card; ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
@@ -581,13 +619,17 @@ function holdPill(st, a) { const e = hereEye(st), h = holdNow(), t = HOLD.n || H
 function holdRing(st, a) { const k = HOLD.on ? seg(holdNow(), 3, 2.5) : subOf() > 0 ? 1 : 0; HOLD.ring = RM.matches ? (HOLD.on || subOf() > 0 ? 1 : 0) : HOLD.ring + (k - HOLD.ring) * (HOLD.on ? 1 : .04); const q = HOLD.ring; if (q < .01) return;
   const e = hereEye(st), R = e.R + 13, n = Math.round(N * q); ctx.globalAlpha = a * .9; ctx.fillStyle = C.bit; for (let i = 0; i < n; i++) { const an = -Math.PI / 2 + i / N * TAU; ctx.beginPath(); ctx.arc(e.cx + Math.cos(an) * R, e.cy + Math.sin(an) * R, 1.8, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
 const HO = { xs: { x: 0, v: 0 }, ys: { x: 0, v: 0 } };
-regB('here', { field: true, live: true, polar: true, td: 1000,
+regB('here', { field: true, live: true, td: 1000, hand: true,
+  polar: () => { const e = hereEye(safeSt(ST)); return [e.cx, e.cy]; },
+  /* coming back from the end, the ring's dots fold into the eye (the story's own morph, not a glide): the hook says so */
+  circle(st, sub, c) { const n = c || hereNom(st), ext = c && HOLD.ring > .01 ? n.R + 15 : n.R + 3, back = c && prev === 'end' && CEN.hand && CEN.c0 && EL < 1300, k = back ? ease(cl(EL / 1300)) : 1;
+    return { cx: n.cx, cy: n.cy, R: n.R, pR: back ? lerp(CEN.c0.R2, n.R, k) : n.R, up: ext, down: ext, kind: back ? 'ring>eye' : 'eye', y0: st.y, y1: st.y + st.h }; },
   stagger(d, f) { return d.i === OTH ? 0 : f * STAG; },
   enter() { PULL.reset(0); HOLD.s = .6; HOLD.ring = 0; HOLD.n = 0; HOLD.last = HOLD.best = 0; HOLD.clk = 0; const d = DOTS[OTH]; HO.xs.x = d.x; HO.ys.x = d.y; HO.xs.v = HO.ys.v = 0; holdSync(); },
   leave() { holdEnd(); delete document.body.dataset.hold; },
   tick(st, dt, el) { const tgt = HOLD.on || subOf() > 0 ? 0 : .6; HOLD.s += (tgt - HOLD.s) * (1 - Math.exp(-dt / (HOLD.on ? 400 : 1700)));
     /* the swirl's own clock slows to a stop while you hold */
-    HOLD.clk += dt * (RM.matches ? 0 : HOLD.s / .6); PULL.tick(st, dt, HOLD.clk, HOLD.s * seg(el, 300, 700));
+    HOLD.clk += dt * (RM.matches ? 0 : HOLD.s / .6); PULL.tick(hereSt(st), dt, HOLD.clk, HOLD.s * seg(el, 300, 700));
     const e = hereEye(st), dx = YOU.x - e.cx, dy = YOU.y - e.cy, m = Math.hypot(dx, dy) || 1, lim = e.R * .53 * .8, k = Math.min(1, lim / m) * .9; PUP.tick(dt, e.cx, e.cy, e.R, dx * k, dy * k); },
   tap() { if (RM.matches) holdToggle(); },
   layout(st, p, t, el, sub) { const e = hereEye(st); for (let i = 0; i < NB; i++) { const [x, y, r, c] = eyeDot(i, e.cx, e.cy, e.R, 1, PUP.ox, PUP.oy, 1); put(i, x, y, r, c); }
@@ -595,10 +637,10 @@ regB('here', { field: true, live: true, polar: true, td: 1000,
     const tx = YOU.x + 15, ty = YOU.y - 4; put(OTH, RM.matches ? tx : spr(HO.xs, tx, 90, 13), RM.matches ? ty : spr(HO.ys, ty, 90, 13), youRad(st), 'bit'); },
   under(st, a) { const e = hereEye(st); eyeUnder(e.cx, e.cy, e.R, 1, PUP.ox, PUP.oy, 1, a, 1); },
   draw(st, a, t, p, el) { const ee = hereEye(st); eyeGlint(ee.cx, ee.cy, ee.R, 1, PUP.ox, PUP.oy, 1, a); holdRing(st, a); const still = 1 - HOLD.s / .6;
-    onField(() => PULL.draw(st, a * seg(el, 300, 500) * (1 - .8 * Math.max(still, HOLD.ring)), HOLD.clk)); },
+    onField(() => PULL.draw(hereSt(st), a * seg(el, 300, 500) * (1 - .8 * Math.max(still, HOLD.ring)), HOLD.clk)); },
   over(st, a) { othLook(YOU.x, YOU.y - 30); othDraw(a); holdPill(st, a); },
   hit(st, x, y) { if (HOLD.on) return null; const ph = pairHit(x, y); if (ph === 'you') return youHit('Getting pulled around. Press and hold to stay.'); if (ph === 'oth') return othHit();
-    const d = PULL.hit(st, x, y, HOLD.clk); if (d) return d; const e = hereEye(st);
+    const d = PULL.hit(hereSt(st), x, y, HOLD.clk); if (d) return d; const e = hereEye(st);
     if (Math.hypot(x - e.cx, y - e.cy) < e.R) return { id: 'eye', at: [e.cx, e.cy, e.R], keep: () => true, html: '<b>The googly eye</b>It looks wherever your attention goes. Hold, and it settles on you.' };
     return null; }
 });
@@ -608,23 +650,35 @@ regB('here', { field: true, live: true, polar: true, td: 1000,
    ===================================================================== */
 const endBlink = el => RM.matches || el > 1e8 ? 1 : 1 - .95 * Math.sin(Math.PI * cl((el - 650) / 420));
 const endM = el => RM.matches || el > 1e8 ? 1 : ease(cl((el - 1250) / 1700));
+/* center lab, round 2: from here the eye is the same eye, so it does not cross-fade: the end draws it at full alpha from its
+   first frame, over the here eye fading out underneath, and its pupil eases from where here left it to the middle as the dots
+   travel (td 600). Only here's own things (pill, ring of slots, tasks) fade. */
+const END = { fh: false, ox: 0, oy: 0 };
+const endPup = el => { const k = END.fh && el < 1e8 ? 1 - ease(cl(el / 600)) : 0; return [END.ox * k, END.oy * k]; };
 /* the last ring is the first ring (Aaron, round 9: they differed because each sized itself from its own stage, and the end
    cards are short, so the end ring came back up to half again as big, with fatter dots, and changed size between its two
-   steps). Now it is the hero's ring: the hero's stage, center, radius, dot size and slow breathing. Only on a screen where
-   it would not fit above the end card does it shrink to fit. */
-function heroRing(st) { const k = steps.findIndex(s => s.dataset.scene === 'hero'), pad = st.wide ? 26 : 18, g = ringGeo(k >= 0 ? stageFor(k) : st, pad), R = Math.max(40, Math.min(g.R, st.h / 2 - pad)); /* the hero's ring already keeps clear of the rail */
-  return { cx: g.cx, cy: Math.max(st.y + pad + R, Math.min(g.cy, st.y + st.h - pad - R)), R }; }
-regB('end', { field: true, live: true, td: 600, dur: 3000,
+   steps). It has the hero's radius, dot size and slow breathing; only on a screen where it would not fit does it shrink.
+   Center lab: its center is per step, the middle of its own box (it was pinned to the hero's, so it sat high), and the
+   eye it blinks out of sits there too. R = the eye's radius, R2 = the ring's; the engine glides both and the center. */
+function endNom(st) { const k = steps.findIndex(s => s.dataset.scene === 'hero'), pad = st.wide ? 26 : 18, g = ringGeo(k >= 0 ? stageFor(k) : st, pad); /* the hero's ring already keeps clear of the rail */
+  return { cx: g.cx, cy: st.y + st.h / 2, R: hereNom(st).R, R2: Math.max(40, Math.min(g.R, st.h / 2 - pad)) }; }
+function endGeo(st) { const n = liveGeo('end', endNom(st)); return { eye: { cx: n.cx, cy: n.cy, R: n.R }, ring: { cx: n.cx, cy: n.cy, R: n.R2 } }; }
+regB('end', { field: true, live: true, td: 600, dur: 3000, hand: true,
+  enter(prev) { END.fh = prev === 'here'; END.ox = PUP.ox; END.oy = PUP.oy; },
+  /* the hook's picture: the eye, then the ring it turns into (pR, the radius drawn; the target is the ring) */
+  circle(st, sub, c) { const n = c || endNom(st), m = scene === 'end' ? endM(EL) : 1, ext = lerp(n.R + 3, n.R2 + ringDotR(n.R2, N) * 1.08 * 1.1, m);
+    /* fading out after the scene changed, the end draws nothing of its own (its ring is dots, and they fold into the eye) */
+    return { cx: n.cx, cy: n.cy, R: n.R, R2: n.R2, pR: c ? lerp(n.R, n.R2, m) : m > 0 ? n.R2 : n.R, fades: scene === 'end', up: ext, down: ext, kind: m <= 0 ? 'eye' : m >= 1 ? 'ring' : 'eye>ring', y0: st.y, y1: st.y + st.h }; },
   stagger() { return 0; },
-  layout(st, p, t, el) { const e = hereEye(st), g = heroRing(st), sy = endBlink(el), m = endM(el), rot = RM.matches ? 0 : el / 1000 * (TAU / 120), rr = ringDotR(g.R, N) * 1.08;
+  layout(st, p, t, el) { const G = endGeo(st), e = G.eye, g = G.ring, sy = endBlink(el), m = endM(el), rot = RM.matches ? 0 : el / 1000 * (TAU / 120), rr = ringDotR(g.R, N) * 1.08;
     for (let i = 0; i < NB; i++) { const [x0, y0, r0, c0] = eyeDot(i, e.cx, e.cy, e.R, 1, 0, 0, sy);
       if (i < N) { const [x1, y1] = ringXY(g, i, N, rot), a0 = Math.atan2(y0 - g.cy, x0 - g.cx), a1 = Math.atan2(y1 - g.cy, x1 - g.cx), da = ((a1 - a0 + Math.PI * 3) % TAU) - Math.PI, an = a0 + da * m, wob = RM.matches ? 0 : Math.sin(el / 900 + i * .45) * g.R * .008 * cl(g.R / 320, .3, 1), rad = lerp(Math.hypot(x0 - g.cx, y0 - g.cy), g.R + wob, m);
         put(i, g.cx + Math.cos(an) * rad, g.cy + Math.sin(an) * rad, lerp(r0, rr, m), mixRGB(c0, RGB.bit, m)); }
       else if (m < .6) put(i, x0, y0, r0 * (1 - m / .6), c0); }
     const r0 = youRad(st), px = lerp(e.cx, g.cx, m), py = lerp(e.cy, g.cy, m); /* in the eye while it blinks, then up with the ring */
     you(px - 9, py, r0); put(OTH, px + 9, py, r0, 'bit'); },
-  under(st, a, t, p, el) { const e = hereEye(st), m = endM(el); if (m >= 1) return; eyeUnder(e.cx, e.cy, e.R, 1, 0, 0, endBlink(el), a, 1 - cl(m / .7)); },
-  draw(st, a, t, p, el) { const e = hereEye(st), m = endM(el); if (m < .5) eyeGlint(e.cx, e.cy, e.R, 1, 0, 0, endBlink(el), a * (1 - m / .5)); },
+  under(st, a, t, p, el) { const e = endGeo(st).eye, m = endM(el), [ox, oy] = endPup(el); if (m >= 1) return; eyeUnder(e.cx, e.cy, e.R, 1, ox, oy, endBlink(el), END.fh && el < 1e8 ? 1 : a, 1 - cl(m / .7)); },
+  draw(st, a, t, p, el) { const e = endGeo(st).eye, m = endM(el), [ox, oy] = endPup(el); if (m < .5) eyeGlint(e.cx, e.cy, e.R, 1, ox, oy, endBlink(el), (END.fh && el < 1e8 ? 1 : a) * (1 - m / .5)); },
   over(st, a) { othLook(YOU.x, YOU.y); othDraw(a); },
   hit(st, x, y) { if (endM(EL) < .9) return null; const ph = pairHit(x, y); if (ph === 'you') return youHit('Still here.'); if (ph === 'oth') return { id: 'oth', at: [DOTS[OTH].x, DOTS[OTH].y, DOTS[OTH].r], keep: () => false, html: '<b>The other dot</b>Still here too.' };
     const i = nearDot(x, y, d => d.i < N); if (i < 0) return null; const h = slotHTML(i); return h ? { id: 'e' + i, dot: i, html: h } : null; }
