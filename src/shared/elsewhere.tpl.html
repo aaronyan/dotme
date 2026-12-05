@@ -1,14 +1,14 @@
 <style>
 /* Elsewhere: the band at the bottom of every page, right above the site footer line. The build adds it with the footer
    (fill() in build.py and in assemble.py), so no page brings its own copy. Portrait at left, the heading, a rotating
-   multiverse quote, a link to the film story, a row of four bare icons (Email, GitHub, LinkedIn, X) and the time in Hawaii.
+   multiverse quote, a link to the film story, a row of four icons (Email, GitHub, LinkedIn, X).
    Sealed off from the page it lands on: the section resets everything it would inherit (all:initial) and everything inside
    it starts from the browser defaults (all:revert), so a page's own p, a, h2, figure or .wrap rules never reach in; every
    rule here is under #elsewhere and every class starts with ew-, so nothing leaks out. Theme tokens only (--surface, --ink,
    --muted, --paper, --impact-field), so it follows light and dark and each story's paper. Its own box: 1240px of content,
    centred, like the homepage's .wrap. The quote runs the full width of its column, so the four quotes can take different
    numbers of lines: the script below measures all four and reserves the tallest (--ew-fit), so rotating them never moves
-   the band, and the photo is exactly as tall as that text block. */
+   the band, and the photo is exactly as tall as that text block (and the icons too, when they sit under the text). */
 #elsewhere{all:initial;display:block;box-sizing:border-box;
   --ew-display:"Geist","Helvetica Neue",Arial,sans-serif;--ew-mono:"Geist Mono",ui-monospace,Menlo,monospace;--ew-body:"Newsreader",Georgia,"Times New Roman",serif;
   --ew-ease:cubic-bezier(.2,.7,.2,1);--ew-h2:clamp(32px,32px + 1vw,48px);--ew-qf:18px;
@@ -21,11 +21,12 @@
 #elsewhere *:not(svg *),#elsewhere *:not(svg *)::before,#elsewhere *:not(svg *)::after{all:revert;box-sizing:border-box;min-width:0}
 #elsewhere :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* three columns from 1140px: portrait, text, icons. Below that the icons drop under the text (not under the photo), so
-   they line up with the heading. Below 720px everything stacks. */
+   they line up with the heading, and the photo grows to span both rows. Below 720px everything stacks. */
 #elsewhere .ew-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"me txt act";gap:24px clamp(28px,3.4vw,48px)}
-/* the portrait: a clipped-corner card, exactly as tall as the text block beside it (heading top to caption bottom with the
-   tallest quote): --ew-fit, measured by the script below. Without the script it falls back to --ew-ph, the heading
-   (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the quote size) + 5px + one caption line (14px x 1.4). On the homepage, hover, focus or tap reprints it as a
+/* the portrait: a clipped-corner card, exactly as tall as the content beside it (heading top to caption bottom with the
+   tallest quote, or to the icons' bottom when they sit under the text): --ew-fit, measured by the script below. Without
+   the script it falls back to --ew-ph, the heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the quote
+   size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. On the homepage, hover, focus or tap reprints it as a
    blue halftone (the homepage script draws it and adds .ht); everywhere else it is the plain photo, with no canvas and no
    button. Without a photo, an "AY" monogram stands in. */
 #elsewhere .ew-me{grid-area:me;position:relative;display:block;margin:0;--cut:12px;--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px);height:var(--ew-fit,var(--ew-ph));width:calc(var(--ew-fit,var(--ew-ph)) * .8);aspect-ratio:4/5;align-self:start}
@@ -73,23 +74,20 @@
 #elsewhere .ew-note{display:block;margin:5px 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
 #elsewhere .ew-note cite{font-style:normal}
 #elsewhere .ew-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-/* the links: a quiet row of bare icons (generic glyphs, not brand logos), no border, no fill, no box. Each is a 44px
-   target, muted at rest and ink on hover and focus, with its name in a title tooltip and in a visually hidden span.
-   The row sits 11px to the left so the first glyph lines up with the text above or the time line below it. */
-#elsewhere .ew-act{grid-area:act;display:flex;flex-direction:column;align-items:flex-start}
-#elsewhere .ew-links{list-style:none;display:flex;gap:4px;margin:-10px 0 0 -11px;padding:0}
+/* the links: a quiet row of the WordPress core social icons (the "logos only" style, as on deansas.org): solid
+   one-colour glyphs, no border, no background, no box. Each is a 44px target around a 30px glyph, muted at rest and
+   ink on hover and focus, with its name in a title tooltip and in a visually hidden span. The row's negative margins
+   trim the targets' padding, so its box is the glyphs' box: the first glyph lines up with the text's left edge, and
+   the photo's height can be measured to the glyphs' bottom. */
+#elsewhere .ew-act{grid-area:act;display:block;align-self:start}
+#elsewhere .ew-links{list-style:none;display:flex;gap:2px;margin:-7px 0 -7px -11px;padding:0}
 #elsewhere .ew-links li{display:block;margin:0;padding:0}
 #elsewhere .ew-links a{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .15s var(--ew-ease)}
 #elsewhere .ew-links a:hover,#elsewhere .ew-links a:focus-visible{color:var(--ink)}
-#elsewhere .ew-links svg{display:block;width:24px;height:24px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
-#elsewhere .ew-x{display:block;font:600 20px/1 var(--ew-display);letter-spacing:0}
+#elsewhere .ew-links svg{display:block;width:30px;height:30px;fill:currentColor;stroke:none}
 #elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-#elsewhere .ew-addr{display:block;margin:16px 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
-#elsewhere .ew-addr time{font:inherit;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* beside the text, the icons sit at the top of the photo and the time line shares the caption's baseline; the column has a
-   fixed width, so the ticking clock never nudges the text column */
-@media (min-width:1140px){#elsewhere .ew-act{align-self:stretch;justify-content:space-between;width:280px}}
-@media (max-width:1139px){#elsewhere .ew-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" ". act"}}
+/* under the text, the photo spans both rows: its fallback height adds the 24px row gap and the 30px icons */
+@media (max-width:1139px){#elsewhere .ew-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act"}#elsewhere .ew-me{--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px)}}
 @media (max-width:899px){#elsewhere{--ew-qf:17px}}
 /* a slightly smaller quote on small phones */
 @media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}}
@@ -113,17 +111,16 @@
     <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie, <a href="{MOVIE}"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
     <div class="ew-act">
       <ul class="ew-links">
-        <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span class="ew-vh">Email</span></a></li>
-        <li><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg><span class="ew-vh">GitHub</span></a></li>
-        <li><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="7.5" width="18" height="12"/><path d="M9 7.5V4.5h6v3M3 12.5h18"/></svg><span class="ew-vh">LinkedIn</span></a></li>
-        <li><a href="https://x.com/aaronyan" rel="me" title="X"><span class="ew-x" aria-hidden="true">X</span><span class="ew-vh">X</span></a></li>
+        <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19,5H5c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-1.1-.9-2-2-2zm.5,12c0,.3-.2.5-.5.5H5c-.3,0-.5-.2-.5-.5V9.8l7.5,5.6,7.5-5.6V17zm0-9.1L12,13.6,4.5,7.9V7c0-.3.2-.5.5-.5h14c.3,0,.5.2.5.5v.9z"/></svg><span class="ew-vh">Email</span></a></li>
+        <li><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12,2C6.477,2,2,6.477,2,12c0,4.419,2.865,8.166,6.839,9.489c0.5,0.09,0.682-0.218,0.682-0.484 c0-0.236-0.009-0.866-0.014-1.699c-2.782,0.602-3.369-1.34-3.369-1.34c-0.455-1.157-1.11-1.465-1.11-1.465 c-0.909-0.62,0.069-0.608,0.069-0.608c1.004,0.071,1.532,1.03,1.532,1.03c0.891,1.529,2.341,1.089,2.91,0.833 c0.091-0.647,0.349-1.086,0.635-1.337c-2.22-0.251-4.555-1.111-4.555-4.943c0-1.091,0.39-1.984,1.03-2.682 C6.546,8.54,6.202,7.524,6.746,6.148c0,0,0.84-0.269,2.75,1.025C10.295,6.95,11.15,6.84,12,6.836 c0.85,0.004,1.705,0.114,2.504,0.336c1.909-1.294,2.748-1.025,2.748-1.025c0.546,1.376,0.202,2.394,0.1,2.646 c0.64,0.699,1.026,1.591,1.026,2.682c0,3.841-2.337,4.687-4.565,4.935c0.359,0.307,0.679,0.917,0.679,1.852 c0,1.335-0.012,2.415-0.012,2.741c0,0.269,0.18,0.579,0.688,0.481C19.138,20.161,22,16.416,22,12C22,6.477,17.523,2,12,2z"/></svg><span class="ew-vh">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.7,3H4.3C3.582,3,3,3.582,3,4.3v15.4C3,20.418,3.582,21,4.3,21h15.4c0.718,0,1.3-0.582,1.3-1.3V4.3 C21,3.582,20.418,3,19.7,3z M8.339,18.338H5.667v-8.59h2.672V18.338z M7.004,8.574c-0.857,0-1.549-0.694-1.549-1.548 c0-0.855,0.691-1.548,1.549-1.548c0.854,0,1.547,0.694,1.547,1.548C8.551,7.881,7.858,8.574,7.004,8.574z M18.339,18.338h-2.669 v-4.177c0-0.996-0.017-2.278-1.387-2.278c-1.389,0-1.601,1.086-1.601,2.206v4.249h-2.667v-8.59h2.559v1.174h0.037 c0.356-0.675,1.227-1.387,2.526-1.387c2.703,0,3.203,1.779,3.203,4.092V18.338z"/></svg><span class="ew-vh">LinkedIn</span></a></li>
+        <li><a href="https://x.com/aaronyan" rel="me" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.982 10.622 20.54 3h-1.554l-5.693 6.618L8.745 3H3.5l6.876 10.007L3.5 21h1.554l6.012-6.989L15.868 21h5.245l-7.131-10.378Zm-2.128 2.474-.697-.997-5.543-7.93H8l4.474 6.4.697.996 5.815 8.318h-2.387l-4.745-6.787Z"/></svg><span class="ew-vh">X</span></a></li>
       </ul>
-      <p class="ew-addr">It's <time data-hst>morning</time> for me in Hawaii right now.</p>
     </div>
   </div>
 </section>
 <script>
-/* Elsewhere: the rotating multiverse quote, the room it keeps, the email link and the clock. The only copy of this code on
+/* Elsewhere: the rotating multiverse quote, the room it keeps and the email link. The only copy of this code on
    the site; it runs once per page (the band is added once, and a second run would find data-on set). The homepage script adds the halftone
    portrait on top (it looks for #elsewhere .ew-me once the page has loaded). */
 { const ew = document.getElementById('elsewhere');
@@ -132,15 +129,20 @@
     const lines = ['In another universe I answer email instantly. In this one, give me a day or two.', 'Somewhere in the multiverse I’m a kung fu master. In this one, I’m happy to talk data.', 'Every version of me likes hearing from you. This one actually replies.', 'In one universe we have hot dog fingers. In this one, we have email. Say hi.'];
     const el = ew.querySelector('[data-verse]'); let i = Math.floor(Math.random() * lines.length); el.textContent = lines[i];
     /* keep the room of the tallest quote at this width: try each line in place (no paint happens in between), measure the
-       text from the heading's top to the caption's bottom, and hold the tallest as the block's min-height and the photo's
-       height (--ew-fit). The photo's width follows its height and shapes the text column, so it settles in a pass or two.
+       text from the heading's top to the caption's bottom, and hold the tallest as the block's min-height. The photo
+       (--ew-fit) is as tall as that, or, when the icons sit under the text beside it, as tall as the text and the icons
+       together. The photo's width follows its height and shapes the text column, so it settles in a pass or two.
        Again on resize and once fonts load. */
-    { const txt = ew.querySelector('.ew-txt'), head = ew.querySelector('.ew-h'), note = ew.querySelector('.ew-note'); let w = 0;
-      const fit = () => { const keep = el.textContent; let tall = 0;
+    { const txt = ew.querySelector('.ew-txt'), head = ew.querySelector('.ew-h'), note = ew.querySelector('.ew-note'), act = ew.querySelector('.ew-act'), me = ew.querySelector('.ew-me'); let w = 0;
+      const half = v => Math.ceil(v * 2) / 2;
+      const fit = () => { const keep = el.textContent; let tall = 0, ph = 0;
         for (let k = 0; k < 4; k++) { let h = 0;
           for (const l of lines) { el.textContent = l; h = Math.max(h, note.getBoundingClientRect().bottom - head.getBoundingClientRect().top); }
-          h = Math.ceil(h * 2) / 2; if (h === tall) break; tall = h; ew.style.setProperty('--ew-fit', tall + 'px'); }
-        el.textContent = keep; txt.style.minHeight = tall + 'px'; };
+          h = half(h); txt.style.minHeight = h + 'px';
+          const t = txt.getBoundingClientRect(), a = act.getBoundingClientRect(), under = a.top >= t.bottom && me.getBoundingClientRect().right <= a.left;
+          const p = under ? half(a.bottom - t.top) : h;
+          if (h === tall && p === ph) break; tall = h; ph = p; ew.style.setProperty('--ew-fit', ph + 'px'); }
+        el.textContent = keep; };
       fit();
       /* the band's full width: past 1378px the content box stays 1240px, but the heading still grows with the window */
       new ResizeObserver(es => { const e = es[es.length - 1], nw = Math.round(e.borderBoxSize ? e.borderBoxSize[0].inlineSize : ew.offsetWidth); if (nw !== w) { w = nw; fit(); } }).observe(ew, { box: 'border-box' });
@@ -149,8 +151,5 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let timer = null; const next = () => { el.classList.add('out'); setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.remove('out'); }, 450); };
       new IntersectionObserver(es => es.forEach(e => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 6000); })).observe(el); el.parentElement.addEventListener('click', next); }
     /* the address is assembled here, not written in the HTML, so simple spam scrapers miss it */
-    { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); }
-    /* local time in Hawaii, so people know when a reply is likely */
-    { const t = ew.querySelector('[data-hst]'); const tick = () => { try { t.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' }).format(new Date()).replace(/[  ]/g, ' '); t.setAttribute('datetime', new Date().toISOString()); } catch (e) {} };
-      if (t) { tick(); setInterval(tick, 30000); } } } }
+    { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); } } }
 </script>
