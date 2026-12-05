@@ -1,0 +1,11 @@
+/*
+Theme Name: Aaron Yan
+Description: aaronyan.me on WordPress. The pages are built by `python3 build.py --wordpress` into templates/; this theme fills in the posts. See wordpress/README.md in the repo.
+Version: 0.1.0
+Requires at least: 6.6
+Requires PHP: 8.1
+License: MIT
+Text Domain: aaronyan
+*/
+
+/* All page styles live in the built templates (templates/*.html). This file is only the theme header. */

@@ -2,6 +2,7 @@
 
 Usage:  python3 build.py              every page, hidden and coming-soon stories too (they carry noindex)
         python3 build.py --live-only  the same, but only live stories get a folder in site/ (see docs/BUILDING.md, Story status)
+        python3 build.py --wordpress  the WordPress theme's page templates in wordpress/aaronyan/templates/ (see wordpress/README.md)
 Output: site/index.html, site/impact-machine/index.html, site/compounding/index.html,
         site/your-attention-is-everything/index.html, site/writing/index.html and
         site/writing/<slug>/index.html for every post in src/writing/posts/
@@ -11,6 +12,7 @@ Which stories are listed, as a link, as "Coming soon" or not at all, is set in d
 Deploy ONLY the site/ folder. Everything else (docs/, data/, src/, tools/) is the
 working material for you and for future agents, and docs/voice.md is private.
 """
+import json
 import re
 import subprocess
 import sys
@@ -24,6 +26,11 @@ import writing  # noqa: E402  (tools/writing.py: posts, Markdown and the writing
 import stories  # noqa: E402  (tools/stories.py: data/stories.json into cards, menus and the More stories band)
 
 POSTS = writing.load_posts(SRC / "writing/posts")
+# --wordpress: posts live in WordPress, so everything that lists or links to a post is left as a marker
+# ({W_<slug>}, <!--WRITING-MENU-->, <!--WRITING-LIST-->, <!--WRITING-COUNT-->, <!--MAIN-->) for the theme to fill.
+WP = "--wordpress" in sys.argv[1:]
+WP_THEME = ROOT / "wordpress/aaronyan"
+WP_ASSETS = "/wp-content/themes/aaronyan/assets/"
 
 # Where each page lives, relative to the page that links to it.
 FROM_HOME = {"HOME": "./", "IMPACT": "impact-machine/", "MONEY": "compounding/", "MOVIE": "your-attention-is-everything/"}
@@ -34,6 +41,10 @@ FROM_ARTICLE = {"HOME": "../../", "IMPACT": "../../impact-machine/", "MONEY": ".
 FROM_HOME.update(writing.urls(POSTS, 0))
 FROM_STORY.update(writing.urls(POSTS, 1))
 FROM_ARTICLE.update(writing.urls(POSTS, 2))
+if WP:
+    # one site root for every page; {W_<slug>} stays for the theme, which knows each post's permalink
+    FROM_HOME = {"HOME": "/", "IMPACT": "/impact-machine/", "MONEY": "/compounding/", "MOVIE": "/your-attention-is-everything/", "WRITING": "/writing/"}
+    FROM_STORY = FROM_ARTICLE = FROM_HOME
 # Every story's status (live, soon or hidden) and card text: the one source for the homepage, both menus and the More band.
 STORIES = stories.load(ROOT / "data/stories.json", FROM_HOME)
 # The page folder for each story key, so --live-only knows what to leave out.
@@ -99,7 +110,8 @@ def story(page, key):
 
 def shared_nav():
     """The story nav: the stories from data/stories.json, then the latest posts in its Writing group."""
-    return writing.nav(stories.nav((SRC / "shared/story-nav.tpl.html").read_text(), STORIES), POSTS)
+    nav = stories.nav((SRC / "shared/story-nav.tpl.html").read_text(), STORIES)
+    return nav if WP else writing.nav(nav, POSTS)
 
 
 def more_band(key=None):
@@ -118,6 +130,49 @@ def writing_pages():
     return pages
 
 
+def wp_pages():
+    """--wordpress: the homepage, the writing list page and the shell for every other writing page, with the post parts left for the theme."""
+    home = stories.home((SRC / "home/index.tpl.html").read_text(), STORIES)
+    shell = (SRC / "writing/article.tpl.html").read_text()
+    lst = (SRC / "writing/list.tpl.html").read_text()
+    # the writing list page as writing.py writes it, with the list itself left for the theme
+    index = writing.index((SRC / "writing/article.tpl.html").read_text(), [], lst, shared_nav(), more_band())
+    empty = writing.list_html([], lst, "wl-big")
+    assert index.count(empty) == 1
+    index = index.replace(empty, "<!--WRITING-LIST-->", 1)
+    shell = shell.replace("<!--NAV-->", shared_nav(), 1).replace("<!--MORE-->", more_band(), 1)
+    return {"home.html": fill(home, FROM_HOME), "writing.html": fill(shell, FROM_STORY), "writing-index.html": fill(index, FROM_STORY)}
+
+
+def wp_assets(html):
+    """--wordpress: the photo and icons sit in the theme's assets/ folder, not at the site root."""
+    for f in (SRC / "home").iterdir():
+        if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"}:
+            html = html.replace(f'"{f.name}"', f'"{WP_ASSETS}{f.name}"').replace(f'"/{f.name}"', f'"{WP_ASSETS}{f.name}"')
+    return html
+
+
+def wordpress():
+    """Write the theme's templates: built and checked like site/, with the post parts left as markers."""
+    out = WP_THEME / "templates"
+    pages = {**wp_pages(),
+             "impact-machine.html": impact_page(),
+             "compounding.html": story((SRC / "compounding/index.tpl.html").read_text(), "money"),
+             "your-attention-is-everything.html": story((SRC / "movie/index.tpl.html").read_text(), "movie"),
+             "list.html": (SRC / "writing/list.tpl.html").read_text()}
+    # the live stories, for a post's companion story card
+    pages["live.json"] = json.dumps(sorted(stories.live(STORIES))) + "\n"
+    out.mkdir(parents=True, exist_ok=True)
+    for rel, text in pages.items():
+        writing.check_dashes(text, rel)
+        (out / rel).write_text(wp_assets(text))
+        print("wrote", (out / rel).relative_to(ROOT))
+    (WP_THEME / "assets").mkdir(exist_ok=True)
+    for f in (SRC / "home").iterdir():
+        if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"}:
+            (WP_THEME / "assets" / f.name).write_bytes(f.read_bytes())
+
+
 def impact_page():
     src = (SRC / "impact-machine/index.src.html").read_text()
     js = (SRC / "impact-machine/script.js").read_text()
@@ -128,6 +183,8 @@ def impact_page():
 def main():
     # themes.css must match data/themes.json and pass the contrast floors (see docs/themes.md)
     subprocess.run([sys.executable, str(ROOT / "tools/themes.py"), "--check"], check=True)
+    if WP:
+        return wordpress()
     pages = {
         "index.html": fill(writing.home(stories.home((SRC / "home/index.tpl.html").read_text(), STORIES), POSTS, (SRC / "writing/list.tpl.html").read_text()), FROM_HOME),
         "impact-machine/index.html": impact_page(),

@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style id="themes">
+/* Site theme: shared base tokens, per-story accent scopes, light and dark.
+   GENERATED from data/themes.json by tools/themes.py. Do not edit by hand: edit the JSON and rerun.
+   Inlined at the top of every page's <head> by build.py, so pages never fetch it.
+   Mode: light values by default, dark values under <html data-theme=dark> (set before first paint
+   by theme-head.tpl.html). No light-dark(): Safari does not re-resolve it when the toggle flips color-scheme.
+   Story: <html data-story=impact|money|movie> swaps the accent set. Roles and how to add a colour or a story: docs/themes.md */
+:root{color-scheme:light;
+--paper:#ffffff;--surface:#ebf4fa;--raised:#ffffff;--ink:#1d2327;--muted:#50575e;--rule:#c3c4c7;--focus:#1d2327;--you:#f2d76b;--on-you:#1d2327;--tooltip:#ffffff;--tooltip-ink:#1d2327;--tooltip-edge:#1d2327;--chart-band:#dcdcde;--chart-flat:#8c8f94;--chart-neg:#b32d2e;--card:var(--surface);
+--impact-field:#02384d;--impact-on-field:#ebf4fa;--impact-bit:#88ccf2;--impact-shade:#24a3e0;--money-field:#004533;--money-on-field:#e4f2ed;--money-bit:#66deb9;--money-shade:#09b585;--movie-field:#3c087e;--movie-on-field:#f2edff;--movie-bit:#d1c1ff;--movie-shade:#720eec;--learn-field:#700f3b;--learn-on-field:#f5e9ed;--learn-bit:#f7a8c3;--learn-shade:#e34c84}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101517;--surface:#1d2327;--raised:#1d2327;--ink:#f6f7f7;--muted:#a7aaad;--rule:#3c434a;--focus:#f6f7f7;--tooltip:#1d2327;--tooltip-ink:#f6f7f7;--tooltip-edge:#f6f7f7;--chart-band:#2c3338;--chart-flat:#787c82;--chart-neg:#f86368;
+--impact-field:#02506e;--money-field:#005c44;--movie-field:#5007aa;--movie-shade:#873eff;--learn-field:#8c1749}}
+/* The Impact Measurement Machine: Automattic Blue */
+[data-story=impact]{--field:#02384d;--on-field:#ebf4fa;--bit:#88ccf2;--mark:#c4e2f5;--accent:#036085;--shade:#24a3e0;--chart-1:#1d2327;--chart-2:#2a46ce;--chart-pos:#008763;--chart-neg:#b26200;--chart-flat:#8c8f94;--chart-alert:#d63638}
+:root[data-theme=dark][data-story=impact],:root[data-theme=dark] [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=impact],:root:not([data-theme]) [data-story=impact]{--field:#02506e;--mark:#02506e;--accent:#5ab7e8;--chart-1:#f6f7f7;--chart-2:#7b90ff;--chart-pos:#09b585;--chart-neg:#d67709;--chart-flat:#787c82;--chart-alert:#f86368}}
+/* The Power of Compounding: Celadon */
+[data-story=money]{--paper:#f2f9f6;--surface:#ffffff;--raised:#ffffff;--tooltip:#ffffff;--rule:#a7e8d3;--field:#004533;--on-field:#e4f2ed;--bit:#66deb9;--mark:#a7e8d3;--accent:#007053;--shade:#09b585;--chart-1:#007053;--chart-2:#8c8f94;--chart-pos:#007053;--chart-neg:#b32d2e}
+:root[data-theme=dark][data-story=money],:root[data-theme=dark] [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=money],:root:not([data-theme]) [data-story=money]{--paper:#001c15;--surface:#003024;--raised:#003024;--tooltip:#003024;--rule:#005c44;--field:#005c44;--mark:#005c44;--accent:#31cc9f;--chart-1:#31cc9f;--chart-2:#787c82;--chart-pos:#31cc9f;--chart-neg:#f86368}}
+/* Everything on a bagel: WooCommerce Purple */
+[data-story=movie]{--card:var(--raised);--field:#3c087e;--on-field:#f2edff;--bit:#d1c1ff;--mark:#e1d7ff;--accent:#720eec;--shade:#720eec;--chart-1:#873eff;--chart-2:#720eec;--chart-3:#3c087e;--chart-quiet:#e1d7ff;--chart-flat:#8c8f94;--deep:#1f0342}
+:root[data-theme=dark][data-story=movie],:root[data-theme=dark] [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=movie],:root:not([data-theme]) [data-story=movie]{--field:#5007aa;--accent:#a77eff;--shade:#873eff;--chart-2:#b999ff;--chart-3:#e1d7ff;--chart-quiet:#3c087e;--chart-flat:#787c82}}
+/* What I'm learning (coming soon): Pink */
+[data-story=learn]{--field:#700f3b;--on-field:#f5e9ed;--bit:#f7a8c3;--accent:#ab235a;--shade:#e34c84}
+:root[data-theme=dark][data-story=learn],:root[data-theme=dark] [data-story=learn]{--field:#8c1749;--accent:#f283aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme])[data-story=learn],:root:not([data-theme]) [data-story=learn]{--field:#8c1749;--accent:#f283aa}}
+</style>
+<style>
+/* Toggle reveal: the new mode grows as a circle from the toggle click (a same-document view transition).
+   Scoped to html.theme-vt, set only while a toggle transition runs, so page-to-page transitions are untouched.
+   Meanwhile only the root is captured (no named parts) and CSS transitions are off, so the new snapshot is final. */
+:root.theme-vt body,:root.theme-vt body *{view-transition-name:none!important}
+:root.theme-vt *,:root.theme-vt *::before,:root.theme-vt *::after{transition:none!important}
+:root.theme-vt::view-transition-old(root),:root.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<!-- icons: the yellow "you" square with an ink edge, served once from the site root and cached (tools/favicon.py makes them).
+     /favicon.ico is also what browsers fetch for pages with no icon link, such as the 2015 archive. -->
+<link rel="icon" href="/wp-content/themes/aaronyan/assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/wp-content/themes/aaronyan/assets/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="apple-touch-icon" href="/wp-content/themes/aaronyan/assets/apple-touch-icon.png">
+<script>
+/* Light or dark. A choice made with the header toggle is kept in localStorage 'theme'; without one the page
+   follows the system, live. Runs in <head> before first paint, so there is no flash. Any button with
+   [data-theme-toggle] flips the mode. Every change fires 'themechange' on document ({detail:{theme}}),
+   so canvases re-read their probe colours and repaint. A toggle click reveals the new mode as a circle that
+   grows from the click (from the button's centre for Enter or Space); without view transitions, or with
+   reduced motion, it switches at once. */
+/* Every page starts at the top: no remembered scroll position between visits, reloads or Back.
+   A link to a section (#stories) still lands on that section. */
+(() => {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  const top = () => { if (!location.hash) scrollTo(0, 0); };
+  addEventListener('pageshow', top);
+  addEventListener('DOMContentLoaded', top);
+})();
+(() => {
+  const d = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  const want = () => stored() || (sys.matches ? 'dark' : 'light');
+  const sync = () => { const dk = d.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', dk ? 'true' : 'false'); b.title = dk ? 'Switch to light mode' : 'Switch to dark mode'; }); };
+  const fav = document.getElementById('fav');  /* the favicon follows the mode too: a light edge on dark */
+  const apply = (t, fire) => { if (d.dataset.theme === t) return; d.dataset.theme = t; sync(); if (fav) fav.href = t === 'dark' ? '/favicon-dark.svg' : '/favicon.svg';
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } })); };
+  apply(want(), false);
+  sys.addEventListener('change', () => { if (!stored()) apply(want(), true); });
+  addEventListener('storage', e => { if (e.key === 'theme') apply(want(), true); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(want(), true); });
+  document.addEventListener('DOMContentLoaded', sync);
+  let run = null;
+  const reveal = (t, x, y) => {
+    if (!document.startViewTransition || calm.matches || document.hidden) { apply(t, true); return; }
+    d.classList.add('theme-vt');
+    let vt;
+    try { vt = document.startViewTransition(() => apply(t, true)); } catch (err) { d.classList.remove('theme-vt'); apply(t, true); return; }
+    run = vt;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => d.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (run === vt) { run = null; d.classList.remove('theme-vt'); } });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (err) {}
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (!x && !y)) { const r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    reveal(t, x, y); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaron Yan</title>
+<meta name="description" content="Aaron Yan, data scientist at Automattic since 2016 and co-maintainer of ExPlat. Stories told with data you can scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* VOICE  warm and plain, a practitioner who likes explaining things
+   IDEA   a shelf of punched cards: each story is a card drawn in bits, and the yellow bit is always you
+   PICTURE the story cards themselves, each with a live mini-preview of its own motif
+   COLOUR white paper and ink; each story owns one Automattic Color Studio hue; Yellow 10 only means you
+   TYPE   Geist for titles and labels, Geist Mono for small numbers, Newsreader for prose
+   LAYOUT laptop: dense linked h1 and short bio beside a bit-printed portrait, then a large live card beside two stacked cards; phone: portrait, h1, bio, one column */
+:root{/* colours, light and dark: the shared theme (themes.css), inlined above this by the build */
+--display:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--body:"Newsreader",Georgia,"Times New Roman",serif;--cut:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,nav,.lab,button{font-family:var(--display)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* one shared content box: 1240px wide, centred; colour bands still run full width */
+.wrap{padding-left:max(24px,5vw,calc((100% - 1240px) / 2));padding-right:max(24px,5vw,calc((100% - 1240px) / 2))}
+@media (max-width:719px){.wrap{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Page to page: the yellow "you" square travels to its place on the next page while the old page
+   fades into the next page's field colour and the new page fades in on top. Reduced motion: no transition. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--vt-ease:cubic-bezier(.45,0,.15,1);--vt-wash:var(--paper,#ffffff)}
+::view-transition{background:var(--vt-wash)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:420ms;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{0%{opacity:1}55%,100%{opacity:0}}
+@keyframes vt-in{0%,30%{opacity:0}100%{opacity:1}}
+::view-transition-group(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease);z-index:2}
+::view-transition-old(you-square),::view-transition-new(you-square){animation-duration:560ms;animation-timing-function:var(--vt-ease)}
+</style>
+<script>
+/* Which element carries the square: the wordmark's yellow square, on both pages, so it simply moves from where it
+   was on the old page to where it is on the new one (homepage to a story: a short slide left). If the wordmark
+   square is off screen (a page restored mid-scroll), nothing travels. */
+(() => {
+  const SQ = '.mark-sq,.sn-sq';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  const own = () => { const s = document.querySelector(SQ); return seen(s) ? s : null; };
+  let named = null, pinned = null;
+  const assign = el => {
+    if (named) named.style.viewTransitionName = '';
+    document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = 'none'; });
+    if (el) el.style.viewTransitionName = 'you-square';
+    named = el;
+  };
+  const reset = () => { if (named) named.style.viewTransitionName = ''; named = null; document.querySelectorAll(SQ).forEach(s => { s.style.viewTransitionName = ''; }); };
+
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!to) return;
+    /* the homepage header scrolls away, so after scrolling down its square is off screen and nothing could travel.
+       Pin it, just for the transition, to where it sits at the top of the page: it stays put at the top left and
+       glides to the next page's square, the same as leaving a page whose nav is fixed */
+    const s = document.querySelector(SQ);
+    if (s && !seen(s)) { const r = s.getBoundingClientRect(), top = r.top + scrollY;
+      if (top >= 0 && top < innerHeight) { pinned = [s, s.style.cssText];
+        s.style.cssText += `;position:fixed;left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:2147483647`; } }
+    assign(own());
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || !document.body) return;
+    const b = document.body, top = scrollY < innerHeight * .6;
+    document.documentElement.style.setProperty('--vt-wash', b.dataset.story && top ? 'var(--field,var(--paper))' : 'var(--paper,#ffffff)');
+    assign(own());
+    e.viewTransition.finished.finally(reset);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { if (pinned) { pinned[0].style.cssText = pinned[1]; pinned = null; } reset(); document.querySelectorAll('.vt-fly,.vt-tint').forEach(n => n.remove()); } });
+
+  /* Fallback where cross-document view transitions are missing: a yellow square flies to the nav spot and the
+     page tints toward the next page's colour for 300ms, then the browser navigates. No animation on arrival. */
+  if ('CSSViewTransitionRule' in window) return;
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || !document.body) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || key(u) === key(location.href)) return;
+    const home = key(new URL(document.body.dataset.story ? '../' : './', location.href)), p = u.pathname.replace(/index\.html$/, '');
+    /* the next page's colour, in the mode the reader chose (data-theme, set by the theme script) */
+    const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+    const dest = /\/impact-machine\/$/.test(p) ? { c: tok('--impact-field'), x: 18, y: 28 }
+      : /\/compounding\/$/.test(p) ? { c: tok('--money-field'), x: 18, y: 28 }
+      : /\/your-attention-is-everything\/$/.test(p) ? { c: tok('--movie-field'), x: 18, y: 28 }
+      : key(u) === home ? { c: document.documentElement.dataset.theme === 'dark' ? '#101517' : '#ffffff', x: innerWidth < 720 ? 16 : Math.max(24, innerWidth * .05), y: 26 } : null;
+    if (!dest) return;
+    e.preventDefault();
+    let gone = false; const go = () => { if (!gone) { gone = true; location.href = u.href; } };
+    setTimeout(go, 300);
+    try {
+      const ease = 'cubic-bezier(.45,0,.15,1)', tint = document.createElement('div');
+      tint.className = 'vt-tint'; tint.setAttribute('aria-hidden', 'true');
+      tint.style.cssText = `position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:${dest.c};opacity:0`;
+      document.body.appendChild(tint);
+      tint.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 300, easing: ease, fill: 'forwards' });
+      const src = own();
+      if (src) {
+        const r = src.getBoundingClientRect(), cs = getComputedStyle(src), sq = document.createElement('div');
+        sq.className = 'vt-fly'; sq.setAttribute('aria-hidden', 'true');
+        sq.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:2147483647;pointer-events:none;transform-origin:0 0;outline:1.5px solid ${cs.outlineColor || '#1d2327'};background:${cs.backgroundColor}`;
+        document.body.appendChild(sq);
+        const k = 12 / r.width;
+        sq.animate([{ transform: 'none' }, { transform: `translate(${dest.x - r.left}px,${dest.y - r.top}px) scale(${k})`, background: '#f2d76b' }], { duration: 300, easing: ease, fill: 'forwards' });
+      }
+    } catch (err) { go(); }
+  });
+})();
+</script>
+</head>
+<body>
+<style>
+header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);position:relative;z-index:20}
+.hd-r{display:flex;align-items:center;gap:4px}
+.hn{position:relative}
+/* light/dark toggle, just left of Stories: a half-filled circle. In dark mode the ink swaps to light, so the filled half
+   reads as the other side, the same flip the stories show */
+.tt{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:4px}
+.tt:hover{background:var(--surface)}
+.tt svg{width:17px;height:17px;display:block;transition:transform .4s var(--ease)}
+.hn-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);font:500 15px/1 var(--display);cursor:pointer;border-radius:4px}
+.hn-btn:hover{background:var(--surface)}
+.hn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.hn-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.hn-panel{position:absolute;right:0;top:calc(100% + 6px);width:min(320px,calc(100vw - 32px));background:var(--paper);border:1.5px solid var(--ink);padding:6px 0;box-shadow:6px 6px 0 var(--rule)}
+.hn-panel[hidden]{display:none}
+.hn-panel ul{list-style:none;margin:0;padding:0}
+.hn-panel li>a,.hn-soon{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;font:500 15px/1.25 var(--display);color:var(--ink);text-decoration:none}
+.hn-panel li>a:hover{text-decoration:underline;text-underline-offset:4px}
+.hn-sw{flex:none;width:12px;height:12px;background:var(--sw);outline:1px solid var(--ink)}
+.hn-soon{color:var(--muted)}.hn-soon small{flex:none;margin-left:auto;padding-left:8px;font-size:13px;white-space:nowrap}
+.hn-soon .hn-sw{background:repeating-conic-gradient(var(--sw) 0 25%,transparent 0 50%) 0 0/4px 4px}
+/* "All stories" is the last item of the stories list, with the Stories glyph (a 3x3 grid of bits) for its swatch */
+.hn-sw.hn-sw-all{background:radial-gradient(circle,var(--ink) 0 1.1px,transparent 1.5px) 0 0/4px 4px;outline:0}
+/* Writing: its own header link on wider screens; on phones it lives in the menu, so the toggle keeps its room */
+.hn-link{display:flex;align-items:center;min-height:44px;padding:0 12px;font:500 15px/1 var(--display);color:var(--ink);text-decoration:none;border-radius:4px}
+.hn-link:hover{background:var(--surface)}
+@media (max-width:539px){.hn-link{display:none}}
+.hn-grp{margin:0;padding:10px 14px 2px;font:600 13px/1.2 var(--display);color:var(--muted)}
+.hn-grp-w{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px}
+.hn-gl{flex:none;width:12px;height:12px;background:linear-gradient(var(--ink),var(--ink)) 0 1px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5.25px/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 9.5px/60% 1.5px no-repeat}
+.hn-wt{flex:1}
+.hn-panel li>a small{flex:none;font:500 13px/1 var(--mono);color:var(--muted)}
+.hn-panel{max-height:calc(100vh - 90px);overflow-y:auto}
+.mark{font:800 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.mark-sq{flex:none;width:12px;height:12px;background:var(--you);outline:1.5px solid var(--ink);view-transition-name:you-square}
+/* intro: one dense linked sentence (the h1), a short bio under it, the portrait to the right */
+.intro{padding-top:clamp(32px,6vw,80px);padding-bottom:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "bio" "fig";gap:clamp(24px,3vw,36px);align-items:start}
+.intro .hi{grid-area:h;margin:0}
+
+.intro h1{margin:0;font-size:clamp(34px,1rem + 3.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.intro .dek{margin:clamp(12px,1.4vw,20px) 0 0;max-width:30em;font:500 clamp(20px,.85rem + 1vw,30px)/1.3 var(--display);letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.intro .dek a{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em;text-decoration-color:var(--muted);border-radius:3px}
+.intro .dek a:hover{text-decoration-color:currentColor;background:var(--surface)}
+.intro h1 cite{font-style:normal}
+.bio{grid-area:bio}
+/* from 720px up the bio is justified to its own column (34em), not the page; hyphenation keeps the word gaps even.
+   Phones keep a ragged edge, since a narrow justified column opens wide gaps between words. */
+.bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
+@media (min-width:720px){.bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+/* the picture beside the bio: Aaron's own ink drawing of the islands, redrawn as lines on one canvas
+   (tools/islands_art/bake.py traces source.png and bakes its currents as polylines between the ISLES markers; the
+   script after the intro lays them out at the size of the box and strokes them). Currents swirl past the islands as
+   continuous ink lines that roll into his spirals and taper at their ends, the bubbles are small rings, and a few
+   clouds are outlined puffs. The eight islands are the real coasts, scaled onto the islands he drew, outlined in green
+   with ridges hatched down from each summit. The cursor bends the lines aside like a finger in water, never onto the
+   land, and they spring back; the land never moves. A tiny honu swims in the lee of Maui. Light and dark have their own
+   inking: ink on white paper, a softer grey on the dark page. It has no frame; it fades out at its own edges. From
+   1100px it is the intro's second column, from the top of the heading to the last line of the bio, and the drawing
+   fills all of that height (cut to fit, the island chain always in view). Narrower than that, and on phones, it is a
+   5:3 band under the bio. Token colours only, repainted when the theme changes. Hidden in print and in forced colours. */
+.isles{grid-area:fig;position:relative;width:100%;aspect-ratio:5/3;max-height:410px;pointer-events:none}
+/* below 1100px the bio and the picture both run the full width of the page column */
+@media (max-width:1099px){.bio p{max-width:none}}
+.isles-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+@media (min-width:1100px){
+  .intro{grid-template-columns:minmax(0,1fr) clamp(280px,calc(100% - 34 * clamp(18px,1rem + .3vw,20px) - 56px),500px);grid-template-areas:"h fig" "bio fig"}
+  .isles{aspect-ratio:auto;max-height:none;align-self:stretch;width:auto}
+  .bio p:last-child{margin-bottom:0}
+}
+@media print,(forced-colors:active){.isles{display:none}}
+.yours{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--display);color:var(--muted);margin:6px 0 0}
+.yours::before{content:"";width:10px;height:10px;flex:none;background:var(--you);outline:1px solid var(--ink)}
+/* the portrait lives in the shared Elsewhere band (src/shared/elsewhere.tpl.html), which the build adds to every page;
+   the script below gives it the halftone and the tilt here on the homepage */
+/* tactile: the story cards lift toward you and tilt after the pointer (max 6deg).
+   Depth is a hard offset block underneath (.sh), never a blurred shadow. Lift uses the translate property and tilt uses
+   transform, so each eases on its own curve; at rest there is no transform at all, so text stays crisp. */
+.tilt{--sh:0px;--rx:0deg;--ry:0deg;--spring:cubic-bezier(.25,1.5,.45,1);isolation:isolate;translate:0 0;transition:translate .42s var(--spring),transform .6s var(--spring)}
+.tilt.live{transform:perspective(var(--persp,1100px)) rotateX(var(--rx)) rotateY(var(--ry))}
+.tilt.track{transition:translate .42s var(--spring),transform .16s cubic-bezier(.2,.7,.2,1)}
+.tilt>.sh{position:absolute;inset:0;z-index:-1;background:var(--shade,var(--ink));clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));translate:var(--sh) var(--sh);transition:translate .42s var(--spring)}
+@media (hover:hover){
+  .tilt:hover{translate:-4px -4px;--sh:9px}
+  a.tilt:hover:active{translate:1px 1px;--sh:2px;transition-duration:.09s}
+  a.tilt:hover:active>.sh{transition-duration:.09s}
+}
+a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
+@media (hover:none){.tilt:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}.tilt:active>.sh{transition-duration:.12s}}
+
+</style>
+<header class="wrap">
+  <a class="mark" href="#top" aria-label="Aaron Yan, home"><span class="mark-sq" aria-hidden="true"></span>Aaron Yan</a>
+  <div class="hd-r">
+  <button class="tt" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+  <nav class="hn" aria-label="Stories">
+    <button class="hn-btn" type="button" aria-expanded="false" aria-controls="hn-panel">Stories</button>
+    <div class="hn-panel" id="hn-panel" hidden>
+      <p class="hn-grp">Stories</p>
+      <ul>
+        <li><a href="/your-attention-is-everything/" data-story="movie" style="--sw:var(--movie-field)"><span class="hn-sw" aria-hidden="true"></span>Your attention is everything</a></li>
+        <li><a href="#stories" data-all><span class="hn-sw hn-sw-all" aria-hidden="true"></span>All stories</a></li>
+      </ul>
+      <p class="hn-grp hn-grp-w">Writing</p>
+      <ul><!--WRITING-MENU--><li><a href="/writing/"><span class="hn-gl" aria-hidden="true"></span><span class="hn-wt">All writing</span></a></li></ul>
+    </div>
+  </nav>
+  </div>
+</header>
+<main id="top">
+<section class="intro wrap" aria-labelledby="hi">
+  <hgroup class="hi">
+    <h1 id="hi">Hi there!</h1>
+    <p class="dek">I'm a data scientist at <a href="https://automattic.com/about/">Automattic</a>, co&#8209;creator of its <a href="https://data.blog/2021/03/16/explat-automattics-experimentation-platform/">experimentation platform</a>, and proud dad.</p>
+  </hgroup>
+  <div class="bio">
+    <p>I bring scientific rigor to product decisions and get people excited to use their data. I help teams turn hunches into experiments and build tools to measure their impact. Now I'm building data governance so a metric means the same thing everywhere, and teams can use AI agents to understand performance and find opportunities.</p>
+    <p>I work remotely from Hawaii, with teammates around the world. When I'm not wrangling data, you'll find me at the gym or slaying noobs in Dota 2.</p>
+  </div>
+  <div class="isles" role="img" aria-label="My ink drawing of the Hawaiian islands, redrawn in lines: ocean currents swirl past the islands in spirals, with rows of bubbles and a few clouds."><!--ISLES--><canvas class="isles-cv" aria-hidden="true"></canvas><script type="application/json" class="isles-data">{"w":1536,"h":1024,"q":0.5,"lv":[40,28,20,14],"chain":[398,376,1006,698],"isles":["-p1oo1K3A44AFO4G5Aj1ODc152D73V6DKJc1P","w-1em1441I9M540i1B2683230VSZ2D54PRf1B3B772LML0B87K5m1TMC400781O4C5I6MI","ep2ex1UORQ5Bn1G9DP95JB866L243B11HIDD738B92IFDMS18v1EB59X1JJ5NLJ0RPLM5y1049OH8HIHM3KI8I18Qc182AC0C744OC48EE8897525O15A0IEC","yZ3mz1K87GX1OX1Cb15v1H_26735F8DGB295BU248-2A8D418IO8k17","mZ3iY2GQ9ITAH27J1NJ95547M5a14","sc3kb2AE5E8438N1Z169965a1N","ok3WZ28I1G5C927C90JAR0Z1IH3L2FJ497l17550B8PB50NT3D4H8F4069E1MCMe16143S1IBI2K6OS61AC","yy3il2I8CE1AJQF6LMD414B4B8b1CF3F2PMB4Z1KFG1KHI5GJI110775d1NL53D513PAp2Nv1275H9JDB7N8JEBAFG3IV89604FLV3H1NCHC0Y16AKMAMGK0c1Ew2s1UW10o1A0E5A6481I6A"],"peaks":[[420,413,381,0.1407],[481,397,1598,0.117],[610,453,1220,0.1369],[655,474,960,0.1369],[785,500,1512,0.1263],[794,537,1026,0.0958],[821,560,450,0.1173],[861,545,3055,0.0991],[830,527,1764,0.0991],[948,611,4207,0.0948],[936,644,4169,0.0948],[913,623,2521,0.0948],[926,586,1670,0.0948],[964,649,1247,0.0948]],"cur":[["4w6U7S9-1X1k1T-2f2Y3v1","6-De4v2-3b3k4Z3e1Pi1Lc1Fe1Dq19s13m16k1Cc1KQOAEAGAe1","uTi5CDE9KDW1Fu1LW2Fe27e20s18o1GSEQGMIGIEKCK8O4M1O7OBKFIJEL8N4F1","cY1g9EJGHGFKDc1JM5O3U1U2U4S6O8KCIGCE","ke1wEQCW1KG6a18g12g13k19q1Hm1Lc2Z1y1b1y1f1q2X2a2v1s1n1i2h2e1j1","eVgHk1AW2Gi3a1w1Ig3O","ix1qE-2r1W1FS9k1BY29a13g12g14Y1AY1CUIMKEKAS2U","w_1i9u1X1y2v1a1Ly2f1-1Nm2Pq1Bm3Jg11m11e24s16q1Cq1Io1Mk1Qa1Oa3i2Y1OW1Gi1KY18g16a11U3M7M7MDGFEJCJ6N0N7LDJD9H5N0L6FA","4yZ1a3v1W6v3c1Rc4b3W2h1m1Ps1Rc1Fo1Fs1BY25m12q1Aw1Iy1UY1MCEEI","2sv1-2Z3UTk1b1i1Ve1Pk1Ri1Le2Ta3d1Y1Bq1Do2Fq4Po2He1Bu1Lc1Fc1J-2p1w2x1u3v2k2X2k1b1c3f2i2j1o2d1u1JW2Hw1By15Y21e20u3Ek22Y21O1M5w1Ji1Hs1Ns1Rm2p1o3t2y1f1u1X1i2Z1Y2Ra2Jm17W39Y17","uh3eEk1Fc1He1Pg1Vo1h1UTKTGV6Z10Z17X1DX1HNPNVJb1F","2gg1W4v2i1Tc1Jg1Jk1Hk1De17s13g14g1AW1GECACAG2C0C3C7G78","-EmTs19s10Y14U4w1Ig1MGACEAKEk1","YEiKg2d1q2X1s2PY15a15","4eY2QVq1f2o3n4e1j1e1Z1a2v1m2r1g2d1u2b1k1Dy1Bq15g11g12s18e1Ae1EW1GUMCCAGCQ4I0C3ODI98B4","4so1W1Rk2v2c1d1MHUJW1JQBe1Da11O2g3EY26","oY1yi1m17k1BW2Jy1Ni2Z1k3z1W2X1m1Lu1Ni1Fg1Bk19m17y15w10y16y1C-1My1Qe1Qa1Y1","qRud1q19q1Fi1Hg1NQHSLm2n2a1Ta7x4QFq2h1c2X1w2Z1a2JY1D","Yz1WVg3Ba11U2k4Sk1Cw1IS8","ei2uSa4g1Y3OY2CY24m11w19s2PY2R","mo3yDa1Ls1NY1Bi2HW1Ds1Ro1Tm2r1i1X1q2Z2s1b1a2b1Y4x1","mVqZ1T59397DJ5N2LATGNMLOFSDY1BS5U1U2a14g18","i2wc2o1f1OHw1X1k2f1e2V-1Lw1HW2Ds17s13y11m12k4My2OY1C","ek2yi1X2Sx1UZ1Kv4e3f1Qp1Sd3m1d1Cx18X18b2MVEx2k1n2a1h2a1z2e1j1Cr3Mr16l10X23p17_1Fb2Jv2X1F7D9DB9DHV3H1H6X14H8FINSLc1J","sUmk1q2Sk2W1m2Sy1Qc3m1U8O4a13e1B-3b2M7k1DG5g2n1QFY1BU7a13g14M2O8w1W1W1Ea16U0","eX2gX1q1Eq1Iq3m1e1Ew1Es16U1O1w1De2Re3j1","al2cg1i4v2g2f1o2b1g2Nw1Bs4Fm47m41","wv3YEs1CS8I2U5QBSNq1n1i2x2k1l1m1j1o1f1","it3c7Y3b2y3z2q1Vq1T","m9we2a1Tk1Tq1RY2Rm1Dq17m13y10q28u2Gw1Iw2Y1Y1Ca3Ka2Is1Co2Ia2Km1A","Wh2mn1g13U1a10e16a18q6W2m18g10U3S7M7SDUJk1Z1w1r1","qn1y-1U7g1Le1BI7o4n2y1Ri1Fe1Bs19g13U1a14S6UAc1Ga2a1KEe1a1GAM8U0","-Y1eX2-3q1w5u2Y2Qk3W1q3U-2Gw28Y21Y25u2Fk1Dy1Pc2Z1u1X1W3z1w1Vu1Lc2HS3a11g14a14o2KW3Y1q1A","Yf1il1U0U1s17Y19o2b1g2n1q3z1o1Jk1DU5U1","a-2sj1BEJEN4N1F9FF9L1N2HALCJGHMLIBSFQBY19g17g13g10e2Ac2Gg2KI2C0","uX3YVg2No2Fg7RW29W2Dc2Ja2L-1Pi2X1","q-3uKu3j3o5l5m2d2a2n1i2l1g2d1e2Vk2Ru2Pw3Ra3He5Bm11-36q21O2e18","ib2as1a13a10U2k1AU0I3G7EBMJKDM5I1I6KCMMKSCEECUI","il2i-1y4Lo1Fe1Fa1LW6x3Y6f4m2r1k1Rg3v1o2b1k2Ts2Pi2Fk2Bw25e24o28w2Ec2GY3Oq2Gk18s12k25c3Dg2Jw1Jc2Vw1X1s1b1o1f1a1d1a1l1Qr1In18f12Z13Z17RDPHNLJRBH3N1N2F2H6LAJEDC9E9E5I1I4I4A8AG8","wl1yZ2m11m15k1Do1Ja1Je1Ri3_2m1X1W1HW1DU7U5a11U2S6S8SEOGIICK6O0I5MFIJERCR4N3","cm1gi2i2Kw1Em16m4Ek18s1Ck1Cu1Ku5g2u1Ka1AY16U4U0g13Y17k1Fc1HQFc1Rc3z2u1h1QFMBQ9U9Y15U3U0a14w1Eu3e1O4O2U3S7o3r1S9I1O2O4M8","qX2Yj2U0O0s19k1DY2TUHy1b1Y3l2m1Z1a1Le1Fi1He19g13m10","um3qX1i1Hc3p1o1Ly2Rk1Bo2FY27Y19g2NY2TW2X1c1Pu1l1k2f2Y4f3","iz2-x1I3o1Lq1FY17U1U2O8s1QIE","Ya3ot1m2Nw2Vc4t1-2Z1q3TO1e21g12o3Gs3Ma14U1u27Y23g10-36g11a13s1Bo3To3b1m3h1y1Ra2b1k1Rc1Rg1Z1e1h1OX1Of1Ot1Cj16r10l13N5LJh1JTTR","ws4yc1a19Y1BQDW1HSJOJKLKLEPAL6N2N3N5FBDDB","iv4mPMRQPOHSLa1Jc1Hk1He1Bk1Bg17m15s11a10q12q2Co2Im2Si1IW1GUKUKm1c1USUUY1g1Sc1Oa1EW16M","Wj1yl2i2o1W1Qs1o1k1k1IOCKKc2EW1IQMISCU4U3S7QFEJ692B0B3B","Yq1aa3O5e1Fy2f1c1Ha3_1i4_2u1X1s1Ry1Pq2Vq1FW2Dy17s13s12c26w2CW6m1g18O2m11e15s5d1m17m13g10s18w1EY2Oq3o1U8O2I1I3m1Lm1Rw1f1i1Tg1Nc1HY19m19e15a10a12U4i2Ku1Mw2k1u1MU6a16O0U0k17k1He1Ng1X1W1Z1Qd1EX1AR6F0H","ms2mo2O3I0a16QCk2k1W1Gk1EU6O2O1O1q1Dc1DY3j1","Yq4ec1Z13Z15Z2LRBPDTJLLHLJTDR9X15Z10T4X1AZ1EV","sp4kZ1RBJBNJLJFNBL9L5T5T0N2R6TAZ1CVGX1EPe1p1o1p1a2v1W2h1k2j1e2Vk2Re3TY2Do27Y23s12W3Au2Ec2Ka2Ow1Ui2m1c1Sy1q1MSSe1g1e2Qs1","Wh3eu1y1Eg14e20q17m1Bo1Ho3p1e2T","m-4eo1k1Rk2X1i2l1a2n1URUTSVMROX1Kb1ARCd16T4X11Z13f19f1Dd1DVFPHLPPX1PZ1LZ1Hd1Df19f13f11d14","im5wNw1g1MKKMY1g1Qe1IW1AS8Y1Ay16s10U5a1Tq2","WQ-n2o2Fk23e20o2Cc2Gg2SW2W1UKOIQQOQGQEQAa14S1O5UBY1FQJKLCF6H4T0L59777","Yi1uw2HLNHX1DR7T1Z12Z18X1ATKb1URULSDS9S3a10U4M8OEQGQGIMKOIOIW1Ic1Ic1Ge1Eo2Ic2AW31W39i2FY3TO3U1s12o2Eg4Iu2Eg14g10m13m15k19q1Du1JY2Tm1Pk1Rs1Z1o4h3m1X1u1Z1m1P","az1WZ3q2Tc2Hc3FU0U4S8SCKCGICK6O0O3O","en2if3m1Do1Hs1Ni1Le1Pm1Z1s4r3k1Tw1X1c1Fc1Dy1Fk15s11e28q1Ce1Ge1OIGIIEICKAM6O4U0a17SBSDKBCPGPEX1Af14T0T7NFFH591B2B4B","uv3oz2a1AY14m13m19SBa1Jc3f2g1NSBS7U5U3","ir3-t2EBc1b1a1Lm1Pk2RQDi3h2GHEJ","mm5aa2t3c1j2W1f3u1n4W3f1MRAT6f10T3l3JZ13Z10T4X16d1EX1EX1MRONSFW1BY11a12C4GGQCEEAMAM8O4O0O1I3M9E9EBAD8F0B3H7F","iz3sW3W2CY24Y23W2Da19Y1Ba4v1e1Nc1T","-k4k_2k3X1o1FO3q5Dy10s12a14g3IW2Ec2IY3W1c5a2k2Sk1Em1Ca3Ce20e25U3W2DY1B","e-4er2g2b2k1d1c2r1q2v1a2d1g1L-2b1k1Di2Fk29W35e20m18a2Ki1IW2Y1","Wy4gHl1Y1h1Y1b1a1Z1g1Rc1Ng1Hc19e15g14a1Ae1GW1OSSMY1EY18","oh5a7s14k25m12y3Kq1AUAy1Qw1W1QGu1i1w1y1","oa3kW2e1RS9q29q4Je19u2Na2N-2d1q1Pm3x1o2Z1o1Hk1Dm19m15y13Y24W28s1Cu1Io1Kc1Im2i1Y2Su1Ie2Eq24w13q2Fs4Z1s2Vi1Ha2b1s1Z1c2v1q1n1OPUp1W1X2Cd14L0H3H5BDHHFLBF5N3Z12N4L8","os5sj1c2_2e1h1Y1X1c1Vc1Rc1Jc1F","uIke37F0N4l18t36Z18X1Ej1Mf1Uh1a1d1q1h1y1b1q1Rw1Jw1Bm13Y22W38","wPgj2i3l1O7O3c27O0Y24g18W4Y1i2Y1","ow1qf3p3o1p3-1x2k1X1Cd1AZ14Z10f13f17p1Bz1NZ2LVDz2r1X1NPPRVFNHVDd19d15Z10f12N4HIn1Ep1","eKug3s1Ou1a1w1W1q1e1y2a2q2w1y3y1-2e1k1Cm16a11q19k1FY2Rq1Rk1Tw3t2k1Rg1Lu1No1Fy1Bm15a12e14g18Y1AY1EW1GSMMKMUCQ6U1U3I5A7898L8B2B1","ie2o-2W27Y20y1AM8MAGACC8G8G2I0O3O5G","eo2Yi3o1Io1Mg1Oa3W2o1Oe1C-2Ia5c1a2Ma2O","oY3yZ3q1Dk29y10k18M8I8IECEAE4C2C1I","eh3yi3SAU8k4Ky12e27q1Ba2Le9r3a2Ni1F-2Nc2Bk27Y20g12g18k1Ck1GQCQIMKEICS4I0I1I3GBSHM98F8H4B0H1B3","op3oc2w2Y1w1Eg2Mo2I-5u1U8U2g12U0Y15m1Bc1Di1HW1Hq1Tg2n1W2j1Y2d1y2j1u1La2P-1Jw1BY2Bs13m10m16k1Ck1Ee2S","kt4ac2e21a12O4-1IY3Y1e1C","ke4ka3s1Po1Jq1Dm17e21s44s33w58Y26U6S8Y1Ek3m1g3i1Y2Oa1Aa14U1S5m2N","sb5yx2e2f1g4r2a2b1o1Jk1Dk19g13y12s1Au1Io1Mk1Sc1Ue1i1Se1","sq5az22O6GEKEAMAO2O0M7M9OFIHCJAL4N1N5R","kc4u_3q49q2Bw1BW2Fa2L-1Py1Rq2h1s2v1m2z1m5v4g4_2Y2f1-1Z1y1Ri2X1w1HW2Hw19y13s11s12s18w1G","e-4ow2a1Ne1Nk1b1Y2f1k1d1W3x2","qj5sp2CDADIp1GVINONa1Ns1Na19W2B","cp5ya2w15m11m12s18q1Ek1Ec1Iw1U","kn5ko2W2X1o1J-1Jk1Be27s10s14w1E","sn5OM8Y1OA6k1Gq3m1c2Y1m1SY1MW1Sa1W1","se3cd2U0O3u1Jq1FS9QDULMJk1j1ULK9M9g19O1U2O4S8o1KW3o1Y1CS8a18U2U1S5Y1BW1FOJILER4L0B3B9D","kY4-x1IFKDM9S9U5q17y11m16q1Cq1Ga3g1Y1AU8","id5ez1Y2F-2Ds3Ng11g14","sk5Wv1-1Z1Y5b3w1Vi1HW2Hw17m12m1C","sFke3LBBBBL7L5Z11f12f16X16TALERITINW1Z1i1d1","4cx3o2d2e2r1UJa1Jo2Z1Y1Bc2Jo2Fg15y11a11g14e28i2Eo2Ma2Kq2W1e2Uu8-3s3u1e2U-1Mk1Ec2GY2C","ev2-o3p1Ah1IZ2e1h3g2f1Qz1Y1n2c1v1Kp1CX28r11X13T7R9VFx2Z2JLHNBR7R1Z12Z18N8DIHSL","Yi2gi3u1Mg1OECCE8EAM6O2I0I3O9S9MBKDK","us2ig3m18q1Ck1Ei1Ic1Ig1Mq3k2","mh2u_3w1f1s4Z3u2p1y1Pa2Lo2Jw29q21k22w2Ce18y3Sa3c1o3q1mAa4","Yp3ip3Y2BS5k1Fo1Lk2h1Y4p2g1P","up3Yf3c2X1Y1BU5y15o32U3Y17k1Di1HY2Vk1R","su4-m3g17i1Fe1Fg1Lc2j1w3X3c1Rk1Rc1H","mz3ez3m14g11g15q1BW2Ju1Lq1R-3b2s1Nk1Hi2Jw19m15g4BY15q1Fo1L","su4u_3W4p1i1Jg1Le1PY2h1o3r2","uc5cr3W3p2m1X1-1b1Y1Dq2Te1Bq1Da13k23m12m16k1Ak1GY1Ek1Q","wW4md2a13q2Fe19e1Bc1Hi1Jk1RUJMJORITAL0N3N7LDJ","6yg3u1h1q1n1W1Z1c2X3e2t2W2d2w1p1","2wy2w14s13s1B-1Js1Pc2Z1u1Vm4t2a2b1o1N","u2s_3c1b1g1X1u1Z1w1RW2Lw1Dy15Y20","yImu3k20a12q4MY6a1a1Am2Qy4y1g2O","sp2u_3a6x2y1Po1Jq1Fm19W2Bm13","ss3ew3MAO6q18U1y1Bm2Ne2Tc1Hy1b1SDc1Fo1Jo2LS5m15m10","Wf5gt3-2f1o1HY19w1DU3y15g10m14m18k1Ck1Ei1Ge1Ia1Kq1U","2gk3W2X1m1Pm1Jq1Je19g17y3B","YZ5uz3s3h1W4X1q4Nm11s10y16q2Ck1AW2Ki1Gc1Ke1Oi1W1"],["4cMSr1i1b2e1p1g1h1QPW1Po2n1W2t1W2f1o1p1e2t1UJQDM7U3U1U4S8e1E","sj12k1SY1OUUOY18G6O8k11a1BY1","gq14u2y1SOKMGQCS8S2U","gb1WLSEUGm2u1m2o1Y1EO2","yZ2a9c2HY27Y22g14M4U8SAW1GMCEAGIEK6G","yf2Y6m15g11y10m14S4O6Y2SI4","kr2s5a14y15s17U0U2e1C","6cW1c1Rg1X1Y5t4","cJqPy19g13i31a14","mp2WQi1Je1Di1Hm3d1m19k25I1","m8YX1q1Fs19g13g10e16g1Ac1EW1ISMMSIc18Y11U9SFQRM","sI-v1DJ9R1T6RCRITQPSN","oTur19E1O4IAMGGKEMCS8U6U0a11S3U7S7SDUH","-i1Yb1-1Z1m1Ni1J-1Nc1Bg19g3J","ez1ud1i1FU5a11S6Y1GEA8AAK2C1C","yY4aEm4v5m1p1w1r1W2r1s1Z1q1Tk2Z1","W7WW2i1RW1Ha3f1w1Fc2Ds17","qf1Wv1QDI7M3a15y11q26","cw2Ym1T1X1BPBTLFH9L3L2N6NGVGNQPSNY1Lc1Jm1N","wJgf2W2X1G3I3O1Y20I4M8","gr2kt1O2I0u2Do1Jc2Z1","u_1u-1RKRQPUTe1Ne1DS3G2O","i-1uY2CMCKECKCSCY1Aa16U0","ou2ob2m12s16q1Ak3Se2A","WW3mk1Cv16FINSNW1FY19U1y12","qW3kRa13W4Te17m17y11U5w1Do1H","Wd4mFY2Va4p2-2p1Y2TY5_1c2X1Y19q23o2D","ck3gm1k2Ro2Ju2Dq25y12q2Cq1Aq3Ss1Am16g14y11a11e17","gf4gg1o36y13e29w1Bq1Dq1H","-a2uk2m2Qm18g12a11S5O5c1JY1Ls3b3Y1Pw2v1c1H","-t2gm2c2h1i1LM7M5g13O2O4MAECCE6G0I5I","wz2im25A1C0OAKIIQCU6U0a15Y1Bg1Nc1Rq2Z2c1Ry2v1QBUB","ay3YQs4h1s3j1","uW4eW1SBO3a12S6MAKEEIES","-k4qq1m18m14U0g13k17Y2BY3Pu1J","oz4mIs2d1m2Tg2Jq2Bm11g10w26-2Ig2Me1Gc1Ia2c1c1Sc1UW1SQQMQUe1MY1IW1Ic1Gi18U2O","Wn1em2k3-1c1Ic1Gq1Ck28a14i2Ma2K","oe1sW3KEMAM6U6U4a10a13Y13o2Jm2Ry2h1q2j1","sf3up2M3O0U6O8KCi2w1u1Y1","-X4go2k1Bg15m10e16w1G-1Om1Ow1Y1","gg5iOo1Y1MKc1c1e1q1EQAS6U4m1","yn5eY1DABE7G1I8GCEE8I4I3G9CD6F2B5F9FBB","Yo1ca3Z18n2Cr10f11f17j1Fb1HTJTRJTDP5Z12Z14H8LKTOP","Yg3ux2s10e28q1Co1Ii1Kg1O-3y2UKw1Ue1Gw1Gm16m12k15","sp4ep2BB7F3H0H4HALADGHE9MBM9S7O5U1y12","gp5ux2RAB6BCFO9U1S8UCKOK","yq4us1w1Ge2Ao38Y20e25q17o2Lk1Fu1Lw1Vm1X1i1d1W1Z1Mf16H4H0H1F","gq5cp1a3r2w1h1o1Vi1Lc1Da17g13","eu5ed1OZ1SVOPW1RW1PY1NW1HY1D","-c1qp3k17q1D-1Lk2X1","Wt1ov3FHHV5R1T4Z1ARGPKL","wY2mv3NHJLBJ9R3T2NARERILMJQFS9a17U1S6M8","gZ3uj3u3a2c2Y1-1Oe1CU6y14W26","wY4ej3-1b1q1Pu1LW2Hc2Fe29g10Y26","or4ub3W2CU0Y17y2Ti2F","yi4cb2k4v2a2b1q1Ry1Ru1Lq1HW2F","qd5Yz2g13q1Di1Hu2d1u1Jq1Bm11a14a1AQCIGCE6A6O1C1A5C78","wq5yo2k15g11g10m18m1Ac1Ee1Gm1O","wv56a2a1g1QSKq1g1","us3mz1a13U0O4M8GA88a1m1OQ","w_3mw17G7O3O0O2I4G6IAEGIOKOEMAI6I2O1I3","eo5mv1q1Fy1Pq1Dw1VO7G3a11s16g18c1E","4ms3a2p1y1b1e2V-1Li2Fw2Bg11W24m10","ob2u_3-1NY2Rw2j1","es1az3c3Gu3Au31i37","ae3u_3w2b1e1BY17g17a11g10a14","au3wr3Y1Da1HQFOHW1Ps2r2o1f1","mr4Wi3L9H1H0L4B6DALK7G7I3S2U8OEQKMMISEW1Eg18a14","6cb3s1Ro1X1q1d1i2Z2","4gv2s14s13q19w1Fq1Hy1Pw1RW3p1","iIw_3e1Rc1Jk3l1i1Fg19Y15g13","iUu_3Y2Nc2Jg17w15","sy2u_3Y3x1QDc1Fe1P","qa5u_3a3Ja13g10g12g14U6e1C","gh3ol2U0U6QCOIKMCS6M0U","YW4ei2Y3k1e1Gi2IS4U0s13U5M7e2Ta2d1","-a2Yp39E9G7S0C2I6I8GAEECUKc1Gm18","6yh2o1Jq1Re1Rs1d1s1j1Y1Pu1X1-1X1k1HW2FW27y13"],["4k9Y1BS9i1LUHUJy2h2e2t1y1d1k2h1","2e4a19W1Fo4f3","YW1s6y1d1i1HS9U5y15U0U4U4M8SAKCKEII","eUy1i1HO5W32","mg1a9BC7G1I2I6IEIECKCO8S6U4U0U0a15c2D","qh1eJy17w1Dm2Ng3f1QDk1Rm2r1u1Z1c3x1","am1aCu2Z1-2L","uu12W2g1KGGGQY1GQ6M0I","uMqKq1Dq19g13s11s14y18q1Cq1G","i_1mEIDMBM7O1U2y1Cm12I2SAOI888GAS","gd2w9y16q1CSCKCKECCCE8G8G2I3OPs1","iz1g9c5_3k2t1q1Vq1TW3l1","kx24W2W1o1Y1QMc2Y2q1g1k1Qu1Mg1Ag14a11S5QDIFCL290B","ig3a3OFSBU3S4Y1CW1IKMEQ8O0U5S9SJc1JURURO","6sc1y2j1i2X1i2Lc2B","mEeNs1Z1w1Vy1R-1L","sMoNm15a10e12g18Y1ASAe2i1","4yz1W1b1g2Z3e1j1u1r1-1j1e1Ra1Ly2h1g3f1e1Ba15","sIsi1s2Nw2Vm3h1u1N","gY1mh1q2Z1w2h1m2h1a2d1","yU-f1g1La1NW2h1Y2p1a3r2c3b3a2v1","un1YX1W2X1c4X2c3b1-2Hw2BW31m14o2Au2I","Wx1oNy11m12S6k1E","Yd2qOs1Po1Jm19c27I3M9","yq2yNs3v1o3Z2g4z1-1Lo1Fm19-2D","yq36USKOAG6M2U1O7MHW1","2ij1o3t2OH-1Z1M9O7","mGwRg19g15a10Y12g18Y1CSCa1K","uW1qm1c1UOQEQAa12I1I9SFONK","mY1gk1o38U0Y15","af1kj1k1Di1Hy1Ta4d2w1Ry1Rq1Jm2Ni2Dy15s16","-NkZ1KMECGAG6a18s18Y10U1","iSeZ1795F5R2TAZ1EPORQLW1HY1DY19Y15a13U0a14e4MO2O3","gq2gb1m4_2Y3x1q1R","cr3WBm5d3W7r4a1LW2X1u2b1","WW1gX18FEBE9O7O1O2M4a1C","oe1um1w1Eg14m11e19o1Ho1Na1Jm2p1m1Rm1Jm1Bm13O0S4a1Au2c1Y1As1Am12U3Y17Y19SBu1Na3t1","Yb1i_1U6U4a10a11m15Y15s2P-1Pw1Rq1Vq3f2a1Lo1L","sVar19DJBN7N1H2L8JEHGDI9M5O1I2O8MAMEK","wc1Wp1m1s1ECKEQEM8W2C","me2kc1k1Ge1Ag16a11Y17Y1Bs1Pk1R","qh2-X1q1Ea14Y21w1B","oz2mb1e19s17m15g10y14m16q1Ac2I","ib3cX1i2Hq4h1u3d1","mu3q4Mf1MTURu1j1","wGmd2i1LM5O5O1U0y16","eO-h2W1PUJi1Lc1Dk1Bg15a11Y22","ah2wl1k1DY17g11m14U4S8-2g1i1Ig18m14O1S5q1FM9KDIFCB","-d2oX2g1Jg2d1e1Fe1B","wp1mg2i2GY28k22Y21Y27c2Fq1Fs1N","YX3iTW2Fc2Fk2Dm3Hc2Dw3Z1w2T","we4a9q1n1k1b1s1d1c2h1W2X1Y2V-2b1k1B","sW5e4U7i1HS7g11m14","uY2ar1q2Va2Ha15k5B","e-2mq1e5d3c2Z1u3t1","-f3Wj1M5o1Jk1Dy1Tk1DM7","km1eb2k1Ag14a10a15Y17k1FW1FUL","ep1ok2i3e1q1EW2A","kW2sx2W2j1i2l1w1Vy1Ru1Lo1Fi2HY29i35a12a16Y16a1AY4g1y2Sk2Ey12","eZ3-i28E8O2G0I5I7G9EHI","gj2um2q1Fm1Nu1b1W3l2i1Vq1RY1DY1Bq19s11s14s3Is14U3a13a3L","cZ2eh2-1Nw1Vi1Tc4b3q1Vm1L-1Nc2FY25U2U2","ij2wg2i2X1y2v1c1JY2Pe19","Wc4eNk4X2","gi4kPW1v1a1l1SVc1b1y1n1u2z1s2r1o2d1-2b1","os4Yp1-1Lw2Z1i3p1q1Ry1d1g1X1g1f1e1j1Qb1Qt1Mt16R4N2l17r1Dj1Nf1","uo5uNUIUKY1Qe1Y1IIIOSk1GW1AS8S4U1I3IPm1","mQgl2k27W30-26s18m1AS8u1Ke2W1w1W1c1SQQOQKUGQCS8S6U2U1M5U9SFQHOLKPGLA","ut1Yw2DH7L1N6TCJMLKBU7","gz1kX3m5x2i2X1k1Fw1Fq19g15c37","if2iw2Y17a15k23g12Y28g12e18","sX3qy2o2X1g2NY2Bq25Y22W2Eu1Iy1U","uk4yz2o1Hu2N-1Ji3d1g1Lq1Vm1X1q1d1","sq4wn28LADEBM7O3O4M6MECCAG4G4O1I5O7GDK","yi4sQ5U1O2s14M6OKi1OY1Y1W1g1Qo1K","ue4sY1Pp23H0H6Z1AX1GX1KZ1","yz4-Ak3X1e19g3Fy17w23m12W3Ac2Eq1E-1Mk2Y1q1Ua2m1o1g1k1m1w1c2","sb3kv1W2Cq3W1k1Aa14g12a10U3W2HY2Rc2X1e3x1W2X1s1Nk1D","YDsx2k2t1W2h1-2r1W2Vg2T-1Jc2Fe27e21k26w1Ea2OW2Uo1Y1MKGIEKCK","ed1y_27F3H2T4F8FCFCBG7C3I1I4G6A6CC6C","YUax2w1n1i1To1Nq1F","WY1od3e1Y1o1Y1w1W1o1MW2Ic2Ee2Ac22","ep1ad3M5k1Hq4z1-1L","yl1kn3q7t4m1Ps1Nq1Hk19e27y10a14Y18a18Y1CW1GW1GOISMKMIOGQCS6S2O1O5O","if2yf3m16e24m10g11","gh2kc3i1JE9EBAFAL4F2H3H5H7FBBDBD9d1F","sY2wY3m14O6G6GAECAE4C","su2ud3Y3h1w3X2o1J","q_2kY3o1Li1Fq1Bm15m13m14g16e1Ea1KSMOY18G6I2I0I9S7G7898F8","yl3-z2u1Oi1UQQAE8G6O4O0O1M5O9MBKDK","qf3wa3F4F8FABEBK5I1I2I4G6GAGGIECG8i1K","mz3g_2g12a11U5S7Y1FUJw2Z2M9O7I1G0I4C6EA886A4C","iz4wp2o2j3m1r1URk1d1m1Z1e1Pg1Ng1Ls1Nq1Jo1Fq1Fs19k17","oh4sh2Y1Bs3l1o1HW2Fy17s10Y26q1Aq3W1a16a12","su4u_2w10m16m1Ae3U","W-4u-2Y3Qg2Qa3g1u5s2m2Uc2I","-w5sX3M5UJQPGNCR6Z11Z17R","Yr5Yd3-2Lq17g13a10g10k28","w_4ct2u1j1-2n2Y2p1y1f1Y2d1a2Z1u1Ns2Ro2H","wp5gd2m11s12s16k1Ak1Ei1Ic1Kq1U","st4WW1DHBJ7N3N0N4R8TCREPKRKNOPOJSLe1PW1F","cq5a5g14W2Cq1Gu1Ma1Ka1Mo2c2","qx3yx1c1d1IDKBq3r1S7q1F","ez4u-1q1Ha6r1a2Nu1Lc1Hk1Pu1Z1","ei5mj10B4H69CBEBG7I5I1I0G4I8E8ECCE8G4A","qt5ok1q2r2o1h1UHc1JQBU7","qW1yw2RUNY1Jc1BY17a13e12g16g1Ae1EY1Kc1KUSUW1SY1Ok1S","ud2yo3H4FA787G3I4I6GAEECGAY1AO2O0g17","em2wi3Y2c1-3-2QEMA","wo2qt3W2X1-1Pe2NW2HY29Y25Y20e24","Yi3mh3s14s15q1Du1N","gu2cf3m11g16-2Mq1Gc1Eq2a1q1Ua2a1o2c1a2Mc2Es14e22s11m13s19e1B-1Ly1P","mn3qi3a15a17i2X1Y1B","-m3wb2c2VU7O0I2G4y1SY1Ay10m14u3C","cx3gg2EAEAQg1GGMMUKCCAG4I","-Y4qf2g11a13Y17e1BY1Bi1JY2f1","y_4iY2I1O0y12y16O4-1Kq1E","s_4ob3g19Y13g10a14","oY5ij3k2t1OFSDu1Ju2La2J","sr5qs2S8M8MCEAIGCEAGAK","aY4m-3g10m15c2DW2Ju1Ls1Pw2l1o1VQDa2Pg2N","Wq4u_3c1Hc3b1m1Ls1Py1d1o1X1k1b1Y6n5W4j3g1X1e1Pg1Ng1L","W_4ep3s2t1o5Z4y1d1e2f1","an5yi3u1JW2FY2By13s12w16s1Eu1K","Yu5yi2s10s18o2KM8W1I","-a4o-1ADEBG7O1O2M8MAIECEAG6M2I0I5O7MDK","ku5mn1-1Lo2Jg13m12","4-z3a1Ve2r1y1d1w1VW2T-1Nw1Hw1Bk27e21Y22Y26o2Eo2Ka2Kq2Y1","se1st3a7w2w1Gq1Gc2C","co2sq3CD8F6H4L2N0H3H5H","ul2s_3s3z1o3X2w1Vi3n1M7O5","-f3ir3Y2Si2a1c7s3","gX5qf3QX1GFULQDM7O3U1U4","--3-x3w1D-1Ny1Rc3p1y1Pa2No2H","Wt5yl3w3W1o1Ii1IW2Y1","2o_2g3Nk1Fi1H","k6u_3c1b1i1Tc1Jy2h1","kb1u_3k17s15g10g12","kj4gl32U8UCQIOKEW1Gu1Oe1A","sd5qw3W3j1c3b1e3Te17m15a11a10g12g16Y18g1Cc1EY1G","-p5az3k24U6M8KCIGAG8M","kl5cv3i2Fk27Y20e2Ac2IY2Og1Os1e1","uJc8QPKDY1DM5O0U6M8QE","af1qLk1Ii1Em1EY16I2I1m17I3","6wSc3z1w2x1","-GoUq1Ce1EW1Gi1W1","iX2ah188G8U6I0I1G5C587EBCP6T3T","-X2a_1FGDS5M4U8MEKQGSC","wu4-88LIFM9O3M6EAAG2C1C","Wv1Yv23B2B29AFEBE9I5I3S0U6SAs1QI6I2O2O3M3k1F","au1yp33U2U4SASCMGIIGUI","sl4qW2SLQFQDS9o1Hq1Fa17m15","ov5iv1QBS9U3U1O0I4M8MC","wNu_3m1Pi1Jc1De1By1Bq19s13g12","ay14q1SOICEAECS","6aY3k1Bc1Fg1No1X1","qX3k1m17U0Y18k1G","2ub2i1f1c2X2QNc1R","-EYk3INEBG7I1M4MACE8M"],["2sGg1X1s2h2k1b1o1X1q2t1i4n3i1TW1HW1Fe1Ba17a11a12U6Y1AQE","2uBq2j1k2l1a5t3c2j1q1RY2Te1De1By17a11w1CY1CSCKEIEIGEKAG6G2I1I","ma1KW39m10U4g18S8SCQEQGOIKMIMEMAM8S","sZ1eAINW1X1SNQF","eb1aHY1CS6a12g10m11k29s19k1Be1Di1Hm1Pk1Pw2x1e3l2","ah2o4Y17Y27k23i38k27U0a16e1A","kf2Y3W2To1JY3Vk1B","yr24a12i2Eg1Ci1G","cg3YCo1Jq1TQNQX1CJAL4H2H0H5H5FBD","6kY1a1LY1Nu2d2q1n1-3_3","aAyUu1LW2H","s6oUm2z1q3d3g1X1","yTuKk18e1Ce1EUIOKIOCS2O","m9ul1SBo1Ne2R","YKkl1y17m13s10m14g16k1Ec1Ec1K","-Saj1g13g3H","ge1ya1u2d2q2r2u1r1-1j1y1d1i1LW1FY1Be1Be19g17g13g11","si2-Qg12m13O5g2N","yg2aPg4v1q3_1q1Vi4Z3k3z1i2Z1g2Pw1Fq19","gd3eFq1Du1J","on3o9MX1EX1Ad10Z13H5HHTPPRJRBd1BN3H0f1AX1APENIHO7M3O2C4CEIMCG6I4U1","gAcY1m11g12g16e1Ce1GUIMMGO","gEee10B4H6969A7C3A1I0","-PYX12T6REPKNW1RUJW1De1B","YDeJs2_1W1Hc1F","iCct1CJEHi1f1","yEWu14NALITMTGHIFOHQD","sLcp1c1Hq1Dg13m10","4cm1m2d2W1Re1Pg1N","o6-f1S9a15U3U2e14U6k2U","YFYf1ECEAI6G4O2O0O3G5","ij1uc1-1X1s1Nu1Na2Ne19s1Bs15w15s10m14m16m1Au1Ie1Ec1Gc2a1","wVya1Y1BOFIN8F0B","oz1-Vg12w14c3Ea3Ou3Y1","-q3eEY19U3U4SA","su3oCU4O3o1Jq1Ti1Ti1X1e1X1y1x1u1j1i1Tk2j1","2od2Y2z1w1n1w1h1o1X1W2X1c2Tw1JW2Fc29k27e20e26s18o2Iy2Sk2Q","cAaa2c2Z1W1Dk1Fq1DW29a13Y20m14","eb2ap1-2f1u1J","w_1yp1Y2x1ULk5x2q4n2o1T","Yx1eu1q2Vo4d1","-s1-p1-1Io1MO6","eo1ut1O3M7a2b1M9S7m11","ge1my1-2Z1s1TM7S7Y29","iY1yy1U1U3Y17Y1Bs1N-2t1M9S7","aRks15G1I4U6G8GGKCCECMAi1Gm18s12","eNkx1VFDB9F9J5H3H0N4H6L8FAFADEBKDQF","iZ1en1g1Y1GIAE6G4I0I3I7M9M9EDEJCPET8L4","-e1mp1u1Y1c1IU8M4s12","yu2qZ1Y2Tu1LU5k15","Yu3uFU0q1AG6W1I","gW4aFY1X1e1h1i2Z3k1t1SVe1Z1","cLiY2w16e2Cq1Ek1E","gZ1qf2s16k18m1Co1Gg2So2a1y3y1","Wl2so1M6SA-3y1SAO4q14g10m1Bo1F","-u1uz1W1PSLUJW1FY1DS7U7a13U1O0Y14U6W2Ku2c1","Yf2wz1w26U0U3","YW1o-1W3Y1q2Y1a2OY2Sk2Ue1Eg18","si1kd2u2a1u3e1","m-1Yd2a14g10m15k19","-a2Wb2O1U5Y19S9g1LW4j2c1JS9m2Ng3Dm1BM5SDc2t1KBS9","ov2q_1c1II6I2e11q2BI0m16","mu2aZ2c2Ey6y1O4O0M9QFMH","ia3ye1l11r16d1Ch1If1QLK7G5A1C0C","mZ3gc1X13f12f14Z18d1Eb1IX1MX1SNQFO9S3O4OCQKOKC","an3eUY3Pk4X1Y6X1o2Jq1Fu1Jo1Ls1P","Y-3aNk1b1-3b3","id4cEi3r2i2t1k1Vu2n1i3p1i1Hq1FW4X1m3Jk4H","yg5q3ADEBG7G5C1I2G8A6","it2mw1KDu1X1w2x1c6d4","az2ow1q1To1LW1Dw1J","yW3kt1s4h2m4j2i3n1","uk3ei1o1Jo3Z1","o_3cg1i3C","so3-j1c2De29w13Y20k26k2Aw6e1k28s12","-Z4Wh1y5W1e2CY26Y20g15e15u2Lk2Rc2Z1g1NY1Pa1TUTMRKTKZ1EX18X14Z11T7TBPFJNHL9","qh4ym1k3VW4Rq1Fq2Vy1Rg1L","mx4ei1o1Vc1Ro1h1UTQVOX1Ib1Kh1Af16d10f15f1BX1HTNRNH","ev4sV9D5F1H0H2H8N8FCJURKDMBe1Dw19","Yq1kX2W1DQFc1TY1V","sp1sa2g17Y19c1FW1Ha1NSLs2n2a1Vg1Ne1DY15a12a1AQEMK8G4C2C0C3A5A","cx1Ym2c3Eo1Ia18e1Ek16","gg2qq2w17u2Ho2Je1BSBa1JY1Pc1T","Yt2Wl2s1d1UHQDSBO5S5O1O0U4U8SAKCCEAEAM","Ya3Wn2QPe1p1OHe2f1s1Pu1Jg19","oa3yg2a14Y11a15Y19e1Ha2Z1k2X1m1X1","ov3-Vi1Jg2J","ci4-IU1M7QHKL","ib3cu1g13U0a14g18","Yf3eq1y1Ts1No1Lk1Fk1Dq1Bm17e13q21g12g16u2Gq3W1g1A","yW4sq1k3Lg13g10s12y18s1Aw1E","il4up1g11s17s19k1B","cq4ea1a16U2a11a11U5M7S9QF","-v4WY1O3S7MBIDCJ6H0H5F","mx4qOa1Li1Jq1Hq1FY15U3q22","q-4qJe2Pi2Lo2De25k22s14m18c2Em2Ou1Ou1Y1y2a2q1m1q1w1Y1o1GW1GW16O4I","og5iLi2EY3Y1","so1Yp2W2g1MAC4","ck1Yo2KEMKs1u1c1s1Mg1","ax1uy2q4v2SDe1D","ed1yW3OQUMW1Eg1Ck16m12s11m17q1Dq1Hi1Hm1Nw1VY2d1Y2h1-1j1","aa3mt2S3a19Y19e2Te19U1O2O6QC","sp3qx2w5a3i1Ku1I","-q3wv2O0M3O7QBo1X1q2Z2e1P-1Z1-1N","cg4mu2k18e1EQGQQ","ik4Ws2g1Me1Eg18g10e15k1Fa1JSN","mm4uw2q20a13Y17Y19O9QDSJ","iu4iHl1a1z1u1b1e1PW1Nm1Hq19k10m14O4O8MAMOY1GIIGg1OMAS8m16O0O1","Yy4gGq1Re2Tg2NY2Bi27e23W36k28c2Eo2Oy1OW2Y1e2i1q1e1Y1Y1e1s1","ch3ct1g12k25","yl3it1W2Ho1H","cd5qh1Y1f1Of1Qx1Iv18j12l13l19j1Fd1Nf1PVVRd1Ph1Jj1Dp17","mj5oc1Mt16N6v12f15l1Dj1Fb1LZ1","Wc5WNq1Is1S","co5mUG5C3C0C4EA886A4I","ai1ub3l12T1l19X19b1HZ1LVRHLFPBX15Z12Z16TCPGPOP","gV-X38a1AY1EY1GW1","iX1Yb3KMMKY1Oa1Oa1Ke1Gc1Ge1Cq1Em1Am3Gm12m10a13U5","uv1ob3U7S5O1O2O6G8KCII","ob2oc3U2G3C3A5A7692B0B1B9JLLVH","Wj2uc3Y2RW2X1W2h1m1b1","Wz1Ya3g15k21e15","wc2YW3m11Y14Y1CW1KCC6ACS2I0I1I5I","wY3YW3k1Ds1Bk15g10g14g18e1Ec1GUKMMKUGW16S0U5a1DS","sp4ij2X1ONQ9G7G7S0I2IASAGECOG","wY4WZ3q1Da2Na4x1e3h1","cp5uX3SAO4q16O0","WX5in2g2Z2m2X2m1Z1q1Ti2Vm2Ri2J-2H","oh5g5G8G6I0C1G7EBAF2B","wc3e-1c1JS9Y17m15","ch3-_1g18m2SQEGG","ij3k_1s45m3Hy13U2O4M6MA","gk4yr1W3Y1e6q2a2Mc2G","Wt4gu1q1Ew1EW2Cm18U2U0w29","qj5st1e2r1i2Z2a2Z2k2p2","qZ5cv1m1Ba2NW1Bc1Ju1X1e1Ri1d1Y1X1QX1GVAX12T5X19L9795B391","Wr5ii1QX2Mf1","Wp5en1q1f2i3j5Sb1MRi1f1q1d1q1To1J","sI-x2X1o1Lg1Ho17m11U2U8s18Y18M8GCE","sLy_2Lg1BY13U2O","sLu-2Or1KTo2t2OHa1N","iJow2g1VY2f1g1LY2T","cRen3-2s1k9q4","ce1ar3m15k19q1Fo1Jc1Ha1Je5h3e2d1i1Lc1Fk1Fe1Bk17s13g10g14m1Ak1Ei1Ka1K","au1-n3g2n1q1Re1FY19e19a15U0U2a16e18a1CW1EQEKE","um2qg3y12s16w1Ga2Oi1Kk1Qy3q2a1M","iZ3mm3s1Qa2Oa2Mc2G","aa3uq3g18e18m2Q","cx3eg3W2Dm2Pi5b2-1La2Pw2Ts1Dq17y11q21W36Y20s13q27","sW4yh3w3p1i1Fk1Dw1Dy19m15s13","qo4qe3Y1AY1EQEOIGICM4M0I","ut4il3M9E9CBEJAL8N0H1L3N5HBJBDFFJDPFRB","gZ4ai2w1Gk14k20y17","yn4md2a3d1o1H","mr4WY2e2f1c1Ji1H-1L","Yt4wa2m2LU5a11","kZ5u-1k27g10U4Y16a1AY1Cc1I","ey4qa2g2MW3a1","wd5Yy2c5p2Y2Rk1De17g11a12g18c1GUKECAEAG6G6a10I1C5A9G","gf5gu2g1Z1y1v1","qj5mr2-1b1W2T","mq5cq2m13g12k16s1Ei1Gi1MY1Mm1a1","Wv5at2g1MY1QMS8G8O4g10G1I5IBM9EFILKJCLAX1CN4N0N1L5L9F9FF9F5F0N4N8F","gj4kz3w1Dk1F","op4sx3w3_1","ku4gv3s2r1m2r1-3Z3","ol5mo2a1Ve1p1KLSLc1L","-o5om2g1X1a1Nc1Fk1B","qy5aa2k1Es1O","-q5wn2u2Hg13g10g14q18a1Ai1G","yp54g4k1c1Gc1Ig1Oe1Qq2a2","as3oY2s10w1Ak1Ei2a1k1IW2EO2O0e15U5Y1DUHOJILER6L","sz3eX2a1Kk1Es18O0O3","Ya4-_17F3F0H6H8FGHKDM9M5U3U1O2U6S8SEKC","uo5iu1o4p2i1Hq1Fm17m10e16e1E","cE-f3g3Iw1I","iDWW3La19M5S3g10a16a18SEK","4yu3q2h2i1Va1Lq1Ro1Le1Dq1D","mY1su3Y5k2y1SY5W2-4w1","ui2sx3w3Z2w1T","gi2mt3q1Fc1FKDKDGHCD","gb2oz3k19k1Do1HY2T","oy1eq3W1k2Sk1","Wp3g-3e18g1As2S","ms3kx3-2e1e3W1","aq3md3q1d1IFEHCR2T3NFPRT","sp3ug3c2Z1e1BU3O0O4S6","ws3sc3Y1Bs19e1DG3g47U3U5","io4ij37U0I4I6G8GCEEAa1Mk1Gm16m10e17g19-1Lm1Lg2f1y3p2-1b1","cz3o-3Y3Se1A","ot4mt3U3Y19Y1BQD","kz4u_3o4r1","yW5Yz3c4Z2o4n2i2Z1y1Nk1Dy1Dk17","sh4mY2ER8R0T7RFPNJNDX1B","4se3W1HUJW1PW1R","6si3e1Rk2t1c1TGHINi1p2q1n2k1r1k1l1","6Wx2s16s13w1BW2Jy1Pc2X1k6v3","Y8gz2u4z2-4Z3a3t1i2V","8w_3KNGHk1b1k2r1k1RW1Fg2Rg2Lw2Du29","wt2u_3i2d1i4X2q1Hg2L","sy5mq3g1Ou1a1","4gm3m1Pa1TMBM9Y17","c6aj3Y1Bs15i2F","q5yf3a2Ns19","oa5c-3g2JY29s13s12W2Cw1Gy1Se1S","-n5qx3g4CS6UAs1Ok1SMKIW1","u3kJSb1Y2j2a1Vc1R","oEaAW1RKBU7S0","Wn16k1QOIQQMUCS4S0O9Y1","au1q1e1QOKMSCQ4I2I1U9M5ADC","ka1wLMCEACEAE8G4C0I3C","qd2i7e13e23a12g16m1CW1Cc1KEC88","-v2iMm1JW2Hg17o2B","ue4Y4m1Z1Y1N-1b1s1P","mKqg2G1a14I1U3a17","Wz1aZ24OCSIOOI","WX3-k1Mh1GNi1d1Y1N","oa3cj1CPA787I5Y19W1FS9","qz2mQg14s19M9q1TG5O3","il4sCULKBS9U5","qe3uo2Y1DS7U3O4M8KEGIGO","WY4om2M7G3g13U4w2Ea14","wX4-p2e19g13m10m18k1Co1Ic1Kk1S","qb5wq1m2d1g1N-2X2a1V","iw4md3o1X1s1P","yz3Yx1DS7S0U4UEQKOOIQC","e9-l3Y4D","kw1i_3s1As10e10a4Ju2J","ej3u_3Y1BY19g17g13","-s3iq3e1Fq1Re1R-2f2","ik4-k34NALCLGHEBKBM7O7","sm3ug25A9Gn1g17A3A1I4IAEKO","W5oh2e1Z1a3z2W1Pa1Nk1Po1Lk1Dy19","4k2Y1Fq2t1","oe1qCGIOIW1IS8Y18a12a10g15","WMqIq1BY25m11Y24y18q1Cc2Ia2O","-Z2c2g3X2","me3-X1g15w1Dq4j1o4d1","kl2oj1e20a14U8","aZ5W66BADA5A5C1C0C2G8","ko4YGMBi1Te1P","mu4sx2c2Hi1Hs1Rg2n1","Yu4al2g12U8OGKM","Wf4ov2U2M6M8GACEAM2I3I","Wn4ih2k1De1BY17a13a10g12g16g18","wu5aZ3U7s11S7m1PW2h1","Wg5in2QNOHY2f1w1V","-w5mi1a1Lc1He1De17","gi4qx1SEOGW1Qa1W1","ow5Ww1I1I0SAQGY1W1g1O","iY3Y3g13O0S6U8","ic1cAAJGJIFKBM7O3I0O4","cZ3s4O6q1CI6o1W1MA","cJcy1q10m14w2EW2E","gi1sj2m1Og2g1","iY2cW25G2I4IAEECG8O6U2O0O3S7S9o1Lo2l1","-s4Yf1e1Fc1Ha1LY1LSNQNORKRIVAR8T2T3R9NDHHF","qc4yZ3q1Ti1Ls4z1","gY4-y15I5G0I2C6CAEMK","g8wGKLIFQBO7","gx4ef36F8FCDCBa1Nc1F","Yx4gk2y16O0I1G5G7MBMJ","oy2s7e19O0C4A8886I","cc3iBs12s13","it2qPM9O1O0g18","qs2wRY1X1G9C1C0G8A6AE","ab3eY2GQCCg1MEC886I"]],"cloud":[["cK-8ABKDE7O5G1O2UA","cRy7M3W10UAMC","mBeE1F0F2F6D8DGHE9E5G3G1G2E4G6IEAE8E","yY1iBKFE5G5G1G2G2E8E8CAAC8E6G2G0G1G","cHwD3V4VCRADGFC9MBW15W10UA","-S-8UBG1O0W18E6KCIGACCM6E6W10G3O","uLoD3V2V8TGRMNQHUBW13W14UAQGOMIQ8O4E2W15W1","k6kIKFK9O5O2O6KCIICK","g2wM1F2NALABC9MBG1G0","cBmJQ0E6E8IG8E8M2O3G","-4gM1N0N8NCJMNMBM5O3W16MAKEEKCK6O2O5O","Wx1uFIFE9M7G1G0O4G6E8","i_1oFOLM9O3O1U8MCIEGK","Wq1sK1F0F6NCLIFK9G3G1O6E6EA","cd2uHC9E5O5G2G2MAIGAC8G4E0G1O","WY2yGC9E5G5O1G0G4E6E6EAACAE6E6G2G0G5M","eu1aK1V4VGRMNSFU5O0W18","sx1eK3N0N6NGRGFKDM9W13O2M8MCMMCMAU0O3O","qt2m7IDM9G1O0M8KCIIAM","yx2W9G5O1M6MCEI8G4O1G","Yo2oB1N4NCJIHK9O3O2MA","yr2iB3N2N8LCLIFE7M9O1O2M8KCCCCK8M4O3O","ug3yFE9KBM9O3G0O4M8KC","-l3qFQHSDW15W12W18SGMMIQ","ou3aISFW13W12G6KCOMES6M2G3W1","WY3wL5V6VCRMNKDE5W17W12UC","Yq3yGW15W12UAQIMQ8E8M4W13W1","oc3mL3N1N4N4F8DCJGHKDKBO5O3G2O4M8KCEA","si3iL5V2V8VGRMNSHU9W15W14UASGMMIS8M4G2W15W1","Yq3iY18DEHQLSDW15W12W1ASGGGAC","ax3YY1KPQHUBW13W14UCQIKQ","ah3id13F0F4F4F8DABCBC7E7G3G1G0O6E8E8","gd4kZ1O5G2G2M8EACAEKAM4E2G3O","-l3Yd13V6TETMNQHW17W10U8","yW4YZ1IFE7M9O3G1O4O6E8KECAEKAM8M2G0G3O","Wq3Yd13N0N2N6FALABGHC9MBM7G1O1O4G4E8KC","gv3-c15V4VATIRMLSFO7U1W14O8QGOOGQ8W12W13U","uBaf2Y1Na1De13e14c1EKEIGQW1Ga1","Kym23V4VCTKPQJSBW13O2G4","qKYi2E3O1W12UCQIKQES4G2O3U","qDyf2O7M5O0O2O4MAMAIGIGEKCK8O4O2O1O3M","o5em27b12d1Cd1IX1STY1La1De15e14c1EY1MSSKa1Cc12e15c1","gr5ew1SBO5W10O6UCOKKQCM","ij5uW23L0F8VGROLSDW15W12UC","qx5ky1U5W10W1CQIKOCU6W15U","io5aW23F1N4V4D8NIPABIFSFUBW13O2G2UCSGIGACEK8E8U4W11O3G"],[],[],[]],"bub":"Iyq1C8qz1I8Ze1ACbMI4yY1MGlFG6Wg1Q6f1A2xx164cCA0o8G6_LS4aa1E2vLKUo6M8b8W14mNA6ZPC0wn1i18j-1a1Eeb1CAbGUAt6AAWN64pOa12r1C2Yq1A4_m16Es5I2rNE0qO64iNGIiHi1Arm1C0k6E2f8Y14YN60th1C2ak1CCxQA0mh164ns1CGh8G1WME2m6G0of1E6dPa10cJQA_1SAnz16Asx1O6zd1k1Cmc1G0o2A4a3I4tW2UAcIU1-d1EMuSCEZVECrt1A2X1I2wIEG-o1Y1Co18OjW2EIm-1CEp-1EAal2CUZX2M2oZ2AY1_t3EAsq1G8ZG86il2W1Mg1AESEAx2A6tKO2k8IGp5Y2Io2A1uGi14xLAAyB6Adt2C8sh280u4G4fAM2uECCvq2C2-X362xOa24iDY16_c2c16f7A1u3EAgRE0ya1W10q1A0kJK2jII0W96CzGA6pc2IGid1G1qSW22W7A3u5o1Cx9E3gGO6vLE0qVECbE8KtUC0wi1A4hW3W10et2EIff2E0ePK4tb1A4wn1G4qa1C4nNa11s1C1YGa16v1C0m38Aro2C6Wt2A8hm1O2kBG6eb166l4M2Zh1A0ie18Ek1E0jIA4dPC8sNU4WJEIzUW1AlAc1AYk16ElOK4eMw16k2C4vZ1AGXBC8uLEErr1A2yV60Wb1GAxPc10-Z1Y16l164ph1q1G-164Yf1M0U68i2AEfi1CEse18AdX1Y1Mb8Y18qh1Y24bg1Ac1f2A1q9SSka1A4di1m18a7AGga1MEhw1K4qGC6u6Y14cY1ACz9C6tb1C1s4C4aA60qX1GGfg1Y1Ea784ZDC0ub1C8jNQ4yX1CIg6E4js1E0yl168ZAK4vo2C0op1K6if168xW1G2S80uc1E6ls1IIXj1G4-y1GCl8G2aUQ2cHQMvs1W16sa16Am180Zp2OMT66qk1C2vi1A6an2W1M-Hw1Eda3a1Aqi1i12y9I0kRA4QCGh7S6hr2C4Yq288hf2C0oe2A8fII2uQS4d9E0x3C6-TQ2k1C4lk3O0iB82ci1A4vj1e11oc2KAYW1g18lUQ6w2g12rUc14YT62q8G8ny2UGkp2C4nLG4gMA4w7E6ha2A8_MC0cr1IGub1C2p6SC_p2C3wy1K6x-1g12Z2G0ou1IAyb1ACwNA8f-1E0qz16Epx2OGac1E2bz1I4i-1C8qq1U6hx28CPGQE80on1CAgg1ICXz2SGep1Kc1uf1a14l66C_s2M0qf1E0uh1c1CXX1c10YVA1a4I6W1C2pY166gZ1AKbv2E1yr1C6Ye1G2jv1M4um18Ijn160y1EAku1C8_y1E2-JY12zE8AsGGGmd1AKrf1AEoTKY1tRu16uRACXp2Ca16G0uu1Cc1xf1C0-X1G6jm1I2mt1Y1Upf1KIqIE4XW1O6yl1a12tb1E2aj1ICXs18CuAi1Agh1AEf6CEXm1Y1W1kk1s12xi1G2y8O8p980qj2E0g9ACvt2C4at2CAXi264uX1A6lY1E0Wb2K4y6I4dv26Cco1A6pj1k12k8A0kq1O0eIO4np2A0gn1C6ec1SEZ2Y18ha2E4_GG8w5A2Wn28Avy28G-c2c16ze2C1Y8I1W5O0kBO8hNIIkc2ACpm164l9E4_CI4R61yg2IGZX2AAc4A8ww1g10w1A6ro1a12vNM8e7C6r8C2WFG0c-1U4l1AE_m1G6ak1C4de2C0aRECeo160q1C8b284li26GWBCCkY2Q6Zu1E2sn1G8ZW2A1qv1G8lr1EOjMC3s_1A0kOEAfX264ay1A2Zg2KEcEA0oe1EKiAE6m9Q2ry1C0ye180qL82hk2i1Aku18UgNAC_CI0iBc1Ebk2C2uX2G6kOEChDA4oCAEth26Aqi2M4rCKc1BC6oCO6f1CQm2ICjz2M0gLEAhM80aI86oy26Knu2I4hO82g3A2W-2G6v2W2Kg260yLUGp-2M1Wa2ACq5O8j18Gnv1a18la1K0cW382mKE4lQU4oOg16xHA4NC8tg2U4ZL6M4C4av2GCgNS0w2C6zIa1MZ7E0ra2Q6Yj260YE60o2UMt1G4nNC8W9M6xj2A0ez2A2ve1EAmf1A6ZFA6p188bj2I1yq266Zc260il264hG8SY1S0aDw12x6CCnz1CMwz1E8X-1EEu6E6mn1I6oB86ts2A0en2I8n-1ICm_164y5U6lCCa18C6nv1Y12W_1k1A_n280av2Ii1b5SGo5A8nd2c14aW2MOy76Gdd2A1w-1CUh-1AGyW2e28rY2k1c1ib2G0_r1EMms164lb28KeX2G2Y1C6fZ2So1mn1SAaIC6tZ2EIae1AKZe1CImc286lc260se1W14jY2Ai1-Y2CIoSE0b3UGhs2K2gx1k1GaQ66ty2K6yW2CMwQSSpy2W14kZ166UGAvb1AMac1A2rTGQz7Y1Ap1C1w964yt2G8r6CAxn2G3Yr2s2It_2A6-b1O1Yz1C4j_2C4WX2M0wNIEc662xY3E2Y2i10i8MAoR6Auc184b8CKXx1E8eSQ1ot1i14vOC2uMI6dZ1A8xr1EMsu28EJC6o3AAe2s16hw1S2ms1c16jHG2pJC1aZ1E4s3A0by28MJCAor1K3g7G4XX2I4uf188et1Q4vy288cv2a11Y2E4js1O4rf16Cq4C1az1I4sY1EKhw181cFQ8mg1K0Y162x4K2qECAzHY14_a2EAoIM2ew1E6zY1U4h8A2tv1C0qZ2E6eg1A4jr2E1YW1SOi8G1eCE6Xr181uw1A0m9O4cHI8_X2KArGC6mSOAZUa1AzMS0Yh3G2hHI6t966bc1MEpHC4kp2A2rRE4s9C6tv2AIog1G1s8I2ct1a12Xp2OEiu1ICdq2C6et1C2t7AKpJEG-n2U6xt1C4WUW18nq2C4ug1GSde184mPC6mn2Q4rh3C6qo2I6rf1QCzi1EEam384hPA2Xf182sX2Ee1nY2a1Cbg1CKsZ3AQJGEb2AGa1M4h4A8rb1E8zDY1Aap1E8_X3G2ar2A2eFq11g2AElZ3C2yf1MCjj181cz1Q8YOE6re1A6-2I4Wp1a1ArW3o14ow1AGyd1E4na3ACer2a14mEC8vb1g1CwLCAbp2W11gj1g26jh1ECb382ws2A8lMKEdz1C1gy1AAdJA1gII4u2AQmJW24nM8UtHi12i2O2eHu16eIEErd1A2sd288fm1AGwl1E8fTC4vIC4YHc14Zc1G2dg1C4l3E2Wi1Y11mKA2sn1EMlW3K8uOE0cNY1Cil1K4fX1E0c4C4nq261Wi1EEkZ1CIpl2G0cj1E0ua286r-2SEoz2S4hy2A0ew1E6kCEAp8C4Zl2CKsk262yUC6Xg2A2kq1M4Zd2Y12iz181WUMCvW1g10W2C2Xx182sa264fq1G1me286fIC0cKCQhi2A1qq288lp2K2od1M4aEY16bb2Y18kv2g14rt2AAgq1C0-GM6xb262yAEAhV66iX1i14uv1C8aGG2vh3C0WKC4-3A4x1c12oX3I2x9CGrj366X2q1IaQUCYAI0Ys2M2fY3E2os2m1KXf386ed3A8lo2C1-W3E4fs2C6xUEAb5UAwk3E4Z1A4j1Q4hk2A2m5Q6ct2C0dr3G8iVEEda1I2YUI0d1G0w4EEWi2c1Khj3G2m5Oa1X5CIoj3U2pd3KAr5CCmk36S_j38Am6M2ad3Qg1zb3EMQC","honu":[742,694,197],"you":[905,452],"cg":[7,4,7,4,7,8,5,4]}</script><!--/ISLES--></div>
+</section>
+<script>
+/* The intro's picture: Aaron's ink drawing of the islands, drawn as continuous lines (see the .isles note in the CSS).
+   How it works: once per resize, every baked current is laid out at the size of the box and cut into a chain of
+   vertices a few pixels apart. Each vertex has a rest position and a normal (the side of its line). The cursor
+   pushes the vertices near it out along that normal, away from itself, and a spring with a little neighbour
+   coupling carries them there and back, so a line bows round the cursor like water round a finger. Bubbles,
+   clouds and the honu ride the water as small bodies. The land is drawn once into its own bitmap and never moves.
+   Frames run only while something is moving; at rest the picture asks for none. */
+(function () {
+  const host = document.querySelector('.isles'); if (!host) return;
+  const cv = host.querySelector('canvas'), blob = host.querySelector('.isles-data');
+  const ctx = cv && cv.getContext && cv.getContext('2d'); if (!ctx || !blob) return;
+  const D = JSON.parse(blob.textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), darkOS = matchMedia('(prefers-color-scheme: dark)');
+  const TEST = /(^|[#&])test\b/.test(location.hash);
+
+  /* the look, in CSS pixels (z scales most of them with the drawing, k with the box) */
+  const STEP = 6.5;                       // vertex spacing along a current
+  const CUT = 8;                          // the closest two currents may sit; finer levels join as the picture grows
+  const WEIGHT = 1;                       // a current's stroke at full weight; its ends taper
+  const CLEAR = 3;                        // still water keeps this far off a coast
+  const EDGE = 30;                        // the picture fades out over this distance from its edges
+  const PART = 18, REACH = 64;            // the cursor clears this much at its centre and reaches this far
+  const KEEP = 4.2;                       // pushed water stays at least this far off a coast
+  const LIFE = 950;                       // ms for the wake behind the cursor to close
+  const STIFF = 150, DAMP = 17.5;         // the spring that carries each vertex to where it should be
+  const COUPLE = 60;                      // how hard a vertex follows its neighbours, so a line bends, never kinks
+
+  const DIG = new Int8Array(128); '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'.split('').forEach((c, i) => { DIG[c.charCodeAt(0)] = i; });
+  function ints(str) {
+    const out = [];
+    for (let i = 0; i < str.length;) {
+      let v = 0, sh = 0, c;
+      do { c = DIG[str.charCodeAt(i++)]; v += (c & 31) * Math.pow(2, sh); sh += 5; } while (c & 32);
+      out.push(v % 2 ? -(v + 1) / 2 : v / 2);
+    }
+    return out;
+  }
+  function line(str) {
+    const v = ints(str), out = new Float32Array(v.length); let x = 0, y = 0;
+    for (let i = 0; i < v.length; i += 2) { x += v[i]; y += v[i + 1]; out[i] = x * D.q; out[i + 1] = y * D.q; }
+    return out;
+  }
+  const CUR = D.cur.map(L => L.map(line)), CLOUD = D.cloud[0].map(line), COAST = D.isles.map(line);
+  const BUB = []; { const v = ints(D.bub); let x = 0, y = 0; for (let i = 0; i < v.length; i += 3) { x += v[i]; y += v[i + 1]; BUB.push(x * D.q, y * D.q, v[i + 2] * D.q); } }
+  const CG = D.cg || [CLOUD.length];
+
+  let W = 0, H = 0, dpr = 1, z = 1, k = 1, s = 1, ox = 0, oy = 0;
+  /* vertices: rest (RX, RY), normal (NX, NY), offset (DX, DY), speed (VX, VY), target (TX, TY, TM), coast distance */
+  let nv = 0, RX, RY, NX, NY, DX, DY, VX, VY, TX, TY, TM, CD, MD;
+  /* lines: first vertex, count, box, near a coast, live (something moving) */
+  let L0 = [], LN = [], LB = [], LC = [], LIVE;
+  /* bodies (bubbles, cloud, honu): rest centre, radius, kind (0 bubble, 1 cloud, 2 honu), offset, speed, coast distance */
+  let nb = 0, BX, BY, BR, BK, BDX, BDY, BVX, BVY, BCD;
+  let CA = [];                            // cloud arcs: [body, Float32Array of rest points]
+  let youV = -1, youR = 3;
+  let isles = [], landCv = null, maskCv = null;
+  let col = {};
+  const stat = { raf: 0, frames: 0, ms: [], drawMs: [], area: [] }, api = { flush: false };   // api: test hooks (only with #test)
+
+  function colours() {
+    const cs = getComputedStyle(host), g = q => cs.getPropertyValue(q).trim(), r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : darkOS.matches;
+    /* on white paper the lines are ink, light enough to sit calmly beside the bio; on the dark page a softer grey */
+    col = dark
+      ? { dark, cur: g('--muted'), curA: .42, cloud: g('--muted'), cloudA: .38, bub: g('--impact-shade'), bubA: .7, land: g('--money-shade'), landA: .85, fillA: .1, hatchA: .32, you: g('--you'), ink: g('--ink'), paper: g('--paper') }
+      : { dark, cur: g('--ink'), curA: .44, cloud: g('--muted'), cloudA: .5, bub: g('--impact-shade'), bubA: .85, land: g('--money-shade'), landA: .95, fillA: .09, hatchA: .5, you: g('--you'), ink: g('--ink'), paper: g('--paper') };
+  }
+
+  /* how far a point is from the nearest coast (negative on land), and which way is out to sea */
+  const near = { d: 0, nx: 0, ny: 0 };
+  function coast(x, y) {
+    let best = 1e9, bx = 0, by = 0, inside = false;
+    for (let q = 0; q < isles.length; q++) {
+      const I = isles[q], p = I.p, b = I.box;
+      const far = Math.max(b[0] - x, 0, x - b[2], b[1] - y, 0, y - b[3]);
+      if (far > best || far > 90) continue;
+      let ins = false;
+      for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+        const x1 = p[j], y1 = p[j + 1], x2 = p[i], y2 = p[i + 1];
+        if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) ins = !ins;
+        const ex = x2 - x1, ey = y2 - y1; let t = ((x - x1) * ex + (y - y1) * ey) / (ex * ex + ey * ey || 1); t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const cx = x1 + t * ex, cy = y1 + t * ey, d = Math.hypot(x - cx, y - cy);
+        if (d < best) { best = d; bx = cx; by = cy; }
+      }
+      if (ins) inside = true;
+    }
+    near.d = inside ? -best : best;
+    const l = best || 1; near.nx = (x - bx) / l * (inside ? -1 : 1); near.ny = (y - by) / l * (inside ? -1 : 1);
+    return near;
+  }
+
+  /* a baked polyline at the box's scale, resampled every `step` pixels */
+  function resample(P, step) {
+    const xs = [ox + P[0] * s], ys = [oy + P[1] * s]; let carry = step;
+    for (let i = 2; i < P.length; i += 2) {
+      const x1 = ox + P[i - 2] * s, y1 = oy + P[i - 1] * s, ex = ox + P[i] * s - x1, ey = oy + P[i + 1] * s - y1, len = Math.hypot(ex, ey);
+      let t = carry;
+      for (; t <= len; t += step) { xs.push(x1 + ex * t / len); ys.push(y1 + ey * t / len); }
+      carry = t - len;
+    }
+    const lx = ox + P[P.length - 2] * s, ly = oy + P[P.length - 1] * s;
+    if (Math.hypot(lx - xs[xs.length - 1], ly - ys[ys.length - 1]) > step * .35) { xs.push(lx); ys.push(ly); }
+    return [xs, ys];
+  }
+
+  function layout() {
+    const box = host.getBoundingClientRect();
+    W = Math.round(box.width); H = Math.round(box.height);
+    nv = nb = 0; L0 = []; LN = []; LB = []; LC = []; CA = []; youV = -1;
+    if (!W || !H) return;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    /* the fit: the drawing always fills the box (cut, never letterboxed), the island chain in the middle with sea
+       around it; a wide band shows more of the swirls instead of growing the islands */
+    const C = D.chain, cw = C[2] - C[0], ch = C[3] - C[1];
+    s = Math.max(W / D.w, H / D.h, Math.min((W - 40) / cw, .8 * W / cw, .62 * H / ch));
+    ox = Math.min(0, Math.max(W - D.w * s, W / 2 - (C[0] + C[2]) / 2 * s)); oy = Math.min(0, Math.max(H - D.h * s, H / 2 - (C[1] + C[3]) / 2 * s));
+    z = Math.max(.82, Math.min(1.08, Math.sqrt(s / .62)));
+    k = Math.max(.6, Math.min(1.1, Math.sqrt(W * H) / 480));      // the cursor's reach follows the box
+    /* level of detail: currents no closer than CUT, a little wider in a big box */
+    const cut = CUT * Math.max(1, Math.pow(W * H / 160000, .35));
+    let lv = 0; for (let i = 0; i < D.lv.length; i++) if (D.lv[i] * s >= cut) lv = i;
+    isles = [];
+    for (const r of COAST) {
+      const p = new Float32Array(r.length); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+      for (let i = 0; i < r.length; i += 2) { const x = p[i] = ox + r[i] * s, y = p[i + 1] = oy + r[i + 1] * s;
+        a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); }
+      isles.push({ p, box: [a, b, c, d] });
+    }
+    /* the honu keeps a little clear water of its own */
+    const hx = ox + D.honu[0] * s, hy = oy + D.honu[1] * s, hz = 1.15 * Math.max(.75, z), hr = 9 * hz;
+    const open = (x, y) => (x - hx) * (x - hx) + (y - hy) * (y - hy) >= hr * hr;
+    const m = 8;
+    const inBox = (x, y) => x > -m && x < W + m && y > -m && y < H + m;
+
+    /* the currents: chains of vertices, cut where they leave the box, meet the honu or come near a coast */
+    const vx = [], vy = [], cd = [];
+    const step = STEP * z, clear = CLEAR * z, nearCoast = (PART + KEEP) * k + 4;
+    const addRun = (xs, ys, ds) => {
+      if (xs.length < 2) return;
+      let a = 1e9, b = 1e9, c = -1e9, d = -1e9, nc = false;
+      L0.push(vx.length); LN.push(xs.length);
+      for (let i = 0; i < xs.length; i++) { vx.push(xs[i]); vy.push(ys[i]); cd.push(ds[i]); if (ds[i] < nearCoast) nc = true;
+        a = Math.min(a, xs[i]); c = Math.max(c, xs[i]); b = Math.min(b, ys[i]); d = Math.max(d, ys[i]); }
+      LB.push([a, b, c, d]); LC.push(nc);
+    };
+    for (let l = 0; l <= lv; l++) for (const P of CUR[l]) {
+      const [xs, ys] = resample(P, step);
+      let rx = [], ry = [], rd = [];
+      for (let i = 0; i < xs.length; i++) {
+        const x = xs[i], y = ys[i];
+        let ok = inBox(x, y) && open(x, y), d = 1e3;
+        if (ok) { d = coast(x, y).d; ok = d >= clear; }
+        if (ok) { rx.push(x); ry.push(y); rd.push(d); } else { addRun(rx, ry, rd); rx = []; ry = []; rd = []; }
+      }
+      addRun(rx, ry, rd);
+    }
+    nv = vx.length;
+    RX = Float32Array.from(vx); RY = Float32Array.from(vy); CD = Float32Array.from(cd);
+    NX = new Float32Array(nv); NY = new Float32Array(nv);
+    DX = new Float32Array(nv); DY = new Float32Array(nv); VX = new Float32Array(nv); VY = new Float32Array(nv);
+    TX = new Float32Array(nv); TY = new Float32Array(nv); TM = new Float32Array(nv);
+    LIVE = new Uint8Array(L0.length);
+    /* how far the middle of each piece sits off the coast at rest (a pushed piece is never let closer than that) */
+    MD = new Float32Array(nv).fill(1e3);
+    for (let l = 0; l < L0.length; l++) if (LC[l]) for (let v = L0[l] + 1; v < L0[l] + LN[l]; v++) MD[v] = coast((RX[v] + RX[v - 1]) / 2, (RY[v] + RY[v - 1]) / 2).d;
+    for (let l = 0; l < L0.length; l++) {
+      const a = L0[l], n = LN[l];
+      for (let i = 0; i < n; i++) {
+        const p = a + Math.max(0, i - 1), q = a + Math.min(n - 1, i + 1), tx = RX[q] - RX[p], ty = RY[q] - RY[p], len = Math.hypot(tx, ty) || 1;
+        NX[a + i] = -ty / len; NY[a + i] = tx / len;
+      }
+    }
+
+    /* bodies: bubbles, then each cloud, then the honu */
+    const bx = [], by = [], br = [], bk = [], bcd = [];
+    for (let i = 0; i < BUB.length; i += 3) {
+      const X0 = ox + BUB[i] * s, Y0 = oy + BUB[i + 1] * s, rr = (BUB[i + 2] + .5) * s;
+      if (rr < 1 && lv < 3) continue;
+      if (X0 < -rr || X0 > W + rr || Y0 < -rr || Y0 > H + rr || !open(X0, Y0)) continue;
+      const d = coast(X0, Y0).d; if (d < clear + rr) continue;
+      bx.push(X0); by.push(Y0); br.push(Math.max(.9 * z, rr)); bk.push(0); bcd.push(d);
+    }
+    let ai = 0;
+    for (const n of CG) {
+      const arcs = [], b = bx.length; let sx = 0, sy = 0, c = 0, a = 1e9, e = -1e9;
+      for (let j = 0; j < n; j++, ai++) {
+        const [xs, ys] = resample(CLOUD[ai], step * .6), f = new Float32Array(xs.length * 2);
+        for (let i = 0; i < xs.length; i++) { f[2 * i] = xs[i]; f[2 * i + 1] = ys[i]; sx += xs[i]; sy += ys[i]; c++; a = Math.min(a, xs[i]); e = Math.max(e, xs[i]); }
+        arcs.push(f);
+      }
+      if (!c) continue;
+      const cx = sx / c, cy = sy / c;
+      if (cx < -40 || cx > W + 40 || cy < -40 || cy > H + 40) continue;
+      bx.push(cx); by.push(cy); br.push((e - a) / 2); bk.push(1); bcd.push(coast(cx, cy).d);
+      for (const f of arcs) CA.push([b, f]);
+    }
+    if (hx > -10 && hx < W + 10 && hy > -10 && hy < H + 10) { bx.push(hx); by.push(hy); br.push(hr * .6); bk.push(2); bcd.push(coast(hx, hy).d); }
+    nb = bx.length;
+    BX = Float32Array.from(bx); BY = Float32Array.from(by); BR = Float32Array.from(br); BK = Uint8Array.from(bk); BCD = Float32Array.from(bcd);
+    BDX = new Float32Array(nb); BDY = new Float32Array(nb); BVX = new Float32Array(nb); BVY = new Float32Array(nb);
+
+    paintStatic();
+  }
+
+  /* the land and the fade at the edges never move: each is drawn once into a bitmap of its own */
+  function paintStatic() {
+    if (!W || !H) return;
+    const mk = () => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, g]; };
+    let g;
+    [maskCv, g] = mk();
+    g.fillStyle = col.ink; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'destination-in';
+    const ramp = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'transparent'); gr.addColorStop(1, col.ink); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+    const e = Math.min(EDGE, W / 6, H / 6);
+    ramp(0, 0, e, 0); ramp(W, 0, W - e, 0); ramp(0, 0, 0, e); ramp(0, H, 0, H - e);
+
+    [landCv, g] = mk();
+    const all = new Path2D();
+    for (const I of isles) { const p = I.p; all.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) all.lineTo(p[i], p[i + 1]); all.closePath(); }
+    g.fillStyle = col.land; g.globalAlpha = col.fillA; g.fill(all);
+    /* ridges: short strokes running down from each summit to the coast, the way Aaron hatched his islands. A ray
+       belongs to the summit it is nearest, and stops a little in from the coast. */
+    g.save(); g.clip(all);
+    const pk = D.peaks.map(q => [ox + q[0] * s, oy + q[1] * s, q[2]]), hatch = new Path2D(), inset = 1.6 * z;
+    for (let a = 0; a < pk.length; a++) {
+      const [px, py, h] = pk[a], rays = Math.round((11 + Math.min(10, h / 400)) * Math.max(.6, Math.min(1.1, s / .65))), wa = Math.sqrt(h + 300);
+      for (let r = 0; r < rays; r++) {
+        const ang = (r + .5 * ((a * 7 + r * 3) % 2)) / rays * Math.PI * 2 + a, ux = Math.cos(ang), uy = Math.sin(ang);
+        let t = 0, end = 0;
+        for (; t < 120; t += 1) {
+          const x = px + ux * t, y = py + uy * t;
+          if (coast(x, y).d > -inset) break;
+          /* each summit keeps the ground nearer to it than to a bigger neighbour, in proportion to its height */
+          let mine = true; for (let b = 0; b < pk.length; b++) if (b !== a && Math.hypot(x - pk[b][0], y - pk[b][1]) / Math.sqrt(pk[b][2] + 300) < t / wa) { mine = false; break; }
+          if (!mine) break;
+          end = t;
+        }
+        const t0 = Math.min(end * .22, 2.2 * z) + (r % 3 === 1 ? end * .18 : 0);
+        if (end - t0 < 2) continue;
+        hatch.moveTo(px + ux * t0, py + uy * t0); hatch.lineTo(px + ux * end, py + uy * end);
+      }
+    }
+    g.globalAlpha = col.hatchA; g.strokeStyle = col.land; g.lineWidth = .7 * z; g.lineCap = 'round'; g.stroke(hatch);
+    g.restore();
+    g.globalAlpha = col.landA; g.strokeStyle = col.land; g.lineWidth = 1.55 * z; g.lineJoin = 'round'; g.stroke(all);
+  }
+
+  /* draw everything where it is now: a few strokes in all, one per tone and weight */
+  const T = Math.PI * 2;
+  /* `rect` (device pixels: x, y, w, h) limits a frame to the part of the picture that moved: only that is cleared
+     and painted again, so a frame costs about the same in a big box as in a small one */
+  function draw(rect) {
+    const t0 = TEST ? performance.now() : 0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    const [rx, ry, rw, rh] = rect || [0, 0, cv.width, cv.height];
+    ctx.save();
+    if (rect) { ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip(); }
+    ctx.clearRect(rx, ry, rw, rh);
+    if (!W || !H || rw <= 0 || rh <= 0) { ctx.restore(); return; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* currents: smooth curves through the midpoints of each chain; each end tapers over two pieces */
+    const P = [new Path2D(), new Path2D(), new Path2D()];
+    for (let l = 0; l < L0.length; l++) {
+      const a = L0[l], n = LN[l], last = a + n - 1;
+      let cur = -1;
+      for (let i = 0; i < n; i++) {
+        const e = Math.min(i, n - 1 - i), w = e === 0 ? 0 : e === 1 ? 1 : 2, p = P[w], v = a + i;
+        if (w !== cur) {                   // a new run of pieces starts at the end of the last one
+          const sx = i === 0 ? RX[a] + DX[a] : (RX[v - 1] + DX[v - 1] + RX[v] + DX[v]) / 2, sy = i === 0 ? RY[a] + DY[a] : (RY[v - 1] + DY[v - 1] + RY[v] + DY[v]) / 2;
+          p.moveTo(sx, sy); cur = w;
+        }
+        if (i === 0) p.lineTo((RX[a] + DX[a] + RX[a + 1] + DX[a + 1]) / 2, (RY[a] + DY[a] + RY[a + 1] + DY[a + 1]) / 2);
+        else if (v === last) p.lineTo(RX[v] + DX[v], RY[v] + DY[v]);
+        else p.quadraticCurveTo(RX[v] + DX[v], RY[v] + DY[v], (RX[v] + DX[v] + RX[v + 1] + DX[v + 1]) / 2, (RY[v] + DY[v] + RY[v + 1] + DY[v + 1]) / 2);
+      }
+    }
+    /* butt caps: the three weights meet end to end without overlapping, so a join never shows as a darker tick */
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = col.cur; ctx.globalAlpha = col.curA;
+    const wt = WEIGHT * Math.max(z, dpr < 1.5 ? .95 : 0);        // a hair heavier on a 1x screen, where a thin line greys out
+    ctx.lineWidth = wt * .42; ctx.stroke(P[0]); ctx.lineWidth = wt * .72; ctx.stroke(P[1]); ctx.lineWidth = wt; ctx.stroke(P[2]);
+    /* clouds: each puff's showing arc, the whole cloud drifting as one */
+    const cl = new Path2D();
+    for (const [b, f] of CA) {
+      const dx = BDX[b], dy = BDY[b];
+      cl.moveTo(f[0] + dx, f[1] + dy);
+      for (let i = 2; i < f.length - 2; i += 2) cl.quadraticCurveTo(f[i] + dx, f[i + 1] + dy, (f[i] + f[i + 2]) / 2 + dx, (f[i + 1] + f[i + 3]) / 2 + dy);
+      cl.lineTo(f[f.length - 2] + dx, f[f.length - 1] + dy);
+    }
+    ctx.strokeStyle = col.cloud; ctx.globalAlpha = col.cloudA; ctx.lineWidth = .9 * z; ctx.stroke(cl);
+    /* bubbles: small rings; the tiniest are single dots */
+    const ring = new Path2D(), spot = new Path2D(), honu = new Path2D();
+    for (let b = 0; b < nb; b++) {
+      const x = BX[b] + BDX[b], y = BY[b] + BDY[b], r = BR[b];
+      if (BK[b] === 0) { if (r >= 2.2) { ring.moveTo(x + r, y); ring.arc(x, y, r, 0, T); } else { spot.moveTo(x + r * .75, y); spot.arc(x, y, r * .75, 0, T); } }
+      else if (BK[b] === 2) {
+        /* a tiny honu, nose along its heading: a shell, a head and four flippers */
+        const ha = D.honu[2] * Math.PI / 180, c = Math.cos(ha), sn = Math.sin(ha), u = r / 6.2;
+        const pt = (a, q) => [x + (a * c - q * sn) * u, y + (a * sn + q * c) * u];
+        honu.ellipse(x, y, 3.6 * u, 2.7 * u, ha, 0, T);
+        const [hx0, hy0] = pt(5.4, 0); honu.moveTo(hx0 + 1.1 * u, hy0); honu.arc(hx0, hy0, 1.1 * u, 0, T);
+        for (const [a, q, a2, q2] of [[2, -2.4, 3.6, -4.6], [2, 2.4, 3.6, 4.6], [-2.4, -2, -3.8, -3.4], [-2.4, 2, -3.8, 3.4]]) { const [x1, y1] = pt(a, q), [x2, y2] = pt(a2, q2); honu.moveTo(x1, y1); honu.lineTo(x2, y2); }
+      }
+    }
+    ctx.strokeStyle = col.bub; ctx.globalAlpha = col.bubA; ctx.lineWidth = .85 * z; ctx.stroke(ring);
+    ctx.fillStyle = col.bub; ctx.fill(spot);
+    ctx.strokeStyle = col.land; ctx.globalAlpha = col.landA; ctx.lineWidth = .9 * z; ctx.stroke(honu);
+    /* the water fades out at the edges of the box; then the land, which never moves, goes on top */
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    /* the mask is opaque inside its fade, so only the four edge strips (not overlapping) are applied */
+    ctx.globalCompositeOperation = 'destination-in';
+    const eb = Math.ceil(Math.min(EDGE, W / 6, H / 6) * dpr) + 1, cw = cv.width, ch = cv.height;
+    for (const [sx, sy, sw, sh] of [[0, 0, cw, eb], [0, ch - eb, cw, eb], [0, eb, eb, ch - 2 * eb], [cw - eb, eb, eb, ch - 2 * eb]]) {
+      const ax = Math.max(sx, rx), ay = Math.max(sy, ry), bx = Math.min(sx + sw, rx + rw), by = Math.min(sy + sh, ry + rh);
+      /* destination-in clears whatever it does not cover, so each strip gets a clip of its own */
+      if (bx > ax && by > ay) { ctx.save(); ctx.beginPath(); ctx.rect(ax, ay, bx - ax, by - ay); ctx.clip(); ctx.drawImage(maskCv, ax, ay, bx - ax, by - ay, ax, ay, bx - ax, by - ay); ctx.restore(); }
+    }
+    ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(landCv, rx, ry, rw, rh, rx, ry, rw, rh);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.restore();
+    if (TEST) { if (api.flush) ctx.getImageData(0, 0, 1, 1); stat.drawMs.push(performance.now() - t0); stat.area.push(rw * rh / (cv.width * cv.height)); }
+  }
+
+  /* parting the water */
+  let head = null, trail = [], raf = 0, last = 0, prev = null;
+  const PX = new Float32Array(64), PY = new Float32Array(64), PM = new Float32Array(64);
+  const bell = u => 1 - u * u * (3 - 2 * u);
+  const ask = () => { stat.raf++; return requestAnimationFrame(frame); };
+  /* push a target (tx, ty) from a rest spot so it stops `keep` short of any coast and slides along it with what is
+     left; returns it in near.tx, near.ty */
+  function shore(x, y, tx, ty, keep) {
+    const st = Math.max(1, Math.ceil(Math.hypot(tx, ty) / 2)); let f = 1, hx = 0, hy = 0;
+    for (let i = 1; i <= st; i++) { const c = coast(x + tx * i / st, y + ty * i / st); if (c.d < keep) { f = (i - 1) / st; hx = c.nx; hy = c.ny; break; } }
+    if (f < 1) {
+      const rx = tx * (1 - f), ry = ty * (1 - f), dn = rx * hx + ry * hy, sx = rx - dn * hx, sy = ry - dn * hy;
+      tx *= f; ty *= f;
+      if (coast(x + tx + sx, y + ty + sy).d >= keep) { tx += sx; ty += sy; }
+    }
+    near.tx = tx; near.ty = ty;
+  }
+  function frame(now) {
+    raf = 0;
+    const t0 = performance.now();
+    const dt = last ? Math.min(.034, (now - last) / 1000) : .016; last = now;
+    while (trail.length && now - trail[0].t >= LIFE) trail.shift();
+    let m = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const reach = REACH * k, part = PART * k, keep = KEEP * z;
+    const add = (x, y, f) => { if (m < 64 && f > .01) { PX[m] = x; PY[m] = y; PM[m++] = part * f; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } };
+    for (const p of trail) { const f = 1 - (now - p.t) / LIFE; add(p.x, p.y, f * f * (3 - 2 * f)); }
+    if (head) add(head.x, head.y, 1);
+    x0 -= reach; y0 -= reach; x1 += reach; y1 += reach;
+    let moving = false;
+    /* the moved area: everything displaced before or after this step, so the old spot is cleared and the new painted */
+    let qx0 = 1e9, qy0 = 1e9, qx1 = -1e9, qy1 = -1e9;
+    const mark = (x, y, r) => { if (x - r < qx0) qx0 = x - r; if (x + r > qx1) qx1 = x + r; if (y - r < qy0) qy0 = y - r; if (y + r > qy1) qy1 = y + r; };
+    const r2 = reach * reach;
+
+    /* the currents */
+    for (let l = 0; l < L0.length; l++) {
+      const b = LB[l], hit = m && b[2] + 30 > x0 && b[0] - 30 < x1 && b[3] + 30 > y0 && b[1] - 30 < y1;
+      if (!hit && !LIVE[l]) continue;
+      const a = L0[l], n = LN[l], e = a + n;
+      TX.fill(0, a, e); TY.fill(0, a, e); TM.fill(0, a, e);
+      if (hit) {
+        for (let i = 0; i < m; i++) {
+          const px = PX[i], py = PY[i];
+          if (b[2] < px - reach || b[0] > px + reach || b[3] < py - reach || b[1] > py + reach) continue;
+          /* which side of this line the point is on, seen from the line's nearest vertex: the line goes the other way */
+          let best = r2, v0 = -1;
+          for (let v = a; v < e; v++) { const ax = RX[v] - px, ay = RY[v] - py, d2 = ax * ax + ay * ay; if (d2 < best) { best = d2; v0 = v; } }
+          if (v0 < 0) continue;
+          const side = ((RX[v0] - px) * NX[v0] + (RY[v0] - py) * NY[v0]) < 0 ? -1 : 1, pm = PM[i];
+          for (let v = a; v < e; v++) {
+            const ax = RX[v] - px, ay = RY[v] - py, d2 = ax * ax + ay * ay;
+            if (d2 >= r2) continue;
+            const push = pm * bell(Math.sqrt(d2) / reach);
+            if (push > TM[v]) { TM[v] = push; TX[v] = side * NX[v] * push; TY[v] = side * NY[v] * push; }
+          }
+        }
+        /* one pass of smoothing along the line, so where two pushes meet the bend stays round */
+        let px = TX[a], py = TY[a];
+        for (let v = a + 1; v < e - 1; v++) { const cx = TX[v], cy = TY[v]; TX[v] = .25 * px + .5 * cx + .25 * TX[v + 1]; TY[v] = .25 * py + .5 * cy + .25 * TY[v + 1]; px = cx; py = cy; }
+        /* pushed toward an island, water stops short of the coast and slides along it */
+        if (LC[l]) for (let v = a; v < e; v++) if ((TX[v] || TY[v]) && CD[v] < part + keep + 4) { shore(RX[v], RY[v], TX[v], TY[v], keep); TX[v] = near.tx; TY[v] = near.ty; }
+      }
+      let live = false, off = false;               // live: still on its way somewhere; off: not at rest
+      for (let v = a; v < e; v++) {
+        let dx = DX[v], dy = DY[v], vx = VX[v], vy = VY[v];
+        const tx = TX[v], ty = TY[v];
+        if (!tx && !ty && !dx && !dy && !vx && !vy) continue;
+        mark(RX[v] + dx, RY[v] + dy, 0);
+        const p = v > a ? v - 1 : v, q = v < e - 1 ? v + 1 : v;
+        const nx = (DX[p] + DX[q]) / 2 - dx, ny = (DY[p] + DY[q]) / 2 - dy;
+        vx += (STIFF * (tx - dx) + COUPLE * nx - DAMP * vx) * dt; vy += (STIFF * (ty - dy) + COUPLE * ny - DAMP * vy) * dt;
+        dx += vx * dt; dy += vy * dt;
+        if (Math.abs(tx - dx) + Math.abs(ty - dy) < .04 && Math.abs(vx) + Math.abs(vy) < .6) { dx = tx; dy = ty; vx = vy = 0; } else live = true;
+        DX[v] = dx; DY[v] = dy; VX[v] = vx; VY[v] = vy;
+        if (dx || dy) off = true;
+        mark(RX[v] + dx, RY[v] + dy, 0);
+      }
+      /* never onto land, even mid-spring: a vertex, or the middle of a piece, that comes within 1.5px of a coast is
+         put back out */
+      if (LC[l]) for (let v = a; v < e; v++) {
+        if (CD[v] >= part + keep + 6 || (!DX[v] && !DY[v])) continue;
+        let c = coast(RX[v] + DX[v], RY[v] + DY[v]);
+        if (c.d < 1.5) { const o = 1.5 - c.d; DX[v] += c.nx * o; DY[v] += c.ny * o; if (c.d < 0) { VX[v] = VY[v] = 0; } mark(RX[v] + DX[v], RY[v] + DY[v], 0); }
+        if (v > a) {
+          const mx = (RX[v] + DX[v] + RX[v - 1] + DX[v - 1]) / 2, my = (RY[v] + DY[v] + RY[v - 1] + DY[v - 1]) / 2;
+          c = coast(mx, my);
+          const lim = Math.min(1.2, MD[v]);
+          if (c.d < lim) { const o = lim - c.d; DX[v] += c.nx * o; DY[v] += c.ny * o; DX[v - 1] += c.nx * o; DY[v - 1] += c.ny * o; mark(RX[v - 1] + DX[v - 1], RY[v - 1] + DY[v - 1], 0); live = true; }
+        }
+      }
+      /* a line that is off its rest is looked at every frame until it is home; frames only run while one is moving */
+      LIVE[l] = live || off ? 1 : 0; if (live) moving = true;
+    }
+
+    /* bubbles, clouds and the honu ride the water as bodies, pushed straight away from the cursor */
+    for (let b = 0; b < nb; b++) {
+      const x = BX[b], y = BY[b], kind = BK[b], rb = kind === 1 ? BR[b] * .6 : 0, f = kind === 1 ? .55 : 1;
+      let tx = 0, ty = 0;
+      if (m && x + rb > x0 && x - rb < x1 && y + rb > y0 && y - rb < y1) {
+        let best = 0;
+        for (let i = 0; i < m; i++) { const ax = x - PX[i], ay = y - PY[i], d = Math.hypot(ax, ay) || .01, u = Math.max(0, d - rb) / reach;
+          if (u < 1) { const push = PM[i] * f * bell(u); if (push > best) { best = push; tx = ax / d * push; ty = ay / d * push; } } }
+        if ((tx || ty) && BCD[b] < part + keep + BR[b] + 4) { shore(x, y, tx, ty, keep + BR[b]); tx = near.tx; ty = near.ty; }
+      }
+      let dx = BDX[b], dy = BDY[b], vx = BVX[b], vy = BVY[b];
+      if (!tx && !ty && !dx && !dy && !vx && !vy) continue;
+      const br = BK[b] === 1 ? BR[b] * 1.3 + 4 : BR[b] + 2; mark(x + dx, y + dy, br);
+      vx += (STIFF * (tx - dx) - DAMP * vx) * dt; vy += (STIFF * (ty - dy) - DAMP * vy) * dt;
+      dx += vx * dt; dy += vy * dt;
+      if (BCD[b] < part + keep + BR[b] + 6) { const c = coast(x + dx, y + dy), lim = BR[b] + 1.5; if (c.d < lim) { const o = lim - c.d; dx += c.nx * o; dy += c.ny * o; } }
+
+      if (Math.abs(tx - dx) + Math.abs(ty - dy) < .04 && Math.abs(vx) + Math.abs(vy) < .6) { dx = tx; dy = ty; vx = vy = 0; } else moving = true;
+      BDX[b] = dx; BDY[b] = dy; BVX[b] = vx; BVY[b] = vy;
+      mark(x + dx, y + dy, br);
+    }
+    /* a moved vertex changes the curve as far as its neighbours' midpoints, and the stroke and the you dot reach a
+       little further; the old frame's area is painted again too */
+    let rect = null;
+    if (qx1 >= qx0) {
+      const pad = STEP * z * 1.5 + youR + 3;
+      const nx0 = Math.max(0, Math.floor((qx0 - pad) * dpr)), ny0 = Math.max(0, Math.floor((qy0 - pad) * dpr)),
+        nx1 = Math.min(cv.width, Math.ceil((qx1 + pad) * dpr)), ny1 = Math.min(cv.height, Math.ceil((qy1 + pad) * dpr));
+      rect = [nx0, ny0, nx1, ny1];
+    }
+    const u = rect && prev ? [Math.min(rect[0], prev[0]), Math.min(rect[1], prev[1]), Math.max(rect[2], prev[2]), Math.max(rect[3], prev[3])] : rect || prev;
+    if (u) draw([u[0], u[1], u[2] - u[0], u[3] - u[1]]);
+    prev = rect;
+    if (TEST) { stat.frames++; stat.ms.push(performance.now() - t0); if (stat.ms.length > 4000) stat.ms.splice(0, 2000); }
+    if (moving || trail.length) raf = ask(); else last = 0;    // settled: stop asking for frames
+  }
+  const wake = () => { if (!raf && nv) raf = ask(); };
+  function moveTo(x, y, now) {
+    const reach = REACH * k, inside = x > -reach && x < W + reach && y > -reach && y < H + reach;
+    if (head) {                                       // leave a wake behind: the old spot, and steps between on a fast move
+      const d = Math.hypot(x - head.x, y - head.y);
+      if (inside && d < 5) { head.x = x; head.y = y; wake(); return; }
+      const steps = Math.min(8, Math.ceil(d / 16));
+      for (let i = 0; i < steps; i++) trail.push({ x: head.x + (x - head.x) * i / steps, y: head.y + (y - head.y) * i / steps, t: now - (steps - i) * 4 });
+      while (trail.length > 60) trail.shift();
+    }
+    head = inside ? { x, y } : null;
+    if (head || trail.length) wake();
+  }
+  function onMove(e) {
+    if (!nv || e.pointerType === 'touch') return;
+    const r = host.getBoundingClientRect();
+    moveTo(e.clientX - r.left, e.clientY - r.top, performance.now());
+  }
+  function onDown(e) {                                // touch: a tap parts the water once, then it closes. Scrolling is left alone.
+    if (!nv || e.pointerType !== 'touch') return;
+    const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || x > W || y < 0 || y > H) return;
+    trail.push({ x, y, t: performance.now() }); wake();
+  }
+  function onLeave() { if (head) { trail.push({ x: head.x, y: head.y, t: performance.now() }); head = null; wake(); } }
+  let on = false;
+  function settle() { if (!nv) return; DX.fill(0); DY.fill(0); VX.fill(0); VY.fill(0); LIVE.fill(0); BDX.fill(0); BDY.fill(0); BVX.fill(0); BVY.fill(0); }
+  function listen() {
+    const want = !still.matches;                      // reduced motion: a still picture, no parting
+    if (want === on) return; on = want;
+    const f = want ? 'addEventListener' : 'removeEventListener';
+    window[f]('pointermove', onMove, { passive: true }); window[f]('pointerdown', onDown, { passive: true });
+    document.documentElement[f]('pointerleave', onLeave); window[f]('blur', onLeave);
+    if (!want) { head = null; trail = []; if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; prev = null; settle(); draw(); }
+  }
+  function redo() {
+    head = null; trail = []; if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; prev = null;
+    layout();
+    draw();
+  }
+  let queued = 0;
+  const queue = () => { if (!queued) { stat.raf++; queued = requestAnimationFrame(() => { queued = 0; const r = host.getBoundingClientRect(); if (Math.round(r.width) !== W || Math.round(r.height) !== H || Math.min(2, devicePixelRatio || 1) !== dpr) redo(); }); } };
+  const repaint = () => { colours(); paintStatic(); draw(); };
+  colours(); redo(); listen();
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(host); else addEventListener('resize', queue);
+  document.addEventListener('themechange', repaint);
+  darkOS.addEventListener('change', repaint);
+  still.addEventListener('change', listen);
+
+  if (TEST) window.__isl = Object.assign(api, {
+    stat, coast: (x, y) => coast(x, y).d,
+    box: () => ({ W, H, s, z, k, nv, nb, lines: L0.length, dpr, ox, oy }),
+    moving: () => !!raf,
+    /* every water vertex where it is now (currents, then cloud arcs, then bubble centres with their radius) */
+    water: () => {
+      const v = []; for (let i = 0; i < nv; i++) v.push([RX[i] + DX[i], RY[i] + DY[i], 0]);
+      for (const [b, f] of CA) for (let i = 0; i < f.length; i += 2) v.push([f[i] + BDX[b], f[i + 1] + BDY[b], 1]);
+      for (let b = 0; b < nb; b++) if (BK[b] === 0) v.push([BX[b] + BDX[b], BY[b] + BDY[b], 2, BR[b]]);
+      return v;
+    },
+    /* points along the drawn curves (piece midpoints and quarter points), to check the strokes themselves */
+    curve: () => {
+      const out = [];
+      for (let l = 0; l < L0.length; l++) { const a = L0[l], n = LN[l];
+        for (let i = 1; i < n - 1; i++) { const v = a + i, P = j => [RX[j] + DX[j], RY[j] + DY[j]], [px, py] = P(v - 1), [cx, cy] = P(v), [nx, ny] = P(v + 1);
+          const sx = (px + cx) / 2, sy = (py + cy) / 2, ex = (cx + nx) / 2, ey = (cy + ny) / 2;
+          for (const t of [.25, .5, .75]) { const u = 1 - t; out.push([u * u * sx + 2 * u * t * cx + t * t * ex, u * u * sy + 2 * u * t * cy + t * t * ey]); } } }
+      return out;
+    },
+    isles: () => isles.map(I => Array.from(I.p)),
+    you: () => youV >= 0 ? [RX[youV] + DX[youV], RY[youV] + DY[youV], youR] : null,
+    landHash: () => { const d = landCv.getContext('2d').getImageData(0, 0, landCv.width, landCv.height).data; let h = 0; for (let i = 0; i < d.length; i += 7) h = (h * 31 + d[i]) | 0; return h; },
+    colours: () => Object.assign({}, col),
+    draw: r => draw(r),
+    offsets: () => { let a = 0; for (let i = 0; i < nv; i++) a = Math.max(a, Math.abs(DX[i]) + Math.abs(DY[i])); let b = 0; for (let i = 0; i < nb; i++) b = Math.max(b, Math.abs(BDX[i]) + Math.abs(BDY[i])); return [a, b]; }
+  });
+})();
+</script>
+
+<style>
+.stories{padding-bottom:clamp(48px,6vw,96px)}
+.shelf-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1.5px solid var(--ink);padding-top:14px;margin-bottom:24px}
+.shelf-h h2{margin:0;font:700 15px/1.3 var(--display)}
+.shelf-h span{font:500 14px/1.3 var(--display);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+/* the cards come from data/stories.json (live first, then soon), so the grid works by position, for any number of cards:
+   rows of two, the first card in a row 7 columns and the second 5; a card alone in its row takes the full width.
+   The first card in a row lets its picture fill the row's height. --span and --pv-ar carry the layout, so each
+   breakpoint sets them once. */
+.st{--span:5;--pv-ar:16/9;position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;grid-column:span var(--span)}
+.st:nth-child(odd){--span:7;--pv-ar:auto}
+.st:nth-child(odd):last-child{--span:12}
+.st::before,.st::after{content:"";position:absolute;z-index:0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));pointer-events:none}
+.st::before{inset:0;background:var(--ink)}
+.st::after{inset:1.5px;background:var(--paper);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.st>*{position:relative;z-index:1}
+.st[data-pv=flip]{--shade:var(--impact-shade)}.st[data-pv=grow]{--shade:var(--money-shade)}.st[data-pv=ring]{--shade:var(--movie-shade)}.st[data-pv=walk]{--shade:var(--learn-shade)}
+/* the preview box is sized by CSS alone; the canvas fills it absolutely, so its backing store can never feed back into layout */
+.pv{display:block;width:calc(100% - 3px);margin:1.5px 1.5px 0;aspect-ratio:var(--pv-ar);overflow:hidden;clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st:nth-child(odd) .pv{flex:1 1 0;min-height:300px}
+.st:nth-child(odd) .txt{flex:none}
+.txt{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font:600 14px/1.3 var(--display);color:var(--muted);display:flex;gap:10px;align-items:center}
+.meta i{width:9px;height:9px;display:inline-block}
+.st h3{margin:0;font-size:28px;line-height:1.05;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+.st:first-child h3{font-size:clamp(32px,1.6rem + 1vw,44px)}
+.st p{margin:0;font-size:17px;max-width:36em}
+.go{margin-top:auto;padding-top:10px;font:700 15px/1.3 var(--display);display:flex;align-items:center;gap:8px}
+.go::after{content:"";width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
+a.st:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+a.st:hover .go::after{width:34px}
+a.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.soon{font:600 13px/1 var(--display);padding:6px 8px;border:1.5px solid var(--muted);color:var(--muted)}
+@media (max-width:1023px){.st:nth-child(n){--span:6;--pv-ar:16/10}.st:nth-child(odd):last-child{--span:12;--pv-ar:2/1}.st:nth-child(odd) .pv{flex:none;min-height:0}}
+@media (max-width:719px){.st:nth-child(n){--span:12;--pv-ar:4/3}.st:nth-child(odd):last-child{--pv-ar:4/3}.txt{padding:18px 20px 22px}.st:nth-child(n) h3{font-size:26px}}
+</style>
+<section class="stories wrap" id="stories">
+  <div class="shelf-h"><h2><i class="g-story" aria-hidden="true"></i>Stories</h2><span>Scroll-driven data stories, 1 live, 1 coming soon</span></div>
+  <div class="grid">
+    <a class="st tilt" href="/your-attention-is-everything/" data-pv="ring">
+      <i class="sh" aria-hidden="true"></i>
+      <span class="pv"><canvas aria-hidden="true"></canvas></span>
+      <div class="txt">
+        <p class="meta"><i style="background:var(--movie-shade)"></i>Film, 11 minute read</p>
+        <h3>Your attention is everything</h3>
+        <p>What Everything Everywhere All at Once taught me about attention, absurdity and choosing kindness.</p>
+        <span class="go">Read the story</span>
+      </div>
+    </a>
+    <div class="st tilt st-soon" role="group" aria-label="What I&#x27;m learning, coming soon" data-pv="walk">
+      <i class="sh" aria-hidden="true"></i>
+      <span class="pv"><canvas aria-hidden="true"></canvas></span>
+      <div class="txt">
+        <p class="meta"><i style="background:var(--learn-shade)"></i>Notes <span class="soon">Coming soon</span></p>
+        <h3>What I'm learning</h3>
+        <p>Short notes on what I'm reading, testing and getting wrong, kept when something sticks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Writing: regular posts as a typographic list (list styles come with the list, from writing-list.tpl.html).
+   No canvas and no card, so a post never reads as a scroll-driven story. */
+.shelf-h h2{display:flex;align-items:center;gap:10px}
+.writing{padding-bottom:clamp(48px,6vw,96px)}
+.writing .shelf-h{margin-bottom:0}
+.writing .wl{border-top:0}
+.w-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;font:700 15px/1.3 var(--display);text-decoration:none}
+.w-all::after{content:"";width:22px;height:1.5px;background:currentColor;transition:width .24s var(--ease)}
+.w-all:hover::after{width:34px}
+</style>
+<section class="writing wrap" id="writing" aria-labelledby="w-h">
+  <div class="shelf-h"><h2 id="w-h"><i class="g-writing" aria-hidden="true"></i>Writing</h2><span>Essays and notes, text first, <!--WRITING-COUNT--> posts</span></div>
+  <!--WRITING-LIST-->
+  <a class="w-all" href="/writing/">All writing</a>
+</section>
+
+</main>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
+let uid = ''; try { uid = localStorage.getItem('coinflip-id') || ''; if (!uid) { uid = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2); localStorage.setItem('coinflip-id', uid); } } catch (e) { uid = Math.random().toString(36).slice(2); }
+const MY_ARM = fnv(uid + ':coinflip-v1') % 2;
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+/* Color Studio steps per story: field (80, dark 70), bit (10), pale (0/5), dim (60/50) */
+/* fields, bits and on-field colours come from the shared theme tokens (themes.css). themes.css sets literal hex per mode
+   (dark under :root[data-theme=dark]), so a field is read from the page as it is now, remembered until the next themechange.
+   f[0] and f[1] both give the current mode's value, so H.f[+dark()] keeps working. */
+const tok = v => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;color:var(' + v + ')';
+  document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+const memo = {}; document.addEventListener('themechange', () => { for (const k in memo) delete memo[k]; });
+const now = v => memo[v] || (memo[v] = tok(v));
+const both = v => ({ get 0() { return now(v); }, get 1() { return now(v); } });
+const HUE = { flip: { f: both('--impact-field'), bit: tok('--impact-bit'), a: tok('--impact-on-field'), b: '#7b90ff' }, grow: { f: both('--money-field'), bit: tok('--money-bit'), dim: ['#007053', '#008763'], pale: tok('--money-on-field') }, ring: { f: both('--movie-field'), bit: tok('--movie-bit'), a: tok('--movie-on-field') }, walk: { f: both('--learn-field'), bit: tok('--learn-bit'), pale: tok('--learn-on-field') } };
+const YOU = '#f2d76b', BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const easeOut = t => 1 - (1 - t) ** 3;
+const pop = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+const prng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const LABEL = '500 12.5px "Geist Mono", ui-monospace, Menlo, monospace';
+const dither = {};
+function field(g, w, h, col, half) {
+  if (!half) { g.fillStyle = col; g.fillRect(0, 0, w, h); return; }
+  /* half printed (a story that is coming soon): a light screen of round dots in the field colour, one every 6px, drawn at
+     the device's resolution so it stays crisp. A solid 1px checkerboard shimmered like a moire on white paper. */
+  const dpr = Math.max(1, Math.round(g.getTransform().a)), key = col + '@' + dpr;
+  if (!dither[key]) { const s = 6 * dpr, c = document.createElement('canvas'); c.width = c.height = s; const q = c.getContext('2d'); q.fillStyle = col;
+    q.beginPath(); q.arc(s / 2, s / 2, 1.35 * dpr, 0, 2 * Math.PI); q.fill(); dither[key] = c; }
+  const pat = g.createPattern(dither[key], 'repeat'); pat.setTransform(new DOMMatrix([1 / dpr, 0, 0, 1 / dpr, 0, 0]));
+  g.fillStyle = pat; g.fillRect(0, 0, w, h);
+}
+/* Every layout uses one square cell size for x and y, worked out from the box the preview actually has,
+   so dots stay round and grids stay square at any card shape. */
+
+/* The coin-flip machine, about 640 readers. Your coin flips first and the flips ripple out from it (a coin spins, hops,
+   lands on A, a disc, or B, a square); then everyone hops into the A half or the B half, stacked from the floor. */
+function layFlip(w, h) {
+  const pad = Math.max(10, Math.min(w, h) * .08), lb = 22, aw = w - 2 * pad, ah = h - 2 * pad - lb;
+  let best = null;
+  for (let C = 12; C <= 80; C += 2) { const cell = aw / (C + 1), R = Math.floor(ah / cell); if (R < 6) continue; const s = Math.abs(C * (R - 1) - 640); if (!best || s < best.s) best = { C, R, cell, s }; }
+  if (!best) { const C = 12; best = { C, R: 6, cell: Math.max(1, Math.min(aw / (C + 1), ah / 6)) }; } /* very short box: smallest grid that fits */
+  const { C, R, cell } = best, N = C * (R - 1), half = C / 2, ox = pad + cell / 2, oy = pad + (ah - R * cell) / 2 + cell / 2;
+  const r = prng(7), me = fnv(uid + ':seat') % N, arm = new Uint8Array(N), cnt = [0, 0];
+  for (let i = 0; i < N; i++) { arm[i] = i === me ? MY_ARM : r() < .5 ? 0 : 1; cnt[arm[i]]++; }
+  for (const a of [0, 1]) while (cnt[a] > half * R) { const i = Math.floor(r() * N); if (i !== me && arm[i] === a) { arm[i] = 1 - a; cnt[a]--; cnt[1 - a]++; } }
+  const x0 = new Float32Array(N), y0 = new Float32Array(N), x1 = new Float32Array(N), y1 = new Float32Array(N), sp = new Float32Array(N), mv = new Float32Array(N);
+  const mc = me % C, mr = Math.floor(me / C), far = Math.max(Math.hypot(mc, mr), Math.hypot(C - 1 - mc, mr), Math.hypot(mc, R - 2 - mr), Math.hypot(C - 1 - mc, R - 2 - mr)) || 1;
+  for (let i = 0; i < N; i++) { const c = i % C, rr = Math.floor(i / C);
+    x0[i] = ox + c * C / (C - 1) * cell; y0[i] = oy + (rr + .5) * cell;
+    sp[i] = .05 + (i === me ? 0 : Math.hypot(c - mc, rr - mr) / far * .78 + r() * .1); mv[i] = r() * .28; }
+  for (const a of [0, 1]) {
+    const slots = []; for (let n = 0; n < cnt[a]; n++) slots.push([R - 1 - Math.floor(n / half), n % half]);
+    slots.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    let k = 0; for (let i = 0; i < N; i++) if (arm[i] === a) { const [row, col] = slots[k++]; x1[i] = ox + (col + a * (half + 1)) * cell; y1[i] = oy + row * cell; }
+  }
+  const ly = oy + (R - 1) * cell + cell / 2 + 16;
+  return { N, cell, me, arm, x0, y0, x1, y1, sp, mv, lab: [[ox + (half - 1) * cell / 2, ly], [ox + (half + 1 + (half - 1) / 2) * cell, ly]] };
+}
+const FLIP_D = 2.9;
+function drawFlip(g, w, h, p, t, L) {
+  const H = HUE.flip; field(g, w, h, H.f[+dark()], false);
+  const T = p * FLIP_D, rr = L.cell * .32, pN = new Path2D(), pA = new Path2D(), pB = new Path2D();
+  /* at rest one reader's coin spins now and then, a hint of what is coming */
+  const idle = t >= 0 ? Math.floor(t / 1.4) : -1, ic = idle >= 0 ? fnv('i' + idle) % L.N : -1, ik = idle >= 0 ? cl((t % 1.4) / .55) : 0;
+  let you = null;
+  for (let i = 0; i < L.N; i++) {
+    const a = L.arm[i], k = cl((T - L.sp[i]) / .42), m = cl((T - 1.38 - L.mv[i]) / .82), e = ease(m);
+    let x = L.x0[i] + (L.x1[i] - L.x0[i]) * e, y = L.y0[i] + (L.y1[i] - L.y0[i]) * e - Math.sin(Math.PI * m) * L.cell * 1.1;
+    let sx = 1, face = 2; /* 2 = an unflipped bit */
+    if (k > 0) { sx = Math.abs(Math.cos(k * 3 * Math.PI)); face = k < 1 / 6 ? 2 : k < .5 ? a : k < 5 / 6 ? 1 - a : a; y -= Math.sin(Math.PI * k) * L.cell * .45; }
+    else if (i === ic) { sx = Math.abs(Math.cos(ik * 2 * Math.PI)); face = ik > .25 && ik < .75 ? a : 2; y -= Math.sin(Math.PI * ik) * L.cell * .35; }
+    if (i === L.me) { you = [x, y, sx, face]; continue; }
+    const rx = Math.max(.01, rr * sx);
+    if (face === 1) pB.rect(x - rx, y - rr, 2 * rx, 2 * rr);
+    else { const P = face ? pN : pA; P.moveTo(x + rx, y); P.ellipse(x, y, rx, rr, 0, 0, 2 * Math.PI); }
+  }
+  g.fillStyle = H.bit; g.fill(pN); g.fillStyle = H.a; g.fill(pA); g.fillStyle = H.b; g.fill(pB);
+  if (T > 2.25) { g.fillStyle = H.a; g.font = LABEL; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const k = easeOut(cl((T - 2.25) / .3)); L.lab.forEach(([lx, ly], a) => { g.fillText(a ? 'B' : 'A', lx, ly + (1 - k) * 6); }); g.textAlign = 'start'; }
+  const [x, y, sx, face] = you, R = rr, rx = Math.max(.01, R * sx);
+  g.fillStyle = YOU; if (face === 1) g.fillRect(x - rx, y - R, 2 * rx, 2 * R); else { g.beginPath(); g.ellipse(x, y, rx, R, 0, 0, 2 * Math.PI); g.fill(); }
+  g.strokeStyle = H.a; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, R + 3, 0, 2 * Math.PI); g.stroke();
+  const q = cl((T - 2.2) / .6); /* you land with your group: one ring ripples out */
+  if (q > 0 && q < 1) { g.lineWidth = 1.5 * (1 - q) + .5; g.beginPath(); g.arc(x, y, R + 3 + easeOut(q) * L.cell * 2.2, 0, 2 * Math.PI); g.stroke(); }
+}
+
+/* Compounding: your first dollar (two squares, the yellow one at the base), then a column a year at 7%.
+   Columns arrive faster and faster and get taller, which is the whole point; the balance counts up beside them. */
+const GY = 31, GROW_D = 2.7, GB = 2.0;
+const growBreath = t => t >= 0 ? 1 + Math.round(4 * (.5 - .5 * Math.cos(t / 2.8 * 2 * Math.PI))) * .04 : 1; /* four pixel-ish steps, not a smooth glow */
+function layGrow(w, h) {
+  const hs = Array.from({ length: GY }, (_, y) => Math.round(2 * 1.07 ** y)), top = Math.max(...hs), pad = Math.max(12, Math.min(w, h) * .1);
+  const cell = Math.min((w - 2 * pad) / GY, (h - 2 * pad) / top);
+  const fs = Math.round(Math.max(22, Math.min(46, Math.min(w, h) * .12)));
+  return { hs, cell, ox: w - pad - GY * cell, base: h - pad, pad, fs, ty: hs.map((_, y) => y ? GB * (y / (GY - 1)) ** .62 - .15 : -9) };
+}
+function drawGrow(g, w, h, p, t, L) {
+  const H = HUE.grow, dk = +dark(); field(g, w, h, H.f[dk], false);
+  const T = p * GROW_D, s = L.cell * .74, o = (L.cell - s) / 2, ghost = new Path2D(), bits = new Path2D(), gs = Math.max(1.2, L.cell * .16);
+  let yr = 0;
+  for (let y = 0; y < GY; y++) { const n = L.hs[y], t0 = L.ty[y]; if (T >= t0) yr = y;
+    for (let j = 0; j < n; j++) { const x = L.ox + y * L.cell, yy = L.base - (j + 1) * L.cell, k = cl((T - t0 - .3 * j / n) / .16);
+      if (k <= 0) { ghost.rect(x + L.cell / 2 - gs / 2, yy + L.cell / 2 - gs / 2, gs, gs); continue; }
+      if (y === 0 && j === 0) continue;
+      const z = s * pop(k); bits.rect(x + L.cell / 2 - z / 2, yy + L.cell / 2 - z / 2, z, z); } }
+  g.fillStyle = H.dim[dk]; g.fill(ghost); g.fillStyle = H.bit; g.fill(bits);
+  /* your first dollar breathes a little while it waits */
+  const z = s * growBreath(t);
+  g.fillStyle = YOU; g.fillRect(L.ox + L.cell / 2 - z / 2, L.base - L.cell / 2 - z / 2, z, z);
+  const done = T >= GB + .3, v = 1.07 ** yr, k = cl((T - GB - .3) / .3), f = Math.round(L.fs * (done ? 1 + .14 * Math.sin(Math.PI * k) : 1));
+  g.fillStyle = H.pale; g.textBaseline = 'alphabetic'; g.font = `italic 600 ${f}px Newsreader, Georgia, serif`;
+  g.fillText('$' + v.toFixed(2), L.pad, L.pad + L.fs * .8);
+  g.fillStyle = H.bit; g.font = LABEL;
+  g.fillText(T <= 0 ? 'your first dollar' : done ? '30 years at 7%' : `year ${yr} at 7%`, L.pad, L.pad + L.fs * .8 + 22);
+}
+
+/* Static first: every preview is a finished still at rest and asks for no frames at all. It moves only while you point
+   at the card or focus it from the keyboard, then settles back to the very same still. On touch there is no hover, so the
+   pictures stay still (the coming-soon card, which is not a link, plays once on a tap). With reduced motion they are
+   always still. Nothing runs off screen, and no frame is asked for while nothing is moving. */
+
+/* Your attention is everything. The still: the everything bagel, a thick ring of dots in a faint dust of everything
+   everywhere, with a googly eye in the hole. Its pupil is you (the yellow dot), and it is looking up and to the right:
+   the dots it looks at light up. The hover: the eye follows your pointer, the pupil wobbles after it like a real googly
+   eye, and whatever it looks at lights up while a slow ripple runs out along its gaze. From the keyboard it looks slowly
+   around the ring. On leave it looks back to where it was and holds still. */
+const RING_REST = -Math.PI * .14;
+function layRing(w, h) {
+  const R = Math.min(w, h) * .43, rows = 4, cell = R * .56 / (rows - .5), rr = cell * .3, r = prng(11);
+  const xs = [], ys = [], rs = [], ring = [];
+  for (let k = 0; k < rows; k++) { const rk = R - k * cell, m = Math.max(8, Math.round(2 * Math.PI * rk / cell));
+    for (let j = 0; j < m; j++) { const a = (j + (k % 2) * .5) / m * 2 * Math.PI; xs.push(w / 2 + Math.cos(a) * rk); ys.push(h / 2 + Math.sin(a) * rk); rs.push(rr); ring.push(1); } }
+  const nRing = xs.length, hole = R - (rows - 1) * cell - cell * .5, eye = hole * .62, out = R + cell * .7, inn = R - (rows - .5) * cell - cell * .2;
+  /* the dust: a jittered grid of small, faint dots over the whole box, kept off the ring and out of the hole */
+  const s = Math.max(10, cell * .62);
+  for (let y = s / 2; y < h; y += s) for (let x = s / 2; x < w; x += s) {
+    const px = x + (r() - .5) * s * .8, py = y + (r() - .5) * s * .8, d = Math.hypot(px - w / 2, py - h / 2);
+    if (d < out && d > inn || d < eye + cell * .5 || r() < .3) continue;
+    xs.push(px); ys.push(py); rs.push(rr * (.32 + r() * .16)); ring.push(0); }
+  const N = xs.length, ang = new Float32Array(N), dist = new Float32Array(N);
+  for (let i = 0; i < N; i++) { ang[i] = Math.atan2(ys[i] - h / 2, xs[i] - w / 2); dist[i] = Math.hypot(xs[i] - w / 2, ys[i] - h / 2); }
+  return { N, nRing, x: Float32Array.from(xs), y: Float32Array.from(ys), r: Float32Array.from(rs), ring: Uint8Array.from(ring), ang, dist,
+    cx: w / 2, cy: h / 2, R, cell, rr, eye, pr: Math.max(rr * 1.55, eye * .42), far: Math.hypot(w, h) / 2 };
+}
+const ringRest = () => ({ e: 0, th: RING_REST, tt: RING_REST, ux: Math.cos(RING_REST), uy: Math.sin(RING_REST), vx: 0, vy: 0, clock: 0 });
+const turn = a => Math.atan2(Math.sin(a), Math.cos(a));
+function stepRing(S, dt, L, c) {
+  const on = c.on, k = 1 - Math.exp(-dt / (on ? .09 : .2));
+  S.e += ((on ? 1 : 0) - S.e) * k;
+  if (!on) S.tt = RING_REST;
+  else if (c.ptr) S.tt = Math.atan2(c.ptr[1] - L.cy, c.ptr[0] - L.cx);
+  else S.tt += dt * .7; /* keyboard focus: a slow look around */
+  const dth = turn(S.tt - S.th); S.th += dth * (1 - Math.exp(-dt * (on ? 10 : 8)));
+  /* the pupil hangs on a soft spring, so it overshoots and wobbles a little, like a googly eye */
+  const gx = Math.cos(S.th), gy = Math.sin(S.th), ax = 150 * (gx - S.ux) - 7 * S.vx, ay = 150 * (gy - S.uy) - 7 * S.vy;
+  S.vx += ax * dt; S.vy += ay * dt; S.ux += S.vx * dt; S.uy += S.vy * dt;
+  S.clock += dt * S.e;
+  return on || S.e > .003 || Math.abs(dth) > .004 || Math.hypot(S.vx, S.vy) > .02 || Math.hypot(gx - S.ux, gy - S.uy) > .002;
+}
+function drawRing(g, w, h, S, L) {
+  const H = HUE.ring, F = H.f[+dark()]; field(g, w, h, F, false);
+  const pw = 16 - 5 * S.e, gx = Math.cos(S.th), gy = Math.sin(S.th);
+  /* the gaze: a faint cone from the eye, three soft layers */
+  g.fillStyle = H.a;
+  for (const [half, al] of [[.42, .035], [.27, .04], [.14, .045]]) { g.globalAlpha = al * (1 + .5 * S.e);
+    g.beginPath(); g.moveTo(L.cx + gx * L.eye, L.cy + gy * L.eye); g.arc(L.cx, L.cy, L.far, S.th - half, S.th + half); g.closePath(); g.fill(); }
+  g.globalAlpha = 1;
+  const base = [new Path2D(), new Path2D()], lit = [0, 1, 2, 3, 4, 5].map(() => new Path2D());
+  for (let i = 0; i < L.N; i++) {
+    const c = Math.cos(L.ang[i] - S.th), l = c > 0 ? c ** pw : 0, rg = L.ring[i];
+    const wave = S.e ? .5 + .5 * Math.sin(L.dist[i] * .055 - S.clock * 3.2) : 0;
+    const r = L.r[i] * (1 + l * (rg ? .28 : .7) + l * S.e * .3 * wave), x = L.x[i], y = L.y[i];
+    base[rg].moveTo(x + L.r[i], y); base[rg].arc(x, y, L.r[i], 0, 2 * Math.PI);
+    const b = Math.round(l * 5); if (b) { lit[b].moveTo(x + r, y); lit[b].arc(x, y, r, 0, 2 * Math.PI); }
+  }
+  g.fillStyle = H.bit; g.globalAlpha = .3; g.fill(base[0]); g.globalAlpha = 1; g.fill(base[1]);
+  g.fillStyle = H.a; for (let b = 1; b <= 5; b++) { g.globalAlpha = b / 5; g.fill(lit[b]); } g.globalAlpha = 1;
+  /* the googly eye: an outline with the hole's own colour inside, and you as the pupil, leaning toward what it looks at */
+  g.fillStyle = F; g.strokeStyle = H.a; g.lineWidth = 1.5; g.beginPath(); g.arc(L.cx, L.cy, L.eye, 0, 2 * Math.PI); g.fill(); g.stroke();
+  const reach = L.eye - L.pr - 2.5, px = L.cx + S.ux * reach, py = L.cy + S.uy * reach;
+  g.fillStyle = YOU; g.beginPath(); g.arc(px, py, L.pr, 0, 2 * Math.PI); g.fill();
+}
+
+/* What I'm learning (coming soon). The still: a walk from the bottom left to the top right that wanders and doubles back
+   but drifts upward, seeded by today's date. The first part is inked, with a dot for each note that stuck; the rest is
+   only pencilled in as a dotted line, up to an empty ring at the end: not written yet. You (the yellow dot) stand where
+   the ink stops. The hover: you walk on and the ink follows, a note dot pops in as you pass it, and the ring at the end
+   fills in once you reach it; it holds. On leave the ink winds back to where it was. */
+const WALK_N = 96, WALK_AT = .56, WALK_D = 1.9, NOTES = [.07, .19, .3, .41, .5, .63, .74, .86];
+const d = new Date(), wseed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+const walk = (() => { let s = wseed; const r = () => { s = s * 16807 % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 9; i++) r();
+  let y = 0; const raw = Array.from({ length: WALK_N }, (_, i) => i ? (y += r() - .5) : 0);
+  const end = raw[WALK_N - 1], br = raw.map((v, i) => v - end * i / (WALK_N - 1)); /* a bridge: it starts and ends on the drift */
+  let sm = br; for (let p = 0; p < 2; p++) sm = sm.map((v, i) => (sm[Math.max(0, i - 1)] + 2 * v + sm[Math.min(WALK_N - 1, i + 1)]) / 4);
+  const m = Math.max(...sm.map(Math.abs)) || 1; return sm.map(v => v / m); })();
+function layWalk(w, h) {
+  const px = Math.max(20, w * .09), py = Math.max(18, h * .17), A = (h - 2 * py) * .2;
+  const pts = walk.map((v, i) => { const u = i / (WALK_N - 1); return [px + u * (w - 2 * px), Math.min(h - py, Math.max(py, h - py - u * (h - 2 * py) * .9 + v * A * Math.sin(Math.PI * u) ** .5))]; });
+  const len = [0]; for (let i = 1; i < WALK_N; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { pts, len, r: Math.max(1.7, Math.min(w, h) * .011) };
+}
+/* the point a fraction f of the way along the walk, by length, and the index just before it */
+function along(L, f) { const want = f * L.len[WALK_N - 1]; let i = 0; while (i < WALK_N - 2 && L.len[i + 1] < want) i++;
+  const k = (want - L.len[i]) / (L.len[i + 1] - L.len[i] || 1), P = L.pts; return [i, P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; }
+const walkRest = () => ({ q: 0, hold: 0 });
+function stepWalk(S, dt, L, c) {
+  if (c.on) { S.q = Math.min(1, S.q + dt / WALK_D); if (S.q === 1) S.hold = Math.min(1, S.hold + dt / .35); }
+  else { S.hold = Math.max(0, S.hold - dt / .2); S.q = Math.max(0, S.q - dt / .55); }
+  return c.on ? S.hold < 1 : S.q > 0 || S.hold > 0;
+}
+function drawWalk(g, w, h, S, L) {
+  const H = HUE.walk, P = L.pts, F = H.f[+dark()]; field(g, w, h, F, true);
+  const lw = Math.max(1.6, L.r * .95), end = P[WALK_N - 1], er = L.r * 2.7, top = 1 - (er + L.r * 2.5) / L.len[WALK_N - 1];
+  const f = WALK_AT + (top - WALK_AT) * (1 - (1 - S.q) ** 2.2), [i0, hx, hy] = along(L, f);
+  g.lineJoin = g.lineCap = 'round';
+  /* each line is first cut out of the dot screen in solid field colour, so it reads like ink on a printed band */
+  g.beginPath(); g.moveTo(hx, hy); for (let i = i0 + 1; i < WALK_N; i++) g.lineTo(...P[i]);
+  g.strokeStyle = F; g.lineWidth = 4.5; g.stroke(); g.strokeStyle = H.pale; g.globalAlpha = .8; g.setLineDash([.1, 5.5]); g.lineWidth = 2; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  g.beginPath(); g.moveTo(...P[0]); for (let i = 1; i <= i0; i++) g.lineTo(...P[i]); g.lineTo(hx, hy);
+  g.strokeStyle = F; g.lineWidth = lw + 3.5; g.stroke(); g.strokeStyle = H.bit; g.lineWidth = lw; g.stroke();
+  /* the notes that stuck: a dot each, popping in as you pass */
+  const dots = new Path2D(), Lf = f * L.len[WALK_N - 1], ahead = L.len[WALK_N - 1] * .035;
+  for (const n of NOTES) { const [, x, y] = along(L, n), k = cl((Lf - n * L.len[WALK_N - 1]) / ahead); if (k <= 0) continue;
+    const r = L.r * 1.7 * (n < WALK_AT ? 1 : pop(k)); dots.moveTo(x + r + 2, y); dots.arc(x, y, r + 2, 0, 2 * Math.PI); }
+  g.fillStyle = F; g.fill(dots);
+  const dots2 = new Path2D(); for (const n of NOTES) { const [, x, y] = along(L, n), k = cl((Lf - n * L.len[WALK_N - 1]) / ahead); if (k <= 0) continue;
+    const r = L.r * 1.7 * (n < WALK_AT ? 1 : pop(k)); dots2.moveTo(x + r, y); dots2.arc(x, y, r, 0, 2 * Math.PI); }
+  g.fillStyle = H.bit; g.fill(dots2);
+  /* the end: an empty ring, filled once you get there */
+  g.fillStyle = F; g.beginPath(); g.arc(end[0], end[1], er + 2, 0, 2 * Math.PI); g.fill();
+  g.strokeStyle = H.pale; g.lineWidth = 1.5; g.beginPath(); g.arc(end[0], end[1], er, 0, 2 * Math.PI); g.stroke();
+  if (S.hold > 0) { g.fillStyle = H.bit; g.beginPath(); g.arc(end[0], end[1], Math.max(0, er * .62 * pop(S.hold)), 0, 2 * Math.PI); g.fill(); }
+  /* you, where the ink stops */
+  g.fillStyle = YOU; g.strokeStyle = F; g.lineWidth = 2; g.beginPath(); g.arc(hx, hy, L.r * 2.5, 0, 2 * Math.PI); g.fill(); g.stroke();
+}
+
+/* the two hidden stories keep their old pictures: the first frame is the still, and the hover plays the story once and holds */
+const once = (lay, draw, D) => ({ lay, rest: () => ({ q: 0 }), draw: (g, w, h, S, L) => draw(g, w, h, S.q, -1, L),
+  step: (S, dt, L, c) => { S.q = c.on ? Math.min(1, S.q + dt / D) : Math.max(0, S.q - dt / .55); return c.on ? S.q < 1 : S.q > 0; } });
+const KIND = { flip: once(layFlip, drawFlip, FLIP_D), grow: once(layGrow, drawGrow, GROW_D),
+  ring: { lay: layRing, rest: ringRest, step: stepRing, draw: drawRing }, walk: { lay: layWalk, rest: walkRest, step: stepWalk, draw: drawWalk } };
+
+const cards = [...document.querySelectorAll('[data-pv]')].map(el => ({ el, box: el.querySelector('.pv'), cv: el.querySelector('canvas'), kind: el.dataset.pv,
+  K: KIND[el.dataset.pv], S: KIND[el.dataset.pv].rest(), on: false, left: 0, busy: false, vis: false, dirty: true, ptr: null, w: 0, h: 0, L: null }));
+function paint(c) {
+  const w = c.box.clientWidth, h = c.box.clientHeight; if (!w || !h) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+  if (c.cv.width !== bw || c.cv.height !== bh || c.w !== w || c.h !== h) { c.cv.width = bw; c.cv.height = bh; c.w = w; c.h = h; c.L = null; }
+  if (!c.L) c.L = c.K.lay(w, h);
+  const g = c.cv.getContext('2d'); g.setTransform(bw / w, 0, 0, bh / h, 0, 0); g.clearRect(0, 0, w, h);
+  c.K.draw(g, w, h, c.S, c.L); c.dirty = false;
+}
+/* back to the still, exactly */
+const settle = c => { c.busy = false; c.S = c.K.rest(); if (c.vis) paint(c); else c.dirty = true; };
+let raf = 0, last = 0;
+function frame(now) {
+  raf = 0; const dt = Math.min(.05, (now - (last || now)) / 1000) || 1 / 60; last = now;
+  for (const c of cards) { if (!c.busy) continue;
+    if (!c.vis || RM.matches) { c.on = false; settle(c); continue; } /* off screen or motion turned off: stop where the still is */
+    if (!c.L) paint(c);
+    if (c.K.step(c.S, dt, c.L, c) && (c.on || now - c.left < 1200)) paint(c); /* a slow machine never keeps it settling for long */
+    else if (c.on) { paint(c); c.busy = false; } /* played once and holding: no more frames until you leave */
+    else settle(c); }
+  if (cards.some(c => c.busy)) raf = requestAnimationFrame(frame); else last = 0;
+}
+function play(c, on) {
+  if (on && (RM.matches || !c.vis)) return;
+  if (c.on === on) return; c.on = on; if (!on) c.left = performance.now();
+  c.busy = true; if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+}
+const where = (c, e) => { const r = c.box.getBoundingClientRect(); c.ptr = [(e.clientX - r.left) / (r.width || 1) * c.w, (e.clientY - r.top) / (r.height || 1) * c.h]; };
+for (const c of cards) {
+  c.el.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; where(c, e); play(c, true); });
+  c.el.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && c.on) where(c, e); });
+  c.el.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; c.ptr = null; if (!c.el.contains(document.activeElement)) play(c, false); });
+  c.el.addEventListener('focusin', () => { if (!c.el.matches(':hover')) c.ptr = null; play(c, true); });
+  c.el.addEventListener('focusout', () => { if (!c.el.matches(':hover')) play(c, false); });
+  /* touch: a card that is a link just opens; the coming-soon card, which goes nowhere, plays once on a tap */
+  if (c.el.tagName !== 'A') { let tm = 0; c.el.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || c.on) return;
+    play(c, true); clearTimeout(tm); tm = setTimeout(() => play(c, false), WALK_D * 1000 + 1400); }); }
+}
+const io = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(k => k.el === e.target); c.vis = e.isIntersecting;
+  if (c.vis && c.dirty) paint(c); }), { rootMargin: '120px 0px' });
+cards.forEach(c => io.observe(c.el));
+const rerun = () => cards.forEach(c => { if (c.vis) paint(c); else c.dirty = true; });
+const ro = new ResizeObserver(rerun); cards.forEach(c => ro.observe(c.box));
+document.addEventListener('themechange', rerun); /* the header toggle or the system: see theme-head.tpl.html */
+RM.addEventListener('change', () => { if (RM.matches) cards.forEach(c => { c.on = false; settle(c); }); });
+if (document.fonts) Promise.all([document.fonts.load('italic 600 40px Newsreader'), document.fonts.load(LABEL)]).then(rerun, () => {});
+
+/* tactile cards: the tilt follows a mouse pointer (max 6deg, less on the tall card so its far edge stays calm).
+   Keyboard focus lifts without tilting (CSS), touch lifts a little on press (CSS). */
+function tactile(el) {
+  let raf = 0, off = 0, nx = 0, ny = 0;
+  const set = (x, y) => { el.style.setProperty('--ry', x.toFixed(2) + 'deg'); el.style.setProperty('--rx', y.toFixed(2) + 'deg'); };
+  el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || RM.matches) return; clearTimeout(off);
+    el.style.setProperty('--persp', Math.round(Math.max(el.offsetWidth, el.offsetHeight) * 2.4) + 'px'); el.classList.add('live'); });
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || RM.matches) return;
+    const r = el.getBoundingClientRect(); nx = cl(.5 + (e.clientX - r.left - r.width / 2) / el.offsetWidth) * 2 - 1; ny = cl(.5 + (e.clientY - r.top - r.height / 2) / el.offsetHeight) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; const m = Math.min(6, 3000 / Math.max(el.offsetWidth, el.offsetHeight)); el.classList.add('live', 'track'); set(nx * m, -ny * m); }); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = 0;
+    el.classList.remove('track'); set(0, 0); off = setTimeout(() => el.classList.remove('live'), 650); });
+}
+document.querySelectorAll('.tilt').forEach(tactile);
+document.addEventListener('touchstart', () => {}, { passive: true }); /* lets :active show on iOS */
+
+/* portrait: a print halftone in Automattic Blue, round dots on an even grid whose size follows the tone, plus one
+   yellow dot for you. With a photo, the dots reprint it (shown on hover, focus or tap). Without one, the dots form a
+   smooth field rising from the top right corner. The backing store matches the device pixels exactly and redraws on
+   resize, zoom and theme change. On file:// the browser blocks reading the pixels, so the plain photo stays (class plain).
+   The portrait is in the shared Elsewhere band (src/shared/elsewhere.tpl.html), which the build adds after this script,
+   so this waits for the whole page. .ht tells the band's CSS that the halftone canvas and the flip button are live. */
+function portrait() {
+  const me = document.querySelector('#elsewhere .ew-me'); if (!me) return;
+  me.classList.add('ht'); tactile(me);
+  const img = me.querySelector('img'), pc = me.querySelector('canvas'), flip = me.querySelector('.ew-flip');
+  const youAt = fnv(uid + ':portrait');
+  const photoOK = () => me.classList.contains('has-photo') && img.naturalWidth > 0;
+  let devW = 0, devH = 0;
+  const RING = HUE.flip.a;
+  function you(g, x, y, r, field) {
+    g.fillStyle = field; g.beginPath(); g.arc(x, y, r + 3.5, 0, 7); g.fill();
+    g.strokeStyle = RING; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r + 2.5, 0, 7); g.stroke();
+    g.fillStyle = YOU; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  /* tone per grid cell from the photo, auto-levelled; null when the pixels cannot be read */
+  function photoTone(c, r) {
+    const o = document.createElement('canvas'); o.width = c * 2; o.height = r * 2;
+    const q = o.getContext('2d', { willReadFrequently: true }); q.imageSmoothingQuality = 'high';
+    const s = Math.max(o.width / img.naturalWidth, o.height / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+    q.drawImage(img, (o.width - iw) / 2, (o.height - ih) / 2, iw, ih);
+    let d; try { d = q.getImageData(0, 0, o.width, o.height).data; } catch (e) { return null; }
+    const L = new Float32Array(c * r), lum = k => (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255;
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { const k = (y * 2 * o.width + x * 2) * 4, k2 = k + o.width * 4;
+      L[y * c + x] = (lum(k) + lum(k + 4) + lum(k2) + lum(k2 + 4)) / 4; }
+    const srt = Float32Array.from(L).sort(); let lo = srt[Math.floor(srt.length * .03)], hi = srt[Math.floor(srt.length * .97)];
+    if (hi - lo < .05) { lo = 0; hi = 1; }
+    for (let i = 0; i < L.length; i++) L[i] = cl((L[i] - lo) / (hi - lo));
+    /* local contrast: push each cell away from its neighbourhood mean (an unsharp mask), so eyes, brows and the smile
+       read in the dots even against a bright background; then a gentle gamma keeps skin mid-tones from washing out */
+    const B = new Float32Array(L.length), rad = Math.max(2, Math.round(c / 9));
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) { let s = 0, n = 0;
+      for (let j = Math.max(0, y - rad); j <= Math.min(r - 1, y + rad); j++) for (let i = Math.max(0, x - rad); i <= Math.min(c - 1, x + rad); i++) { s += L[j * c + i]; n++; }
+      B[y * c + x] = s / n; }
+    for (let i = 0; i < L.length; i++) L[i] = cl(L[i] + 1.1 * (L[i] - B[i])) ** 1.35;
+    return L;
+  }
+  function paintMe() {
+    const w = pc.clientWidth ? pc.getBoundingClientRect().width : 0, h = pc.getBoundingClientRect().height; if (!w || !h) return;
+    const dpr = devicePixelRatio || 1;
+    pc.width = devW || Math.round(w * dpr); pc.height = devH || Math.round(h * dpr);
+    const sx = pc.width / w, sy = pc.height / h, g = pc.getContext('2d'); g.setTransform(sx, 0, 0, sy, 0, 0);
+    const field = HUE.flip.f[+dark()], snap = v => Math.round(v * sx) / sx;
+    g.fillStyle = field; g.fillRect(0, 0, w, h);
+    g.fillStyle = HUE.flip.bit; g.beginPath();
+    if (photoOK()) {
+      /* the photo: a fine full-bleed screen, dot area proportional to lightness */
+      const c = Math.max(32, Math.min(60, Math.round(w / 5.5))), p = w / c, r = Math.ceil(h / p), L = photoTone(c, r);
+      if (!L) { me.classList.add('plain'); return; }
+      for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
+        const rad = .5 * p * Math.sqrt(L[y * c + x]); if (rad < .35) continue;
+        const cx = snap((x + .5) * p), cy = snap((y + .5) * p); g.moveTo(cx + rad, cy); g.arc(cx, cy, rad, 0, 7);
+      }
+      g.fill();
+      /* your dot: in the top right, where a portrait's background usually is */
+      const yx = Math.floor(c * (.68 + (youAt % 97) / 97 * .2)), yy = Math.max(2, Math.floor(r * (.06 + (youAt >>> 8) % 89 / 89 * .08)));
+      you(g, snap((yx + .5) * p), snap((yy + .5) * p), p * .9, field);
+      return;
+    }
+    /* no photo: a coarser screen inside the same 8% margin as the monogram, the tone a smooth radial falloff from
+       the top right corner that has faded to nothing before it reaches the letters */
+    const pad = w * .08, inner = w - 2 * pad, c = Math.max(11, Math.round(inner / (w < 260 ? 12 : 15.5))), p = inner / c;
+    const r = Math.floor((h - 2 * pad) / p), rmax = p * .4, ox = w - pad, oy = pad * .4, R = w * .9, cells = [];
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
+      const cx = pad + (x + .5) * p, cy = pad + (y + .5) * p, d = cl(Math.hypot(cx - ox, cy - oy) / R), s = 1 - d * d * (3 - 2 * d);
+      if (s > .5 && s < .8 && x > 0 && x < c - 1 && y > 0) cells.push([cx, cy]);
+      const rad = rmax * Math.sqrt(s); if (rad < .8) continue;
+      g.moveTo(snap(cx) + rad, snap(cy)); g.arc(snap(cx), snap(cy), rad, 0, 7);
+    }
+    g.fill();
+    if (cells.length) { const [cx, cy] = cells[youAt % cells.length]; you(g, snap(cx), snap(cy), rmax, field); }
+  }
+  img.addEventListener('load', () => { me.classList.add('has-photo'); paintMe(); });
+  img.addEventListener('error', () => { me.classList.add('no-photo'); paintMe(); });
+  if (img.complete && img.naturalWidth === 0) me.classList.add('no-photo');
+  if (img.complete && img.naturalWidth > 0) me.classList.add('has-photo');
+  flip.addEventListener('click', () => { const on = me.classList.toggle('shown'); flip.setAttribute('aria-pressed', on);
+    flip.setAttribute('aria-label', on ? 'Show the original photo' : 'Show the photo as blue dots'); });
+  /* exact device pixels where the browser reports them, so the dots stay sharp at any zoom */
+  new ResizeObserver(es => { const e = es[es.length - 1], b = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
+    const k = devicePixelRatio || 1, ok = b && Math.abs(b.inlineSize - e.contentRect.width * k) < 2 && Math.abs(b.blockSize - e.contentRect.height * k) < 2;
+    devW = ok ? b.inlineSize : 0; devH = ok ? b.blockSize : 0; paintMe(); }).observe(pc);
+  document.addEventListener('themechange', paintMe);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', portrait); else portrait();
+/* header Stories menu */
+{ const btn = document.querySelector('.hn-btn'), panel = document.getElementById('hn-panel'), nav = document.querySelector('.hn');
+  const set = o => { btn.setAttribute('aria-expanded', o); panel.hidden = !o; };
+  btn.addEventListener('click', () => set(panel.hidden));
+  nav.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) set(false); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) set(false); });
+  panel.querySelector('[data-all]').addEventListener('click', e => { e.preventDefault(); set(false); document.getElementById('stories').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }); }
+}
+</script>
+<style>
+/* Elsewhere: the band at the bottom of every page, right above the site footer line. The build adds it with the footer
+   (fill() in build.py and in assemble.py), so no page brings its own copy. Portrait at left, the heading, a rotating
+   multiverse quote, a link to the film story, a row of four icons (Email, GitHub, LinkedIn, X).
+   Sealed off from the page it lands on: the section resets everything it would inherit (all:initial) and everything inside
+   it starts from the browser defaults (all:revert), so a page's own p, a, h2, figure or .wrap rules never reach in; every
+   rule here is under #elsewhere and every class starts with ew-, so nothing leaks out. Theme tokens only (--surface, --ink,
+   --muted, --paper, --impact-field), so it follows light and dark and each story's paper. Its own box: 1240px of content,
+   centred, like the homepage's .wrap. The quote runs the full width of its column, so the four quotes can take different
+   numbers of lines: the script below measures all four and reserves the tallest (--ew-fit), so rotating them never moves
+   the band, and the photo is exactly as tall as that text block (and the icons too, when they sit under the text). */
+#elsewhere{all:initial;display:block;box-sizing:border-box;
+  --ew-display:"Geist","Helvetica Neue",Arial,sans-serif;--ew-mono:"Geist Mono",ui-monospace,Menlo,monospace;--ew-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --ew-ease:cubic-bezier(.2,.7,.2,1);--ew-h2:clamp(32px,32px + 1vw,48px);--ew-qf:18px;
+  background:var(--surface);color:var(--ink);font:400 17px/1.55 var(--ew-body);-webkit-font-smoothing:antialiased;text-align:left;
+  padding:clamp(40px,5vw,72px) max(24px,5vw,calc((100% - 1240px) / 2))}
+/* on pages with a More band (the stories and the writing pages) the content column is 1180px, not the homepage's
+   1240px, so there Elsewhere uses 1180px too and lines up with the bands above it */
+@media (min-width:720px){body:has(.mo,.mw) #elsewhere{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
+/* the reset skips what is inside an svg, since a path's shape (d, x, y) is CSS too; the icons' fill and stroke are set on the svg below */
+#elsewhere *:not(svg *),#elsewhere *:not(svg *)::before,#elsewhere *:not(svg *)::after{all:revert;box-sizing:border-box;min-width:0}
+#elsewhere :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* one layout at every width from 720px: the portrait at left, and beside it the text with the icons under it, left
+   aligned with the heading; the photo spans both rows. Below 720px everything stacks. */
+#elsewhere .ew-in{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me txt" "me act";gap:24px clamp(28px,3.4vw,48px)}
+/* the portrait: a clipped-corner card, exactly as tall as the content beside it (heading top to caption bottom with the
+   tallest quote, or to the icons' bottom when they sit under the text): --ew-fit, measured by the script below. Without
+   the script it falls back to --ew-ph, the heading (1.05 x its size) + 12px + two quote lines (2 x 1.45 x the quote
+   size) + 5px + one caption line (14px x 1.4), plus the row gap and the icons when they sit under the text. On the homepage, hover, focus or tap reprints it as a
+   blue halftone (the homepage script draws it and adds .ht); everywhere else it is the plain photo, with no canvas and no
+   button. Without a photo, an "AY" monogram stands in. */
+#elsewhere .ew-me{grid-area:me;position:relative;display:block;margin:0;--cut:12px;--ew-ph:calc(1.05 * var(--ew-h2) + 12px + 2.9 * var(--ew-qf) + 5px + 19.6px + 54px);height:var(--ew-fit,var(--ew-ph));width:calc(var(--ew-fit,var(--ew-ph)) * .8);aspect-ratio:4/5;align-self:start}
+#elsewhere .ew-frame,#elsewhere .ew-pic{position:absolute;display:block;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+#elsewhere .ew-frame{inset:0;background:var(--ink)}
+#elsewhere .ew-pic{inset:1.5px;container-type:size;background:var(--impact-field);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) - .6px))}
+#elsewhere .ew-pic img,#elsewhere .ew-pic canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;margin:0;padding:0;border:0;object-fit:cover}
+#elsewhere .ew-pic img{z-index:1;opacity:0;transition:opacity .25s var(--ew-ease)}
+#elsewhere .ew-me.no-photo img{display:none}
+#elsewhere .ew-me.has-photo img{opacity:1}
+#elsewhere .ew-me:not(.ht) canvas,#elsewhere .ew-me.plain canvas{display:none}
+@media (hover:hover){#elsewhere .ew-me.ht.has-photo:not(.plain):hover img{opacity:0}}
+#elsewhere .ew-me.ht.has-photo:not(.plain):has(.ew-flip:focus-visible) img,#elsewhere .ew-me.ht.has-photo.shown:not(.plain) img{opacity:0}
+/* the monogram and caption sit on the same left edge as the dot grid (8% in) */
+#elsewhere .ew-mono,#elsewhere .ew-cap{position:absolute;display:block;left:8cqw;margin:0;color:var(--impact-bit);pointer-events:none}
+#elsewhere .ew-mono{bottom:calc(8cqw + 1.15 * clamp(10px,4.4cqw,13px) + 3cqw);font:700 38cqw/.72 var(--ew-display);letter-spacing:-.04em;translate:-.035em 0}
+#elsewhere .ew-cap{bottom:8cqw;right:8cqw;font:500 clamp(10px,4.4cqw,13px)/1.15 var(--ew-mono);letter-spacing:.01em;color:#c4e2f5;white-space:nowrap}
+#elsewhere .ew-me.has-photo .ew-mono,#elsewhere .ew-me.has-photo .ew-cap{display:none}
+#elsewhere .ew-flip{position:absolute;inset:0;z-index:2;display:none;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+#elsewhere .ew-me.ht.has-photo:not(.plain) .ew-flip{display:block}
+#elsewhere .ew-me:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+#elsewhere .ew-me:has(.ew-flip:focus:not(:focus-visible)){outline:none}
+#elsewhere .ew-flip:focus-visible{outline:0}
+/* tactile: the portrait lifts toward you on hover (CSS, every page), over a hard offset block (.ew-sh), never a blurred
+   shadow. On the homepage the script also tilts it after the pointer (max 6deg) with .live and .track. */
+#elsewhere .ew-me{--sh:0px;--rx:0deg;--ry:0deg;--spring:cubic-bezier(.25,1.5,.45,1);isolation:isolate;translate:0 0;transition:translate .42s var(--spring),transform .6s var(--spring)}
+#elsewhere .ew-me.live{transform:perspective(var(--persp,1100px)) rotateX(var(--rx)) rotateY(var(--ry))}
+#elsewhere .ew-me.track{transition:translate .42s var(--spring),transform .16s cubic-bezier(.2,.7,.2,1)}
+#elsewhere .ew-sh{position:absolute;inset:0;z-index:-1;display:block;background:var(--ink);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));translate:var(--sh) var(--sh);transition:translate .42s var(--spring)}
+@media (hover:hover){
+  #elsewhere .ew-me:hover{translate:-4px -4px;--sh:9px}
+  #elsewhere .ew-me.has-photo:hover:active{translate:1px 1px;--sh:2px;transition-duration:.09s}
+  #elsewhere .ew-me.has-photo:hover:active>.ew-sh{transition-duration:.09s}
+}
+#elsewhere .ew-me:has(:focus-visible){translate:-4px -4px;--sh:9px}
+@media (hover:none){#elsewhere .ew-me:active{translate:-2px -2px;--sh:5px;transition-duration:.12s}#elsewhere .ew-me:active>.ew-sh{transition-duration:.12s}}
+/* the text: heading to quote 12px, quote to caption 5px. The block keeps the height of its tallest quote (min-height, set by
+   the script below), so the heading, the quote's first line and the icons never move as the quotes rotate; the caption
+   follows the quote, and any spare room sits under the caption. */
+#elsewhere .ew-txt{grid-area:txt;display:block;align-self:start}
+#elsewhere .ew-h{display:block;margin:0 0 12px;padding:0;font:750 var(--ew-h2)/1.05 var(--ew-display);letter-spacing:-.02em;color:var(--ink)}
+#elsewhere .ew-verse{display:flex;flex-direction:column;margin:0;font-size:var(--ew-qf);line-height:1.45;font-variation-settings:"opsz" 18}
+#elsewhere .ew-verse span{display:inline-block;text-wrap:balance;transition:opacity .45s var(--ew-ease),transform .45s var(--ew-ease)}
+#elsewhere .ew-verse span.out{opacity:0;transform:translateY(6px)}
+#elsewhere .ew-note{display:block;margin:5px 0 0;font:500 14px/1.4 var(--ew-display);color:var(--muted)}
+#elsewhere .ew-note cite{font-style:normal}
+#elsewhere .ew-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* the links: a quiet row of the WordPress core social icons (the "logos only" style, as on deansas.org): solid
+   one-colour glyphs, no border, no background, no box. Each is a 44px target around a 30px glyph, muted at rest and
+   ink on hover and focus, with its name in a title tooltip and in a visually hidden span. The row's negative margins
+   trim the targets' padding, so its box is the glyphs' box: the first glyph lines up with the text's left edge, and
+   the photo's height can be measured to the glyphs' bottom. */
+#elsewhere .ew-act{grid-area:act;display:block;align-self:start}
+#elsewhere .ew-links{list-style:none;display:flex;gap:2px;margin:-7px 0 -7px -11px;padding:0}
+#elsewhere .ew-links li{display:block;margin:0;padding:0}
+#elsewhere .ew-links a{--spring:cubic-bezier(.25,1.5,.45,1);position:relative;isolation:isolate;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);text-decoration:none;cursor:pointer;translate:0 0;transition:color .15s var(--ew-ease),translate .42s var(--spring)}
+/* hover and focus: the site's tactile button. A square with a 1.5px ink edge on --raised fades in behind the glyph and
+   lifts toward you over a hard ink offset (a zero-blur box-shadow, never a blurred one), like the portrait and the story
+   cards; a press pushes it back down. At rest there is no box at all. */
+#elsewhere .ew-links a::before{content:"";position:absolute;inset:0;z-index:-1;display:block;background:var(--raised);border:1.5px solid var(--ink);box-shadow:0 0 0 var(--ink);opacity:0;transition:opacity .15s var(--ew-ease),box-shadow .42s var(--spring)}
+#elsewhere .ew-links a:hover,#elsewhere .ew-links a:focus-visible{color:var(--ink);translate:-3px -3px}
+#elsewhere .ew-links a:hover::before,#elsewhere .ew-links a:focus-visible::before{opacity:1;box-shadow:6px 6px 0 var(--ink)}
+#elsewhere .ew-links a:hover:active{translate:1px 1px;transition-duration:.09s}
+#elsewhere .ew-links a:hover:active::before{box-shadow:2px 2px 0 var(--ink);transition-duration:.09s}
+#elsewhere .ew-links svg{display:block;width:30px;height:30px;fill:currentColor;stroke:none}
+#elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (max-width:899px){#elsewhere{--ew-qf:17px}}
+/* a slightly smaller quote on small phones */
+@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}
+  /* phones: everything centred, and the credit breaks after "movie," so the film title gets its own line, like the quote */
+  #elsewhere .ew-in{justify-items:center;text-align:center}#elsewhere .ew-links{justify-content:center;margin:-7px 0}}
+@media (min-width:720px){#elsewhere .ew-br{display:none}}
+@media (max-width:359px){#elsewhere{--ew-qf:16px}}
+@media (prefers-reduced-motion:reduce){#elsewhere *{transition:none!important}}
+@media print{#elsewhere{background:none}#elsewhere .ew-me{display:none}}
+</style>
+<section id="elsewhere" class="ew" aria-labelledby="ew-h">
+  <div class="ew-in">
+    <figure class="ew-me">
+      <i class="ew-sh" aria-hidden="true"></i>
+      <div class="ew-frame"></div>
+      <div class="ew-pic">
+        <img src="/wp-content/themes/aaronyan/assets/aaron.jpg" alt="Aaron Yan" width="800" height="1000" decoding="async" onload="this.closest('.ew-me').classList.add('has-photo')" onerror="this.closest('.ew-me').classList.add('no-photo')">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ew-mono" aria-hidden="true">AY</div>
+        <figcaption class="ew-cap">Aaron Yan, Hawaii</figcaption>
+      </div>
+      <button class="ew-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
+    </figure>
+    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="/your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div class="ew-act">
+      <ul class="ew-links">
+        <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19,5H5c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-1.1-.9-2-2-2zm.5,12c0,.3-.2.5-.5.5H5c-.3,0-.5-.2-.5-.5V9.8l7.5,5.6,7.5-5.6V17zm0-9.1L12,13.6,4.5,7.9V7c0-.3.2-.5.5-.5h14c.3,0,.5.2.5.5v.9z"/></svg><span class="ew-vh">Email</span></a></li>
+        <li><a href="https://github.com/aaronyan" rel="me" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12,2C6.477,2,2,6.477,2,12c0,4.419,2.865,8.166,6.839,9.489c0.5,0.09,0.682-0.218,0.682-0.484 c0-0.236-0.009-0.866-0.014-1.699c-2.782,0.602-3.369-1.34-3.369-1.34c-0.455-1.157-1.11-1.465-1.11-1.465 c-0.909-0.62,0.069-0.608,0.069-0.608c1.004,0.071,1.532,1.03,1.532,1.03c0.891,1.529,2.341,1.089,2.91,0.833 c0.091-0.647,0.349-1.086,0.635-1.337c-2.22-0.251-4.555-1.111-4.555-4.943c0-1.091,0.39-1.984,1.03-2.682 C6.546,8.54,6.202,7.524,6.746,6.148c0,0,0.84-0.269,2.75,1.025C10.295,6.95,11.15,6.84,12,6.836 c0.85,0.004,1.705,0.114,2.504,0.336c1.909-1.294,2.748-1.025,2.748-1.025c0.546,1.376,0.202,2.394,0.1,2.646 c0.64,0.699,1.026,1.591,1.026,2.682c0,3.841-2.337,4.687-4.565,4.935c0.359,0.307,0.679,0.917,0.679,1.852 c0,1.335-0.012,2.415-0.012,2.741c0,0.269,0.18,0.579,0.688,0.481C19.138,20.161,22,16.416,22,12C22,6.477,17.523,2,12,2z"/></svg><span class="ew-vh">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/aaronmyan/" rel="me" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.7,3H4.3C3.582,3,3,3.582,3,4.3v15.4C3,20.418,3.582,21,4.3,21h15.4c0.718,0,1.3-0.582,1.3-1.3V4.3 C21,3.582,20.418,3,19.7,3z M8.339,18.338H5.667v-8.59h2.672V18.338z M7.004,8.574c-0.857,0-1.549-0.694-1.549-1.548 c0-0.855,0.691-1.548,1.549-1.548c0.854,0,1.547,0.694,1.547,1.548C8.551,7.881,7.858,8.574,7.004,8.574z M18.339,18.338h-2.669 v-4.177c0-0.996-0.017-2.278-1.387-2.278c-1.389,0-1.601,1.086-1.601,2.206v4.249h-2.667v-8.59h2.559v1.174h0.037 c0.356-0.675,1.227-1.387,2.526-1.387c2.703,0,3.203,1.779,3.203,4.092V18.338z"/></svg><span class="ew-vh">LinkedIn</span></a></li>
+        <li><a href="https://x.com/aaronyan" rel="me" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.982 10.622 20.54 3h-1.554l-5.693 6.618L8.745 3H3.5l6.876 10.007L3.5 21h1.554l6.012-6.989L15.868 21h5.245l-7.131-10.378Zm-2.128 2.474-.697-.997-5.543-7.93H8l4.474 6.4.697.996 5.815 8.318h-2.387l-4.745-6.787Z"/></svg><span class="ew-vh">X</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+/* Elsewhere: the rotating multiverse quote, the room it keeps and the email link. The only copy of this code on
+   the site; it runs once per page (the band is added once, and a second run would find data-on set). The homepage script adds the halftone
+   portrait on top (it looks for #elsewhere .ew-me once the page has loaded). */
+{ const ew = document.getElementById('elsewhere');
+  if (ew && !ew.dataset.on) { ew.dataset.on = '1';
+    /* multiverse lines (original lines, a nod to Everything Everywhere All at Once) */
+    const lines = ['In another universe I answer email instantly. In this one, give me a day or two.', 'Somewhere in the multiverse I’m a kung fu master. In this one, I’m happy to talk data.', 'Every version of me likes hearing from you. This one actually replies.', 'In one universe we have hot dog fingers. In this one, we have email. Say hi.'];
+    const el = ew.querySelector('[data-verse]'); let i = Math.floor(Math.random() * lines.length); el.textContent = lines[i];
+    /* keep the room of the tallest quote at this width: try each line in place (no paint happens in between), measure the
+       text from the heading's top to the caption's bottom, and hold the tallest as the block's min-height. The photo
+       (--ew-fit) is as tall as that, or, when the icons sit under the text beside it, as tall as the text and the icons
+       together. The photo's width follows its height and shapes the text column, so it settles in a pass or two.
+       Again on resize and once fonts load. */
+    { const txt = ew.querySelector('.ew-txt'), head = ew.querySelector('.ew-h'), note = ew.querySelector('.ew-note'), act = ew.querySelector('.ew-act'), me = ew.querySelector('.ew-me'); let w = 0;
+      const half = v => Math.ceil(v * 2) / 2;
+      const fit = () => { const keep = el.textContent; let tall = 0, ph = 0;
+        for (let k = 0; k < 4; k++) { let h = 0;
+          for (const l of lines) { el.textContent = l; h = Math.max(h, note.getBoundingClientRect().bottom - head.getBoundingClientRect().top); }
+          h = half(h); txt.style.minHeight = h + 'px';
+          const t = txt.getBoundingClientRect(), a = act.getBoundingClientRect(), under = a.top >= t.bottom && me.getBoundingClientRect().right <= a.left;
+          const p = under ? half(a.bottom - t.top) : h;
+          if (h === tall && p === ph) break; tall = h; ph = p; ew.style.setProperty('--ew-fit', ph + 'px'); }
+        el.textContent = keep; };
+      fit();
+      /* the band's full width: past 1378px the content box stays 1240px, but the heading still grows with the window */
+      new ResizeObserver(es => { const e = es[es.length - 1], nw = Math.round(e.borderBoxSize ? e.borderBoxSize[0].inlineSize : ew.offsetWidth); if (nw !== w) { w = nw; fit(); } }).observe(ew, { box: 'border-box' });
+      if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
+      document.addEventListener('themechange', fit); }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let timer = null; const next = () => { el.classList.add('out'); setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.remove('out'); }, 450); };
+      new IntersectionObserver(es => es.forEach(e => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 6000); })).observe(el); el.parentElement.addEventListener('click', next); }
+    /* the address is assembled here, not written in the HTML, so simple spam scrapers miss it */
+    { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); } } }
+</script>
+<style>
+/* Site footer: the line at the very bottom of every page. "Made with data and curiosity." on the left and "Powered by
+   WordPress." on the right; on phones the two stack, centred, under the centred Elsewhere band. The build adds it just before </body>
+   (fill() in assemble.py and in pkg/aaron-site/build.py), so it always comes after the page's own ending
+   (a story's More stories band and credits, an article's More bands) and right after the shared Elsewhere band
+   (elsewhere.tpl.html), which fill() adds just above it. Never inside a story's sticky graphic.
+   It is a div, not a <footer>: several pages already have a <footer> of their own (story credits, the article
+   sign-off) with plain `footer{}` styles, and a second footer would also be a second page landmark.
+   Theme tokens only, so it follows light and dark and each story's paper. Aligned to the page's column and clear of the progress rail; the next arrow has already left by the time you get here. */
+.sitefoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:0;padding:18px max(24px,5vw,calc((100% - 1240px) / 2)) calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--muted);font:500 13px/1.4 var(--display,"Geist","Helvetica Neue",Arial,sans-serif);text-align:left}
+/* the two sides line up with the page's column, like the Elsewhere band above: 1240px on the homepage, 1180px on the
+   stories and writing pages (the ones with a More band), 16px sides on phones */
+@media (min-width:720px){body:has(.mo,.mw) .sitefoot{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
+@media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;flex-direction:column;align-items:center;text-align:center}}
+.sitefoot p{margin:0}
+.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.sitefoot a:hover{color:var(--ink);text-decoration-color:currentColor}
+@media print{.sitefoot{background:none}}
+</style>
+<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.com/">WordPress</a>.</p></div>
+
+<script>
+/* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
+{ const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }
+</script>
+</body>
+</html>
