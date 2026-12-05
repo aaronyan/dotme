@@ -225,7 +225,9 @@ regB('cycle', { scrub: true, live: true, td: 1000,
     /* the pair: inside the ring at rest, at the strip's start while it rolls, then inside the drum */
     const r0 = youRad(st), iy = g.cy + g.R * (st.wide ? .42 : .45), sx = lerp(g.cx, Math.max(st.x + 16, g.x0 + off - 18), a0), sy = lerp(iy, g.base + 16, a0), e = ease(cl(b * 1.3 - .3));
     you(lerp(sx - 9, g.cx - 9, e), lerp(sy, iy, e), r0); put(OTH, lerp(sx + 9, g.cx + 9, e), lerp(sy, iy, e), r0, 'bit'); },
-  under(st, a, t, p, el) { const S = el > 1e8 ? cyState(st, p, el) : CY.S || cyState(st, p, el), { G, b, port, phi } = S;
+  /* fading out after the scene has changed (el > 1e8) it keeps its last frame's state: rebuilt from the engine's p and SUB
+     (the next scene's, so P was 0) it fell back to the straight strip, which phones drew as a bar across the drum */
+  under(st, a, t, p, el) { const S = CY.S || cyState(st, p, el), { G, b, port, phi } = S;
     /* the porthole closes over the ring once it is round */
     if (port > 0) { const R = G.R + G.rR + (st.wide ? 12 : 8); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.strokeStyle = C.rule; ctx.lineWidth = st.wide ? 6 : 4;
       ctx.beginPath(); ctx.arc(G.cx, G.cy, R, -Math.PI / 2 + phi, -Math.PI / 2 + phi + TAU * port); ctx.stroke(); ctx.strokeStyle = C.muted; ctx.lineWidth = 1;
@@ -241,7 +243,7 @@ regB('cycle', { scrub: true, live: true, td: 1000,
     if (!DARK) { ctx.globalAlpha = a * .8; ctx.strokeStyle = C.p1; ctx.lineWidth = 1;
       for (let j = 0; j < N; j++) { const s = DAY.slot[j]; if (!s || s.g !== 2) continue; const d = DOTS[j]; if (d.a < .1 || d.r < 1.4) continue; ctx.beginPath(); ctx.arc(d.x, d.y, d.r + .4, 0, 7); ctx.stroke(); } }
     ctx.globalAlpha = 1; },
-  draw(st, a, t, p, el) { const S = el > 1e8 ? cyState(st, p, el) : CY.S || cyState(st, p, el), { g, G, b, k, phi } = S, K = dimK(), boxes = [];
+  draw(st, a, t, p, el) { const S = CY.S || cyState(st, p, el), { g, G, b, k, phi } = S, K = dimK(), boxes = [];
     /* the two slots that glow: an ink ring, then a plain label */
     const f13 = FONT(13, 600), f14 = FONT(14, 700), lab = [];
     /* labels show on the resting ring, fade while it rolls up, and return slot by slot as the strip is laid */
