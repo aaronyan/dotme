@@ -107,6 +107,9 @@ def story(page, key):
     assert n == 1
     # a story that is not live yet still builds, but asks search engines to leave it out
     page = stories.robots(page, key, STORIES)
+    # <!--LIKES-->: where the WordPress theme puts the Like button (the static site has none)
+    if not WP:
+        page = re.sub(r"[ \t]*<!--LIKES-->\n?", "", page)
     return fill(page, FROM_STORY)
 
 

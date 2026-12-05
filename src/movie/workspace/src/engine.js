@@ -193,8 +193,10 @@ function LAY() { const ph = W < 600, dk = W >= 900, sa = insets();
   const rail = W >= 600 ? 50 : 26;
   return { under, gut, top, minSt, sa, rail }; }
 function placeCards() { const L = LAY();
-  for (const s of steps) { const c = cardOf(s); if (!c) continue; const ch = c.offsetHeight;
-    c.style.top = Math.round(Math.max(H - L.under - ch, L.top + L.minSt + L.gut)) + 'px'; }
+  /* a card with data-fit (the sign-off, which can carry the Like button) stays whole on screen: the picture gives up
+     a third of its least room for it (the end scene is the ring, which scales to the room it has) */
+  for (const s of steps) { const c = cardOf(s); if (!c) continue; const ch = c.offsetHeight, ms = c.hasAttribute('data-fit') ? L.minSt * .65 : L.minSt;
+    c.style.top = Math.round(Math.max(H - L.under - ch, L.top + ms + L.gut)) + 'px'; }
   CTL = { x: W, y: H, w: 0, h: 0 }; /* the bottom right reserve is retired (site rule: next arrow at bottom centre, under the 86px) */ }
 function stageFor(k) { const L = LAY(), wide = W >= 900, c = k >= 0 && steps[k] ? cardOf(steps[k]) : null;
   const T = c ? (parseFloat(c.style.top) || H * .6) : H * (wide ? .58 : .56), gx = wide ? Math.max(24, W * .05) : 16, gr = Math.max(gx, L.rail + L.sa.r), w = Math.min(W - gx - gr, 1120);

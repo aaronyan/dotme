@@ -11,4 +11,5 @@ ssh "$SSH" 'mkdir -p htdocs/archive/2015'
 rsync -rlptz --exclude .DS_Store --include '*/' --include '*.*' --exclude '*' site/archive/2015/ "$SSH:htdocs/archive/2015/"
 # the folder is real on the server now, so it answers /archive/2015/ itself, from an index.html
 rsync -ptz site/archive/2015/index "$SSH:htdocs/archive/2015/index.html"
-ssh "$SSH" 'cd htdocs && wp cache flush >/dev/null && echo "deployed: $(wp option get stylesheet)"'
+# the object cache, then the edge cache in front of the site, which otherwise keeps serving readers the old pages
+ssh "$SSH" 'cd htdocs && wp cache flush >/dev/null && wp edge-cache purge --domain --yes >/dev/null && echo "deployed: $(wp option get stylesheet)"'

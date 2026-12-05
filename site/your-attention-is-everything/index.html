@@ -601,12 +601,19 @@ body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-
 /* ---------- steps (MOTION section 4) ----------
    step 150svh phone, 140svh desktop; scrub steps 300 / 280; quote steps 100. Each card waits --solo plus the space
    under a card before it comes on screen, so the picture always gets 35svh alone between two cards. */
-.steps{position:relative;margin-top:-100lvh;padding:0 16px 60svh;pointer-events:none}
+/* flow-root: the last step's bottom margin (below) stays inside the steps instead of collapsing out past the field */
+.steps{position:relative;display:flow-root;margin-top:-100lvh;padding:0 16px;pointer-events:none}
 .step{min-height:150svh;pointer-events:none;position:relative}
+/* the last step also takes the room the end scene needs after it (60svh, 50svh on wide screens): its card, the sign-off,
+   stays pinned until the field ends, then scrolls away with it, with About the numbers after it. The step stops short of
+   the end of the steps by the space under the card (--under) and by the address bar's height (100lvh - 100svh, nothing
+   on a desktop), so the card comes loose exactly as the picture does and keeps that space under it as they leave. */
+.step:last-child{min-height:calc(310svh - 100lvh - var(--under));margin-bottom:calc(var(--under) + 100lvh - 100svh)}
+@media (min-width:900px){.step:last-child{min-height:calc(290svh - 100lvh - var(--under))}}
 .step.tall{min-height:300svh}
 .step.tall.t200{min-height:200svh}
 .step.quote{min-height:100svh}
-@media (min-width:900px){.steps{padding-bottom:50svh}.step{min-height:140svh}.step.tall{min-height:280svh}.step.tall.t200{min-height:200svh}.step.quote{min-height:100svh}}
+@media (min-width:900px){.step{min-height:140svh}.step.tall{min-height:280svh}.step.tall.t200{min-height:200svh}.step.quote{min-height:100svh}}
 .card,.q{pointer-events:auto;position:sticky;top:calc(100svh - var(--under) - 12rem);margin:calc(var(--solo) + var(--under) + 16px) auto 0;z-index:2;transition:opacity .4s var(--ease)}
 .step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
 .card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 26px 14px;font-size:17px}
@@ -841,7 +848,7 @@ body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo]
       <p class="sr">The picture: the googly eye blinks once, then the 144 dots return to the slowly turning ring from the start, with the two dots together in the middle.</p>
     </div></section>
 
-    <section class="step" data-scene="end" data-sub="1"><div class="card bare">
+    <section class="step" data-scene="end" data-sub="1"><div class="card bare" data-fit>
       <p>I wrote more about this in <a href="../writing/lessons-from-laundry-taxes-and-bagels/">Lessons from Laundry, Taxes, and Bagels</a>. Thanks for reading!</p>
       <p class="sign last">Happy laundry and taxes!</p>
     </div></section>
@@ -1028,7 +1035,8 @@ const DATA = {
 document.querySelectorAll('[data-real]').forEach(e => { if (!DATA.real || !DATA.real[e.dataset.real]) e.remove(); });
 /* page (Builder C): a card that has come unstuck and is sliding up fades at once, so it never crosses the picture */
 { const qs = [...document.querySelectorAll('.step .card, .step .q')]; let raf = 0;
-  const chk = () => { raf = 0; for (const c of qs) { const T = parseFloat(c.style.top); if (!isFinite(T)) continue; const t = c.getBoundingClientRect().top; c.classList.toggle('gone', t < T - 2); } };
+  const end = qs[qs.length - 1]; /* the last card leaves with the picture, so it never crosses it: it stays */
+  const chk = () => { raf = 0; for (const c of qs) { const T = parseFloat(c.style.top); if (!isFinite(T) || c === end) continue; const t = c.getBoundingClientRect().top; c.classList.toggle('gone', t < T - 2); } };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(chk); }, { passive: true }); addEventListener('resize', chk); }
 /* =====================================================================
    engine.js  (Builder A)  Everything on a bagel v2
@@ -1225,8 +1233,10 @@ function LAY() { const ph = W < 600, dk = W >= 900, sa = insets();
   const rail = W >= 600 ? 50 : 26;
   return { under, gut, top, minSt, sa, rail }; }
 function placeCards() { const L = LAY();
-  for (const s of steps) { const c = cardOf(s); if (!c) continue; const ch = c.offsetHeight;
-    c.style.top = Math.round(Math.max(H - L.under - ch, L.top + L.minSt + L.gut)) + 'px'; }
+  /* a card with data-fit (the sign-off, which can carry the Like button) stays whole on screen: the picture gives up
+     a third of its least room for it (the end scene is the ring, which scales to the room it has) */
+  for (const s of steps) { const c = cardOf(s); if (!c) continue; const ch = c.offsetHeight, ms = c.hasAttribute('data-fit') ? L.minSt * .65 : L.minSt;
+    c.style.top = Math.round(Math.max(H - L.under - ch, L.top + ms + L.gut)) + 'px'; }
   CTL = { x: W, y: H, w: 0, h: 0 }; /* the bottom right reserve is retired (site rule: next arrow at bottom centre, under the 86px) */ }
 function stageFor(k) { const L = LAY(), wide = W >= 900, c = k >= 0 && steps[k] ? cardOf(steps[k]) : null;
   const T = c ? (parseFloat(c.style.top) || H * .6) : H * (wide ? .58 : .56), gx = wide ? Math.max(24, W * .05) : 16, gr = Math.max(gx, L.rail + L.sa.r), w = Math.min(W - gx - gr, 1120);

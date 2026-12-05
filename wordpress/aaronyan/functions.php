@@ -18,9 +18,18 @@
 
 const AY_MENU_LIMIT = 3;
 const AY_WORDS_PER_MINUTE = 230;
-const AY_REWRITE_VERSION = '3';
+const AY_REWRITE_VERSION = '5';
 
-/** The stories: pages of this theme, not WordPress posts. Slug => the key in data/stories.json. */
+/**
+ * The stories: built templates (templates/<slug>.html), each drawn at /story/<slug>/ in place of a WordPress
+ * post or page, so WordPress knows each story as an item of its own: Jetpack Stats counts it under its title,
+ * and it is in the sitemap and the editor. A story is either
+ * - a post with the hidden field _ay_story set to its slug: it is in the WordPress.com Reader and the feed, its
+ *   content is what they show (a short teaser with a link), and it stays out of the Writing list; or
+ * - a page under the "story" page, which only WordPress itself sees. ay_story_pages() creates one for any
+ *   story that has neither.
+ * Slug => the key in data/stories.json.
+ */
 const AY_STORIES = array(
 	'impact-machine'                => 'impact',
 	'compounding'                   => 'money',
@@ -38,6 +47,8 @@ const AY_STORY_LINKS = array(
 add_action(
 	'init',
 	function () {
+		ay_story_pages();
+		// a story's address: ay_story_request() turns it into its post or page
 		foreach ( array_keys( AY_STORIES ) as $slug ) {
 			add_rewrite_rule( '^story/' . $slug . '/?$', 'index.php?ay_story=' . $slug, 'top' );
 		}
@@ -73,6 +84,32 @@ add_filter(
 	}
 );
 
+/** /story/<slug>/ asks for the story's post, or its page, or is not found. */
+add_filter(
+	'request',
+	function ( $vars ) {
+		if ( empty( $vars['ay_story'] ) ) {
+			return $vars;
+		}
+		$story = ay_story_object( $vars['ay_story'] );
+		if ( ! $story ) {
+			return array( 'error' => '404' );
+		}
+		return 'post' === $story->post_type ? array( 'p' => $story->ID ) : array( 'page_id' => $story->ID );
+	}
+);
+
+/** A story post's address is its story's, /story/<slug>/, not the dated one (which WordPress then redirects). */
+add_filter(
+	'post_link',
+	function ( $url, $post ) {
+		$slug = ay_story_slug( $post );
+		return $slug ? home_url( '/story/' . $slug . '/' ) : $url;
+	},
+	10,
+	2
+);
+
 /**
  * Addresses from the static aaronyan.me that WordPress would not know:
  * - /writing/<slug>/, where every post lived, moves for good to the post's WordPress address.
@@ -100,6 +137,14 @@ add_action(
 			wp_safe_redirect( '/story/' . $m[1] . '/', 301 );
 			exit;
 		}
+		// a story post asked for at any other address (its dated one, say) moves to its story's address
+		if ( is_singular( 'post' ) && ! is_preview() ) {
+			$slug = ay_story_slug( get_queried_object() );
+			if ( $slug && ! preg_match( '#^/story/' . preg_quote( $slug, '#' ) . '/?$#', $path ) ) {
+				wp_safe_redirect( get_permalink( get_queried_object() ), 301 );
+				exit;
+			}
+		}
 		if ( preg_match( '#^/story/?$#', $path ) ) {
 			wp_safe_redirect( '/', 301 );
 			exit;
@@ -115,25 +160,122 @@ add_action(
 	0
 );
 
+/** The story a WordPress post or page stands for (its slug), or '' when it is not a story. */
+function ay_story_slug( $post ) {
+	if ( ! $post instanceof WP_Post ) {
+		return '';
+	}
+	if ( 'post' === $post->post_type ) {
+		$slug = (string) get_post_meta( $post->ID, '_ay_story', true );
+		return isset( AY_STORIES[ $slug ] ) ? $slug : '';
+	}
+	if ( 'page' !== $post->post_type || ! $post->post_parent || ! isset( AY_STORIES[ $post->post_name ] ) ) {
+		return '';
+	}
+	$parent = get_post( $post->post_parent );
+	return $parent && 'story' === $parent->post_name && ! $parent->post_parent ? $post->post_name : '';
+}
+
+/** A story's published post, or else its page, or null. */
+function ay_story_object( $slug ) {
+	if ( ! isset( AY_STORIES[ $slug ] ) ) {
+		return null;
+	}
+	$posts = get_posts(
+		array(
+			'post_type'   => 'post',
+			'post_status' => 'publish',
+			'numberposts' => 1,
+			'meta_key'    => '_ay_story', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $slug, // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	if ( $posts ) {
+		return $posts[0];
+	}
+	$page = get_page_by_path( 'story/' . $slug );
+	return $page && 'publish' === $page->post_status ? $page : null;
+}
+
+/** A story's title and description, from its built template. */
+function ay_story_meta( $slug ) {
+	$page  = ay_tpl( $slug . '.html' );
+	$title = preg_match( '#<title>([^<]*)</title>#', $page, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : $slug;
+	$desc  = preg_match( '#<meta name="description" content="([^"]*)"#', $page, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : '';
+	return array( $title, $desc );
+}
+
 /**
- * Link previews (Jetpack's Open Graph tags). Jetpack describes a page from WordPress's own idea of it, which
- * for a story is the Writing page. A story is a built template, so its preview takes the template's own
- * <title> and description, and its /story/ address.
+ * Create the "story" page and a child page for each story that has none, titled from its template. Runs on
+ * init, but only does anything when AY_STORIES has changed since the last time (a new story, a new site).
+ */
+function ay_story_pages() {
+	$want = implode( ',', array_keys( AY_STORIES ) );
+	if ( get_option( 'ay_story_pages' ) === $want ) {
+		return;
+	}
+	$note   = '<!-- wp:paragraph --><p>The theme draws this page from its built story template. Edit the story in the site repo, not here.</p><!-- /wp:paragraph -->';
+	$base   = array(
+		'post_type'      => 'page',
+		'post_status'    => 'publish',
+		'post_content'   => $note,
+		'comment_status' => 'closed',
+		'ping_status'    => 'closed',
+	);
+	$parent = get_page_by_path( 'story' );
+	$top    = $parent ? $parent->ID : wp_insert_post( $base + array( 'post_title' => 'Stories', 'post_name' => 'story' ), true );
+	if ( is_wp_error( $top ) ) {
+		return;
+	}
+	foreach ( array_keys( AY_STORIES ) as $slug ) {
+		if ( ay_story_object( $slug ) ) {
+			continue;
+		}
+		list( $title, $desc ) = ay_story_meta( $slug );
+		$id                   = wp_insert_post( $base + array( 'post_title' => $title, 'post_name' => $slug, 'post_parent' => $top, 'post_excerpt' => $desc ), true );
+		if ( is_wp_error( $id ) ) {
+			return;
+		}
+	}
+	update_option( 'ay_story_pages', $want );
+}
+
+/** The "story" page only holds the story pages, and /story/ sends you to the front page: leave it out of the sitemap. */
+add_filter(
+	'jetpack_sitemap_skip_post',
+	function ( $skip, $post ) {
+		return $skip || ( isset( $post->post_type, $post->post_name ) && 'page' === $post->post_type && 'story' === $post->post_name && empty( $post->post_parent ) );
+	},
+	10,
+	2
+);
+
+/** Search looks through the writing only: the story pages have no text of their own to find. */
+add_action(
+	'pre_get_posts',
+	function ( $q ) {
+		if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
+			$q->set( 'post_type', 'post' );
+		}
+	}
+);
+
+/**
+ * Link previews (Jetpack's Open Graph tags). A story's page holds nothing, so its preview takes the
+ * description from the story's template.
  */
 add_filter(
 	'jetpack_open_graph_tags',
 	function ( $tags ) {
-		$slug = get_query_var( 'ay_story' );
-		if ( ! $slug || ! isset( AY_STORIES[ $slug ] ) ) {
+		$slug = is_singular() ? ay_story_slug( get_queried_object() ) : '';
+		if ( ! $slug ) {
 			return $tags;
 		}
-		$page  = ay_tpl( $slug . '.html' );
-		$title = preg_match( '#<title>([^<]*)</title>#', $page, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : '';
-		$desc  = preg_match( '#<meta name="description" content="([^"]*)"#', $page, $m ) ? html_entity_decode( $m[1], ENT_QUOTES ) : '';
+		list( $title, $desc )       = ay_story_meta( $slug );
 		$tags['og:type']            = 'article';
 		$tags['og:title']           = $title;
 		$tags['og:description']     = $desc;
-		$tags['og:url']             = home_url( '/story/' . $slug . '/' );
+		$tags['og:url']             = get_permalink( get_queried_object() );
 		$tags['twitter:text:title'] = $title;
 		return $tags;
 	}
@@ -268,6 +410,8 @@ function ay_posts() {
 				'orderby'          => 'date',
 				'order'            => 'DESC',
 				'suppress_filters' => false,
+				// a story that is a post is listed with the stories, not the writing
+				'meta_query'       => array( array( 'key' => '_ay_story', 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 			)
 		);
 	}
@@ -408,6 +552,66 @@ function ay_likes() {
 	return $html ? '<div class="likes">' . $html . '</div>' . AY_LIKES_STYLE : '';
 }
 
+/**
+ * Jetpack loads a Like button only once it is near the screen and the scrolling has stopped. A story's last card
+ * waits far down the page until the last scene, so its button would still say Loading... when the last press lands.
+ * This loads it as soon as Jetpack's master frame is ready, the way Jetpack's own script does (whose functions are
+ * not reachable from the page): a frame after the placeholder, then loadLikeWidget to the master once it loads.
+ * Jetpack then finds the widget loaded and leaves it alone.
+ */
+const AY_STORY_LIKES_EARLY = <<<'HTML'
+<script>
+(() => {
+  const ws = [...document.querySelectorAll('.card .jetpack-likes-widget-unloaded')];
+  if (!ws.length) return;
+  const say = data => { const m = window.frames['likes-master']; if (m) m.postMessage(JSON.stringify({ type: 'likesMessage', data }), '*'); };
+  let ready = false;
+  const load = () => ws.forEach(w => {
+    const ph = w.querySelector('.post-likes-widget-placeholder');
+    if (!ph || !w.classList.contains('jetpack-likes-widget-unloaded')) return; // Jetpack got there first
+    const f = document.createElement('iframe');
+    f.className = 'post-likes-widget jetpack-likes-widget'; f.name = w.dataset.name; f.src = w.dataset.src; f.title = w.dataset.title;
+    f.height = '55px'; f.width = '100%'; f.frameBorder = '0'; f.scrolling = 'no';
+    ph.after(f); w.classList.replace('jetpack-likes-widget-unloaded', 'jetpack-likes-widget-loading');
+    f.addEventListener('load', () => {
+      say({ event: 'loadLikeWidget', name: f.name, width: f.width });
+      ph.style.display = 'none'; w.classList.replace('jetpack-likes-widget-loading', 'jetpack-likes-widget-loaded');
+    });
+  });
+  addEventListener('message', e => {
+    if (ready || e.origin !== 'https://widgets.wp.com') return;
+    let d = e.data; try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (err) { return; }
+    // after Jetpack's own handler has sent the master the colours
+    if (d && d.data && d.data.event === 'masterReady') { ready = true; setTimeout(load, 0); }
+  });
+  // the master says it is ready once, maybe before this listens: ask again until it answers
+  const ping = () => { if (ready) return; say({ event: 'queryMasterReady' }); setTimeout(ping, 500); };
+  ping();
+})();
+</script>
+HTML;
+
+/**
+ * A story's Like button, at <!--LIKES--> in its template: the film puts it in its last card, under the sign-off,
+ * so the last press of the next arrow lands on it, still in the story and before About the numbers. The card
+ * sits on the story's coloured field, so the widget's text takes the light on-field colour. A story without the
+ * marker has no Like button.
+ */
+function ay_story_likes( $page ) {
+	if ( false === strpos( $page, '<!--LIKES-->' ) ) {
+		return $page;
+	}
+	add_filter( 'wpl_is_likes_visible', '__return_true', 99 ); // Jetpack leaves pages out by default
+	$likes = ay_likes();
+	remove_filter( 'wpl_is_likes_visible', '__return_true', 99 );
+	if ( $likes ) {
+		$likes .= '<style>.card.bare:has(.likes){max-height:none}.card .likes{margin:22px 0 0}'
+			. '.card .likes .sd-text-color{color:var(--on-field)}.card .likes .sd-link-color{color:var(--on-field);text-decoration:underline}</style>'
+			. AY_STORY_LIKES_EARLY;
+	}
+	return ay_put( $page, '<!--LIKES-->', $likes );
+}
+
 /*
  * The Like frame in the site's tokens, in place of Jetpack's stylesheet (dropped with the rest). The two
  * sd-*-color spans are what Jetpack reads to colour the button's text, so they carry the tokens too.
@@ -442,13 +646,11 @@ document.addEventListener('themechange', () => {
   if (!master || !t || !l) return;
   const pick = e => { const s = getComputedStyle(e); return { color: s.color, fontFamily: s.fontFamily, fontSize: s.fontSize, fontWeight: s.fontWeight, fontStyle: s.fontStyle, textDecoration: s.textDecoration, direction: s.direction }; };
   master.postMessage(JSON.stringify({ type: 'likesMessage', data: { event: 'injectStyles', textStyles: pick(t), linkStyles: pick(l) } }), '*');
-  // a loaded frame keeps its first colours: drop it, and Jetpack's script loads it again on the next scroll check
-  document.querySelectorAll('.likes .jetpack-likes-widget-loaded').forEach(w => {
-    w.querySelectorAll('iframe').forEach(f => f.remove());
-    w.classList.replace('jetpack-likes-widget-loaded', 'jetpack-likes-widget-unloaded');
-    const ph = w.querySelector('.likes-widget-placeholder'); if (ph) ph.style.display = '';
+  // a loaded frame keeps its first colours until the master draws it again: ask it to, in place, so the button
+  // never reloads or shows "Loading..." (frames not loaded yet pick up the new colours when they load)
+  document.querySelectorAll('.likes .jetpack-likes-widget-loaded iframe').forEach(f => {
+    master.postMessage(JSON.stringify({ type: 'likesMessage', data: { event: 'loadLikeWidget', name: f.name, width: f.width } }), '*');
   });
-  dispatchEvent(new Event('scroll'));
 });
 </script>
 HTML;

@@ -4,10 +4,11 @@
  * Stories and the homepage are built templates; everything else goes in the writing shell.
  */
 
-$ay_story = get_query_var( 'ay_story' );
+$ay_story = is_singular() ? ay_story_slug( get_queried_object() ) : '';
 
-if ( $ay_story && isset( AY_STORIES[ $ay_story ] ) ) {
-	ay_render( ay_story( $ay_story ), 'sn' );
+if ( $ay_story ) {
+	the_post();
+	ay_render( ay_story_likes( ay_story( $ay_story ) ), 'sn' );
 } elseif ( is_front_page() ) {
 	ay_render( ay_home(), 'hn' );
 } elseif ( is_home() ) {

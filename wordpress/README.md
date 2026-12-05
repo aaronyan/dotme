@@ -11,19 +11,30 @@ The stories, the homepage and the writing page shell are still designed and buil
 - Links to posts use the site's permalinks (`/2025/01/26/<slug>/`).
 - Core blocks get the classes the static post CSS already styles (`render_block` in `functions.php`), so images, tables, pull quotes and code look the same as on the static site.
 - WordPress, Jetpack and plugin stylesheets are dropped on the front end. The templates carry every style they need.
+- The film story ends with the WordPress.com Like button too, in its last card under the sign-off (`<!--LIKES-->` in its template, `ay_story_likes` in `functions.php`). It loads as soon as the page does, so it is ready when the last scene arrives. A story without the marker has none.
 - Posts end with the WordPress.com Like button and count (Jetpack Likes, `ay_likes` in `functions.php`). The button is an iframe drawn by WordPress.com, so the theme can only set its text colours and font, which it takes from the theme tokens and sends again when you flip light or dark. Likes, notifications and the Reader work as on any WordPress.com site.
 - Through the Automattic proxy (or logged in), WordPress.com adds the admin bar, a PROXIED badge and Debug Bar. Readers don't get them.
 
 | Page | Served from |
 | --- | --- |
 | `/` | `templates/home.html`, with the writing list filled in |
-| `/story/impact-machine/`, `/story/compounding/`, `/story/your-attention-is-everything/` | `templates/<slug>.html` (a rewrite rule in `functions.php`) |
+| `/story/impact-machine/`, `/story/compounding/`, `/story/your-attention-is-everything/` | `templates/<slug>.html`, drawn in place of the story's post or page (see The stories in WordPress) |
 | `/impact-machine/` and the other old story addresses | a permanent redirect to `/story/<slug>/` (`/story/` itself goes to the front page) |
 | `/writing/` | the writing shell with every post listed (the site's posts page) |
 | a post | the writing shell with the post |
 | pages, archives, search, not found | the writing shell |
 | `/writing/<slug>/` (the static site's post addresses) | a permanent redirect to the post |
 | `/archive/2015/` | the 2015 site, as-is: its four pages from the theme (`archive/2015/`, copied by the build), its other files from the web root (uploaded by `tools/wp_deploy.sh`) |
+
+## The stories in WordPress
+
+Each story is a WordPress post or page at its address, so WordPress knows it as an item of its own: Jetpack Stats counts its visits under its title, it is in the sitemap, and it has a link preview of its own. The theme draws the story's built template in its place, so editing its content in WordPress changes nothing on the site.
+
+- A story can be a post (the film story is): the post has the hidden field `_ay_story` set to the story's slug. Its address is `/story/<slug>/`, its dated address and `?p=` redirect there, and it stays out of the Writing list and the nav. It is in the feed and the WordPress.com Reader, which show its content: a one-line teaser with a link, since they can't play the story.
+- Any other story is an empty page under the parent page "story". `ay_story_pages()` in `functions.php` creates the parent and any missing story page, titled from the story's template, the first time the site loads after `AY_STORIES` changes. A new story only needs its line in `AY_STORIES`.
+- To turn a story page into a post, change its post type (the ID, likes and stats stay), set `_ay_story`, and write the teaser. Changing the type is not a new publish; set `_jetpack_dont_email_post_to_subs` and `_wpas_done_all` first anyway, so subscribers get no email and nothing is shared.
+
+The parent page is left out of the sitemap, `/story/` itself goes to the front page, and search looks through posts only.
 
 ## Writing a post
 
