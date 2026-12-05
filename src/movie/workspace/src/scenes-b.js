@@ -119,10 +119,10 @@ regB('find', { scrub: true, td: 1000,
     ctx.strokeStyle = C.muted; ctx.lineWidth = 1; ctx.globalAlpha = k * .55; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke(); ctx.globalAlpha = k * .25; ctx.beginPath(); ctx.arc(cx, cy, R + 7, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; },
   draw(st, a, t, p, el) { const S = FIND.S; if (el < 1e8 && FIND.gx !== null && S && S.meet > .9) { ctx.globalAlpha = a * .7; ctx.strokeStyle = C.muted; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.arc(FIND.gx, FIND.gy, S.rs, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } },
   over(st, a, t, p, el) { if (el < 1e8) { if (FIND.gx !== null) othLook(FIND.gx, FIND.gy); else othLook(YOU.x, YOU.y); } othDraw(a); },
-  hit(st, x, y) { const ph = pairHit(x, y); if (ph === 'you') return youHit('Looking around. Move the pointer and she looks where you look.'); if (ph === 'oth') return othHit();
+  hit(st, x, y) { const ph = pairHit(x, y); if (ph === 'you') return youHit('Looking around. Move your pointer and she looks where you do.'); if (ph === 'oth') return othHit();
     const S = FIND.S; if (!S) return null; let i = -1, bd = 81; for (let j = 0; j < NC; j++) { const d = (FX[j] - x) ** 2 + (FY[j] - y) ** 2; if (d < bd) { bd = d; i = j; } } if (i < 0) return null;
     const L = LONE(), H = hollowMask(), hol = L && H[i] && S.hol > .5;
-    const html = L ? (hol ? '<b>Lonely a lot of yesterday</b>' : '<b>One dot in a crowd of 200</b>') + 'One dot is 0.5% of US adults. Hollow dots: the ' + Math.round(L.pct) + '% who felt lonely for a lot of yesterday.<span class="m">' + (L.source || 'Gallup') + '.</span>'
+    const html = L ? (hol ? '<b>Lonely a lot of yesterday</b>' : '<b>One dot in a crowd of 200</b>') + 'Hollow dots are the ' + Math.round(L.pct) + '% who felt lonely a lot of yesterday.<span class="m">' + (L.source || 'Gallup') + '.</span>'
       : '<b>One dot in a crowd of 200</b>A crowd, and two dots looking for each other.';
     return { id: hol ? 'hollow' : 'crowd' + (hol ? '' : i), at: [FX[i], FY[i], S.r], keep: hol ? (k => k >= C0 && k < C0 + NC && H[k - C0] === 1) : (k => k === C0 + i), html }; }
 });
@@ -154,7 +154,7 @@ const slotColour = j => { const s = DAY.slot[j]; return s ? GROUPS[s.g].c : 'rul
 const isGlow = j => j === DAY.laundry || j === DAY.admin;
 const glowLabel = j => j === DAY.laundry ? (DAY.by[DAY.D.laundryKey].label || 'Laundry') : (DAY.D.adminLabel || 'Bills and household admin');
 function slotHTML(j) { const s = DAY.slot[j]; if (!s) return null; const r = s.r, D = DAY.D, lab = r.key === D.adminKey ? (D.adminLabel || r.label) : r.label;
-  let h = '<b>' + lab + '</b>' + fmtMin(r.minutes).replace(/^a/, 'A') + ' in an average day' + (r.slots > 1 ? ', ' + r.slots + ' of 144 slots.' : ', one slot of 144.');
+  let h = '<b>' + lab + '</b>' + fmtMin(r.minutes).replace(/^a/, 'A') + ' a day.';
   if (r.key === D.adminKey && D.adminNote) h += '<span class="m">' + D.adminNote + '</span>';
   if (r.key === D.socialKey && D.socialNote) h += '<span class="m">' + D.socialNote + '</span>';
   return h + '<span class="m">' + GROUPS[s.g].name + '. ' + (D.source || 'American Time Use Survey 2025, BLS') + '.</span>'; }
@@ -281,7 +281,7 @@ regB('cycle', { scrub: true, live: true, td: 1000,
     if (showC) { txt(t1, g.cx, yC, { s: fsC, w: 700, al: 'center', a }); txt(t2, g.cx, yC + 20, { s: 13, w: 500, mono: 1, al: 'center', c: 'muted', a }); }
     if (DAY.laundry < 0 && DAY.admin < 0 && !DAY.slot[0]) txt('The day is loading', g.cx, g.cy, { s: 13, al: 'center', c: 'muted', a }); },
   over(st, a, t, p, el) { othLook(YOU.x, YOU.y); othDraw(a); },
-  hit(st, x, y) { const S = CY.S; if (!S) return null; const ph = pairHit(x, y); if (ph === 'you') return youHit('Your day, going around like a load of laundry.'); if (ph === 'oth') return othHit();
+  hit(st, x, y) { const S = CY.S; if (!S) return null; const ph = pairHit(x, y); if (ph === 'you') return youHit('Your day, spinning like a load of laundry.'); if (ph === 'oth') return othHit();
     let i = nearDot(x, y, d => d.i < N, S.b > .5 ? 10 : 8);
     if (i < 0 && S.b >= 1) { const G = S.G, dx = x - G.cx, dy = y - G.cy, r = Math.hypot(dx, dy); if (r > G.R - 12 && r < G.R + 12) { const an = wrapPi(Math.atan2(dx, -dy) - S.phi); i = Math.round(an / TAU * N + G.mid); if (i < 0 || i >= N) i = -1; } }
     if (i < 0 || (i >= S.k && S.a0 > .5)) return null; const s = DAY.slot[i]; if (!s) return null; const key = s.r.key;
@@ -407,10 +407,10 @@ regB('bagel', { field: true, scrub: true, live: true, td: 1200,
     if (scene === 'bagel') { ctx.globalAlpha = a * (BAG.drag ? .9 : .5); ctx.strokeStyle = C.onfield; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(YOU.x, YOU.y, YOU.r + 5, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
       if (bagThumb) { const l = Math.round(YOU.x) + 'px', tp = Math.round(YOU.y) + 'px'; if (bagThumb.style.left !== l) bagThumb.style.left = l; if (bagThumb.style.top !== tp) bagThumb.style.top = tp; } } },
   hit(st, x, y) { const g = bagGeo(st), q = bagQ(sp), ph = pairHit(x, y);
-    if (ph === 'you') return youHit('The handle. Drag it, or scroll, to change how you see it.'); if (ph === 'oth') return othHit();
+    if (ph === 'you') return youHit('The handle. Drag or scroll to change how you see it.'); if (ph === 'oth') return othHit();
     if (Math.hypot(x - g.cx, y - g.cy) > g.R + 6) return null;
-    return q < .5 ? { id: 'bag', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>An everything bagel</b>In the film it holds everything, so nothing matters. Tap to flip it.' }
-      : { id: 'eye', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>A googly eye</b>Waymond sticks these on things. It\'s the bagel with its colors flipped, and it stands for seeing the good. Tap to flip it.' }; }
+    return q < .5 ? { id: 'bag', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>An everything bagel</b>It holds everything, so nothing matters. Tap to flip it.' }
+      : { id: 'eye', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>A googly eye</b>Waymond sticks these on things. It\'s the bagel flipped, and it means seeing the good. Tap to flip it.' }; }
 });
 
 /* =====================================================================
@@ -441,9 +441,9 @@ regB('kind', { scrub: true, live: true, td: 1000,
     ctx.lineCap = 'round'; for (let i = 0; i < NK; i++) { if (P < kS(i) || P >= kC(i)) continue; const d = DOTS[i], a0 = -Math.PI / 2 + (i + .5) * TAU / NK + .17 * Math.sin(i * 2.3), S = [g.cx + Math.cos(a0) * g.rx, g.cy + Math.sin(a0) * g.ry];
       ctx.globalAlpha = a * .35; line(S[0], S[1], d.x, d.y, 'ink', 1.5); } ctx.globalAlpha = 1; },
   over(st, a) { othLook(YOU.x, YOU.y); othDraw(a); },
-  hit(st, x, y) { const ph = pairHit(x, y); if (ph === 'you') return youHit('Standing still while it comes at you.'); if (ph === 'oth') return othHit();
+  hit(st, x, y) { const ph = pairHit(x, y); if (ph === 'you') return youHit('Standing your ground.'); if (ph === 'oth') return othHit();
     const i = nearDot(x, y, d => d.i < NK, 12); if (i < 0) return null; const soft = KW[i].e.x > .5;
-    return { id: 'k' + i, dot: i, keep: () => true, html: soft ? '<b>Softened</b>It came in swinging, got a googly eye and calmed down.' : '<b>Charging</b>Straight at you, in a hard line.' }; }
+    return { id: 'k' + i, dot: i, keep: () => true, html: soft ? '<b>Softened</b>It came in swinging, got a googly eye and calmed down.' : '<b>Charging</b>Coming straight at you.' }; }
 });
 
 /* =====================================================================
@@ -456,7 +456,7 @@ function oscGeo(st, n) { const wide = st.wide, per = wide ? n : 6, rows = Math.c
     cx = st.x + st.w / 2, y0 = st.y + st.h / 2 - (wide ? 19 : rh / 2 + 18);
   const pos = k => { const row = Math.floor(k / per), inRow = row < rows - 1 ? per : n - per * (rows - 1), c = k - row * per; return [cx + (c - (inRow - 1) / 2) * gap, y0 + row * rh]; };
   return { pos, r, gap, y0, cx, rows, rh, wide, by: y0 + (rows - 1) * rh }; }
-function oscHTML(o) { return '<b>' + o.cat + '</b>' + (o.who ? o.who + '<br>' : '') + (o.won ? 'Nominated and won, March 2023' : 'Nominated, didn\'t win') + (/actress/i.test(o.cat) && !o.won ? '<span class="m">Jamie Lee Curtis won this category.</span>' : '') + (isQuan(o) ? '<span class="m">For playing Waymond.</span>' : '') + '<span class="m">95th Academy Awards.</span>'; }
+function oscHTML(o) { return '<b>' + o.cat + '</b>' + (o.who ? o.who + '<br>' : '') + (o.won ? 'Won, March 2023' : 'Nominated') + (/actress/i.test(o.cat) && !o.won ? '<span class="m">Lost to her co-star Jamie Lee Curtis.</span>' : '') + (isQuan(o) ? '<span class="m">For playing Waymond.</span>' : '') + '<span class="m">95th Academy Awards.</span>'; }
 regB('oscars', { td: 1000,
   tick() { const O = OSC(); for (let i = 0; i < NK; i++) spr(KW[i].e, O[i] && isQuan(O[i]) ? 1 : 0, 170, 12); },
   layout(st) { const O = OSC(), g = oscGeo(st, O.length || NK);
@@ -474,7 +474,7 @@ regB('oscars', { td: 1000,
       if (O.filter(q => (q.short || OSC_SHORT(q.cat)) === sh).length > 1 && o.who) L.push(o.who.split(' ').pop());
       L.forEach((l, i) => txt(l, px, py + g.r + 24 + i * 17, { s: 14, w: o.won ? 600 : 500, al: 'center', c: o.won ? 'ink' : 'muted', a })); }); },
   over(st, a) { othLook(YOU.x, YOU.y); othDraw(a); },
-  hit(st, x, y) { const ph = pairHit(x, y); if (ph === 'you') return youHit('Standing in the row.'); if (ph === 'oth') return othHit();
+  hit(st, x, y) { const ph = pairHit(x, y); if (ph === 'you') return youHit('In the lineup.'); if (ph === 'oth') return othHit();
     const O = OSC(), i = nearDot(x, y, d => d.i < Math.min(NK, O.length), 14); if (i < 0) return null; return { id: 'o' + i, dot: i, html: oscHTML(O[i]) }; }
 });
 
@@ -532,9 +532,9 @@ regB('letgo', { field: true, live: true, polar: true, td: 1100,
     ctx.globalAlpha = a; ctx.strokeStyle = C.onfield; ctx.lineWidth = 1.5 + strain * 1.5; ctx.beginPath(); ctx.moveTo(YOU.x, YOU.y); ctx.quadraticCurveTo(mx, my, d.x, d.y); ctx.stroke(); ctx.globalAlpha = 1; },
   over(st, a) { const g = lgGeo(st); othLook(LG.st === 'held' ? g.cx : YOU.x, LG.st === 'held' ? g.cy : YOU.y); othDraw(a); }, /* held, she looks at the hole; free, at you */
   hit(st, x, y) { const ph = pairHit(x, y), g = lgGeo(st);
-    if (ph === 'oth') return { id: 'oth', at: [DOTS[OTH].x, DOTS[OTH].y, DOTS[OTH].r], keep: () => false, html: LG.st === 'held' ? '<b>Holding on</b>She strains toward the hole and goes nowhere. Tap her, or press Let go.' : '<b>The other dot</b>You let go, and she found her own way back. Tap her to hold on again.' };
+    if (ph === 'oth') return { id: 'oth', at: [DOTS[OTH].x, DOTS[OTH].y, DOTS[OTH].r], keep: () => false, html: LG.st === 'held' ? '<b>Holding on</b>She pulls toward the hole but can\'t go anywhere. Tap her or press Let go.' : '<b>The other dot</b>You let go, and she found her way back. Tap her to hold on again.' };
     if (ph === 'you') return youHit('Following your pointer.');
-    if (Math.hypot(x - g.cx, y - g.cy) < g.R + 4) return { id: 'bag', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>The bagel</b>A slow pull toward the hole in the middle.' };
+    if (Math.hypot(x - g.cx, y - g.cy) < g.R + 4) return { id: 'bag', at: [g.cx, g.cy, g.R], keep: () => true, html: '<b>The bagel</b>Despair and defeat also have a gravitational pull.' };
     return null; }
 });
 

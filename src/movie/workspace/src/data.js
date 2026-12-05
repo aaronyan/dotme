@@ -39,10 +39,10 @@ const DATA = {
   /* v1's four sourced frame shapes (data/research.json film.aspect_ratios; sources in About the numbers).
      1.85:1 as everyday life is an inference from the disc spec. icon is kept for v1's dotted icons. */
   frames: [
-    { name: 'Memories and flashbacks', short: 'Memories', label: '4:3', r: 4 / 3, icon: 'rewind', note: 'Cinematographer Larkin Seiple shot the flashbacks in 4:3 to feel like a memory.' },
-    { name: 'Everyday life: the laundromat and the tax office', short: 'Everyday life', label: '1.85:1', r: 1.85, icon: 'washer', note: 'The film\'s main frame. The disc is 1.85:1 with some 2.39:1 scenes.' },
-    { name: 'The hot dog fingers universe', short: 'Hot dog fingers', label: '2:1', r: 2, icon: 'hotdog', note: 'Shot in a 2:1 frame in ketchup and mustard tones.' },
-    { name: 'The big action moments', short: 'Big action', label: '2.39:1', r: 2.39, icon: 'film', note: 'The frame widens for Waymond\'s fight. 2.39:1 is the classic widescreen shape.' }
+    { name: 'Memories and flashbacks', short: 'Memories', label: '4:3', r: 4 / 3, icon: 'rewind', note: 'Cinematographer Larkin Seiple shot the flashbacks in 4:3 so they feel like memories.' },
+    { name: 'Everyday life: the laundromat and the tax office', short: 'Everyday life', label: '1.85:1', r: 1.85, icon: 'washer', note: 'The film\'s main frame of 1.85:1.' },
+    { name: 'The hot dog fingers universe', short: 'Hot dog fingers', label: '2:1', r: 2, icon: 'hotdog', note: 'Shot in 2:1, in ketchup and mustard colors.' },
+    { name: 'The big action moments', short: 'Big action', label: '2.39:1', r: 2.39, icon: 'film', note: 'The frame widens to classic widescreen in 2.39:1 for Waymond\'s fight.' }
   ],
 
   /* Rock captions: left empty on purpose (no film text on the page). */
@@ -83,9 +83,9 @@ const DATA = {
     laundryKey: 'laundry',
     adminKey: 'admin',
     adminLabel: 'Bills and household admin',
-    adminNote: 'The survey logs doing your own taxes here, with paying bills and budgeting. It can\'t split taxes out. The money part is about 2 minutes a day.',
+    adminNote: 'The money stuff is about 2 minutes a day.',
     socialKey: 'social',
-    socialNote: 'Same survey: about 47 minutes a day in 2003, about 35 in 2025.',
+    socialNote: 'Down from about 47 minutes a day in 2003 to about 35 in 2025.',
     source: 'American Time Use Survey 2025, US Bureau of Labor Statistics',
     url: 'https://www.bls.gov/tus/tables/a1-2025.pdf'
   },

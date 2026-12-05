@@ -29,8 +29,8 @@ registerScene('hero', { field: true, live: true, polar: true, td: 1100, dur: 170
     you(g.cx, g.cy + (RM.matches ? 0 : Math.sin(el / 1100) * 3), youR(g) * 1.2); },
   draw(st, a, t, p, el) { const e = a * seg(el, 1100, 500); if (e <= 0) return; const x = YOU.x + YOU.r + 6, y = YOU.y;
     ctx.globalAlpha = e; line(x, y + .5, x + 22, y + .5, 'onfield', 1.5); txt('you', x + 28, y + 5, { s: 14, w: 600, mono: 1, c: 'onfield', halo: false }); ctx.globalAlpha = 1; },
-  hit(st, x, y) { const h = hitYou(x, y, 'More exactly, your attention.'); if (h) return h;
-    const i = nearDot(x, y, d => d.i < N_DAY); return i >= 0 ? { id: 'h' + i, dot: i, keep: j => j < N_DAY, html: '<b>144 dots</b>What they count comes later.' } : null; }
+  hit(st, x, y) { const h = hitYou(x, y, 'That\'s you. Or really, your attention.'); if (h) return h;
+    const i = nearDot(x, y, d => d.i < N_DAY); return i >= 0 ? { id: 'h' + i, dot: i, keep: j => j < N_DAY, html: '<b>144 dots</b>What you\'re paying attention to right now.' } : null; }
 });
 
 
@@ -40,7 +40,7 @@ const GEN = (() => { const G = DATA.genres || [], tot = G.reduce((s, g) => s + g
   const left = N_GEN - n.reduce((s, v) => s + v, 0), ord = raw.map((v, i) => [v - n[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]); for (let j = 0; j < left; j++) n[ord[j][1]]++;
   let s = 0; return G.map((g, i) => { const o = Object.assign({}, g, { n: n[i], s0: s }); s += n[i]; return o; }); })();
 const NG = GEN.length, GEN_OF = []; GEN.forEach((g, j) => { for (let m = 0; m < g.n; m++) GEN_OF.push(j); });
-const genSrc = j => { const g = GEN[j], names = g.sourceNames || []; return (g.sources >= 4 ? 'All four sites I checked call it this: ' : g.sources === 1 ? 'One of the four sites calls it this: ' : 'Two of the four sites call it this: ') + andList(names) + '.'; };
+const genSrc = j => { const g = GEN[j], names = g.sourceNames || []; return (g.sources >= 4 ? 'Listed on all four sites: ' : g.sources === 1 ? 'Listed on one of the four sites: ' : 'Listed on two of the four sites: ') + andList(names) + '.'; };
 const ALL = { chips: [] };
 const chipLabeled = j => !isPhone() || j < 6;
 let CG_KEY = '', CG = [];
@@ -74,7 +74,7 @@ registerScene('all', { field: true, live: true, td: 1000, dur: 1200,
   draw(st, a) { /* Geist pills hanging under each cluster (phones label six; the rest answer by tooltip) */
     for (let j = 0; j < NG; j++) { const q = chipGeo(st, j); if (!q.lab) continue; const ch = ALL.chips[j], sc = ch.s.x, y = ch.y + q.rc + q.ph * .5 - 6;
       ctx.save(); ctx.globalAlpha = a; ctx.translate(ch.x, y); ctx.scale(sc, sc); pill(0, 0, q.pw, q.ph, 'onfield', null); txt(GEN[j].label, 0, q.fs * .36, { s: q.fs, w: 600, al: 'center', c: 'field', halo: false }); ctx.restore(); } },
-  hit(st, x, y) { const h = hitYou(x, y, 'That\'s you. More exactly, your attention.'); if (h) return h;
+  hit(st, x, y) { const h = hitYou(x, y, 'Still you.'); if (h) return h;
     const j = chipAt(st, x, y); if (j < 0) return null; const c = ALL.chips[j], q = chipGeo(st, j);
     return { id: 'c' + j, at: [c.x, c.y, q.rc], keep: i => i < N_GEN && GEN_OF[i] === j, below: y < st.y + 90, html: '<b>' + GEN[j].label + '</b>' + genSrc(j) }; },
   tap(st, x, y) { const j = chipAt(st, x, y); if (j < 0) return; const c = ALL.chips[j]; c.s.v += 9; if (!RM.matches) { const an = rnd() * A_TAU; c.vx += Math.cos(an) * 260; c.vy += Math.sin(an) * 260; } kick(); }
@@ -120,7 +120,7 @@ const PULL = {
       const nlo = Math.max(st.x + lo.w / 2 + 2, lo.x - need / 2), nhi = Math.min(st.x + st.w - hi.w / 2 - 2, hi.x + need / 2);
       if ((lo.w + hi.w) / 2 + 8 <= nhi - nlo) { lo.x = nlo; hi.x = nhi; } else { const m = B.y >= g.cy ? 1 : -1; B.y += m * 15; } }
     return L; },
-  hit(st, x, y, el) { const g = this.geo(st); for (let i = 0; i < 6; i++) { const [px, py] = this.pos(g, i, el); if (Math.hypot(px - x, py - y) < 18) return { id: 'd' + i, at: [px, py, 8], keep: () => false, html: '<b>' + this.names[i] + '</b>One of the six things pulling at Evelyn at once. ' + (touchy() ? 'Tap near it' : 'Get close') + ' and it tugs harder.' }; } return null; }
+  hit(st, x, y, el) { const g = this.geo(st); for (let i = 0; i < 6; i++) { const [px, py] = this.pos(g, i, el); if (Math.hypot(px - x, py - y) < 18) return { id: 'd' + i, at: [px, py, 8], keep: () => false, html: '<b>' + this.names[i] + '</b>One of six things pulling at Evelyn. ' + (touchy() ? 'Tap near it' : 'Get close') + ' and it pulls harder.' }; } return null; }
 };
 
 
@@ -135,8 +135,8 @@ registerScene('tabs', { live: true, polar: true, td: 1000, dur: 1400,
   over(st, a, t, p, el) { if (RM.matches) return; const g = PULL.geo(st), e = a * (el > 1e8 ? 1 : seg(el, 700, 500)); if (e <= 0) return; const y = g.cy + g.R * .3;
     txt('Longest on one thing', g.cx, y, { s: 13, w: 500, al: 'center', c: 'muted', a: e });
     txt(PULL.longest(el).toFixed(1) + 's', g.cx, y + 26, { s: 22, w: 600, mono: 1, al: 'center', a: e }); },
-  hit(st, x, y) { const d = PULL.hit(st, x, y, EL); if (d) return d; const h = hitYou(x, y, 'Getting pulled around.'); if (h) return h;
-    const g = PULL.geo(st); if (Math.abs(y - (g.cy + g.R * .3 + 14)) < 34 && Math.abs(x - g.cx) < 90) return { id: 'ro', keep: () => false, html: '<b>Longest on one thing</b>How long you stayed on one task before another one won.' };
+  hit(st, x, y) { const d = PULL.hit(st, x, y, EL); if (d) return d; const h = hitYou(x, y, 'Pulled six ways at once.'); if (h) return h;
+    const g = PULL.geo(st); if (Math.abs(y - (g.cy + g.R * .3 + 14)) < 34 && Math.abs(x - g.cx) < 90) return { id: 'ro', keep: () => false, html: '<b>Longest on one thing</b>Your longest stretch on one task before another won.' };
     return null; }
 });
 function tabsSay() { say('tabs-out', 'Longest on one thing: ' + PULL.longest(EL).toFixed(1) + ' s.'); }
@@ -204,7 +204,7 @@ registerScene('jump', { live: true, td: 1000, dur: 1500,
     /* names big, ratios small and grey, under each frame */
     for (const f of framesGeo(st)) { const on = f.k === JUMP.cur; txt(f.short, f.cx, f.y + f.h + f.fs + 6, { s: f.fs, w: 700, al: 'center', a: a * (on ? 1 : .8) }); txt(f.label, f.cx, f.y + f.h + f.fs + f.ry, { s: 13, w: 500, mono: 1, al: 'center', c: 'muted', a }); } },
   hit(st, x, y) {
-    const h = hitYou(x, y, 'Your attention, hopping from frame to frame.'); if (h) return h;
+    const h = hitYou(x, y, 'Your attention, hopping between worlds.'); if (h) return h;
     const f = frameAt(st, x, y); if (!f) return null; let s = 0; for (let k = 0; k < f.k; k++) s += FRAME_N[k]; const lo = s, hi = s + FRAME_N[f.k];
     return { id: 'f' + f.k, rect: [f.x - 6, f.y - 6, f.w + 12, f.h + 12], keep: i => i >= lo && i < hi, html: '<b>' + f.name + '</b><span class="n">' + f.label + '</span>' + f.note + '<span class="m">' + (touchy() ? 'Tap' : 'Click') + ' to jump here.</span>' }; },
   tap(st, x, y) { const f = frameAt(st, x, y); if (f) JUMP.go(f.k, EL, true); }
@@ -277,10 +277,10 @@ registerScene('rocks', { td: 1100, dur: 1300,
       txt(BUBBLE, B.cx, B.y + B.h / 2 + B.fs * .36, { s: B.fs, w: 700, al: 'center', c: 'ink', halo: false }); ctx.restore(); } },
   hit(st, x, y) { const g = rocksGeo(st), z = ROCKS.zq;
     if (z > .5) { const h = hitYou(x, y, 'Small, like the rest of us.'); if (h) return h; const i = nearDot(x, y, d => d.i >= CROWD0 && d.i < CROWD0 + CROWD_N, 10); return i >= 0 ? { id: 'cr', dot: i, keep: j => j >= CROWD0 && j < CROWD0 + CROWD_N, html: '<b>200 dots</b>Two of them were rocks a moment ago.' } : null; }
-    const h = hitYou(x, y, 'Small, next to two rocks.'); if (h) return h;
-    const B = bubbleGeo(st, g); if (ROCKS.bub.x > .5 && x > B.cx - B.w / 2 && x < B.cx + B.w / 2 && y > B.y && y < B.y + B.h) return { id: 'bub', keep: i => ROCK_SET[1].has(i), html: '<b>hahaha</b>The small rock finds all of this very funny.' };
+    const h = hitYou(x, y, 'Tiny, next to two rocks.'); if (h) return h;
+    const B = bubbleGeo(st, g); if (ROCKS.bub.x > .5 && x > B.cx - B.w / 2 && x < B.cx + B.w / 2 && y > B.y && y < B.y + B.h) return { id: 'bub', keep: i => ROCK_SET[1].has(i), html: '<b>hahaha</b>The little rock thinks this is hilarious.' };
     const k = rockAt(g, x, y); if (k < 0) return null;
-    return { id: 'r' + k, keep: i => ROCK_SET[k].has(i), html: '<b>A rock</b>' + (touchy() ? 'Tap' : 'Click') + ' it and it hops.' }; },
+    return { id: 'r' + k, keep: i => ROCK_SET[k].has(i), html: '<b>A rock</b>' + (touchy() ? 'Tap' : 'Click') + ' to make it hop.' }; },
   tap(st, x, y) { if (ROCKS.zq > .5) return; const k = rockAt(rocksGeo(st), x, y); if (k >= 0) rocksHop(k); }
 });
 function rockAt(g, x, y) { for (let k = 0; k < 2; k++) { const rk = g.rocks[k], ox = ROCKS.r[k].off.x, cy = g.gy - rk.R * .44 + ROCKS.r[k].hop.x; if (y < g.gy + 4 && Math.hypot((x - rk.cx - ox) / 1.02, (y - cy) / .8) < rk.R * 1.05) return k; } return -1; }
