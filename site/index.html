@@ -1105,116 +1105,179 @@ function drawGrow(g, w, h, p, t, L) {
   g.fillText(T <= 0 ? 'your first dollar' : done ? '30 years at 7%' : `year ${yr} at 7%`, L.pad, L.pad + L.fs * .8 + 22);
 }
 
-/* Your attention is everything: a thick ring of dots, four rows deep, with your dot sitting in the outer row. At rest the rows
-   tick round one notch every RING_TICK seconds, against each other, like a clock, and carry you one seat along. On play
-   the rows turn and fly apart, everything everywhere, while your dot drifts to the empty middle; then the ring comes back
-   together around you. Every turn is a whole number of notches, so the ring always lands back on its own grid. */
-const RING_D = 2.8, RING_TICK = .9;
-function layRing(w, h) {
-  const R = Math.min(w, h) * .4, rows = 4, cell = R * .62 / (rows - .5), rr = cell * .32, r = prng(11);
-  const row = [], ang = [], rad = [], n = [], sp = [], dr = [];
-  for (let k = 0; k < rows; k++) { const rk = R - k * cell, m = Math.max(8, Math.round(2 * Math.PI * rk / cell)); n.push(m);
-    for (let j = 0; j < m; j++) { row.push(k); ang.push((j + (k % 2) * .5) / m * 2 * Math.PI); rad.push(rk); sp.push(.55 + r() * .9); dr.push((r() - .5) * .9); } }
-  return { N: row.length, cx: w / 2, cy: h / 2, R, cell, rr, n, row, ang, rad, sp, dr, seat: fnv(uid + ':bagel') % n[0], lt: null, f: 0, turn: [3, -5, 7, -9] };
-}
-function drawRing(g, w, h, p, t, L) {
-  const H = HUE.ring; field(g, w, h, H.f[+dark()], false);
-  /* idle: count whole ticks (one seat each for you), ease the current one; a gap of more than a tick (a play, a hidden
-     tab) just resyncs. While playing, the idle phase holds where it was, so nothing jumps. */
-  if (t >= 0) { const k = Math.floor(t / RING_TICK); if (L.lt !== null && k === L.lt + 1) L.seat = (L.seat + 1) % L.n[0]; L.lt = k; L.f = easeOut(cl((t % RING_TICK) / .28)); }
-  const T = p * RING_D, spin = ease(cl(T / 2.3)), burst = Math.sin(Math.PI * ease(cl((T - .15) / 2.1)));
-  const dots = new Path2D(); let you = null;
-  for (let i = 0; i < L.N; i++) {
-    const k = L.row[i], dir = k % 2 ? -1 : 1, a = -Math.PI / 2 + L.ang[i] + (dir * L.f + spin * L.turn[k]) * 2 * Math.PI / L.n[k] + burst * L.dr[i];
-    const d = L.rad[i] + burst * L.cell * 2.4 * L.sp[i] * (k % 2 ? -.55 : 1), x = L.cx + Math.cos(a) * d, y = L.cy + Math.sin(a) * d;
-    if (i === L.seat) { you = [x, y]; continue; }
-    dots.moveTo(x + L.rr, y); dots.arc(x, y, L.rr, 0, 2 * Math.PI);
-  }
-  g.fillStyle = H.bit; g.fill(dots);
-  /* your dot, the same size as the rest with a light edge, leaves its seat for the middle on a slow curve */
-  const m = ease(cl((T - .7) / 1.6)), lift = Math.sin(Math.PI * m) * L.R * .35;
-  const x = you[0] + (L.cx - you[0]) * m - lift * .4, y = you[1] + (L.cy - you[1]) * m - lift;
-  g.fillStyle = YOU; g.beginPath(); g.arc(x, y, L.rr, 0, 2 * Math.PI); g.fill();
-  g.strokeStyle = H.a; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, L.rr + .75, 0, 2 * Math.PI); g.stroke();
-  const q = cl((T - 2.3) / .5); /* home: one ring ripples out to meet the bagel */
-  if (q > 0 && q < 1) { g.lineWidth = 1.5 * (1 - q) + .5; g.beginPath(); g.arc(x, y, L.rr + 3 + easeOut(q) * Math.max(0, L.R - 3 * L.cell - 2 * L.rr - 7), 0, 2 * Math.PI); g.stroke(); }
-}
-/* What I'm learning: a random walk that wanders but drifts upward, seeded by today's date.
-   The line draws itself, then the drift appears as a dashed line. At rest your dot blinks like a cursor: still being written. */
-const d = new Date(), wseed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
-const walk = (() => { let s = wseed, y = 0; const r = () => { s = s * 16807 % 2147483647; return s / 2147483647; }; return Array.from({ length: 120 }, () => (y += (r() - .42) * .9)); })();
-const WALK_D = 2.7;
-function layWalk(w, h) {
-  const pad = Math.max(14, Math.min(w, h) * .14), lo = Math.min(...walk), hi = Math.max(...walk), sy = (h - 2 * pad) / (hi - lo || 1);
-  return { pts: walk.map((v, i) => [pad + i / 119 * (w - 2 * pad), h - pad - (v - lo) * sy]), r: Math.max(1.6, Math.min(w, h) * .011) };
-}
-function drawWalk(g, w, h, p, t, L) {
-  const H = HUE.walk, P = L.pts; field(g, w, h, H.f[+dark()], true);
-  const T = p * WALK_D, n = 46 + 73 * ease(cl(T / 2.05))   /* at rest about 40% of the walk shows, so the card has a subject */, i0 = Math.floor(n), fr = n - i0;
-  const head = i0 < 119 ? [P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * fr, P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * fr] : P[119];
-  const q = easeOut(cl((T - 2.05) / .5));
-  const F = H.f[+dark()], lw = Math.max(1.5, L.r * .9); g.lineJoin = g.lineCap = 'round';
-  /* each line is first cut out of the dither in solid field colour, so it reads like ink on a printed band */
-  if (q > 0) { g.beginPath(); g.moveTo(...P[0]); g.lineTo(P[0][0] + (P[119][0] - P[0][0]) * q, P[0][1] + (P[119][1] - P[0][1]) * q);
-    g.strokeStyle = F; g.lineWidth = 4.5; g.stroke(); g.strokeStyle = H.pale; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.stroke(); g.setLineDash([]); }
-  g.beginPath(); g.moveTo(...P[0]); for (let i = 1; i <= i0; i++) g.lineTo(...P[i]); g.lineTo(...head);
-  g.strokeStyle = F; g.lineWidth = lw + 3; g.stroke(); g.strokeStyle = H.bit; g.lineWidth = lw; g.stroke();
-  const dots = new Path2D(); for (let i = 0; i <= i0; i += 3) { dots.moveTo(P[i][0] + L.r, P[i][1]); dots.arc(P[i][0], P[i][1], L.r, 0, 2 * Math.PI); }
-  g.fillStyle = H.bit; g.fill(dots);
-  if (t >= 0 && t % 1.1 > .72) return;
-  g.fillStyle = YOU; g.strokeStyle = H.f[+dark()]; g.lineWidth = 2; g.beginPath(); g.arc(head[0], head[1], L.r * 2.6, 0, 2 * Math.PI); g.fill(); g.stroke();
-}
-const KIND = { flip: [layFlip, drawFlip, FLIP_D], grow: [layGrow, drawGrow, GROW_D], ring: [layRing, drawRing, RING_D], walk: [layWalk, drawWalk, WALK_D] };
-/* what the idle frame depends on: repaint only when it changes, so a resting card costs almost nothing */
-const IDLE = { flip: t => t % 1.4 < .58 ? t : 'still', grow: growBreath, ring: t => t % RING_TICK < .3 ? t : Math.floor(t / RING_TICK), walk: t => t % 1.1 > .72 };
+/* Static first: every preview is a finished still at rest and asks for no frames at all. It moves only while you point
+   at the card or focus it from the keyboard, then settles back to the very same still. On touch there is no hover, so the
+   pictures stay still (the coming-soon card, which is not a link, plays once on a tap). With reduced motion they are
+   always still. Nothing runs off screen, and no frame is asked for while nothing is moving. */
 
-/* Each preview: at rest a gentle idle (30fps, only while on screen); on hover or focus the story plays (about 2.7s),
-   holds, rewinds quickly and plays again; on leave it rewinds. On touch it plays once when 60% in view.
-   Reduced motion: the end frame, still. */
-const cards = [...document.querySelectorAll('[data-pv]')].map(el => ({ el, box: el.querySelector('.pv'), cv: el.querySelector('canvas'), kind: el.dataset.pv, p: RM.matches ? 1 : 0, on: false, loop: false, rew: false, hold: 0, vis: false, last: 0, idle: 0, w: 0, h: 0, L: null }));
-function paint(c, t) {
+/* Your attention is everything. The still: the everything bagel, a thick ring of dots in a faint dust of everything
+   everywhere, with a googly eye in the hole. Its pupil is you (the yellow dot), and it is looking up and to the right:
+   the dots it looks at light up. The hover: the eye follows your pointer, the pupil wobbles after it like a real googly
+   eye, and whatever it looks at lights up while a slow ripple runs out along its gaze. From the keyboard it looks slowly
+   around the ring. On leave it looks back to where it was and holds still. */
+const RING_REST = -Math.PI * .14;
+function layRing(w, h) {
+  const R = Math.min(w, h) * .43, rows = 4, cell = R * .56 / (rows - .5), rr = cell * .3, r = prng(11);
+  const xs = [], ys = [], rs = [], ring = [];
+  for (let k = 0; k < rows; k++) { const rk = R - k * cell, m = Math.max(8, Math.round(2 * Math.PI * rk / cell));
+    for (let j = 0; j < m; j++) { const a = (j + (k % 2) * .5) / m * 2 * Math.PI; xs.push(w / 2 + Math.cos(a) * rk); ys.push(h / 2 + Math.sin(a) * rk); rs.push(rr); ring.push(1); } }
+  const nRing = xs.length, hole = R - (rows - 1) * cell - cell * .5, eye = hole * .62, out = R + cell * .7, inn = R - (rows - .5) * cell - cell * .2;
+  /* the dust: a jittered grid of small, faint dots over the whole box, kept off the ring and out of the hole */
+  const s = Math.max(10, cell * .62);
+  for (let y = s / 2; y < h; y += s) for (let x = s / 2; x < w; x += s) {
+    const px = x + (r() - .5) * s * .8, py = y + (r() - .5) * s * .8, d = Math.hypot(px - w / 2, py - h / 2);
+    if (d < out && d > inn || d < eye + cell * .5 || r() < .3) continue;
+    xs.push(px); ys.push(py); rs.push(rr * (.32 + r() * .16)); ring.push(0); }
+  const N = xs.length, ang = new Float32Array(N), dist = new Float32Array(N);
+  for (let i = 0; i < N; i++) { ang[i] = Math.atan2(ys[i] - h / 2, xs[i] - w / 2); dist[i] = Math.hypot(xs[i] - w / 2, ys[i] - h / 2); }
+  return { N, nRing, x: Float32Array.from(xs), y: Float32Array.from(ys), r: Float32Array.from(rs), ring: Uint8Array.from(ring), ang, dist,
+    cx: w / 2, cy: h / 2, R, cell, rr, eye, pr: Math.max(rr * 1.55, eye * .42), far: Math.hypot(w, h) / 2 };
+}
+const ringRest = () => ({ e: 0, th: RING_REST, tt: RING_REST, ux: Math.cos(RING_REST), uy: Math.sin(RING_REST), vx: 0, vy: 0, clock: 0 });
+const turn = a => Math.atan2(Math.sin(a), Math.cos(a));
+function stepRing(S, dt, L, c) {
+  const on = c.on, k = 1 - Math.exp(-dt / (on ? .09 : .2));
+  S.e += ((on ? 1 : 0) - S.e) * k;
+  if (!on) S.tt = RING_REST;
+  else if (c.ptr) S.tt = Math.atan2(c.ptr[1] - L.cy, c.ptr[0] - L.cx);
+  else S.tt += dt * .7; /* keyboard focus: a slow look around */
+  const dth = turn(S.tt - S.th); S.th += dth * (1 - Math.exp(-dt * (on ? 10 : 8)));
+  /* the pupil hangs on a soft spring, so it overshoots and wobbles a little, like a googly eye */
+  const gx = Math.cos(S.th), gy = Math.sin(S.th), ax = 150 * (gx - S.ux) - 7 * S.vx, ay = 150 * (gy - S.uy) - 7 * S.vy;
+  S.vx += ax * dt; S.vy += ay * dt; S.ux += S.vx * dt; S.uy += S.vy * dt;
+  S.clock += dt * S.e;
+  return on || S.e > .003 || Math.abs(dth) > .004 || Math.hypot(S.vx, S.vy) > .02 || Math.hypot(gx - S.ux, gy - S.uy) > .002;
+}
+function drawRing(g, w, h, S, L) {
+  const H = HUE.ring, F = H.f[+dark()]; field(g, w, h, F, false);
+  const pw = 16 - 5 * S.e, gx = Math.cos(S.th), gy = Math.sin(S.th);
+  /* the gaze: a faint cone from the eye, three soft layers */
+  g.fillStyle = H.a;
+  for (const [half, al] of [[.42, .035], [.27, .04], [.14, .045]]) { g.globalAlpha = al * (1 + .5 * S.e);
+    g.beginPath(); g.moveTo(L.cx + gx * L.eye, L.cy + gy * L.eye); g.arc(L.cx, L.cy, L.far, S.th - half, S.th + half); g.closePath(); g.fill(); }
+  g.globalAlpha = 1;
+  const base = [new Path2D(), new Path2D()], lit = [0, 1, 2, 3, 4, 5].map(() => new Path2D());
+  for (let i = 0; i < L.N; i++) {
+    const c = Math.cos(L.ang[i] - S.th), l = c > 0 ? c ** pw : 0, rg = L.ring[i];
+    const wave = S.e ? .5 + .5 * Math.sin(L.dist[i] * .055 - S.clock * 3.2) : 0;
+    const r = L.r[i] * (1 + l * (rg ? .28 : .7) + l * S.e * .3 * wave), x = L.x[i], y = L.y[i];
+    base[rg].moveTo(x + L.r[i], y); base[rg].arc(x, y, L.r[i], 0, 2 * Math.PI);
+    const b = Math.round(l * 5); if (b) { lit[b].moveTo(x + r, y); lit[b].arc(x, y, r, 0, 2 * Math.PI); }
+  }
+  g.fillStyle = H.bit; g.globalAlpha = .3; g.fill(base[0]); g.globalAlpha = 1; g.fill(base[1]);
+  g.fillStyle = H.a; for (let b = 1; b <= 5; b++) { g.globalAlpha = b / 5; g.fill(lit[b]); } g.globalAlpha = 1;
+  /* the googly eye: an outline with the hole's own colour inside, and you as the pupil, leaning toward what it looks at */
+  g.fillStyle = F; g.strokeStyle = H.a; g.lineWidth = 1.5; g.beginPath(); g.arc(L.cx, L.cy, L.eye, 0, 2 * Math.PI); g.fill(); g.stroke();
+  const reach = L.eye - L.pr - 2.5, px = L.cx + S.ux * reach, py = L.cy + S.uy * reach;
+  g.fillStyle = YOU; g.beginPath(); g.arc(px, py, L.pr, 0, 2 * Math.PI); g.fill();
+}
+
+/* What I'm learning (coming soon). The still: a walk from the bottom left to the top right that wanders and doubles back
+   but drifts upward, seeded by today's date. The first part is inked, with a dot for each note that stuck; the rest is
+   only pencilled in as a dotted line, up to an empty ring at the end: not written yet. You (the yellow dot) stand where
+   the ink stops. The hover: you walk on and the ink follows, a note dot pops in as you pass it, and the ring at the end
+   fills in once you reach it; it holds. On leave the ink winds back to where it was. */
+const WALK_N = 96, WALK_AT = .56, WALK_D = 1.9, NOTES = [.07, .19, .3, .41, .5, .63, .74, .86];
+const d = new Date(), wseed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+const walk = (() => { let s = wseed; const r = () => { s = s * 16807 % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 9; i++) r();
+  let y = 0; const raw = Array.from({ length: WALK_N }, (_, i) => i ? (y += r() - .5) : 0);
+  const end = raw[WALK_N - 1], br = raw.map((v, i) => v - end * i / (WALK_N - 1)); /* a bridge: it starts and ends on the drift */
+  let sm = br; for (let p = 0; p < 2; p++) sm = sm.map((v, i) => (sm[Math.max(0, i - 1)] + 2 * v + sm[Math.min(WALK_N - 1, i + 1)]) / 4);
+  const m = Math.max(...sm.map(Math.abs)) || 1; return sm.map(v => v / m); })();
+function layWalk(w, h) {
+  const px = Math.max(20, w * .09), py = Math.max(18, h * .17), A = (h - 2 * py) * .2;
+  const pts = walk.map((v, i) => { const u = i / (WALK_N - 1); return [px + u * (w - 2 * px), Math.min(h - py, Math.max(py, h - py - u * (h - 2 * py) * .9 + v * A * Math.sin(Math.PI * u) ** .5))]; });
+  const len = [0]; for (let i = 1; i < WALK_N; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { pts, len, r: Math.max(1.7, Math.min(w, h) * .011) };
+}
+/* the point a fraction f of the way along the walk, by length, and the index just before it */
+function along(L, f) { const want = f * L.len[WALK_N - 1]; let i = 0; while (i < WALK_N - 2 && L.len[i + 1] < want) i++;
+  const k = (want - L.len[i]) / (L.len[i + 1] - L.len[i] || 1), P = L.pts; return [i, P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; }
+const walkRest = () => ({ q: 0, hold: 0 });
+function stepWalk(S, dt, L, c) {
+  if (c.on) { S.q = Math.min(1, S.q + dt / WALK_D); if (S.q === 1) S.hold = Math.min(1, S.hold + dt / .35); }
+  else { S.hold = Math.max(0, S.hold - dt / .2); S.q = Math.max(0, S.q - dt / .55); }
+  return c.on ? S.hold < 1 : S.q > 0 || S.hold > 0;
+}
+function drawWalk(g, w, h, S, L) {
+  const H = HUE.walk, P = L.pts, F = H.f[+dark()]; field(g, w, h, F, true);
+  const lw = Math.max(1.6, L.r * .95), end = P[WALK_N - 1], er = L.r * 2.7, top = 1 - (er + L.r * 2.5) / L.len[WALK_N - 1];
+  const f = WALK_AT + (top - WALK_AT) * (1 - (1 - S.q) ** 2.2), [i0, hx, hy] = along(L, f);
+  g.lineJoin = g.lineCap = 'round';
+  /* each line is first cut out of the dot screen in solid field colour, so it reads like ink on a printed band */
+  g.beginPath(); g.moveTo(hx, hy); for (let i = i0 + 1; i < WALK_N; i++) g.lineTo(...P[i]);
+  g.strokeStyle = F; g.lineWidth = 4.5; g.stroke(); g.strokeStyle = H.pale; g.globalAlpha = .8; g.setLineDash([.1, 5.5]); g.lineWidth = 2; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  g.beginPath(); g.moveTo(...P[0]); for (let i = 1; i <= i0; i++) g.lineTo(...P[i]); g.lineTo(hx, hy);
+  g.strokeStyle = F; g.lineWidth = lw + 3.5; g.stroke(); g.strokeStyle = H.bit; g.lineWidth = lw; g.stroke();
+  /* the notes that stuck: a dot each, popping in as you pass */
+  const dots = new Path2D(), Lf = f * L.len[WALK_N - 1], ahead = L.len[WALK_N - 1] * .035;
+  for (const n of NOTES) { const [, x, y] = along(L, n), k = cl((Lf - n * L.len[WALK_N - 1]) / ahead); if (k <= 0) continue;
+    const r = L.r * 1.7 * (n < WALK_AT ? 1 : pop(k)); dots.moveTo(x + r + 2, y); dots.arc(x, y, r + 2, 0, 2 * Math.PI); }
+  g.fillStyle = F; g.fill(dots);
+  const dots2 = new Path2D(); for (const n of NOTES) { const [, x, y] = along(L, n), k = cl((Lf - n * L.len[WALK_N - 1]) / ahead); if (k <= 0) continue;
+    const r = L.r * 1.7 * (n < WALK_AT ? 1 : pop(k)); dots2.moveTo(x + r, y); dots2.arc(x, y, r, 0, 2 * Math.PI); }
+  g.fillStyle = H.bit; g.fill(dots2);
+  /* the end: an empty ring, filled once you get there */
+  g.fillStyle = F; g.beginPath(); g.arc(end[0], end[1], er + 2, 0, 2 * Math.PI); g.fill();
+  g.strokeStyle = H.pale; g.lineWidth = 1.5; g.beginPath(); g.arc(end[0], end[1], er, 0, 2 * Math.PI); g.stroke();
+  if (S.hold > 0) { g.fillStyle = H.bit; g.beginPath(); g.arc(end[0], end[1], Math.max(0, er * .62 * pop(S.hold)), 0, 2 * Math.PI); g.fill(); }
+  /* you, where the ink stops */
+  g.fillStyle = YOU; g.strokeStyle = F; g.lineWidth = 2; g.beginPath(); g.arc(hx, hy, L.r * 2.5, 0, 2 * Math.PI); g.fill(); g.stroke();
+}
+
+/* the two hidden stories keep their old pictures: the first frame is the still, and the hover plays the story once and holds */
+const once = (lay, draw, D) => ({ lay, rest: () => ({ q: 0 }), draw: (g, w, h, S, L) => draw(g, w, h, S.q, -1, L),
+  step: (S, dt, L, c) => { S.q = c.on ? Math.min(1, S.q + dt / D) : Math.max(0, S.q - dt / .55); return c.on ? S.q < 1 : S.q > 0; } });
+const KIND = { flip: once(layFlip, drawFlip, FLIP_D), grow: once(layGrow, drawGrow, GROW_D),
+  ring: { lay: layRing, rest: ringRest, step: stepRing, draw: drawRing }, walk: { lay: layWalk, rest: walkRest, step: stepWalk, draw: drawWalk } };
+
+const cards = [...document.querySelectorAll('[data-pv]')].map(el => ({ el, box: el.querySelector('.pv'), cv: el.querySelector('canvas'), kind: el.dataset.pv,
+  K: KIND[el.dataset.pv], S: KIND[el.dataset.pv].rest(), on: false, left: 0, busy: false, vis: false, dirty: true, ptr: null, w: 0, h: 0, L: null }));
+function paint(c) {
   const w = c.box.clientWidth, h = c.box.clientHeight; if (!w || !h) return;
   const dpr = Math.min(2, devicePixelRatio || 1), bw = Math.round(w * dpr), bh = Math.round(h * dpr);
   if (c.cv.width !== bw || c.cv.height !== bh || c.w !== w || c.h !== h) { c.cv.width = bw; c.cv.height = bh; c.w = w; c.h = h; c.L = null; }
-  const [lay, draw] = KIND[c.kind]; if (!c.L) c.L = lay(w, h);
+  if (!c.L) c.L = c.K.lay(w, h);
   const g = c.cv.getContext('2d'); g.setTransform(bw / w, 0, 0, bh / h, 0, 0); g.clearRect(0, 0, w, h);
-  draw(g, w, h, c.p, c.p === 0 && !RM.matches && t != null ? t : -1, c.L);
+  c.K.draw(g, w, h, c.S, c.L); c.dirty = false;
 }
-let running = false;
+/* back to the still, exactly */
+const settle = c => { c.busy = false; c.S = c.K.rest(); if (c.vis) paint(c); else c.dirty = true; };
+let raf = 0, last = 0;
 function frame(now) {
-  running = false;
-  for (const c of cards) {
-    if (!c.vis || RM.matches) { c.last = 0; continue; }
-    const dt = Math.min(.064, (now - (c.last || now)) / 1000), D = KIND[c.kind][2]; c.last = now;
-    let moved = false;
-    if (c.on && c.rew) { c.p = Math.max(0, c.p - dt / .5); moved = true; if (!c.p) c.rew = false; }
-    else if (c.on && c.p < 1) { c.p = Math.min(1, c.p + dt / D); moved = true; if (c.p === 1) c.hold = now; }
-    else if (c.on && c.loop) { if (now - c.hold > 1600) c.rew = true; }
-    else if (!c.on && c.p > 0) { c.p = Math.max(0, c.p - dt / .55); moved = true; }
-    if (moved) { paint(c, now / 1000); c.ik = null; }
-    else if (!c.p && now - c.idle > 33) { const k = IDLE[c.kind](now / 1000); c.idle = now; if (k !== c.ik) { c.ik = k; paint(c, now / 1000); } }
-    if (moved || !c.p || (c.on && c.loop)) running = true;
-  }
-  if (running) requestAnimationFrame(frame);
+  raf = 0; const dt = Math.min(.05, (now - (last || now)) / 1000) || 1 / 60; last = now;
+  for (const c of cards) { if (!c.busy) continue;
+    if (!c.vis || RM.matches) { c.on = false; settle(c); continue; } /* off screen or motion turned off: stop where the still is */
+    if (!c.L) paint(c);
+    if (c.K.step(c.S, dt, c.L, c) && (c.on || now - c.left < 1200)) paint(c); /* a slow machine never keeps it settling for long */
+    else if (c.on) { paint(c); c.busy = false; } /* played once and holding: no more frames until you leave */
+    else settle(c); }
+  if (cards.some(c => c.busy)) raf = requestAnimationFrame(frame); else last = 0;
 }
-const kick = () => { if (!running && !RM.matches) { running = true; requestAnimationFrame(frame); } };
-function play(c, on, loop) { c.on = on; c.loop = loop; if (!on) c.rew = false; if (RM.matches) { c.p = 1; paint(c); } else kick(); }
-const touch = matchMedia('(hover: none)');
+function play(c, on) {
+  if (on && (RM.matches || !c.vis)) return;
+  if (c.on === on) return; c.on = on; if (!on) c.left = performance.now();
+  c.busy = true; if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+}
+const where = (c, e) => { const r = c.box.getBoundingClientRect(); c.ptr = [(e.clientX - r.left) / (r.width || 1) * c.w, (e.clientY - r.top) / (r.height || 1) * c.h]; };
 for (const c of cards) {
-  c.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(c, true, true); });
-  c.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !c.el.contains(document.activeElement)) play(c, false, false); });
-  c.el.addEventListener('focusin', () => play(c, true, true));
-  c.el.addEventListener('focusout', () => { if (!c.el.matches(':hover')) play(c, false, false); });
+  c.el.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; where(c, e); play(c, true); });
+  c.el.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && c.on) where(c, e); });
+  c.el.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; c.ptr = null; if (!c.el.contains(document.activeElement)) play(c, false); });
+  c.el.addEventListener('focusin', () => { if (!c.el.matches(':hover')) c.ptr = null; play(c, true); });
+  c.el.addEventListener('focusout', () => { if (!c.el.matches(':hover')) play(c, false); });
+  /* touch: a card that is a link just opens; the coming-soon card, which goes nowhere, plays once on a tap */
+  if (c.el.tagName !== 'A') { let tm = 0; c.el.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || c.on) return;
+    play(c, true); clearTimeout(tm); tm = setTimeout(() => play(c, false), WALK_D * 1000 + 1400); }); }
 }
 const io = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(k => k.el === e.target); c.vis = e.isIntersecting;
-  if (touch.matches && e.intersectionRatio >= .6 && !c.on) play(c, true, false);
-  else if (touch.matches && !e.isIntersecting && c.on) { c.on = false; c.p = RM.matches ? 1 : 0; }
-  if (c.vis) { paint(c); kick(); } }), { threshold: [0, .6] });
+  if (c.vis && c.dirty) paint(c); }), { rootMargin: '120px 0px' });
 cards.forEach(c => io.observe(c.el));
-const rerun = () => cards.forEach(c => paint(c));
+const rerun = () => cards.forEach(c => { if (c.vis) paint(c); else c.dirty = true; });
 const ro = new ResizeObserver(rerun); cards.forEach(c => ro.observe(c.box));
 document.addEventListener('themechange', rerun); /* the header toggle or the system: see theme-head.tpl.html */
-RM.addEventListener('change', () => { cards.forEach(c => { c.p = RM.matches ? 1 : c.on ? c.p : 0; }); rerun(); kick(); });
+RM.addEventListener('change', () => { if (RM.matches) cards.forEach(c => { c.on = false; settle(c); }); });
 if (document.fonts) Promise.all([document.fonts.load('italic 600 40px Newsreader'), document.fonts.load(LABEL)]).then(rerun, () => {});
 
 /* tactile cards: the tilt follows a mouse pointer (max 6deg, less on the tall card so its far edge stays calm).

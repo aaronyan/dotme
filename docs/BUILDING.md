@@ -108,6 +108,16 @@ Post text is Aaron's own words and is exempt from the no-em-dash check (it sits 
 
 Every page follows the reader's system setting until they press the toggle (the half-filled circle left of "Stories"); then their choice is remembered in `localStorage` under `theme` and used on every page. All colours are tokens: `data/themes.json` (hex for every token, mode and story), `src/shared/themes.css` (generated CSS, inlined at build time) and `docs/themes.md` (roles, contrast rules, how to add a colour or a story theme, checklist). `build.py` refuses to build if themes.css is stale or a contrast floor fails.
 
+## Story card pictures
+
+Each homepage story card draws its picture on a canvas (`data-pv` in `data/stories.json`, the script in `src/home/index.tpl.html`, `KIND`). They are static first: at rest each one is a finished still and asks for no frames at all. A picture moves only while a mouse points at its card or the card has keyboard focus, then settles back to the very same still. On touch the pictures stay still, except that the coming-soon card (not a link) plays once on a tap. With reduced motion they never move. Nothing runs off screen.
+
+- `ring`, Your attention is everything: the everything bagel in a dust of faint dots, with a googly eye in the hole whose pupil is you. It looks up and to the right, and what it looks at lights up. On hover the eye follows the pointer (with keyboard focus it looks slowly around) and the pupil wobbles after it; a slow ripple runs out along the gaze while you stay.
+- `walk`, What I'm learning: a walk from bottom left to top right, seeded by the date. The first part is inked with a dot for each note that stuck, the rest is pencilled in up to an empty ring, and you stand where the ink stops. On hover you walk on, the ink follows, the notes pop in and the ring fills; it holds until you leave.
+- `flip` and `grow` (hidden stories): the first frame is the still and the hover plays the story once and holds.
+
+Each kind is `{ lay, rest, step, draw }`: `rest()` is the still's state, `step()` moves it and says whether anything is still moving, `draw()` paints a state. A new kind should draw a composed still from `rest()`, not a frozen first frame.
+
 ## Homepage islands picture
 
 Beside the bio on the homepage is Aaron's own ink drawing of the islands (`tools/islands_art/source.png`: the island chain in a sea of swirling currents, rows of bubbles and a few clouds), redrawn as lines on one canvas. The currents are continuous ink lines that follow his strokes, roll into his spirals and taper at their ends. The bubbles are small rings and the clouds are outlined puffs. The eight islands are the real coastlines (Natural Earth 1:10m, public domain), each scaled and moved onto the island he drew, outlined in green (`--money-shade`) with a faint fill and ridges hatched down from each summit. There is no yellow dot in this picture. Hidden detail: a tiny honu (a green sea turtle) swims southwest of Maui. Please keep it.
