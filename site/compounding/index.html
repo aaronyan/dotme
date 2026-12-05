@@ -330,7 +330,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 </script>
 <style>
 /* Story arrow: a round "next section" button at the bottom centre, where a reader expects a scroll cue.
-   Same colours as the nav: light on a story's field (the field scenes), ink on paper. It steps aside over a card. */
+   Same colours as the nav: light on a story's field (the field scenes), ink on paper. It stays put, above the cards. */
 .sa{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(--paper,#ffffff));position:fixed;z-index:30;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));left:50%;translate:-50% 0;display:grid;place-items:center;width:56px;height:56px;margin:0;padding:0;border:0;background:none;color:var(--sa-f);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s,visibility 0s,transform .35s cubic-bezier(.2,.7,.2,1)}
 body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sa{--sa-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sa-b:var(--sn-field-bg,var(--field,#02384d))}
 body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .srail{--sr-f:var(--sn-field-fg,var(--on-field,#ebf4fa));--sr-a:var(--sn-field-fg,var(--on-field,#ebf4fa))}
@@ -345,7 +345,7 @@ body .sa.sa-paper{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(
 .sa:active .sa-box{transform:scale(.94)}
 .sa:focus{outline:none}
 .sa:focus-visible .sa-box{outline:2px solid var(--sa-f);outline-offset:4px}
-/* gone at More stories, and for a moment while a card or a tooltip passes under it */
+/* gone at More stories, and for a moment while a tooltip passes under it */
 .sa.sa-gone,.sa.sa-off{opacity:0;pointer-events:none}
 .sa.sa-gone{visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 /* the one-time nudge on load: the chevron dips twice */
@@ -458,19 +458,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* colours follow the nav (paper once the story is behind you); leave at More stories */
   const sc = document.querySelector('.scrolly'), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   let ticking = false;
-  /* never on top of a card you can see or a tooltip: step aside until it has gone (cards fade out as their scene ends) */
-  const cards = steps.map(card).filter(c => c.matches(CARD));
+  /* the arrow never moves: it stays at the bottom centre, above any card scrolling under it. It only fades for a moment
+     while a tooltip sits on that spot. */
   let off = false;
-  /* bottom centre, unless a visible card sits there: then it rides just above that card's top edge (sticky cards keep it
-     steady); if that would put it above the middle of the screen, it steps aside instead. Tooltips always win. */
   const dodge = () => {
-    const W = innerWidth, H = innerHeight, gap = parseFloat(getComputedStyle(btn).bottom) || 18, home = { left: W / 2 - 28, right: W / 2 + 28, top: H - gap - 56, bottom: H - gap };
-    let lift = 0, hide = false;
-    for (const c of cards) { const r = c.getBoundingClientRect(); if (r.width > 0 && r.bottom > 0 && r.top < H && hit(home, r) && +getComputedStyle(c).opacity > .2) lift = Math.max(lift, H - r.top + 10 - gap); }
-    if (lift && H - gap - lift - 56 < H * .45) { hide = true; lift = 0; }
-    btn.style.transform = lift ? 'translateY(' + (-Math.round(lift)) + 'px)' : '';
-    const b = { left: home.left, right: home.right, top: home.top - lift, bottom: home.bottom - lift };
-    if ([...document.querySelectorAll('.tip')].some(el => { const r = el.getBoundingClientRect(); return r.width > 0 && hit(b, r) && +getComputedStyle(el).opacity > .2; })) hide = true;
+    const W = innerWidth, H = innerHeight, gap = parseFloat(getComputedStyle(btn).bottom) || 18, b = { left: W / 2 - 28, right: W / 2 + 28, top: H - gap - 56, bottom: H - gap };
+    const hide = [...document.querySelectorAll('.tip')].some(el => { const r = el.getBoundingClientRect(); return r.width > 0 && hit(b, r) && +getComputedStyle(el).opacity > .2; });
     if (hide !== off) { off = hide; btn.classList.toggle('sa-off', off); }
   };
   const bar = document.querySelector('.sn-bar');
