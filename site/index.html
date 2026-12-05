@@ -1493,25 +1493,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); } } }
 </script>
 <style>
-/* Site footer: the line at the very bottom of every page, "Made with data and curiosity. (c) year Aaron Yan." on the left
-   and "Powered by WordPress" on the right. The build adds it just before </body>
+/* Site footer: the line at the very bottom of every page. "Made with data and curiosity." on the left, "(c) year Aaron Yan."
+   in the middle and "Powered by WordPress." on the right. On phones it keeps just the last two, one each side. The build adds it just before </body>
    (fill() in assemble.py and in pkg/aaron-site/build.py), so it always comes after the page's own ending
    (a story's More stories band and credits, an article's More bands) and right after the shared Elsewhere band
    (elsewhere.tpl.html), which fill() adds just above it. Never inside a story's sticky graphic.
    It is a div, not a <footer>: several pages already have a <footer> of their own (story credits, the article
    sign-off) with plain `footer{}` styles, and a second footer would also be a second page landmark.
    Theme tokens only, so it follows light and dark and each story's paper. Aligned to the page's column and clear of the progress rail; the next arrow has already left by the time you get here. */
-.sitefoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:0;padding:18px max(24px,5vw,calc((100% - 1240px) / 2)) calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--muted);font:500 13px/1.4 var(--display,"Geist","Helvetica Neue",Arial,sans-serif);text-align:left}
+.sitefoot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:4px 24px;margin:0;padding:18px max(24px,5vw,calc((100% - 1240px) / 2)) calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--muted);font:500 13px/1.4 var(--display,"Geist","Helvetica Neue",Arial,sans-serif);text-align:left}
 /* the two sides line up with the page's column, like the Elsewhere band above: 1240px on the homepage, 1180px on the
-   stories and writing pages (the ones with a More band), 16px sides on phones, where the two lines stack */
+   stories and writing pages (the ones with a More band), 16px sides on phones. The middle line stays truly centred
+   because the two outer columns share the leftover width equally. */
 @media (min-width:720px){body:has(.mo,.mw) .sitefoot{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
-@media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;flex-direction:column}}
-.sitefoot p{margin:0}
+@media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;grid-template-columns:auto auto;justify-content:space-between}.sitefoot .sf-made{display:none}}
+.sitefoot p{margin:0}.sitefoot .sf-made{justify-self:start}.sitefoot .sf-copy{justify-self:center}.sitefoot .sf-wp{justify-self:end}
 .sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .sitefoot a:hover{color:var(--ink);text-decoration-color:currentColor}
 @media print{.sitefoot{background:none}}
 </style>
-<div class="sitefoot"><p>Made with data and curiosity. &copy; <span data-year>2026</span> Aaron Yan.</p><p>Powered by <a href="https://wordpress.org/">WordPress</a></p></div>
+<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-copy">&copy; <span data-year>2026</span> Aaron Yan.</p><p class="sf-wp">Powered by <a href="https://wordpress.org/">WordPress</a>.</p></div>
 <script>
 /* the footer year: the only [data-year] code on the site. Setting it again changes nothing. */
 { const y = String(new Date().getFullYear()); document.querySelectorAll('[data-year]').forEach(e => { if (e.textContent !== y) e.textContent = y; }); }
