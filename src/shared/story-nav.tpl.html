@@ -9,7 +9,9 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 /* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
 .sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
 .sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=dark] .sn-theme svg{transform:rotate(180deg)}
+/* the half-filled circle should look turned over in dark mode. On paper the ink itself swaps light for dark, which does that on
+   its own; over a story's coloured field the ink stays light, so there the circle turns over instead */
+:root[data-theme=dark] body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn-theme svg{transform:rotate(180deg)}
 .sn-theme:hover svg{scale:1.12}
 .sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
 .sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}

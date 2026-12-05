@@ -34,11 +34,11 @@ a{color:inherit}
 header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);position:relative;z-index:20}
 .hd-r{display:flex;align-items:center;gap:4px}
 .hn{position:relative}
-/* light/dark toggle, just left of Stories: a half-filled circle that turns over in dark mode */
+/* light/dark toggle, just left of Stories: a half-filled circle. In dark mode the ink swaps to light, so the filled half
+   reads as the other side, the same flip the stories show */
 .tt{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:4px}
 .tt:hover{background:var(--surface)}
 .tt svg{width:17px;height:17px;display:block;transition:transform .4s var(--ease)}
-:root[data-theme=dark] .tt svg{transform:rotate(180deg)}
 .hn-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);font:500 15px/1 var(--display);cursor:pointer;border-radius:4px}
 .hn-btn:hover{background:var(--surface)}
 .hn-btn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
