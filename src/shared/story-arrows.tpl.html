@@ -62,11 +62,14 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const PAST = 10; /* land this far past the line */
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  /* a sticky card (or quote) that rests below the line counts as arrived once it reaches its resting place */
+  const restTop = c => { const cs = getComputedStyle(c); return cs.position === 'sticky' ? parseFloat(cs.top) || 0 : -Infinity; };
+  const arrived = (s, L) => { const c = card(s); return c.getBoundingClientRect().top <= Math.max(L, restTop(c) + 1); };
   const active = () => {
     const L = line(), M = innerHeight * .5 + 8; let j = 0;
     steps.forEach((s, i) => {
       if (isPart(s)) { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 <= M) j = i; }
-      else if (s.classList.contains('on') || card(s).getBoundingClientRect().top <= L) j = i;
+      else if (s.classList.contains('on') || arrived(s, L)) j = i;
     });
     return j;
   };
@@ -74,15 +77,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const yFor = j => {
     if (isPart(steps[j])) { const r = steps[j].getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; } /* a part opener: centred */
     const c = card(steps[j]), y = scrollY, L = line() - PAST, r = c.getBoundingClientRect(), cs = getComputedStyle(c);
-    if (cs.position === 'sticky') {
-      const T = parseFloat(cs.top);
-      /* stuck below the line: it only rises when the end of its step pushes it */
-      if (T >= L) { const p = c.parentElement, pb = p.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(p).paddingBottom) || 0) - (parseFloat(cs.marginBottom) || 0); return y + pb - r.height - L; }
-    }
     /* pull the card up until its bottom clears the arrow's home spot, so the arrow (and your cursor on it) stays below
        the card, ready for the next press. Never less than the scene line, never so far its top hides under the nav. */
     const gap = parseFloat(getComputedStyle(btn).bottom) || 18, clear = innerHeight - gap - 56 - 14;
-    return Math.min(Math.max(y + r.top - L, y + r.bottom - clear), y + r.top - 72);
+    let t = Math.min(Math.max(y + r.top - L, y + r.bottom - clear), y + r.top - 72);
+    /* a sticky card that rests below the line (the film's short quotes on a tall screen) arrives when it comes to rest
+       there, so land just after that. Not later: the end of its step would push it up and away, and the film fades a
+       card that has come unstuck. (A tall card that rests above the line may still be pulled up past its rest, above.) */
+    const T = cs.position === 'sticky' ? parseFloat(cs.top) : NaN;
+    if (T >= L) {
+      const p = c.parentElement, pb = p.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(p).paddingBottom) || 0) - (parseFloat(cs.marginBottom) || 0);
+      t = Math.min(y + Math.max(r.top, T) - T + PAST, y + pb - r.height - T - PAST);
+    }
+    return t;
   };
   /* More stories, with its heading clear of the nav row */
   const yMore = () => { const r = more.getBoundingClientRect(); return scrollY + r.top - Math.max(0, 68 - (parseFloat(getComputedStyle(more).paddingTop) || 0)); };

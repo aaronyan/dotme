@@ -2,8 +2,8 @@
 
 Each story has a status:
     live    linked everywhere: a homepage card, both Stories menus and the More stories band
-    soon    a "Coming soon" card on the homepage and a "Coming soon" entry in both menus, never a link;
-            not in the More stories band (unless a page has no live story left to suggest, see more())
+    soon    a "Coming soon" card on the homepage and in every More stories band (after the live stories), never a link;
+            not in the Stories menus
     hidden  listed nowhere. Its page still builds, so its code stays tested, with <meta name="robots" content="noindex">
 
 The link for a story is its key in capitals ({IMPACT}, {MONEY}, {MOVIE}): the builds' existing link maps.
@@ -49,7 +49,7 @@ def by_status(stories, *statuses):
 
 
 def shown(stories):
-    """What the homepage and the menus list: live stories first, then soon ones, each in file order."""
+    """What the homepage and the More stories band list: live stories first, then soon ones, each in file order."""
     return by_status(stories, "live") + by_status(stories, "soon")
 
 
@@ -91,9 +91,10 @@ def count(stories):
 
 
 def menu(stories, prefix):
-    """Stories menu items for the homepage header (prefix hn) or the story nav (prefix sn). Soon items are not links."""
+    """Stories menu items for the homepage header (prefix hn) or the story nav (prefix sn): live stories only.
+    Soon stories are left out of the menus; they show as "Coming soon" cards on the homepage and in More stories."""
     out = []
-    for s in shown(stories):
+    for s in by_status(stories, "live"):
         sw = f'<span class="{prefix}-sw" aria-hidden="true"></span>'
         style = f'data-story="{s["key"]}" style="--sw:var(--{s["colour"]}-field)"'
         if s["status"] == "live":
@@ -127,14 +128,11 @@ def _more_card(s):
 
 
 def more(more_tpl, stories, current=None):
-    """The More stories band for one page: every live story but the one you are on.
-
-    If that leaves nothing (the only live story is this one), the band shows the soon stories instead, as
-    non-link "Coming soon" cards, so it never sits empty. With neither, it is the heading and the back button.
+    """The More stories band for one page: every live story but the one you are on, then the soon stories as
+    non-link "Coming soon" cards, so the band is filled out on every story and post. With neither, it is the
+    heading and the back button.
     """
-    cards = [s for s in by_status(stories, "live") if s["key"] != current]
-    if not cards:
-        cards = [s for s in by_status(stories, "soon") if s["key"] != current]
+    cards = [s for s in shown(stories) if s["key"] != current]
     grid = ('<div class="mo-grid">\n      ' + "\n      ".join(_more_card(s) for s in cards) + "\n    </div>") if cards else ""
     return _put(more_tpl, "<!--MORE-CARDS-->", grid)
 

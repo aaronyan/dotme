@@ -147,7 +147,8 @@ const DAY = (() => { const D = DAYD(), rows = (D.rows || []).filter(r => r && r.
   const mid = k => first[k] === undefined ? -1 : first[k] + (by[k].slots - 1) / 2;
   const findKey = re => { const r = rows.find(r => re.test((r.key + ' ' + (r.label || '')).toLowerCase())); return r ? r.key : null; };
   return { D, slot, by, first, mid, laundry: first[D.laundryKey] ?? -1, admin: first[D.adminKey] ?? -1, social: D.socialKey,
-    big: [[findKey(/sleep/), 'Sleep'], [findKey(/^work|working/), 'Work'], [findKey(/\btv\b|telev/), 'TV']].filter(b => b[0]) }; })();
+    /* no TV label (Aaron, round 9: the ordinary is the point, not the screen); TV slots still name themselves on hover */
+    big: [[findKey(/sleep/), 'Sleep'], [findKey(/^work|working/), 'Work']].filter(b => b[0]) }; })();
 const fmtMin = m => m >= 90 ? 'about ' + (Math.round(m / 6) / 10).toString() + ' hours (' + Math.round(m) + ' minutes)' : 'about ' + Math.round(m) + ' minutes';
 const slotColour = j => { const s = DAY.slot[j]; return s ? GROUPS[s.g].c : 'rule'; };
 const isGlow = j => j === DAY.laundry || j === DAY.admin;
@@ -194,7 +195,44 @@ function cyAt(S, j, v) { if (j < S.k) return bendPos(S.G, j, v, S.b, S.b > 0 ? S
    The line holds until p .34 (the card sticks at p .11 to .17 and lands from the next arrow before .31), bends .36 to .58,
    the porthole closes .58 to .68, and after that scrolling spins the drum. */
 const CY_B0 = .36, CY_B1 = .58, CY_P0 = .58, CY_P1 = .68;
-const CY = { phi: 0, w: 0, ly: null, S: null, lbl: {} };
+const CY = { phi: 0, w: 0, ly: null, S: null, lbl: {}, T: 0, sg: 1 };
+/* the tumble (Aaron, round 9: bring back the falling dots and their weight). Spinning fast, the slots crossing the top
+   sag in under their own weight, and some let go of the wall just past the top, drop across the inside under gravity
+   (slow, then fast: a parabola that stays clear of the middle), land on the falling side right where their own slot has
+   got to, hop once off the wall and settle back in.
+   The drum itself never moves: same center, same radius (round 7's fix). The faster the spin, the more slots let go.
+   State per slot, in units of R about the drum's center, time in seconds. s: 0 on the ring, 1 in the air, 2 landed. */
+const TB_PULL = 26, TB_HOP = .3;
+const TB = Array.from({ length: N }, (_, j) => ({ s: 0, t: 0, tau: 1, x0: 0, y0: 0, sx: 0, sy: 0, gy: 0, da: 0, va: 0, dr: 0, vr: 0, arm: true, roll: 1,
+  lead: -.05 + .3 * hash(j + 77), span: 1.95 + .35 * hash(j + 191), heavy: .55 + .45 * hash(j + 31) }));
+const tbReset = () => { CY.T = 0; for (const d of TB) { d.s = 0; d.arm = true; d.da = d.va = d.dr = d.vr = 0; } };
+const tbAngle = j => wrapPi(TAU * (j - (N - 1) / 2) / N + CY.phi); /* slot j on the full ring, clockwise from the top */
+/* the load's weight: spinning fast, the slots crossing the top sag in a little (deepest just past the top), heavier ones more */
+const tbSag = (j, th) => { const T = CY.T || 0; if (T <= 0) return 0; const c = Math.cos(th - .22 * CY.sg); return c > 0 ? T * .085 * c ** 4 * TB[j].heavy : 0; };
+/* the arc: P(u) = P0 + S u + (0, gy u^2 / 2), u = t / tau. It leaves along the wall (S is tangent to the ring at P0) and
+   gravity alone bends it down onto the landing spot, so it eases in like a real fall */
+function tbStep(h, w, spin) { const T = spin ? cl((Math.abs(w) - 1.6) / 3) : 0, sg = w < 0 ? -1 : 1, frac = .4 * T; CY.T = T; CY.sg = sg;
+  for (let j = 0; j < N; j++) { const d = TB[j], th = tbAngle(j), a = th * sg;
+    if (d.s === 0) { if (Math.abs(a) > 2.4) { d.arm = true; d.roll = Math.random(); } /* a fresh draw on every pass through the bottom */
+      if (!spin || !d.arm || d.roll >= frac || a < d.lead || a > d.lead + .3) continue;
+      /* lets go, just over the top, from where it sags: aims for where its slot will be after `span` radians at the spin it has now */
+      const tau = Math.min(.55, d.span / Math.abs(w)) /* never a slow float */, tl = th + w * tau, q = 1 - tbSag(j, th), x0 = Math.sin(th) * q, y0 = -Math.cos(th) * q, tx = sg * Math.cos(th), ty = sg * Math.sin(th);
+      const dx = Math.sin(tl) - x0, dy = -Math.cos(tl) - y0, k = dx / tx;
+      Object.assign(d, { s: 1, arm: false, t: 0, tau, x0, y0, sx: tx * k, sy: ty * k, gy: 2 * (dy - ty * k) }); continue; }
+    if (d.s === 1) { d.t += h; if (d.t < d.tau) continue;
+      /* lands: whatever the spin did meanwhile, the drum catches it here; a hop off the wall, capped so it stays small */
+      const x = d.x0 + d.sx + d.gy / 2, y = d.y0 + d.sy, vx = d.sx / d.tau, vy = (d.sy + d.gy) / d.tau, r = Math.hypot(x, y) || 1;
+      d.s = 2; d.da = wrapPi(Math.atan2(x, -y) - th); d.va = 0; d.dr = 0; d.vr = Math.min(1.5, Math.max(0, (x * vx + y * vy) / r) * TB_HOP); continue; }
+    /* landed: one hop and a smaller one, while the drum carries it into its slot with a little settle */
+    d.vr -= TB_PULL * h; d.dr += d.vr * h; if (d.dr < 0) { d.dr = 0; d.vr = d.vr < -.3 ? -d.vr * TB_HOP : 0; }
+    d.va += (-60 * d.da - 11 * d.va) * h; d.da += d.va * h;
+    if (d.dr === 0 && d.vr === 0 && Math.abs(d.da) < 2e-3 && Math.abs(d.va) < .02) { d.s = 0; d.da = 0; } } }
+function tbTick(dt, w, spin) { if (!spin) CY.T = 0; if (!spin && TB.every(d => d.s === 0)) return; let left = dt / 1000; while (left > 1e-6) { const h = Math.min(left, 1 / 120); tbStep(h, w, spin); left -= h; } }
+/* where slot j is drawn: its own place on the ring, or where the tumble has it (k blends the tumble in at the end of the bend) */
+function tbPos(G, j, x0, y0, k) { const d = TB[j]; if (d.s === 0 || k <= 0) return [x0, y0]; let x, y;
+  if (d.s === 1) { const u = d.t / d.tau; x = G.cx + (d.x0 + d.sx * u) * G.R; y = G.cy + (d.y0 + d.sy * u + d.gy * u * u / 2) * G.R; }
+  else { const an = tbAngle(j) + d.da, rr = G.R * (1 - d.dr); x = G.cx + Math.sin(an) * rr; y = G.cy - Math.cos(an) * rr; }
+  return [lerp(x0, x, k), lerp(y0, y, k)]; }
 /* read-only, for the test tools: the cycle labels' fade state */
 window.EEAAO_B = { get cycleLabels() { return Object.entries(CY.lbl).map(([j, L]) => ({ j: +j, a: +L.a.toFixed(3), on: L.on })); } };
 function cyState(st, p, el, sub) { const g = cyGeo(st), s = subOf(sub), P = s > 0 || RM.matches ? 1 : p;
@@ -203,19 +241,21 @@ function cyState(st, p, el, sub) { const g = cyGeo(st), s = subOf(sub), P = s > 
   const G = Object.assign({}, g, { ax: g.x0 + g.mid * g.sp + off, ay: g.base }), spin = P >= CY_P1 - 1e-6, phi = RM.matches ? 0 : CY.phi;
   return { g, G, P, s, a0, k, Rk, off, b, port, spin, phi, coil, la: 1 - cl((Math.abs(CY.w) - 1.2) / 1.5) }; }
 regB('cycle', { scrub: true, live: true, td: 1000,
-  enter() { CY.ly = null; CY.w = 0; CY.lbl = {}; },
+  enter() { CY.ly = null; CY.w = 0; CY.lbl = {}; tbReset(); },
   stagger(d, f) { return d.i < N ? 0 : f * STAG; },
   tick(st, dt, el, p) { if (CY.ly === null) CY.ly = scrollY; const dy = scrollY - CY.ly; CY.ly = scrollY; const P = subOf() > 0 ? 1 : p;
-    if (RM.matches) { CY.phi = 0; CY.w = 0; return; }
+    if (RM.matches) { CY.phi = 0; CY.w = 0; tbReset(); return; }
     if (P >= CY_P1 - 1e-6) { /* after the bend: scroll velocity spins the drum, then it settles back to a slow turn */
       /* a pointer resting on the drum stops it, so a slot can be read */
       const S = CY.S, onRing = S && PTR && Math.abs(Math.hypot(PTR.x - S.G.cx, PTR.y - S.G.cy) - S.G.R) < 26;
-      CY.w += cl(dy, -120, 120) * .03; const w0 = onRing ? 0 : .16; CY.w = w0 + (CY.w - w0) * Math.exp(-dt / (onRing ? 220 : 900)); CY.w = cl(CY.w, -9, 9); CY.phi += CY.w * dt / 1000; }
-    else { CY.w = 0; CY.phi = wrapPi(CY.phi) * Math.exp(-dt / 260); if (Math.abs(CY.phi) < 1e-3) CY.phi = 0; } },
+      CY.w += cl(dy, -120, 120) * .03; const w0 = onRing ? 0 : .16; CY.w = w0 + (CY.w - w0) * Math.exp(-dt / (onRing ? 220 : 900)); CY.w = cl(CY.w, -9, 9); CY.phi += CY.w * dt / 1000;
+      tbTick(dt, CY.w, true); }
+    else { CY.w = 0; CY.phi = wrapPi(CY.phi) * Math.exp(-dt / 260); if (Math.abs(CY.phi) < 1e-3) CY.phi = 0; tbTick(dt, 0, false); } },
   layout(st, p, t, el, sub) { const S = CY.S = cyState(st, p, el, sub), { g, G, a0, k, off, b, phi, coil } = S, rd = lerp(g.rS, g.rR, b);
+    const tk = RM.matches ? 0 : cl((S.P - CY_P0) / (CY_P1 - CY_P0)); /* the ring is whole from CY_P0; the tumble may show from there */
     for (let j = 0; j < N; j++) { const glow = isGlow(j), c = slotColour(j), big = glow ? 1.45 : 1;
-      /* every slot stays on the ring, however fast it spins (round 7: the old tumble, slots falling in near the top, read as drift) */
-      if (j < k) { const [x, y] = bendPos(G, j, 0, b, phi); put(j, x, y, rd * big, c); }
+      /* the ring keeps its center and radius; only single slots tumble inside it (see TB) */
+      if (j < k) { const [x0, y0] = bendPos(G, j, -tbSag(j, tbAngle(j)) * G.R * tk, b, phi), [x, y] = tbPos(G, j, x0, y0, tk); put(j, x, y, rd * big, c); }
       else { const [x, y] = cyAt(S, j, 0); put(j, x, y, coil.r * big, c); } }
     /* the pair: inside the ring at rest, at the strip's start while it rolls, then inside the drum */
     const r0 = youRad(st), iy = g.cy + g.R * (st.wide ? .42 : .45), sx = lerp(g.cx, Math.max(st.x + 16, g.x0 + off - 18), a0), sy = lerp(iy, g.base + 16, a0), e = ease(cl(b * 1.3 - .3));
@@ -601,14 +641,21 @@ regB('here', { field: true, live: true, polar: true, td: 1000,
    ===================================================================== */
 const endBlink = el => RM.matches || el > 1e8 ? 1 : 1 - .95 * Math.sin(Math.PI * cl((el - 650) / 420));
 const endM = el => RM.matches || el > 1e8 ? 1 : ease(cl((el - 1250) / 1700));
+/* the last ring is the first ring (Aaron, round 9: they differed because each sized itself from its own stage, and the end
+   cards are short, so the end ring came back up to half again as big, with fatter dots, and changed size between its two
+   steps). Now it is the hero's ring: the hero's stage, center, radius, dot size and slow breathing. Only on a screen where
+   it would not fit above the end card does it shrink to fit. */
+function heroRing(st) { const k = steps.findIndex(s => s.dataset.scene === 'hero'), pad = st.wide ? 26 : 18, g = ringGeo(k >= 0 ? stageFor(k) : st, pad), R = Math.max(40, Math.min(g.R, st.h / 2 - pad)); /* the hero's ring already keeps clear of the rail */
+  return { cx: g.cx, cy: Math.max(st.y + pad + R, Math.min(g.cy, st.y + st.h - pad - R)), R }; }
 regB('end', { field: true, live: true, td: 600, dur: 3000,
   stagger() { return 0; },
-  layout(st, p, t, el) { const e = hereEye(st), g = ringGeo(st, st.wide ? 26 : 18), sy = endBlink(el), m = endM(el), rot = RM.matches ? 0 : el / 1000 * (TAU / 120), rr = ringDotR(g.R, N) * 1.08;
+  layout(st, p, t, el) { const e = hereEye(st), g = heroRing(st), sy = endBlink(el), m = endM(el), rot = RM.matches ? 0 : el / 1000 * (TAU / 120), rr = ringDotR(g.R, N) * 1.08;
     for (let i = 0; i < NB; i++) { const [x0, y0, r0, c0] = eyeDot(i, e.cx, e.cy, e.R, 1, 0, 0, sy);
-      if (i < N) { const [x1, y1] = ringXY(g, i, N, rot), a0 = Math.atan2(y0 - g.cy, x0 - g.cx), a1 = Math.atan2(y1 - g.cy, x1 - g.cx), da = ((a1 - a0 + Math.PI * 3) % TAU) - Math.PI, an = a0 + da * m, rad = lerp(Math.hypot(x0 - g.cx, y0 - g.cy), g.R, m);
+      if (i < N) { const [x1, y1] = ringXY(g, i, N, rot), a0 = Math.atan2(y0 - g.cy, x0 - g.cx), a1 = Math.atan2(y1 - g.cy, x1 - g.cx), da = ((a1 - a0 + Math.PI * 3) % TAU) - Math.PI, an = a0 + da * m, wob = RM.matches ? 0 : Math.sin(el / 900 + i * .45) * g.R * .008 * cl(g.R / 320, .3, 1), rad = lerp(Math.hypot(x0 - g.cx, y0 - g.cy), g.R + wob, m);
         put(i, g.cx + Math.cos(an) * rad, g.cy + Math.sin(an) * rad, lerp(r0, rr, m), mixRGB(c0, RGB.bit, m)); }
       else if (m < .6) put(i, x0, y0, r0 * (1 - m / .6), c0); }
-    const r0 = youRad(st); you(g.cx - 9, g.cy, r0); put(OTH, g.cx + 9, g.cy, r0, 'bit'); },
+    const r0 = youRad(st), px = lerp(e.cx, g.cx, m), py = lerp(e.cy, g.cy, m); /* in the eye while it blinks, then up with the ring */
+    you(px - 9, py, r0); put(OTH, px + 9, py, r0, 'bit'); },
   under(st, a, t, p, el) { const e = hereEye(st), m = endM(el); if (m >= 1) return; eyeUnder(e.cx, e.cy, e.R, 1, 0, 0, endBlink(el), a, 1 - cl(m / .7)); },
   draw(st, a, t, p, el) { const e = hereEye(st), m = endM(el); if (m < .5) eyeGlint(e.cx, e.cy, e.R, 1, 0, 0, endBlink(el), a * (1 - m / .5)); },
   over(st, a) { othLook(YOU.x, YOU.y); othDraw(a); },

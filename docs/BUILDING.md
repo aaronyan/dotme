@@ -51,7 +51,7 @@ The site footer is the "&copy; year Aaron Yan. Made with data and curiosity." li
 | status | Homepage card | Header and story nav menus | More stories band | Its page |
 | --- | --- | --- | --- | --- |
 | `live` | a link, with its canvas preview and the tilt-lift hover | a link | a link, on every page but its own | built and indexed |
-| `soon` | not a link, with a "Coming soon" tag | "Coming soon", not a link | only on a page with no other live story to suggest (today, the film story) | built, `noindex` |
+| `soon` | not a link, with a "Coming soon" tag | not shown | a "Coming soon" card, not a link, after the live stories, on every story and post | built, `noindex` |
 | `hidden` | not shown | not shown | not shown | built, `noindex` |
 
 To launch a story, set its status to `live` and run `python3 build.py`. To pull one, set it to `hidden`. Nothing else changes: the link comes from the key (`impact` is `{IMPACT}`), and the build stops if a live story has no page.
