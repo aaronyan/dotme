@@ -256,8 +256,11 @@ function update(now) {
     if (t > .5) { D.sh[i] = D.tsh[i]; D.ho[i] = D.tho[i]; } }
   return true;
 }
+/* the picture's box shows under the canvas when a phone's address bar slides away: give it the backdrop's colour */
+let GB = null;
+const backdrop = c => { if (c !== GB) { GB = c; cv.parentNode.style.backgroundColor = c; } };
 function draw(now) {
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); backdrop(bgA > .5 ? CSS.field : '');
   if (bgA >= .999) { ctx.fillStyle = CSS.field; ctx.fillRect(0, 0, W, H); }
   else if (bgA > .001) { const cx = D.x[ME], cy = D.y[ME], maxD = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)), E = 96, R = (1 - bgA) * (maxD + E) - E;
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, Math.max(0, R + E), 0, 7); ctx.fillStyle = CSS.field; ctx.fill('evenodd');

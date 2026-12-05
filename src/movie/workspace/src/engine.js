@@ -378,10 +378,14 @@ function switchScene(name, now, p, ost) { const old = scene && SC[scene]; if (ol
   prev = scene; OST = ost || ST; OP = sp; scene = name; enterAt = now; document.body.dataset.scene = name; snapshot(); FF0 = FIRST ? (SC[name] && SC[name].field ? 1 : 0) : FF; needDel = true;
   HOV = HOVD = null; HA = 0; hideTip(); prog = sp = p; const S = SC[name]; if (S && S.enter) S.enter(prev); dirty = true; }
 
+/* the picture's box shows under the canvas when a phone's address bar slides away: give it the backdrop's colour */
+let GB = null;
+const backdrop = c => { if (c !== GB) { GB = c; cv.parentNode.style.backgroundColor = c; } };
 function render(now) { const S = SC[scene]; if (!S) return; const el = RM.matches ? 1e9 : now - enterAt; EL = el; SUBEL = RM.matches ? 1e9 : now - subAt; MOV = false;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); sp = approach(sp, prog, 85, 2e-4); easeStage(); cenUpdate(S);
   const ft = S.field ? 1 : 0; FF = RM.matches ? ft : FF0 + (ft - FF0) * seg(el, 0, 700);
   ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); if (FF > .004) { ctx.fillStyle = FF > .996 ? C.field : dither(C.field, FF); ctx.fillRect(0, 0, W, H); }
+  backdrop(FF > .5 ? C.field : C.bg);
   const t = cl(el / (S.dur || 1200)), dt = Math.min(DT, 50); CROP = null;
   if (S.tick) S.tick(ST, dt, el, sp, SUB);
   for (const d of DOTS) { d.ta = 0; d.fx = null; } YOU.ta = 0;

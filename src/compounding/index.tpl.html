@@ -34,15 +34,19 @@ body{--sn-field-fg:var(--on-field);margin:0;background:var(--paper);color:var(--
 <style>
 #probe{position:absolute;visibility:hidden;pointer-events:none}
 .scrolly{position:relative}
-.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
-.graphic canvas{position:absolute;inset:0;width:100%;height:100%}
+/* the picture's box runs the large viewport (100lvh: the screen with the phone's address bar slid away), so no strip of
+   page shows under it when the bar hides; the canvas, and every layout measured from it, keeps the small viewport
+   (100svh, the bar showing), so nothing moves as the bar comes and goes. The engine colours the box to match its
+   backdrop, so the strip under the canvas is the scene's own field or paper. */
+.graphic{position:sticky;top:0;height:100lvh;overflow:hidden}
+.graphic canvas{position:absolute;top:0;left:0;width:100%;height:100svh}
 .tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:150px;max-width:240px;background:var(--slip);color:var(--ink);border:1px solid var(--ink);padding:8px 11px 9px;font:500 13.5px/1.4 var(--display);box-shadow:3px 3px 0 var(--rule)}
 .tip.show{opacity:1}
 .tip b{display:block;font:700 14px/1.3 var(--display);margin-bottom:2px}
 .tip .n{font:italic 600 19px/1.2 var(--serif);display:block}
 .tip .g{color:var(--green)}.tip .r{color:var(--red)}.tip .m{color:var(--muted)}
 .graphic canvas.hov{cursor:crosshair}
-.steps{position:relative;margin-top:-100svh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
+.steps{position:relative;margin-top:-100lvh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
 .step{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
 .step.tall{min-height:170svh;align-items:flex-start}
 .step.tall .slip{position:sticky;top:30svh;margin-top:30svh}
@@ -281,6 +285,9 @@ function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth
   document.querySelectorAll('.step .slip').forEach(c => { if (W < 900) { c.style.position = 'sticky'; c.style.top = Math.round(Math.max(H * .58, H - c.offsetHeight - 86)) + 'px'; } else { c.style.position = ''; c.style.top = ''; } }); fitStage(); }
 
 /* ledger paper: ruled lines and a double margin rule */
+/* the picture's box shows under the canvas when a phone's address bar slides away: give it the backdrop's colour */
+let GB = null;
+const backdrop = c => { if (c !== GB) { GB = c; cv.parentNode.style.backgroundColor = c; } };
 function paper() { ctx.globalAlpha = 1; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = .55; for (let y = 32; y < H; y += 32) line(0, y + .5, W, y + .5, 'rule', 1); ctx.globalAlpha = .8;
   const mx = W >= 900 ? Math.max(W * .05, 24) : 8; line(mx + .5, 0, mx + .5, H, 'rule', 1); line(mx + 4.5, 0, mx + 4.5, H, 'rule', 1); ctx.globalAlpha = 1; }
 
@@ -551,6 +558,7 @@ function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now
     if (prev && !link && !RM.matches && el < 420 && SC[prev] && !FIELD[prev]) { const e = ease(cl(el / 400)); EL = 1e9; ctx.save(); ctx.translate(0, 12 * e); SC[prev](OST || ST, 1 - e, 1, OP); ctx.restore(); ctx.globalAlpha = 1; }
     if (prev && FIELD[prev] && !FIELD[scene]) { const fa = 1 - seg(el, 0, 700); if (fa > 0) { ctx.globalAlpha = 1; ctx.fillStyle = dither(C.field, fa); ctx.fillRect(0, 0, W, H); } }
     EL = el - lag; FA = FIELD[scene] && prev && !FIELD[prev] ? seg(el, 0, 700) : 1;
+    backdrop((FIELD[scene] ? FA > .5 : !!(prev && FIELD[prev] && seg(el, 0, 700) < .5)) ? C.field : C.bg);
     if (PTR) hover();
     DOTS = []; REC = true; if (SC[scene]) SC[scene](ST, link ? 1 : seg(EL, 0, 420), cl(EL / DUR[scene]), sp); REC = false; ctx.globalAlpha = 1;
     drawHover();

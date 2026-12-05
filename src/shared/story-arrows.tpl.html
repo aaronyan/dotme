@@ -62,9 +62,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* A scene starts when its card's top crosses this line: 72% of the screen at 900px and wider, 86% narrower.
      The bagel uses 84% everywhere. A story can declare its own on .steps, as data-line="0.84" or "0.72 0.86". */
   const LINES = { movie: [.84, .84] };
+  /* the stories measure that line on their canvas (.scrolly .graphic canvas), not the window, so this does too. They
+     are the same height on a desktop, but not under the WordPress admin bar (the canvas is 32px shorter there) or on
+     a phone whose address bar has slid away (the canvas keeps the small viewport). Measured on the window, a press
+     could land a card just short of the story's own line, and the card would never come on. */
+  const gfx = document.querySelector('.scrolly .graphic canvas'), vh = () => (gfx && gfx.clientHeight) || innerHeight;
   const line = () => {
     const own = ((document.querySelector('.steps') || {}).dataset || {}).line, f = own ? own.trim().split(/\s+/).map(Number) : LINES[document.body.dataset.story] || [.72, .86];
-    return innerHeight * (innerWidth >= 900 ? f[0] : f[f.length - 1]);
+    return vh() * (innerWidth >= 900 ? f[0] : f[f.length - 1]);
   };
   const PAST = 10; /* land this far past the line */
   const maxY = () => document.documentElement.scrollHeight - innerHeight;

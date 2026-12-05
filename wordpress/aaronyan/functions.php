@@ -182,7 +182,8 @@ function ay_admin_bar_bump() {
 @media screen and (max-width:782px){html{margin-top:46px!important;--wpbar:46px}}
 @media screen and (max-width:600px){html{--wpbar:0px}}
 :is(.sn,.rp,#rail){translate:0 var(--wpbar)}
-.scrolly .graphic{top:var(--wpbar);height:calc(100svh - var(--wpbar))}
+.scrolly .graphic{top:var(--wpbar);height:calc(100lvh - var(--wpbar))}
+.scrolly .graphic canvas{height:calc(100svh - var(--wpbar))}
 </style>
 
 HTML;

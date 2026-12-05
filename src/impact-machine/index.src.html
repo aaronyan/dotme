@@ -39,8 +39,12 @@ h1,h2,h3,.lab,button{font-family:var(--display)}
 body[data-scene=crowd] #rail,body[data-scene=end] #rail{background:var(--on-field)}
 #probe{position:absolute;visibility:hidden;pointer-events:none}
 .scrolly{position:relative}
-.graphic{position:sticky;top:0;height:100svh;overflow:hidden}
-.graphic canvas{position:absolute;inset:0;width:100%;height:100%}
+/* the picture's box runs the large viewport (100lvh: the screen with the phone's address bar slid away), so no strip of
+   page shows under it when the bar hides; the canvas, and every layout measured from it, keeps the small viewport
+   (100svh, the bar showing), so nothing moves as the bar comes and goes. The engine colours the box to match its
+   backdrop, so the strip under the canvas is the scene's own field or paper. */
+.graphic{position:sticky;top:0;height:100lvh;overflow:hidden}
+.graphic canvas{position:absolute;top:0;left:0;width:100%;height:100svh}
 .tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform,opacity;transition:transform .18s var(--ease),opacity .16s ease;min-width:160px;max-width:252px;padding:10px 13px 11px;color:var(--tooltip-ink);font:500 14px/1.4 var(--display);--cut:9px}
 .tip::before,.tip::after{content:"";position:absolute;z-index:-1;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
 .tip::before{inset:0;background:var(--tooltip-edge)}
@@ -59,7 +63,7 @@ body[data-scene=crowd] #rail,body[data-scene=end] #rail{background:var(--on-fiel
 .graphic canvas.hov{cursor:crosshair}
 .note{position:absolute;right:max(24px,5vw);bottom:16px;margin:0;font:500 14px/1.3 var(--display);color:var(--muted);transition:opacity .4s}
 body[data-scene=crowd] .note,body[data-scene=end] .note{opacity:0}
-.steps{position:relative;margin-top:-100svh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
+.steps{position:relative;margin-top:-100lvh;padding:0 max(24px,5vw) 30svh;pointer-events:none}
 .step{min-height:100svh;display:flex;align-items:center;pointer-events:none}
 .step.tall{min-height:150svh;align-items:flex-start}
 .step.tall .card{position:sticky;top:28svh;margin-top:28svh}
