@@ -267,12 +267,14 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 .bio p{margin:0 0 14px;font-size:clamp(18px,1rem + .3vw,20px);line-height:1.55;max-width:34em}
 @media (min-width:720px){.bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 /* the picture beside the bio: Hawaii in an A/B test, drawn in bits on one canvas (tools/home_islands.py bakes the
-   island outlines between the ISLES markers; the script after the intro lays out and draws the marks).
-   The sea is traffic: every mark is one visitor, riding the trade wind in from the top right. Streams alternate
+   island outlines and the sea between the ISLES markers; the script after the intro lays out and draws the marks).
+   The sea is traffic: every mark is one visitor, riding the trade wind in from the northeast. It is a still frame from
+   a simulation of that wind (tools/islands_bake/): smooth parallel streams on the windward side, jets through the
+   channels, and eddies curling away to the southwest in the lee of the Big Island and Maui. Streams alternate
    between control (small squares) and the variant (small dots, and a few more of them, since it converts a little
    better). The eight islands are stippled in green, every dot the same size, with a gap at each contour
-   line and a deeper tone higher up, so the volcanoes show as rings. The sea parts around each coast. It parts around the cursor the same way,
-   then closes again. One yellow dot: you, in the variant, on your way in.
+   line and a deeper tone higher up, so the volcanoes show as rings. The sea parts around the cursor, never onto the
+   land, then closes again. One yellow dot: you, in the variant, on your way in. A tiny honu rides one of the eddies.
    It has no frame; it thins out at its own edges. From 1100px it is the intro's second column, inside the page
    column, from the top of the heading to the last line of the bio, and the sea fills all of that height.
    Narrower than that, and on phones, it is a 5:3 band under the bio, exactly as wide as the bio's text. Token colours only,
@@ -336,41 +338,58 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
     <p>I bring scientific rigor to product decisions and get people excited to use their data. I help teams turn hunches into experiments and build tools to measure their impact. Now I'm building data governance so a metric means the same thing everywhere, and teams can use AI agents to understand performance and find opportunities.</p>
     <p>I work remotely from Hawaii, with teammates around the world. When I'm not wrangling data, you'll find me at the gym or slaying noobs in Dota 2. Here, I share data stories and other thoughts.</p>
   </div>
-  <div class="isles" role="img" aria-label="The Hawaiian islands drawn in dots. The sea around them is an A/B test: small squares for control, small dots for the variant, and one yellow dot for you."><!--ISLES--><canvas class="isles-cv" aria-hidden="true"></canvas><script type="application/json" class="isles-data">{"w":5195,"h":3450,"isles":[[174,300,207,293,225,299,233,317,206,362,213,389,201,407,120,451,95,516,83,520,60,507,51,449,61,425,98,388,165,344],[935,149,943,154,941,192,919,242,905,250,904,342,881,347,891,363,886,370,875,369,808,431,664,398,651,408,593,349,506,322,495,295,480,281,481,234,528,185,531,159,546,143,591,131,694,67,741,92,749,91,749,76,766,70,816,79,843,65,882,77,925,116],[2427,948,2483,994,2430,1041,2419,1018,2330,1046,2311,1023,2265,1002,2251,968,2232,983,2242,994,2203,997,2209,989,2187,984,2183,952,2217,928,2190,911,2182,928,2161,909,2163,941,2134,917,2176,966,2171,982,2065,1006,2045,995,2027,934,1988,896,1978,855,1961,841,1940,817,1938,767,1892,725,1932,715,2040,714,2047,696,2091,664,2106,629,2139,599,2181,591,2215,622,2232,655,2228,672,2274,742,2290,744,2306,766,2306,789,2294,795,2301,839,2321,847,2337,871,2362,887,2377,867,2363,857,2365,846,2410,841,2399,862,2398,895,2425,916],[3324,1129,3364,1143,3347,1176,3282,1224,3211,1247,3138,1236,3021,1201,2833,1213,2815,1205,2804,1172,2822,1144,2854,1120,2858,1100,2846,1078,2856,1078,2905,1083,2912,1095,3099,1117,3112,1089,3121,1087,3138,1122,3185,1135,3276,1122],[3231,1423,3273,1487,3247,1536,3170,1565,3124,1568,3101,1517,3096,1454,3041,1429,3030,1410,3037,1389,3098,1373,3189,1386],[3499,1702,3523,1729,3510,1759,3525,1768,3515,1787,3464,1783,3420,1792,3389,1795,3369,1775,3381,1760,3455,1709],[4023,1500,4044,1543,4039,1582,4022,1614,3999,1621,3980,1649,3954,1649,3904,1675,3834,1674,3742,1719,3695,1708,3643,1713,3602,1664,3611,1639,3590,1519,3570,1503,3556,1504,3525,1526,3458,1492,3445,1493,3384,1418,3374,1384,3383,1336,3401,1297,3413,1295,3430,1273,3465,1267,3517,1297,3574,1396,3591,1394,3601,1382,3671,1376,3716,1349,3761,1350,3813,1368,3871,1437,3890,1433,3913,1464],[5055,2733,5105,2755,5135,2793,5132,2820,5078,2887,5037,2903,4978,2961,4938,2972,4936,2984,4903,2992,4874,3014,4771,3044,4732,3035,4689,3041,4620,3096,4587,3106,4490,3162,4450,3202,4444,3254,4398,3303,4382,3344,4329,3394,4321,3389,4322,3367,4302,3351,4196,3287,4139,3271,4127,3234,4115,3230,4100,3161,4130,2940,4066,2786,4068,2764,4052,2720,4026,2668,3991,2632,3969,2569,3989,2517,4028,2486,4055,2446,4094,2431,4144,2349,4165,2325,4179,2324,4190,2280,4135,2195,4121,2151,4119,2083,4149,2037,4183,2037,4270,2056,4295,2104,4354,2132,4412,2177,4468,2174,4567,2210,4804,2353,4880,2440,4881,2573,4907,2572,4944,2554,4971,2573,4983,2594,4980,2637,4992,2664]],"peaks":[[4521,2480,4207],[4392,2825,4169],[4147,2610,2521],[4290,2214,1670],[4690,2880,1247],[3791,1590,3055],[3477,1410,1764],[3213,1194,1512],[3208,1488,1026],[3492,1740,450],[2019,793,1220],[2350,950,960],[752,242,1598],[206,360,381]]}</script><!--/ISLES--></div>
+  <div class="isles" role="img" aria-label="The Hawaiian islands drawn in dots, with the trade wind flowing past them from the northeast and curling into eddies in their lee. The sea is an A/B test: small squares for control, small dots for the variant, and one yellow dot for you."><!--ISLES--><canvas class="isles-cv" aria-hidden="true"></canvas><script type="application/json" class="isles-data">{"w":5195,"h":3450,"isles":[[174,300,207,293,225,299,233,317,206,362,213,389,201,407,120,451,95,516,83,520,60,507,51,449,61,425,98,388,165,344],[935,149,943,154,941,192,919,242,905,250,904,342,881,347,891,363,886,370,875,369,808,431,664,398,651,408,593,349,506,322,495,295,480,281,481,234,528,185,531,159,546,143,591,131,694,67,741,92,749,91,749,76,766,70,816,79,843,65,882,77,925,116],[2427,948,2483,994,2430,1041,2419,1018,2330,1046,2311,1023,2265,1002,2251,968,2232,983,2242,994,2203,997,2209,989,2187,984,2183,952,2217,928,2190,911,2182,928,2161,909,2163,941,2134,917,2176,966,2171,982,2065,1006,2045,995,2027,934,1988,896,1978,855,1961,841,1940,817,1938,767,1892,725,1932,715,2040,714,2047,696,2091,664,2106,629,2139,599,2181,591,2215,622,2232,655,2228,672,2274,742,2290,744,2306,766,2306,789,2294,795,2301,839,2321,847,2337,871,2362,887,2377,867,2363,857,2365,846,2410,841,2399,862,2398,895,2425,916],[3324,1129,3364,1143,3347,1176,3282,1224,3211,1247,3138,1236,3021,1201,2833,1213,2815,1205,2804,1172,2822,1144,2854,1120,2858,1100,2846,1078,2856,1078,2905,1083,2912,1095,3099,1117,3112,1089,3121,1087,3138,1122,3185,1135,3276,1122],[3231,1423,3273,1487,3247,1536,3170,1565,3124,1568,3101,1517,3096,1454,3041,1429,3030,1410,3037,1389,3098,1373,3189,1386],[3499,1702,3523,1729,3510,1759,3525,1768,3515,1787,3464,1783,3420,1792,3389,1795,3369,1775,3381,1760,3455,1709],[4023,1500,4044,1543,4039,1582,4022,1614,3999,1621,3980,1649,3954,1649,3904,1675,3834,1674,3742,1719,3695,1708,3643,1713,3602,1664,3611,1639,3590,1519,3570,1503,3556,1504,3525,1526,3458,1492,3445,1493,3384,1418,3374,1384,3383,1336,3401,1297,3413,1295,3430,1273,3465,1267,3517,1297,3574,1396,3591,1394,3601,1382,3671,1376,3716,1349,3761,1350,3813,1368,3871,1437,3890,1433,3913,1464],[5055,2733,5105,2755,5135,2793,5132,2820,5078,2887,5037,2903,4978,2961,4938,2972,4936,2984,4903,2992,4874,3014,4771,3044,4732,3035,4689,3041,4620,3096,4587,3106,4490,3162,4450,3202,4444,3254,4398,3303,4382,3344,4329,3394,4321,3389,4322,3367,4302,3351,4196,3287,4139,3271,4127,3234,4115,3230,4100,3161,4130,2940,4066,2786,4068,2764,4052,2720,4026,2668,3991,2632,3969,2569,3989,2517,4028,2486,4055,2446,4094,2431,4144,2349,4165,2325,4179,2324,4190,2280,4135,2195,4121,2151,4119,2083,4149,2037,4183,2037,4270,2056,4295,2104,4354,2132,4412,2177,4468,2174,4567,2210,4804,2353,4880,2440,4881,2573,4907,2572,4944,2554,4971,2573,4983,2594,4980,2637,4992,2664]],"peaks":[[4521,2480,4207],[4392,2825,4169],[4147,2610,2521],[4290,2214,1670],[4690,2880,1247],[3791,1590,3055],[3477,1410,1764],[3213,1194,1512],[3208,1488,1026],[3492,1740,450],[2019,793,1220],[2350,950,960],[752,242,1598],[206,360,381]],"flow":{"wind":22,"across":135,"q":4,"s":[[-19,"nc1fSqCj4"],[-18,"rc1rPu3x1qEb5"],[-17,"pc1rMm2X1o3b2e2Z1sFr5"],[-16,"rc1xKW6v1a2Vu3f2i2Z1gFp5"],[-15,"lc1jJg6n1W4d1u2d1W4h2k2b1oFr5"],[-14,"zQzKq5_1o5X3Y3h1yEh5"],[-13,"jc1pFa5z1i6z1","lIZMc3f1g5t2s2b1aFh5"],[-12,"tc1_Cu8x3-6h2","rInKe7l2c7j3u3n1WEr4"],[-11,"lc1ZAw3d2q7r3m3j1i4n1","l5nNkAp4cEn4"],[-10,"nc1p7q2d1s6t3a6Z3g3l1m4r1","hAnKu9b3m8n3w3j1WD_3"],[-9,"jW1j8wDh7s3t1y3l1","a8hPs7X3y7j2"],[-8,"nc1x4a7h2-3p1mDd7s3t1o3j1a5r1oCt3yCr4cCf3"],[-7,"tPX8c5d2w7j4s5x2","kElOy3b1o9j3"],[-6,"zEdBa8r4e7d3"],[-5,"fSd5y9Z3y4x1o3t1y7j4i6t2","mAfL-Gf4aDd4eCx2"],[-4,"Zc1q2m4Z4W2b1o2b1","l2ZEe6d3k6n2"],[-3,"lc1k4W5v2o1Z1u2n2-2r1m3j1-Av3s9r3i4x1y6h3c4r1i4j1o4d1-Gx3eCt3sCv2"],[-2,"e4xDu4v1k7j3"],[-1,"lc1g6iCZ5","dN7k1X1s2p2o1Vq2b1","yFnGa6_2o5x1"],[0,"rOy1-3p1o2h1k1X1w1_1Y1Ta4b2","a5nCiBp2k3Tk2Vi5v2Y6_1","of1pNu9n1c4Ra3RY6Z2e4Z1"],[1,"nc1-7g5d2s7p2","_B_2-3r3c2d1s2d1","aShHw3Z2Y2TW3Vs3R","w-1hQs6j2a5h1"],[2,"_Nk3q5x1Y4r1w3X2-4Z3","h4b6g2z1g1Pq2b1Y3V","cFfDu8n1s5f1y4r1a4X2g2TY3Rc4R","qu1zNq5R-3Rc3T-5b2o5j1"],[3,"pc1-Cw5d3AFHX16BC9q2b1q4n1","d4n4y7p3m2x1a1Hw2TW4R","Wg1fI-3_1-1Nm3Ri4P","ag2bQW7p2u5h1"],[4,"nPo8w1JUH5Ff1P29E9aA_3m8p4","m7x7e5h1SJY1d1e2RkJ_3oBt1c2Nw2v1q2Tu6h1wFv2u2Pg4x1e2NeBn2y4f1"],[5,"sr1zGk2NY3d2m3f1","cm2fO-4b1m5f2o2T"],[6,"rc1oFu2X2g3l1Y3VmBx2q3d1o3n1e2h1W2v1QZ1Az1SRa3v1a4p1-4b1yAd1g6f1a5t1i1Nw1p1MDq3Z1-5JcB7-3HY3b1q4v2k2V-3RaAb1a4Pe3Ve5f2m2RoBv2o5t1"],[7,"eTz8s4l1a4b2m2X1","mo1XEk4A-4NY2PY8z3w1LW4TY9Ne2Bo4l1q4Z2o3f1qBt2a8t2"],[8,"lc1mMq1_1u1t1Qp1GJUPk1Pu1Lm4f1o4P-4_1Y5d1y5z1IDKPGp2i1v1q3h3w1b1q1Jy2Ja45a36-2Oi13y4f1o4z1-4h1u4b2e5l1w13y4Iu3a1u13m3X1w4x2q6t2m5Re33Y3Hw39w4p1o4h2q3f1W2Fw3Hq4Z1i9d3"],[9,"c8b3g21u14a1AY2c1q18a4Nk3j1","oSh5k4X1m4r1a5t1i17m5Cc1Ca2W1a16e11o2Hk2Tc3d2e1Nm5X2a17k23o2FW35e3Nc35c15-4p1c4d2y3j1W2Fo3Dw4d1k9h3","rc1yPa2X3e3d3Y2p2KFg1Dc7h1s1Jm2j1u1Ja4Pm6r1"],[10,"W1i6JA09W1_28_1OVc2X1-2J-13-1C","WQx2w1Jc4Pq3b1W3Nc3b1g19s58c3g1e1Ag11a3Ja2Pk4X3y4r1o19w20q2Hs27u3VY49W5n1a4d2y3h1W2Hq3D-4h1m9l3","bW1-L99CPa1b1W1Na9j2g1Jy2t1q2T"],[11,"m7o30a1Z1Mn13RFFL0PMZ1SJW2Lc2Fs10y1Ce1MKU8c11i28A-2t2u5t3i2X1e4Nu3Vo3Ng3Z1w1Di52m3k1i18g11a3La2No3l2s1Nu4f1q30s2Ju2Bu3Z1y23o19W5l1w3X2g4n1o1Bs3Fo4f1-9t3","q4u6Z3y1l4i1j8o3h4c2z7m4h9u3l1Ul1i1j1w1Z1W2"],[12,"iPGk4Ny3Tg3Dy3d1i17q51i1Cg2Ui1Ag11a3Ja2Lk3j2s1Lu4Z1W36a13Y5Z1u3f1s35W5f1m1Jk3x1o3d1W2Hu3Ho4h1-9v3","XOYMMGK2c1Ls2Z2c1NW27W3f1k20"],[13,"pY1WVy1p3OVSNY19k1Kc1AEE0c182q3b3m1X1w2Vk3x1-2Di2b1w7_4o6_4c1NQ0k1g1AO6q1AEG6W13k2X1q3f2c2p1a4_3e1Pc1Dq7n1q4Fy3Z1k17e51i1Ao2Y1g1Ai11Y3Ha2Ng3d2q1Lw4TY38a13a5d1q3h1a49q4b1m1Fs2l1-1PW4h1u3Hs1Do4n1c4t1m4r1"],[14,"nc1yY1W3j1m1TY1d1Y1Z2C9G3MC6QBY1p1m2DY14QM2","gVq2y17w35-4X1g45i28a3a1i1Cg11Y3HY2Je3b2o1Lw4Pa3Cc13Y5f1q3l1Y49W5d1a1BY3r1o1JW4h1w3Js1Fq4n1a4v1m4p1"],[15,"ZZ1oZ11UCGIAi14g1Dc2v1W5f5i3p24130Z1G","xJ-Pm5v2q2Po27m3MW11CH7t18f1ANc1f1q1Tm26e25w8Z1i2JSFy2p2q3x3k1Tg2R-5l1W23q36a4Rk11g50a4k1i18g11o2FY2Ja3X2o1Lu4Lc3Ec11Y5j1o3n1k4D-4b1i5p2Y4h1w3La2Hc4l1a4v1m4r1"],[16,"pc1oh1g14o1Fc1Ny1r1GJ2979l1J","jJqRm2D-2_1g1HY25o2Ba4Aw1Dk1X1a1_13Hf1V1FQDm2L","eFwFu19q1Tc3X3ERCh1KNq1Ve2R","eZ1k5c3GW4Le53y1Ac3c1k18g10m2Di2Nq2v1o1Lu4Hc3Gc11W5j1-3t1W4B-4Z1i5p2Y4j1w3La2Jc4l1a4v1m4r1"],[17,"zNoVw1Tu4Pm1DUDo1f1Y1Dk6f1","h1ePW3Pg1Nc1r26z1IJY2Hg7P","WIsGu2Jk1Pe2Z3i1t2Y1Vm1JW3NW39","ca1Y7i2Uc16q3Pa53-1Ce3c1w18m29W2Fa1Fm2t1m1Hi4Bc3Io11o4j1y3v1-3Dg5d1k5p2Y4j1i3Ja2Jc4l1m4_1a4n1"],[18,"lOcc1j1K930B-1_3QZ1SB-29s3l1","lc1mj1c3D-2Te2d1c3f2","uc1kFHLHj1F1_1v2PJT3v1UX2IP2951JIPUJY1Bg2Ds16m1Ks2u1U8U7m2X1q4Bk28o3g1e1As10-17e2Lu2x1m1Fe4Bc3Ko11o4j1w3x1y3F-4Z1m1HY3r1q3h1q1Hk3Ja2Ja4n1m4X2a4n1"],[19,"ce1-Eo2j2e1Ji19-25-12k1CW4m1Y26e29k1B-2_1u1Jk37W4Om13a4j1u3z1c4Jy4Z1c4Z2q3j1Y2LW3Ha2Jc4n1k4X2Y4n1"],[20,"hc1cn1u2Ia11K7Y2p2e8j7e6p5c3Z2W3d1Y6n1c3Z1q8v3aHX7u5p2S7QAL7H2","_Kad1W11u3h1SLm2v2o2f1c3Tk57m2NW4r2-2d3","qBkNm27q42y19y3f2s2j2i1Jm4M-35o17e1De1Nw2j2w1Lq23y28y1Gq3k1W2Aa25g1Bs2_1u1Ji37-3Om11Y4j1y2r1a1Dk3Fc5b1c4b2q3j1Y2Li3Ls1Hc4n1k4X2Y4n1"],[21,"wSeLMPc1Fa67k2Du2T","qg1WIW3Z2q1Fs5Iu1Ko3m1a1Ai16k15S9q2f2s1He37o3Qm11W4j1o3X2Y4Nw4b1c4Z2W4r1a7z1u3j1k4Z2Y4n1","XY1ap1y2OK31_18b1MZ1W2d2"],[22,"ai1-It3q1z2Uh2Gf4Gv2G_3W1p5q1j5W2vEc6d5c1f2Sf1Ur2s2j1a1X7s3x2y1Z2w1b1q1Fe11g1CUSQg1M-1Ee34q17f11","zHot1s2Lu2X1a2X1a2h1e1X1INRW1","ug1aLa15q2b1Y13-26W19-1VO5a14","cw1oJu1a1o2c2E4w2_3m1Vs1Bu13-3Sw15o3h1m3Z2s3LY5f1c4b2W4r1a7_1g3d1y4f2W4p1"],[23,"eIkSy6b2y2Hk39","a9eY1b1W2Rw2FI715D7X39JFF","ys1-R4T2G5a1d1c2HEF4VFHW13i1EIQ5e1T","yt1yTIb14b1Dx1Rf1j1TZ17L8l1W1","WX2-Nk1b2IHUHs1Bk15c16u2Ma10a17a3d1s2v1Y1Fc3JY5h1Y4b2W4t1a7X2g3d1y4f2W4r1","a_1oO0ANOX4g232ILLE","qj1iMf9o1x14F547"],[24,"r2mj1z2r1X2Nj2Bh26r2Ov2e1n2m1z1k1b1Y1d1m107EN","p3Yg1Pj1Bj16RQR-5h3q1Fu3Jg2Hu2X1k4z1l1G","y6if1G5CBm1t2i1x1w1t1e2t1","gX2sPa2z1Y1Fm1De23y2Qa14a15s1Hs1Nq2x1W1FY8Z2a4d2-3v1a7X2s3l1k4b2W4p1"],[25,"jc1ub2s3Z3g3f2q3x1k4r1sEx4-2Ro4HW74i17U9A94B3DLJp7X4x1d1i1E","-5on1q26Y3Bc2JA90DPTr1d1f6n3j3Z2FL3D4DG7SM","-5qu2b2Et17PF5PKNUH7Y1","yNqd2b1q2f1Y2h1q1t1m1X3q1_Ae4","HYt2PO1E8Ic1Y1i2g1a2Oe2Cy12c27","WMus2b1s1n1w1v1q1x1e1x1W1f2Ud2IZ28p24n25z2Ft2Nb2RX2X1z1h1j1h1h1z1Vb2Ff20l2Gj2W1f2i1_1W2z1e2j1o2X1w2Jq21a3Cs2Uk1Oc1SSa1Ke1Pd1","q9mh28o11Y1Fm1Re1l1k1x1W1X2Qx2Mm11","YAgn2Y1TOX1Kj16n11x1Hd2Nj1n1d2UM","j1yr2v21p2Jn1Rb1h1N_11d14b1OZ2q1X2k1Z1q1Ru1Fm15m10y1Co1Mc1UW1g1Gi16i17e1Jk1VY1f1Up1M","-8gZ2z1Tr1Jt1Bb25f22z1Ab2K_1Sv1a1h1Y1h1k1Z1m1Z1-1Ta2Hu1Ba2","m2ya1JFJ2TKb1k1Rk1DY10W1EUY1a1k1W1s1UY2Os1Co10c19KF","sSgRq7h1i6p1","es1en1h1X45VW1v4Ub2w1n2g2f2k2z1a5n3Y2X1w2Jq12-2Sc16Y13q1Fq1Lk2_1UF-7f2s3Z2g4X2q1Ju3Ra2Ne3f1k4d2W4p1"],[26,"ir1ou1K0a19c1RQh1KX27b1f1Z2Jj1Jh2Bb2","wW2oTW3j1g1BY29m26w3i1W10m1Dw1Pe2_1UJs7l2q3b2s4f2W5f1s3j1Y6z2W4r1"],[27,"iy1ur1Ib29d2DB_1Tb1Z1","Wz1cX1Y2b1q1Hu13o28A5CZ1i1Be36c1E-2m1U6Q3Y2Ve2j2c1Na7r2o3d2s4h2-4j1s3j1k6Z3q3n1"],[28,"wy1wb10o1k1g3Ik26e6Bu1La1VY1h1a1b1Ov1Ot1Iz1Cp14t19HDABW2h1a1d1Mn14r15r1Dp1v2f7Vn35d24X2o1j65VPLx1Hn12_5W2Z4a1r2Ez5Gj3Oz2W1z2o1j2w1Z2-1v1k2Fe15U0UAQOa1SQc2o1g2i1W2Sc2M-18w10q17k2PO0C86G0m1n2gAZ2y9Z1i3d1q2X2-2b2a2z2Y2j7e4Z1W17E2GAEUEc14c13m2Nq2p1k2b2y2d3w1z2u1n3","wVem18t25h2Nf2d1r1RLVDZ17h11x1Av2e1N6B35B4LGFS7","-Ugs1Z1W6Z1a9No4f1k5n1k4Gd1","YOia1f13x1NP0TARIj1m1R-11-1Mw1k1u1m1W1a2OY28w1Bk1Na1Z1IVMf2AF","kRyg15b1BLHHX1FV1PCBG9m156JH3T","e-1mc1Sf1Ch13LBDV5l1Kn1e1b1m1Li19o16UY1Kw2K","mHYg1k1s1a1Oe1Iq18e178717j1L","ep1in16W2Dw1Rg1j1W1h1Gt11p1Hn1Z1","qe1Yn1Mj2Y1n1QJS9S2K6e1Sc1m1Qu1Co13c19MDIJCX16L3HBFP0PA9C2EO","s_1is1e4x1SPo1_1k1Re2JO42AFKd1W1h1ON4","kl1-o1Ff1VRTBv11972LCFUB62BA","ik2ye1r2t3x1n1_2t1a1I","ug2kY1BP27M3e14c1Ko2W2G4E1W2n1-1t2Y1Te4_1q2Vm3h2s4j2-4l1Y4p1W6_2q3n1"],[29,"p1eq2f2Fr1Tj1n1Jv14v1St1m1n1y1V","p1wf2q12u1Ia1QOa1Ce17o1Ne1Z1S","8qn2p14n1Df1THV1Z1Cb1SVo1P","kGwk2Cl1HX2t1Z3Z2p2","sc1km1Gb2Ox1a1z1c1f1i1Nk15a18k1W1Hr1Rl1B7D0RM","cj2an1a2h2a1_14h1Jr20X1A2OW1","un2wf1A2A9a3j6e1f1i3X2-2f1m3l2o4n2q1Hg3TY4p1W6X3q3n1"],[30,"Yl1eZ1LLT7b14VIVi1b2w4","ec1us1O-1Sg1c1c1W2a1i2Q-2Ge34w27","mw1iy1k6j3k7h3i4r2k2Va1TW1b1g2n3","qq2Wg1e1d3a1l1g3n2w2n1w3x2q4n2m4h1Y4r1W6Z3q3p1"],[31,"kl1mw1b10f1Dj1Pb1Td1f1Rj1Lt15p18Y1","Yr2ki1Sx1Uh1q2t2k1b1o2n1m3x2q4r2k4j1Y4r1W6b3q3p1","uu1oh1W1m1KG43H1I67N"],[32,"gO-b2i1Z7Ah20t17b19JX1LX11V6VIFK3QAQq1w1Ma1Ci16m1","i7yz2v36_3Fb4f1b3v1b1X1Z1d1Vp1Hd1Hr2Az2","nGmn2Ik3i1e3W2u2m2a2","aEm_2k3t1w2b2i2r2Y2d3","um1wQ7MFIf3Y2j1q1x2i1VW17W11i25w1_1k8Bm48s2Ka2Y1W2q1w1w1e1e2Sq2Eu22W4Bs3Po3b1g6j2-4X1s2Z1s3f2m2_1g2l2g3t4e3n3c1Z1q2x1a3t2W5X3k4l1Y4t1W6d3o3p1"],[33,"cIWj25v1d1p2t1p2X2Z2Z2n1j2b1t2Pt2D","d8YY2z1Y1z1k1p1o1n1W2Rq1NY2DY27i2","oSsa1n3j1r1j1NBd10t2S6DQP","ec1qUDE2e1Lc15QKi3","wr2mm1-4b5g2v1o3d3k3f2W2Z1Y4f1m4_1o5Z3o3r1"],[34,"aNWW1a2Nu2Fi23i1AKk1k1Y1GMq1o3Ge2","Y-1g_1k7d1k5j2","ep2Yr1q3d3a3b3c3p2q2l2e4X3W2Z1Y4j1k4_1e5z2-3z1"],[35,"k8kt1W27g1HSNY1t1W1Fk24W6e1OC06j1A","kK-r1p1Eh2u1r1Ml3En575084Y1A","YCuw1W2Sy1Y1y1m1u1y1a1m1Uu1Ky16W2","rHmf2d1q2Ps29i24Y2Ei1Uq1a2s2W2a2","p9i-2q2c1w2Sg3Os2CW34o23q2Bq2L","YQ-X18DGBK5O4w1o1u2g1e1i1Sg2Ic30o2Jg61Y36c3Mq2Gc1MY1g2a2c1Oo1Kk2AaBPi6X1k5Dg2Ja4v1q2j1e2p1m7X6m3d3g3t2c3z2y3v2Y2b1Y4l1m4X2q5d3o3t1"],[36,"c4iu1v39_22x3Kr2Se15","ez1gY2Y40Y29Y4l1k3n1","cp2yu1c9f7y3l3k4Z3q1Ra4l1a4z1q5f3o3t1","hMyw1Z5q1r3q1f3W2_3W3"],[37,"rLi-1yAt3","q7-w1s2Sg2Uw1a1e1Y1u1-36a1BCX13Z2h1","k2i-1Z31x2Ct2Mz2c1r2k1f2u1X2W2t1c2","vKcj2Ry2By24i2Iy1c1m1-2g2W3-1Y3q1","WVq-1ABIl26D63o1y2q1m4Um1QMUCm3Qg11q3Vq2BWAJs46c25a4d1W4t1","ai2s_1W4_2-4f3y6d5Y4n3o4b3s1Ra4n1a4z1q5h3q3t1"],[38,"w8wy1-1Y1c1UAQ7E96P3Z4f1r2H","kQYr2k1l3s1n5Y1p2Y1l4KRY1FK4KMy1u2IGW1Cw24k13e1Be2V","sx1gb2y3Co25w4l1c3j1","Yn2wz1y2t1c7Z5o4x3u4d3s1Rc4n1u3v1Y6p3q3v1"],[39,"ta1ec2G08ARY22AC0k7n5-2r1W4x1","f7uw1W37825C84e5Gc1Ak1O","lNsp23k26y1Ia2Oc1a1Uq2e1-1Og3W1","sTom2c2t5q1z1KDG0G8a2y1M8U2y3Pu3b2e2Lq8Hs14-3I-11w19c3To3l1","gh2gZ2i3f2W5_2W7t4y4z3s4X3u1Rc4p1w3x1a6p3q3x1"],[40,"qVwl2g2v2OFQ0e2c1i10-3l1a4x2e1Fw19","Ww1Ye2a4Ok24u19s2Ls3h1","Yl2kY2s3X2m7v4Y5x3u4X3u1Tg4n1w3x1c6r3q3x1"],[41,"rc1ak2e2d2c6h5-3x2UBk11m5n2g6v1k2D4038PI","ZDqW2l2q1X2w1v1y1h1y1Z1c2Z1u2No2Ja3","tOav2Ai2MY2Qi1c1Uy4c1c6Ac5S","mDcY3y2X1y2l1g2n1e4f3g2h2i3v4o2v2SLU5g2Mi15W4X2w3d3e1Ji1Bu6Jq16W4S-12k3Js3X1w1Tk4z2q4n2o7r4c5v3w4_2w1R-3j1e4X2c6t3s3v1"],[42,"sUct2k4_3W17m2Ak1Bq3Z2Y1Tq2t2a1Ne1He3Hq37q16W4W1k22i2Dg3Pq1Jq1R","ij2yc2o4j2q7n4w4j3i5b3w1R-3j1y3v1s6_3q3x1"],[43,"lc1mo2s2n3Y1Z1M9Q2K7m3d3y6t4g1J841C","sIoX3g4v1a2d1q1f1m3d3W5z3a19Y32w1Ti3h2q3_3u1Ty2Li39k2Aq3Ui22s5Z1s1Lu1V","sg2ig2o2r1a4Z2a4n2y3Z2y4f3-4x2g2X1-3h1-3x1u6_3q3x1"],[44,"oTmy2w5x3c1Bw21-1Pw3x2s2j3URc2b1Y3Ly25s18y3Y1u20g3He2Hq1L-1b1","wh2gh2iDh7y4d3m4l2g2Z1m4l1-3x1w6_3q3z1","ra1mo2E5U0OBu2d3q4b4","dOme20Kb1i3Jg29c25W32e4C-3Kg3Qu2"],[45,"mNaY3y1Vk3d2q6x3g1BW33q1Lw3v2c1h1m2f3-1h1W3Rw29w16Y4a1w16e4Js2Ls1PW4r2a4X2Y4j2y3_1s5p3a5p2W5r1k4_1w6X4s3x1","rc1au2W1X1e15KDm2l3-3j4"],[46,"wSoW3e3j1o3z1g19a35s1Nw2X2k1d1c1j1u1p2OPa1Pk1Jo2Lm25w1Am3Y1y14o4Js2No1Rc3b2a4_1Y4j2e4Z2o5j3c5p2Y5p1k4_1c2Z1e4p2a4Z2","pc1-x2IBY15KHy1h3s3_4"],[47,"-ScY3Y3X1u3v1i19w23u1Js1Z1u2b2a1d1c1v1","in1ks2a1b1s1V-1JW2Bi22w3a1y18o4Fs2Lq1Py3n2W4z1u3d2a4X2Y5X3u5t2Y5n1W4t1q2h1u4x2s3x1"],[48,"sX1eY3q2X1y37y1Jc2l1i2z1e1j1Sh1","yn1eu2a1Z1q1X1-1L-1Bg22u3a1w18o4Dq2Lq1Pk3f2g4Z2c4j2s3t1W5_2s5p2Y5l1Y4t1s2h1s4x2u3x1","zZ1cY3Un2-1l3c1n2ITKBA8CSY1q4e1a4"],[49,"go1gw2a1f1c1Ry1N-1Do20w3Y1w18y4Fc2Jo1Nw3n2-3x1a4h2s3t1m4r2a6r2Y5j1q3n1s2f1c5X3u3x1"],[50,"qj1cY3u2j2g2j3W1b1W1Rg1Ji2N-15m16u3Y1W24w3Dk2Js1Ri3d2c4_1q3Z2a4z1k4p2a6n2Y5j1c3f1u2d1c5X3c4Z2"],[51,"qp1oz2c1Z1c1Nw1L-1B-12q3Y1W26c4Fk2Hs1Rg3b2c4X2W4b2s3t1k4n2Y6l2q4b1c3d1c3j1e5X3a4X2"],[52,"go1aY3o1h2Y1Z1o1Ve2Ni17k11Y4Y1y16c4Dq2Ni1Lg3d2w3v1g4h2g3l1u4p2a6j2o4Z1u2X1s3r1c5_2c4X2"],[53,"cq1wX3c1d1a1Nu1Lw1Di20s3Uo14s3Bo2Jy1Tu3h2s3t1-3b2w3t1c4f2Y6f2q4Z1e2Pa4x1e5_2c4X2"],[54,"es1cY3Y2Ts2Hy12o3So14q3Fo2Jy1Rs3j2g3l1e4h2w3r1s3X2m6h2o4X1g2Ra4x1e5_2c4_1"],[55,"gf2cY3o4x2g3n1e4f2s3p1s3_1k6f2a4Tg2Nq4X2e5_2c4_1"],[56,"ii2eY3s8n4c4v1q3z1g6b2c4Tg2Po4X2g5z2c4z1"],[57,"om2cY3q4l2a4t1W4_1g6Z2q4X1g2Rs3r1g5z2c4z1"],[58,"kq2cY3g9d4i5t1a4Ti2Pq4X2g5x2c4x1"],[59,"kv2cY3g4X2w5v1s3Rg2Nq4X2i5x2c4x1"],[60,"c-2eY3g5r1s3Ry1Ja5d2-4p2q4X2"],[61,"ub3eY3w2Ps4_1w5_2q4_1"]],"p":[[-18,"rc1rPu3x1qEb5"],[-16,"rc1xKW6v1a2Vu3f2i2Z1gFp5"],[-14,"XNdM-2d1i4l2o2b1iFn5"],[-12,"tc1_CcAj4cGd5e3h1g5p2g3h1WEr4"],[-10,"ha1p8m7b4q8d4","c4tPa4t1e4n1aCr3"],[-8,"nc1x4a7h2-3p1mDd7s3t1o3j1a5r1oCt3yCr4cCf3"],[-4,"ra1k1a2b2m1Z1s2j1o3j1","dFn8e4p1e4t1s8n4-2h1k4t1a4h1","YRjOg6n1e5p1"],[-2,"hc1k5y8b4i2l1c2b2m1X1q2f1q3j1","e4xDu4v1c8t3W4h1a4b1","ie1fPg5b1W9x2g6l1"],[0,"lGh2-1b2q1b1c3n1g4v1","oNtH-2p1W3d1w3b1Y5b1","yx1hRs5z1y6p1"],[2,"rc1Y9q2h1c3f1cDh4i5Z2m3x1a4n2Y2h1i2_1c1Rc2Ve2Ps6t1iDh2w5h1e5t1m5p2W4d1s5b1wAp1c4Ng4b1a5z1y2ReFj3"],[4,"-1f6i3X1w6r1a1FIF"],[6,"rc1oFY2p1w2l1i3b1a4V","rDo6i3n1Y2f1i1d1UZ18P2b1GLa2j1u2h1","qGl7w5Tk5n1a3f1u2d2q3Z1-5JcB7-3HY3b1q4v2k2V-3RaAb1a4Pe3Ve5f2m2RoBv2o5t1"],[8,"lc1mMq1_1u1t1Qp1GJUPk1Pu1Lm4f1o4P-4_1Y5d1y5z1IDKPGp2i1v1q3h3w1b1q1Jy2Ja45a36-2Oi13y4f1o4z1-4h1u4b2e5l1w13y4Iu3a1u13m3X1w4x2q6t2m5Re33Y3Hw39w4p1o4h2q3f1W2Fw3Hq4Z1i9d3"],[10,"m5TW3Fy14y1Iw2o1g18y1Bc2Lc4b2","eSn3u3Nq3b1W3Nc3b1g19s58c3g1e1Ag11a3Ja2Pk4X3y4r1o19w20q2Hs27u3VY49W5n1a4d2y3h1W2Hq3D-4h1m9l3","bRsKp3Y1n141DGPUVW1N"],[12,"eQAo3Hy3Tg3Dy3d1i17q51i1Cg2Ui1Ag11a3Ja2Lk3j2s1Lu4Z1W36a13Y5Z1u3f1s35W5f1m1Jk3x1o3d1W2Hu3Ho4h1-9v3","u9W6LHH5J5J678h1Kb4m2h5u1r6w2j3o1r4s2_4k3DG3Ea1QW17e1T"],[14,"nc1yY1W3j1m1TY1d1Uz1GFG3G6CM5W1Ja1","bR-Tu4p3e3X2g3f1Y6_1-1r1-4d3c5t3Q7M4GCa1o1a1Gm12W2DW2RY5_2s1h1o3n3W1Je1Hc7r1e59-3Tk15g51k1AY3c1i16g11q2HY2Je3b2o1Lw4Pa3Cc13Y5f1q3l1Y49W5d1a1BY3r1o1JW4h1w3Js1Fq4n1a4v1m4p1"],[16,"pc1oh1W14a15a1Fc1Rs1p1CH7Df1F99a2Lk1No1j1s2X3","dBmOc3Da4Aw1Dk1X1a1_13Hf1V1Fa1Hk4Z1","mDyFy27q1Je1To2n2ERCh1KN-1b1g3Z1","YX1e5k12-3KW4Le53y1Ac3c1k18g10m2Di2Nq2v1o1Lu4Hc3Gc11W5j1-3t1W4B-4Z1i5p2Y4j1w3La2Jc4l1a4v1m4r1"],[18,"cc1uEHj1F1_1v2PJT3v1Ut1G","uc1oAUEK0g2X1e1Bs47-18i4o1a22g29m1Da3X2y1Jy37c3Ko11o4j1w3x1y3Fg5d1c4Z2q3h1q1Hk3Ja2Ja4n1m4X2a4n1"],[20,"hc1cn1u2Ia11K7Y2p2e8j7e6p5c3Z2W3d1Y6n1c3Z1q8v3aHX7u5p2S7QAT7r1K","-FeNc30w1Fw3f2q1l1","iToHi2Ig14-35o17e1De1Nk2Z2QFy1Hq21i28y1Gq3k1W2Aa25g1Bs2_1u1Ji37-3Om11Y4j1y2r1a1Dk3Fc5b1c4b2q3j1Y2Li3Ls1Hc4n1k4X2Y4n1"],[22,"ai1-IX4u1_2Uf2E_4It4Y1","lRsm1Rg1Bc12e1GSW1Qu1Oo18Y22k27n23","jEge1i3f3o1Z1a2RY3H","a7YUg5f2e4n1","hGct1y2Tw2f1w2v1SPINRW1b1U","cl1qJg36W19-1VO5a14o1Gc2c1s1c1u1o1E4w2_3m1Vs1Bu13-3Sw15o3h1m3Z2s3LY5f1c4b2W4r1a7_1g3d1y4f2W4p1"],[24,"m3ib2-1GW2Sk1W1Y1a1Qi1Eq10u19e1","X3gj1n2l1X2N_1Bj24t3Y1r3y1d3g2b2i2APe1f1","X4gf1Nt10LAPMJw4v2g2To4Po2Ni6p2","wp1WX1W17u1n1c1r1Gl10N9d1Tl1f1Pf14","sW2gQk2f2Y1Jk1Fe27e3Sa14a15Y2Lq1Pg2r1W1FY8Z2a4d2-3v1a7X2s3l1k4b2W4p1"],[26,"YGk-2t3o1r3Qd46p4Ft4f1p3p1n1Vh1b1b2l2Pj1Jn1Ld34f3Sl3q1h3y1l2g2z1c3r1o3X1w17c20o3Ge3e1W3W2i2u2g1W2a1g2Ec11Y1BUPSd2k1d7W3f4e1t3Ej37_1LVJRPTt19p1Ad2Ov1c1p1m1d1w1Vo2Nu21k2Mm1Sc1a1KUSc260EP61AU1i1BW1LY1","rc1Wc2W4j3g3d2s3x1o4r1qEz4g3RY4DW74o15S9GD2BHPf1Pf4Z2p2l1LF03k2S","c8yh1p3X2l2p1NT4JA5MAY1c1","yu1os1Ox12d1Z2d4","-s1wi1Bb26f2Md2a1z1m1t1a2z1e2j1s3Z2o2X1g3Bs16w3i1W10e19Y2Te2_1UJs7l2q3b2s4f2W5f1s3j1Y6z2W4r1"],[28,"kz1wc1SJ8X1HBH6HM5O8i1k1g3EY26e6Bu1La1VY1h1a1b1Ov1Ot1Iz1Cp14t19HDABW2h1a1d1Mn14r15r1Dp1v2f7Vn35d24X2o1j65VPLx1Hn12_5W2Z4a1r2Ez5Gx3Sx2Y1x2o1Z2q1j2g2X1g1Po19i10UAQOa1Y2s1u3e2-1Sw1G-18e21c4X1IA6G0Y17q1b2u8Z2w9Z1k3h1W3X2-2j2i2_2W2n6q3f1W1JS2GAEg1Gq10c2Hu1Ry1d1y1p1W2Z2","YW1wj13d2Dx1Pp1Z1b1THVDZ25x1Av2e1N6B35B4LMHc17","gS-d2j1q6x1g5a1p2","mLig1KOSIs3KIF6T5b1LT","oNws2j2c3x2m2W2v1","ex1Yh1H2BC3OAe1D097M87b14PABG3","Yn1ep19MDIJCL6L0J7LN5RCHG6EQ","cm2gi12L5DTX1r1r2l1_1v1p1f3_1g2e1","qh2eX1q1Gy2e2G4E1W2n1-1t2Y1Te4_1q2Vm3h2s4j2-4l1Y4p1W6_2q3n1","qa2Wq1i1X2W1Pm3f1g15A406"],[30,"yj1Wx1r1Hp1Rh1VZ1Z1Nb1Fd17h11r18b2Iz1UZ2c1t1a1X1Y1Fq15c1A","Wh1si1i1Dg1Cq1k1i1e2n1l2","ca2kt1o4X2W4l2a2P","Yq2eh1q1X4Y1t1e3n2a3t1k3p2W5v2m4h1Y4r1W6Z3q3p1"],[32,"qPcv1DHF9J5X10l1IHK5E1IAQq1w1Ma1Ci16y1","uk1ySd2i1d1m1p2e1Z1UBU3g3Hu2","ab1gu1Km1W1q1W1a1i1a1m1Om1Is1Ag26W45Y4Nc4d1Y7t2k5b1u3_1W4z2W2X2y3j5e3n3g7_5q4v2k4l1Y4t1W6d3o3p1","i4yu2b23y16X13D7-10"],[34,"wBas1GLKt1SJy15W4G","WIku1j1Or1K9618GIm3e2Y1W1Y1g1","r2Yv2o1u1BAh15x1Hl1Ll1VPR","YW1kVAUk1Y1EGu1W4","ms2ao1m3l3y2f2g3Z3e4_2W2X1s3d1k4_1e5z2-3z1"],[36,"yJcY2AQ8c1C-37Y196D1Z1Ln2z2","YY1Ym13s3Ag6Ie3Sq2MY1OSm2k1k2Ok23","Wy1kY2w41w15a2Je4t1","om2uw1g5x3m6f5y3l3W4x2Y2Z1s3f1o4Z2q5f3o3t1"],[38,"j6cw1i39w22i3Eo3Qa1GGQw2q1W1S2OFGP3j1F","g6s-1r3Jx31p3Il3a1l3u1z2a2p2q2d2g3x1W4X1-37q36y1Ae1Sm1q1e1o3W2k4-1","aVkd2Gd2APIFY1BE4CCo1k2a1a1g1Em22a27a3h1e2H-9Ju4Ey10c2De4h1Y3l1y4l3q4v2o7j5q4x3g4z2s1Rc4n1u3v1Y6p3q3v1"],[40,"xPmY2a4b2e4x1W17CAA0m4f1q2H","cTmq2k2r4w2b3Q5m2e1i10-3l1k3l2i2V","gw1ae2w3Mk24W4Rw3f1","em2wX2m2j1m7v4Y5x3u4X3u1Tg4n1w3x1c6r3q3x1"],[42,"rc1Ym2g2b2s3_3g1Z1OBW12G5i4X3u7t3","hPku2Is4Go1Oo1MQOIY1AW2A","-EeY3q4_1W4d2y1d1y1p1i3z3Y4t3MBM3y2Ai1Hs3d2g3h3o1Vs2Lq4DW26W4W1-12y3Jo3X1s1RY4t2o4j2q7n4w4j3y4z2g2Z1-3j1y3v1s6_3q3x1"],[44,"gUWy2e4z2c1Je15i21-1Pw3x2s2j3URc2b1Y3Ly25s18y3Y1u20g3He2HW2Rw1d1","oi2yg2q4h2Y4l2-3X2y4d3m4l2g2Z1m4l1-3x1w6_3q3z1","pc1er2s1l2MDU0OBu2d3q4b4"],[46,"WQaY3Y2b1W4v1o3z1g19a35s1Ny3_2e1h1o2n3W1Pg1LY3Rm25w1Am3Y1y14o4Je2Hq1PW4p2s3v1Y4j2e4Z2o5j3c5p2Y5p1k4_1c2Z1e4p2a4Z2","pc1-x2IBY15KHa2r3c2x2c2b3UPA48O6i6"],[48,"sX1eY3q2X1y37U7i1Jo2x1y1r1c1h1c1_1","ao1Wu2e1b1e1N-1L-1Bg22u3a1w18o4Dq2Lq1Pk3f2g4Z2c4j2s3t1W5_2s5p2Y5l1Y4t1s2h1s4x2u3x1"],[50,"ip1kx2URe1Nw1L-1BW20u3Y1W28g4Dk2Js1Ri3d2c4_1q3Z2a4z1k4p2a6n2Y5j1c3f1u2d1c5X3c4Z2"],[52,"go1aY3o1h2Y1Z1o1Ve2Ni17k11Y4Y1y16c4Dq2Ni1Lg3d2w3v1g4h2g3l1u4p2a6j2o4Z1u2X1s3r1c5_2c4X2"],[54,"es1cY3Y2Ts2Hy12o3So14q3Fo2Jy1Rs3j2g3l1e4h2w3r1s3X2m6h2o4X1g2Ra4x1e5_2c4_1"],[56,"ii2eY3s8n4c4v1q3z1g6b2c4Tg2Po4X2g5z2c4z1"],[58,"kq2cY3g9d4i5t1a4Ti2Pq4X2g5x2c4x1"],[60,"c-2eY3g5r1s3Ry1Ja5d2-4p2q4X2"]],"honu":[2703,3299,90]}}</script><!--/ISLES--></div>
 </section>
 <script>
 /* The intro's picture: Hawaii in an A/B test (see the .isles note in the CSS above for the idea).
    How it works: lay out every mark once per resize, draw them in a few fills, and only run frames while the
-   cursor is parting the sea or the marks are springing back. Then stop. */
+   cursor is parting the sea or the marks are springing back. Then stop. The sea is a still frame of a real
+   simulation of the trade wind (tools/home_islands.py baked it): nothing is simulated here, the page only lays
+   the baked streams out along their curves. */
 (function () {
   const host = document.querySelector('.isles'); if (!host) return;
   const cv = host.querySelector('canvas'), blob = host.querySelector('.isles-data');
   const ctx = cv && cv.getContext && cv.getContext('2d'); if (!ctx || !blob) return;
-  const MAP = JSON.parse(blob.textContent);
+  const MAP = JSON.parse(blob.textContent), FLOW = MAP.flow;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* the look, in CSS pixels */
-  const WIND = 17 * Math.PI / 180;        // the trade wind blows in from the east north east: leftward and a little down
   const ALONG = 7, ACROSS = 13;           // sea spacing along a stream and between streams
   const LIFT = 1.12;                      // the variant's edge over control
   const LAND = 4.2;                       // land stipple spacing
   const LEVELS = [250, 900, 1700, 2600, 3500];   // contour lines, in metres: a thin gap in the stipple at each
-  const MOAT = 8, SHORE = 26;             // the sea keeps this far off a coast, squeezed in from this far out
+  const MOAT = 8, CLEAR = 3.4;            // pushed water keeps off a coast (see KEEP); still water keeps this far off
+  const ROOM = .45;                       // no two sea marks closer than this many ALONGs, so streams that bunch read as one
   const EDGE = 30;                        // traffic fades out over this distance from the picture's edges
-  const FILL = .54;                       // open sea away from the chain keeps this much traffic, so the water fills the box
   const PART = 19, REACH = 60;            // the cursor clears a path this wide (radius) and pushes marks out to here
   const KEEP = MOAT * .6;                 // pushed water stays at least this far off a coast
   const LIFE = 950;                       // ms for the path behind the cursor to close
   const STIFF = 150, DAMP = 17.5;         // the spring that carries each mark to where it should be
+  /* a honu, in dots, nose along +x (units of about a pixel) */
+  const HONU = [[0, 0, 1.1], [-1.25, -2.2, 1.05], [1.25, -2.2, 1.05], [-1.25, 2.2, 1.05], [1.25, 2.2, 1.05], [-2.6, 0, 1.05], [2.6, 0, 1.05],
+    [5.3, 0, 1], [2, -4.3, .85], [.3, -5.9, .7], [2, 4.3, .85], [.3, 5.9, .7], [-3.7, -3.1, .7], [-3.7, 3.1, .7]];
 
   /* ordered thinning along a stream, the site's 1-bit dither in one direction: as traffic drops, every 2nd, 4th,
      8th... visitor stays, so a full stream breaks into dashes and then single marks */
   const B1 = Array.from({ length: 32 }, (_, i) => { let r = 0; for (let b = 0; b < 5; b++) r |= ((i >> b) & 1) << (4 - b); return (r + .5) / 32; });
   /* a repeatable random number per grid cell, so nothing shimmers between redraws */
   const rnd = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
+  /* the baked streams: each line is a string of zigzag varints, 5 bits a character, deltas in steps of FLOW.q map units */
+  const DIG = new Int8Array(128); '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'.split('').forEach((c, i) => { DIG[c.charCodeAt(0)] = i; });
+  function line(str) {
+    const out = []; let x = 0, y = 0, odd = false;
+    for (let i = 0; i < str.length;) {
+      let v = 0, sh = 0, c;
+      do { c = DIG[str.charCodeAt(i++)]; v += (c & 31) * Math.pow(2, sh); sh += 5; } while (c & 32);
+      v = v % 2 ? -(v + 1) / 2 : v / 2;
+      if (odd) { y += v; out.push(x * FLOW.q, y * FLOW.q); } else x += v;
+      odd = !odd;
+    }
+    return out;
+  }
 
   let W = 0, H = 0, dpr = 1, n = 0, you = -1;
-  let X, Y, R, KIND, DX, DY, VX, VY;      // per mark: home position, size, kind (0 control, 1 variant, 2 land, 3 you, 4 high land), offset, speed
+  let X, Y, R, KIND, DX, DY, VX, VY, CD;  // per mark: home position, size, kind (0 control, 1 variant, 2 land, 3 you, 4 high land, 5 honu), offset, speed
   let col = {};
   let isles = [];                         // island outlines in pixels, with their boxes
 
@@ -386,7 +405,7 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
     for (let k = 0; k < isles.length; k++) {
       const I = isles[k], p = I.p, q = I.box;
       const far = Math.max(q[0] - x, 0, x - q[2], q[1] - y, 0, y - q[3]);
-      if (far > best || far > SHORE + 60) continue;
+      if (far > best || far > 90) continue;
       let ins = false;
       for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
         const x1 = p[j], y1 = p[j + 1], x2 = p[i], y2 = p[i + 1];
@@ -408,78 +427,70 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
     if (!W || !H) { n = 0; return; }
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    /* the biggest map that fits the box with some sea around it, a little above the middle */
-    const room = W;
-    const s = Math.min(.128, (room - 30) / MAP.w, (H - 64) / MAP.h);
-    const fit = { s, ox: (room - MAP.w * s) / 2, oy: Math.max(30, (H - MAP.h * s) * .42) };
+    /* the biggest map that fits the box with some sea around it, high enough to leave the lee in view: the eddies
+       roll away to the southwest, so a wide band keeps a strip of sea under the Big Island */
+    const s = Math.min(.128, (W - 30) / MAP.w, (H - 64) / MAP.h, W > 1.7 * H ? (H - 110) / MAP.h : 1);
+    const fit = { s, ox: (W - MAP.w * s) / 2, oy: Math.max(24, (H - MAP.h * s) * .3) };
     /* on a small map everything shrinks a little with it: spacing and mark sizes */
-    const z = Math.max(.74, Math.min(1.1, Math.sqrt(s / .1))), along = ALONG * z, across = ACROSS * z, land = LAND * z;
+    const z = Math.max(.74, Math.min(1.1, Math.sqrt(s / .1))), along = ALONG * z, land = LAND * z;
     isles = [];
     for (const r of MAP.isles) {
       const p = new Float32Array(r.length); let a = 1e9, b = 1e9, c = -1e9, d = -1e9, sx = 0, sy = 0;
       for (let i = 0; i < r.length; i += 2) { const x = p[i] = fit.ox + r[i] * fit.s, y = p[i + 1] = fit.oy + r[i + 1] * fit.s;
         a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); sx += x; sy += y; }
-      isles.push({ p, box: [a, b, c, d], cx: sx / (r.length / 2), cy: sy / (r.length / 2), rad: Math.sqrt((c - a) * (d - b)) * .5 });
+      isles.push({ p, box: [a, b, c, d], cx: sx / (r.length / 2), cy: sy / (r.length / 2) });
     }
-    const xs = [], ys = [], rs = [], ks = [];
-    const wx = -Math.cos(WIND), wy = Math.sin(WIND), nx = wy, ny = -wx;   // along the wind, and across it
+    const xs = [], ys = [], rs = [], ks = [], cds = [], mm = [];
 
-    /* the sea: streams of visitors along the wind, heaviest upwind in the top right. Each island bends the streams around
-       itself the way a rock bends a river (the textbook flow around a cylinder), and leaves a quiet wind shadow. */
-    const span = W + H;
-    const A = isles[1], Z = isles[7], cx = Z.cx - A.cx, cy = Z.cy - A.cy, len = Math.hypot(cx, cy);   // the chain's spine, Kauai to Hawaii
-    /* the real trade winds (NOAA, University of Hawaii): islands with mountains above the trade wind inversion, about
-       2,000 m, split the flow and leave a long calm wake in their lee; lower islands barely do. And the wind speeds up
-       through the channels between islands. So each island's wake grows with its highest peak, and each channel gets
-       a jet: the streams through it run full, from a little upwind to well downwind. */
-    const tall = isles.map(() => 0);
-    for (const pk of MAP.peaks) { const c = coast(fit.ox + pk[0] * fit.s, fit.oy + pk[1] * fit.s); if (c.d < 0 && c.k >= 0) tall[c.k] = Math.max(tall[c.k], pk[2]); }
-    const rocks = isles.map((I, k) => { const h = Math.min(1, tall[k] / 3000);
-      return { u: (I.cx - W) * wx + I.cy * wy, v: (I.cx - W) * nx + I.cy * ny, r: I.rad, wl: 2.5 + 6 * h, deep: .3 + .28 * h }; });
-    /* Niihau, Kauai, Oahu, Molokai, Lanai, Kahoolawe, Maui, Hawaii: Kaulakahi, Kauai, Kaiwi, Pailolo, Kalohi, Auau,
-       Kealaikahiki, Alalakeiki and Alenuihaha channels */
-    const chans = [[0, 1], [1, 2], [2, 3], [3, 6], [3, 4], [4, 6], [4, 5], [5, 6], [6, 7]].map(([a, b]) => {
-      const P = isles[a].p, Q = isles[b].p; let best = 1e9, mx = 0, my = 0;
-      for (let i = 0; i < P.length; i += 2) for (let j = 0; j < Q.length; j += 2) { const d = Math.hypot(P[i] - Q[j], P[i + 1] - Q[j + 1]); if (d < best) { best = d; mx = (P[i] + Q[j]) / 2; my = (P[i + 1] + Q[j + 1]) / 2; } }
-      return { u: (mx - W) * wx + my * wy, v: (mx - W) * nx + my * ny, g: Math.max(best, 6), w: Math.max(best * .55, 5) }; });
-    for (let j = Math.floor(-span / across); j * across < span; j++) {
-      const variant = (j & 1) === 1, off = Math.floor(rnd(j, 7, 3) * 32), strong = rnd(j, 3, 5) < .5 ? 1.2 : .46;   // about half the streams run full, the rest are a trickle
-      for (let i = Math.floor(-span / along); i * along < span; i++) {
-        const u = i * along;
-        let v = j * across + 2.6 * Math.sin(u / 90 + j * .35) + 1.3 * Math.sin(u / 41 - j * .8 + 1.3);   // a slow roll, so streams read as water
-        let bend = 0, lee = 0;
-        for (const k of rocks) {
-          const al = u - k.u, v0 = v - k.v, r2 = k.r * k.r;
-          if (al > 0) lee = Math.max(lee, k.deep * Math.exp(-Math.pow(v0 / (k.r * .9), 2)) * Math.exp(-al / (k.r * k.wl)));   // the wake
-          if (al * al + v0 * v0 > r2 * 64) continue;
-          let ac = al * al < r2 * 4 && Math.abs(v0) < k.r ? (v0 < 0 ? -k.r : k.r) : v0;
-          for (let q = 0; q < 6; q++) ac = v0 + r2 * ac / (al * al + ac * ac);
-          bend += ac - v0;
+    /* the honu rides one of the eddies (a hidden detail: tools/home_islands.py says where) */
+    const hx = fit.ox + FLOW.honu[0] * s, hy = fit.oy + FLOW.honu[1] * s, ha = FLOW.honu[2] * Math.PI / 180, hz = 1.15 * Math.max(.72, z);
+    for (const [u, v, r] of HONU) { cds[xs.length] = 0; xs.push(hx + (u * Math.cos(ha) - v * Math.sin(ha)) * hz); ys.push(hy + (u * Math.sin(ha) + v * Math.cos(ha)) * hz); ks.push(5); rs.push(r * .9 * hz); }
+
+    /* the sea: the baked streams, one mark every `along` pixels down each. Streams alternate control and variant
+       (the variant's marks a little closer together: that is its lift). On a small map every other stream is left
+       out, so the spacing between streams stays about the same on every screen. Where streams bunch up (in the
+       shear behind an island, or as they wrap an eddy) a mark that would sit on top of another is dropped. */
+    const all = FLOW.across * s > ACROSS * z * .8, room = ROOM * along, gw = Math.ceil(W / room) + 2, gh = Math.ceil(H / room) + 2;
+    const head = new Int32Array(gw * gh).fill(-1), next = [];
+    const free = (x, y) => {
+      const gi = Math.floor(x / room) + 1, gj = Math.floor(y / room) + 1;
+      for (let j = gj - 1; j <= gj + 1; j++) for (let i = gi - 1; i <= gi + 1; i++)
+        for (let k = head[j * gw + i]; k >= 0; k = next[k]) { const dx = xs[k] - x, dy = ys[k] - y; if (dx * dx + dy * dy < room * room) return false; }
+      return true;
+    };
+    const take = (x, y) => { const gi = Math.floor(x / room) + 1, gj = Math.floor(y / room) + 1, k = xs.length; next[k] = head[gj * gw + gi]; head[gj * gw + gi] = k; };
+    const hr = 9.5 * hz;                  // the honu swims in a little clear water of its own
+    /* first how much of each kind's line is in view, so the spacing gives the variant its LIFT on any screen */
+    const set = (all ? FLOW.s : FLOW.p).map(st => [((all ? st[0] : st[0] >> 1) & 1) === 1, st[0], st.slice(1).map(line)]), seen = [0, 0];
+    for (const [v, , Ls] of set) for (const P of Ls) for (let i = 2; i < P.length; i += 2) {
+      const x = fit.ox + P[i] * s, y = fit.oy + P[i + 1] * s; if (x > 0 && x < W && y > 0 && y < H) seen[v ? 1 : 0] += Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1]) * s; }
+    const bias = Math.sqrt(LIFT * seen[0] / (seen[1] || 1)), steps = [along * bias, along / bias];
+    for (const [variant, j, Ls] of set) {
+      const step = steps[variant ? 1 : 0];
+      for (let l = 0; l < Ls.length; l++) {
+        const P = Ls[l]; let carry = step * rnd(j, l, 9), m = Math.floor(rnd(l, j, 4) * 32);
+        for (let i = 2; i < P.length; i += 2) {
+          const x1 = fit.ox + P[i - 2] * s, y1 = fit.oy + P[i - 1] * s, ex = fit.ox + P[i] * s - x1, ey = fit.oy + P[i + 1] * s - y1, len = Math.hypot(ex, ey);
+          let t = carry;
+          for (; t < len; t += step) {
+            const x = x1 + ex * t / len, y = y1 + ey * t / len; m++;
+            if (x < 1 || x > W - 1 || y < 1 || y > H - 1) continue;
+            const e = Math.min(x, W - x, y, H - y) / EDGE;
+            if (e < 1 && e * e * (3 - 2 * e) <= B1[m & 31]) continue;          // no frame: the picture just thins out at its edges
+            if ((x - hx) * (x - hx) + (y - hy) * (y - hy) < hr * hr) continue;
+            if (coast(x, y).d < CLEAR * z || !free(x, y)) continue;            // never on land, never on top of another mark
+            take(x, y); cds[xs.length] = near.d; mm[xs.length] = m & 31; xs.push(x); ys.push(y); ks.push(variant ? 1 : 0); rs.push((variant ? 1.5 : 1.3) * z);
+          }
+          carry = t - len;
         }
-        v += bend;
-        let jet = 0;                                                 // the channel jets
-        for (const c of chans) { const dv = (v - c.v) / c.w; if (dv * dv > 9) continue; const du = u - c.u;
-          jet = Math.max(jet, Math.exp(-dv * dv) * (du < 0 ? Math.exp(du / (c.g * 1.2)) : Math.exp(-du / (c.g * 3.5)))); }
-        let x = W + u * wx + v * nx, y = u * wy + v * ny;
-        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
-        /* traffic hugs the island chain: full along it, reaching further out on the windward side than in the lee */
-        let t = ((x - A.cx) * cx + (y - A.cy) * cy) / (len * len); t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const rx = x - A.cx - t * cx, ry = y - A.cy - t * cy, da = Math.hypot(rx, ry) || 1, side = (rx * wx + ry * wy) / da;
-        let p = Math.max(strong, 1.2 * jet) * Math.max(.9 * Math.exp(-Math.pow(da / (len * (.3 - .12 * side)), 2.6)), FILL);   // fullest along the chain, and never empty
-        {
-          const c = coast(x, y), cd = c.d;
-          if (cd < 0) continue;                                    // that spot is land
-          p += .35 * Math.exp(-Math.pow(cd / 26, 2));               // surf: traffic piles up along every coast
-          p *= (1 - lee) * (1 + .5 * jet);
-          if (cd < SHORE) { const push = MOAT * (1 - cd / SHORE); x += c.nx * push; y += c.ny * push;   // and keeps off the beach
-            if (coast(x, y).d < KEEP) continue; }                  // in a narrow channel that nudge can reach the next island: drop it
-        }
-        const e = Math.max(0, Math.min(x, W - x, y, H - y) / EDGE);
-        p *= e < 1 ? e * e * (3 - 2 * e) : 1;                      // no frame: the picture just thins out at its edges
-        p *= variant ? LIFT : 1 / LIFT;
-        if (p <= B1[(i + off) & 31]) continue;
-        xs.push(x); ys.push(y); ks.push(variant ? 1 : 0); rs.push((variant ? 1.5 : 1.3) * z);
       }
+    }
+    /* coasts and crowding drop a few more marks of one kind than the other: thin the larger kind a touch, in the
+       same dither order, so the variant keeps exactly its LIFT */
+    {
+      const c = [0, 0]; for (const k of ks) if (k < 2) c[k]++;
+      const over = c[1] > c[0] * LIFT ? 1 : 0, keep = over ? c[0] * LIFT / c[1] : c[1] / LIFT / c[0];
+      if (keep < 1) for (let k = xs.length - 1; k >= 0; k--) if (ks[k] === over && B1[mm[k]] > keep) { xs.splice(k, 1); ys.splice(k, 1); rs.splice(k, 1); ks.splice(k, 1); cds.splice(k, 1); }
     }
     /* the land: dots along each coast, then a tight stipple inside, every dot the same size on every island, in
        green. Height shows two quiet ways: a thin gap at each contour line, so the volcanoes show as rings, and a
@@ -516,23 +527,25 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
     n = xs.length;
     X = Float32Array.from(xs); Y = Float32Array.from(ys); R = Float32Array.from(rs); KIND = Uint8Array.from(ks);
     DX = new Float32Array(n); DY = new Float32Array(n); VX = new Float32Array(n); VY = new Float32Array(n);
+    CD = new Float32Array(n).fill(1e3); for (let k = 0; k < n; k++) if (cds[k] !== undefined) CD[k] = cds[k];
   }
 
   /* draw every mark where it is now: one fill per colour */
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     if (!n) return;
-    const a = new Path2D(), b = new Path2D(), l = new Path2D(), h = new Path2D(), T = Math.PI * 2;
+    const a = new Path2D(), b = new Path2D(), l = new Path2D(), h = new Path2D(), t5 = new Path2D(), T = Math.PI * 2;
     for (let k = 0; k < n; k++) {
       const x = X[k] + DX[k], y = Y[k] + DY[k], r = R[k], t = KIND[k];
       if (t === 0) a.rect(x - r, y - r, r * 2, r * 2);
       else if (t === 1) { b.moveTo(x + r, y); b.arc(x, y, r, 0, T); }
       else if (t === 2) { l.moveTo(x + r, y); l.arc(x, y, r, 0, T); }
       else if (t === 4) { h.moveTo(x + r, y); h.arc(x, y, r, 0, T); }
+      else if (t === 5) { t5.moveTo(x + r, y); t5.arc(x, y, r, 0, T); }
     }
     ctx.globalAlpha = .4; ctx.fillStyle = col.a; ctx.fill(a);
     ctx.globalAlpha = .5; ctx.fillStyle = col.b; ctx.fill(b);
-    ctx.globalAlpha = .7; ctx.fillStyle = col.land; ctx.fill(l);
+    ctx.globalAlpha = .7; ctx.fillStyle = col.land; ctx.fill(l); ctx.fill(t5);
     ctx.globalAlpha = 1; ctx.fill(h);
     ctx.globalAlpha = 1;
     if (you >= 0) { ctx.beginPath(); ctx.arc(X[you] + DX[you], Y[you] + DY[you], R[you], 0, T); ctx.fillStyle = col.you; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = col.ink; ctx.stroke(); }
@@ -566,6 +579,8 @@ a.tilt:focus-visible{translate:-4px -4px;--sh:9px}
       if (!tx && !ty && !dx && !dy && !vx && !vy) continue;
       vx += (STIFF * (tx - dx) - DAMP * vx) * dt; vy += (STIFF * (ty - dy) - DAMP * vy) * dt;
       dx += vx * dt; dy += vy * dt;
+      if (CD[k] < PART + KEEP) {                       // a mark that starts near a coast is never carried onto it, even mid-spring
+        const c = coast(x + dx, y + dy); if (c.d < 1.5) { const out = (c.d < 0 ? -1 : 1) * (1.5 - c.d); dx += c.nx * out; dy += c.ny * out; } }
       if (Math.abs(tx - dx) + Math.abs(ty - dy) < .04 && Math.abs(vx) + Math.abs(vy) < .6) { dx = tx; dy = ty; vx = vy = 0; } else moving = true;
       DX[k] = dx; DY[k] = dy; VX[k] = vx; VY[k] = vy;
     }

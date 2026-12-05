@@ -6,11 +6,16 @@ Rewrites what sits between <!--ISLES--> and <!--/ISLES--> in each template it is
 block of JSON with the outlines of the eight main Hawaiian islands and their highest points. The script in the
 template (after the intro) reads that JSON and draws everything, so the map can fit itself to any screen.
 
-The idea: the sea is traffic. Every sea mark is one visitor in an experiment, riding the trade wind in from the top
-right. Streams alternate between control (small squares) and the variant (small dots, with a few more marks, since
-it converts a little better). The islands are stippled, with bigger dots where the land is higher and a gap at each
-contour line, so the volcanoes show as rings. The sea parts around each coast, and around the reader's cursor in just the same way. One dot is yellow: you,
-in the variant, on your way in.
+The idea: the sea is traffic. Every sea mark is one visitor in an experiment, riding the trade wind in from the
+northeast. Streams alternate between control (small squares) and the variant (small dots, with a few more marks, since
+it converts a little better). The islands are stippled, every dot the same size, with a gap at each contour line, so
+the volcanoes show as rings. One dot is yellow: you, in the variant, on your way in.
+
+The sea is a still frame from a real simulation of the trade wind blowing past the islands: smooth parallel streams on
+the windward side, jets through the channels, and eddies rolling up in the lee of the Big Island and Maui. It was
+baked offline by tools/islands_bake/ (pack.py there has the recipe) into data/islands-flow.json, which this script
+copies in: every stream as a few encoded lines in map units, a second, sparser set for small maps, and where the honu
+rides. The page only lays those lines out at its own size; nothing is simulated or fetched when it loads.
 
 The outlines below are Natural Earth's 1:10m land polygons (public domain), cut down to about 250 points.
 Units: 1 = 0.001 degree of latitude. x runs east from 160.3 W (already shrunk by cos(20.6 deg) so shapes are true),
@@ -18,6 +23,7 @@ y runs south from 22.3 N. The same every time; nothing is fetched when the page 
 """
 import json
 import math
+import os
 import re
 import sys
 
@@ -95,9 +101,13 @@ PEAKS = [
 ]
 
 
+FLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'islands-flow.json')
+
+
 def build():
     peaks = [[round((lon - LON0) * K * 1000), round((LAT0 - lat) * 1000), h] for _, lat, lon, h in PEAKS]
-    data = {"w": MAP_W, "h": MAP_H, "isles": [ring for _, ring in ISLANDS], "peaks": peaks}
+    flow = json.load(open(FLOW))
+    data = {"w": MAP_W, "h": MAP_H, "isles": [ring for _, ring in ISLANDS], "peaks": peaks, "flow": flow}
     blob = json.dumps(data, separators=(",", ":"))
     assert "<" not in blob
     return ('<canvas class="isles-cv" aria-hidden="true"></canvas>'
@@ -111,7 +121,7 @@ def main(paths):
         new, n = re.subn(r"<!--ISLES-->.*?<!--/ISLES-->", lambda m: "<!--ISLES-->" + html + "<!--/ISLES-->", t, flags=re.S)
         assert n == 1, f"{p}: needs one <!--ISLES--><!--/ISLES--> pair"
         open(p, "w").write(new)
-    print(f"{len(ISLANDS)} islands, {sum(len(r) // 2 for _, r in ISLANDS)} outline points, {len(PEAKS)} peaks, {len(html)} bytes")
+    print(f"{len(ISLANDS)} islands, {sum(len(r) // 2 for _, r in ISLANDS)} outline points, {len(PEAKS)} peaks, a baked sea, {len(html)} bytes")
 
 
 if __name__ == "__main__":
