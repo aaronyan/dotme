@@ -642,7 +642,10 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 #elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media (max-width:899px){#elsewhere{--ew-qf:17px}}
 /* a slightly smaller quote on small phones */
-@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}}
+@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}
+  /* phones: everything centred, and the credit breaks after "movie," so the film title gets its own line, like the quote */
+  #elsewhere .ew-in{justify-items:center;text-align:center}#elsewhere .ew-links{justify-content:center;margin:-7px 0}}
+@media (min-width:720px){#elsewhere .ew-br{display:none}}
 @media (max-width:359px){#elsewhere{--ew-qf:16px}}
 @media (prefers-reduced-motion:reduce){#elsewhere *{transition:none!important}}
 @media print{#elsewhere{background:none}#elsewhere .ew-me{display:none}}
@@ -660,7 +663,7 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
       </div>
       <button class="ew-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
     </figure>
-    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie, <a href="../../your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="../../your-attention-is-everything/"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
     <div class="ew-act">
       <ul class="ew-links">
         <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19,5H5c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-1.1-.9-2-2-2zm.5,12c0,.3-.2.5-.5.5H5c-.3,0-.5-.2-.5-.5V9.8l7.5,5.6,7.5-5.6V17zm0-9.1L12,13.6,4.5,7.9V7c0-.3.2-.5.5-.5h14c.3,0,.5.2.5.5v.9z"/></svg><span class="ew-vh">Email</span></a></li>
@@ -706,30 +709,26 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
     { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); } } }
 </script>
 <style>
-/* Site footer: the line at the very bottom of every page. "Made with data and curiosity." on the left, "(c) year Aaron Yan."
-   in the middle and "Powered by WordPress." on the right. On phones it keeps just the last two, one each side. The build adds it just before </body>
+/* Site footer: the line at the very bottom of every page. "Made with data and curiosity." on the left and "Powered by
+   WordPress." on the right; on phones the two stack, centred, under the centred Elsewhere band. The build adds it just before </body>
    (fill() in assemble.py and in pkg/aaron-site/build.py), so it always comes after the page's own ending
    (a story's More stories band and credits, an article's More bands) and right after the shared Elsewhere band
    (elsewhere.tpl.html), which fill() adds just above it. Never inside a story's sticky graphic.
    It is a div, not a <footer>: several pages already have a <footer> of their own (story credits, the article
    sign-off) with plain `footer{}` styles, and a second footer would also be a second page landmark.
    Theme tokens only, so it follows light and dark and each story's paper. Aligned to the page's column and clear of the progress rail; the next arrow has already left by the time you get here. */
-.sitefoot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:4px 24px;margin:0;padding:18px max(24px,5vw,calc((100% - 1240px) / 2)) calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--muted);font:500 13px/1.4 var(--display,"Geist","Helvetica Neue",Arial,sans-serif);text-align:left}
+.sitefoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:0;padding:18px max(24px,5vw,calc((100% - 1240px) / 2)) calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--muted);font:500 13px/1.4 var(--display,"Geist","Helvetica Neue",Arial,sans-serif);text-align:left}
 /* the two sides line up with the page's column, like the Elsewhere band above: 1240px on the homepage, 1180px on the
-   stories and writing pages (the ones with a More band), 16px sides on phones. The middle line stays truly centred
-   because the two outer columns share the leftover width equally. */
+   stories and writing pages (the ones with a More band), 16px sides on phones */
 @media (min-width:720px){body:has(.mo,.mw) .sitefoot{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
-@media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;grid-template-columns:auto auto;justify-content:space-between}.sitefoot .sf-made{display:none}}
-.sitefoot p{margin:0}.sitefoot .sf-made{justify-self:start}.sitefoot .sf-copy{justify-self:center}.sitefoot .sf-wp{justify-self:end}
+@media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;flex-direction:column;align-items:center;text-align:center}}
+.sitefoot p{margin:0}
 .sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .sitefoot a:hover{color:var(--ink);text-decoration-color:currentColor}
 @media print{.sitefoot{background:none}}
 </style>
-<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-copy">&copy; <span data-year>2026</span> Aaron Yan.</p><p class="sf-wp">Powered by <a href="https://wordpress.org/">WordPress</a>.</p></div>
-<script>
-/* the footer year: the only [data-year] code on the site. Setting it again changes nothing. */
-{ const y = String(new Date().getFullYear()); document.querySelectorAll('[data-year]').forEach(e => { if (e.textContent !== y) e.textContent = y; }); }
-</script>
+<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.org/">WordPress</a>.</p></div>
+
 <script>
 /* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
 { const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }

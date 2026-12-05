@@ -95,7 +95,10 @@
 #elsewhere .ew-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media (max-width:899px){#elsewhere{--ew-qf:17px}}
 /* a slightly smaller quote on small phones */
-@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}}
+@media (max-width:719px){#elsewhere{padding-left:16px;padding-right:16px}#elsewhere .ew-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"me" "txt" "act"}#elsewhere .ew-me{height:auto;width:120px}
+  /* phones: everything centred, and the credit breaks after "movie," so the film title gets its own line, like the quote */
+  #elsewhere .ew-in{justify-items:center;text-align:center}#elsewhere .ew-links{justify-content:center;margin:-7px 0}}
+@media (min-width:720px){#elsewhere .ew-br{display:none}}
 @media (max-width:359px){#elsewhere{--ew-qf:16px}}
 @media (prefers-reduced-motion:reduce){#elsewhere *{transition:none!important}}
 @media print{#elsewhere{background:none}#elsewhere .ew-me{display:none}}
@@ -113,7 +116,7 @@
       </div>
       <button class="ew-flip" type="button" aria-pressed="false" aria-label="Show the photo as blue dots"></button>
     </figure>
-    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie, <a href="{MOVIE}"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
+    <div class="ew-txt"><h2 class="ew-h" id="ew-h">Elsewhere</h2><p class="ew-verse" aria-live="off"><span data-verse>In another universe I answer email instantly. In this one, give me a day or two.</span></p><p class="ew-note">Inspired by my favorite movie,<br class="ew-br"> <a href="{MOVIE}"><cite>Everything Everywhere All at Once</cite></a>.</p></div>
     <div class="ew-act">
       <ul class="ew-links">
         <li><a href="#" data-mail title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19,5H5c-1.1,0-2,.9-2,2v10c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2V7c0-1.1-.9-2-2-2zm.5,12c0,.3-.2.5-.5.5H5c-.3,0-.5-.2-.5-.5V9.8l7.5,5.6,7.5-5.6V17zm0-9.1L12,13.6,4.5,7.9V7c0-.3.2-.5.5-.5h14c.3,0,.5.2.5.5v.9z"/></svg><span class="ew-vh">Email</span></a></li>
