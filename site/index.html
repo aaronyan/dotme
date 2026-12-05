@@ -1012,9 +1012,13 @@ const LABEL = '500 12.5px "Geist Mono", ui-monospace, Menlo, monospace';
 const dither = {};
 function field(g, w, h, col, half) {
   if (!half) { g.fillStyle = col; g.fillRect(0, 0, w, h); return; }
-  if (!dither[col]) { const c = document.createElement('canvas'); c.width = c.height = 8; const q = c.getContext('2d'); q.fillStyle = col;
-    for (let i = 0; i < 16; i++) if (BAYER[i] < 8) q.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); dither[col] = c; }
-  g.fillStyle = g.createPattern(dither[col], 'repeat'); g.fillRect(0, 0, w, h);
+  /* half printed (a story that is coming soon): a light screen of round dots in the field colour, one every 6px, drawn at
+     the device's resolution so it stays crisp. A solid 1px checkerboard shimmered like a moire on white paper. */
+  const dpr = Math.max(1, Math.round(g.getTransform().a)), key = col + '@' + dpr;
+  if (!dither[key]) { const s = 6 * dpr, c = document.createElement('canvas'); c.width = c.height = s; const q = c.getContext('2d'); q.fillStyle = col;
+    q.beginPath(); q.arc(s / 2, s / 2, 1.35 * dpr, 0, 2 * Math.PI); q.fill(); dither[key] = c; }
+  const pat = g.createPattern(dither[key], 'repeat'); pat.setTransform(new DOMMatrix([1 / dpr, 0, 0, 1 / dpr, 0, 0]));
+  g.fillStyle = pat; g.fillRect(0, 0, w, h);
 }
 /* Every layout uses one square cell size for x and y, worked out from the box the preview actually has,
    so dots stay round and grids stay square at any card shape. */
@@ -1146,7 +1150,7 @@ function layWalk(w, h) {
 }
 function drawWalk(g, w, h, p, t, L) {
   const H = HUE.walk, P = L.pts; field(g, w, h, H.f[+dark()], true);
-  const T = p * WALK_D, n = 11 + 108 * ease(cl(T / 2.05)), i0 = Math.floor(n), fr = n - i0;
+  const T = p * WALK_D, n = 46 + 73 * ease(cl(T / 2.05))   /* at rest about 40% of the walk shows, so the card has a subject */, i0 = Math.floor(n), fr = n - i0;
   const head = i0 < 119 ? [P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * fr, P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * fr] : P[119];
   const q = easeOut(cl((T - 2.05) / .5));
   const F = H.f[+dark()], lw = Math.max(1.5, L.r * .9); g.lineJoin = g.lineCap = 'round';
