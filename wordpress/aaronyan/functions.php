@@ -262,8 +262,13 @@ add_action(
 
 /**
  * Link previews (Jetpack's Open Graph tags). A story's page holds nothing, so its preview takes the
- * description from the story's template.
+ * description from the story's template, and its picture from assets/share/<slug>.png when there is one
+ * (2400 by 1260, a scene from the story; AY_SHARE_ALT says what it shows).
  */
+const AY_SHARE_ALT = array(
+	'your-attention-is-everything' => 'Two googly-eyed rocks made of dots sit on a horizon, one saying hahaha, above the quote "We\'re all small and stupid."',
+);
+
 add_filter(
 	'jetpack_open_graph_tags',
 	function ( $tags ) {
@@ -277,6 +282,17 @@ add_filter(
 		$tags['og:description']     = $desc;
 		$tags['og:url']             = get_permalink( get_queried_object() );
 		$tags['twitter:text:title'] = $title;
+		$file                       = 'assets/share/' . $slug . '.png';
+		if ( file_exists( get_theme_file_path( $file ) ) ) {
+			$img                         = add_query_arg( 'v', filemtime( get_theme_file_path( $file ) ), get_theme_file_uri( $file ) );
+			$tags['og:image']            = $img;
+			$tags['og:image:width']      = 2400;
+			$tags['og:image:height']     = 1260;
+			$tags['og:image:alt']        = AY_SHARE_ALT[ $slug ] ?? $title;
+			$tags['twitter:image']       = $img;
+			$tags['twitter:image:alt']   = $tags['og:image:alt'];
+			$tags['twitter:card']        = 'summary_large_image';
+		}
 		return $tags;
 	}
 );
