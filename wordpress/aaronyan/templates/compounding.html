@@ -228,12 +228,13 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 .sn a,.sn button{color:inherit;font:inherit;text-decoration:none}
 .sn-home,.sn-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;transition:opacity .2s}
 .sn-home{min-width:44px;font-weight:800}
-/* light/dark toggle: a half-filled circle that turns over in dark mode; 44px target, quiet like the menu button */
+/* light/dark toggle: a half-filled circle, paper left and ink right; 44px target, quiet like the menu button */
 .sn-theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
 .sn-theme svg{width:16px;height:16px;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-/* the half-filled circle should look turned over in dark mode. On paper the ink itself swaps light for dark, which does that on
-   its own; over a story's coloured field the ink stays light, so there the circle turns over instead */
-:root[data-theme=dark] body:is([data-scene=crowd],[data-scene=hero],[data-scene=end],[data-scene=bagel],[data-scene=here]) .sn-theme svg{transform:rotate(180deg)}
+/* the two halves always wear the page's own paper (left) and ink (right), whatever the nav sits over, so the icon reads the same in
+   every scene. The ring stays in the nav's colour to keep it legible over a story's field */
+.sn-theme .sn-lh{fill:var(--sn-bg,var(--paper,#ffffff))}
+.sn-theme .sn-rh{fill:var(--sn-fg,var(--ink,#1d2327))}
 .sn-theme:hover svg{scale:1.12}
 .sn-sq{flex:none;width:12px;height:12px;background:var(--you,#f2d76b);outline:1.5px solid var(--sn-f)}
 .sn-btn{gap:8px;background:none;border:0;cursor:pointer;padding-right:12px}
@@ -275,7 +276,7 @@ body .sn.sn-paper{--sn-f:var(--sn-fg,var(--ink,#1d2327));--sn-b:var(--sn-bg,var(
 <nav class="sn" aria-label="Site">
   <div class="sn-bar">
     <a class="sn-home" href="/" aria-label="Aaron Yan, home"><span class="sn-sq" aria-hidden="true"></span><span class="sn-name">Aaron Yan</span></a>
-    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg></button>
+    <button class="sn-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="sn-lh" d="M8 1.25a6.75 6.75 0 0 0 0 13.5z"/><path class="sn-rh" d="M8 1.25a6.75 6.75 0 0 1 0 13.5z"/><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <button class="sn-btn" type="button" aria-expanded="false" aria-controls="sn-panel">Stories</button>
   </div>
   <div class="sn-panel" id="sn-panel" hidden>
@@ -347,6 +348,8 @@ body .sa.sa-paper{--sa-f:var(--sn-fg,var(--ink,#1d2327));--sa-b:var(--sn-bg,var(
 .sa:active .sa-box{transform:scale(.94)}
 .sa:focus{outline:none}
 .sa:focus-visible .sa-box{outline:2px solid var(--sa-f);outline-offset:4px}
+/* the card a press is leaving fades at once, wherever it is in its own fade */
+.sa-out{opacity:0!important;transition:opacity .22s ease!important}
 /* gone at More stories, and for a moment while a tooltip passes under it */
 .sa.sa-gone,.sa.sa-off{opacity:0;pointer-events:none}
 .sa.sa-gone{visibility:hidden;transition:opacity .25s,visibility 0s .25s}
@@ -424,13 +427,19 @@ document.addEventListener('DOMContentLoaded', () => {
        the card, ready for the next press. Never less than the scene line, never so far its top hides under the nav. */
     const gap = parseFloat(getComputedStyle(btn).bottom) || 18, clear = innerHeight - gap - 56 - 14;
     let t = Math.min(Math.max(y + r.top - L, y + r.bottom - clear), y + r.top - 72);
-    /* a sticky card that rests below the line (the film's short quotes on a tall screen) arrives when it comes to rest
-       there, so land just after that. Not later: the end of its step would push it up and away, and the film fades a
-       card that has come unstuck. (A tall card that rests above the line may still be pulled up past its rest, above.) */
+    /* a sticky card (the film's cards and quotes, the tall scrub steps) lands where it pins, at its highest place, so it
+       has finished rising: the next press then only has to fade it, not watch it slide up first. Its natural place is
+       read with the sticky taken off, so it is the same whether the card is stuck right now or not. Not past the point
+       where the end of its step would push it up again. */
     const T = cs.position === 'sticky' ? parseFloat(cs.top) : NaN;
-    if (T >= L) {
+    if (isFinite(T)) {
+      const keep = [c.style.position, c.style.top, c.style.transition]; c.style.transition = 'none'; c.style.position = 'relative'; c.style.top = 'auto';
+      const nat = y + c.getBoundingClientRect().top;
+      [c.style.position, c.style.top, c.style.transition] = keep;
       const p = c.parentElement, pb = p.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(p).paddingBottom) || 0) - (parseFloat(cs.marginBottom) || 0);
-      t = Math.min(y + Math.max(r.top, T) - T + PAST, y + pb - r.height - T - PAST);
+      const lim = y + pb - r.height - T - 2, tall = T + r.height > innerHeight - 14 ? Math.min(Math.max(0, T + r.height - clear), Math.max(0, T - 72)) : 0;
+      /* a card so tall that its foot is off the screen when pinned is carried up just far enough to clear the arrow (never under the nav) */
+      t = tall ? lim + tall : Math.min(nat - T + 2, lim);
     }
     return t;
   };
@@ -447,12 +456,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (calm.matches) { scrollTo({ top, behavior: 'auto' }); return; }
     const from = scrollY, d = top - from, dur = Math.min(2400, Math.max(800, Math.abs(d) / innerHeight * 700)), t0 = performance.now();
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const frame = now => { const t = Math.min(1, (now - t0) / dur); scrollTo({ top: Math.round(from + d * ease(t)), behavior: 'instant' }); raf = t < 1 ? requestAnimationFrame(frame) : 0; };
+    const frame = now => { const t = Math.min(1, (now - t0) / dur); scrollTo({ top: Math.round(from + d * ease(t)), behavior: 'instant' }); raf = t < 1 ? requestAnimationFrame(frame) : 0; if (!raf) unout(); };
     raf = requestAnimationFrame(frame);
   };
+  /* the card being left fades on the spot as the press starts, so it does not slide up while it fades */
+  const OUT = 'sa-out', unout = () => document.querySelectorAll('.' + OUT).forEach(e => e.classList.remove(OUT));
+  const leave = k => { unout(); const s = steps[k]; if (s && !isPart(s) && !calm.matches) card(s).classList.add(OUT); };
   let goal = -1, settle = 0;
   const go = () => {
     let k = active(); if (goal > k) k = goal;
+    leave(active());
     const j = Math.min(k + 1, steps.length), y = j < steps.length ? yFor(j) : yMore();
     goal = j;
     move(Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))));
@@ -475,7 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   addEventListener('scroll', () => { if (goal >= 0 && settle) { clearTimeout(settle); settle = setTimeout(check, 200); } }, { passive: true });
   /* the reader taking over cancels any queued step */
-  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; stopGlide(); };
+  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; stopGlide(); unout(); };
   addEventListener('wheel', drop, { passive: true });
   addEventListener('touchstart', drop, { passive: true });
   addEventListener('keydown', drop);

@@ -416,7 +416,7 @@ function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now
   if (DRAG && !DRAG.cap && DRAG.type !== 'mouse' && now - DRAG.t0 > 220) dragCapture();
   const ost = ST; let switched = false;
   if (m.sc !== scene) { lastK = m.k;  stage(true); SUB = m.sub; PSUB = -1; subAt = now; switchScene(m.sc, now, m.p, ost); switched = true; }
-  else if (m.k !== lastK) { lastK = m.k;  stage(false); if (m.sub !== SUB) { PSUB = SUB; SUB = m.sub; subAt = now; if (PTR && PTR.type !== 'mouse') { PTR = null; hover(); } } dirty = true; }
+  else if (m.k !== lastK) { lastK = m.k;  stage(false); if (m.sub !== SUB) { PSUB = SUB; SUB = m.sub; subAt = now; if (steps[m.k].classList.contains('tall')) sp = m.p; /* a quote step has p = 0: coming back up into the tall step, start from its real progress, not by easing up from 0 */ if (PTR && PTR.type !== 'mouse') { PTR = null; hover(); } } dirty = true; }
   if (m.kc !== lastKC) { lastKC = m.kc; steps.forEach((s, j) => s.classList.toggle('on', j === m.kc)); }
   if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; if (switched) sp = prog; dirty = true; }
   const S = SC[scene];

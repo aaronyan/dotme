@@ -81,7 +81,8 @@ body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-
 .step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
 .card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 26px 14px;font-size:17px}
 @media (max-width:899px){.card{max-height:34svh;padding:16px 18px;font-size:16px;box-shadow:5px 5px 0 var(--shadow)}}
-@media (max-width:599px){.card{width:100%}}
+/* phones: 8px in on each side so the card's shadow stops short of the progress rail dots (they sit 14px from the edge) */
+@media (max-width:599px){.card{width:calc(100% - 16px)}}
 .card h2{font:700 26px/1.1 var(--display);letter-spacing:-.025em;margin:0 0 8px;padding-right:34px;text-wrap:balance}
 @media (max-width:899px){.card h2{font-size:22px;margin-bottom:8px}}
 .card p{margin:0 0 10px}
@@ -920,7 +921,7 @@ function frame(now) { DT = cl(now - (lastNow || now - 16), 1, 64); lastNow = now
   if (DRAG && !DRAG.cap && DRAG.type !== 'mouse' && now - DRAG.t0 > 220) dragCapture();
   const ost = ST; let switched = false;
   if (m.sc !== scene) { lastK = m.k;  stage(true); SUB = m.sub; PSUB = -1; subAt = now; switchScene(m.sc, now, m.p, ost); switched = true; }
-  else if (m.k !== lastK) { lastK = m.k;  stage(false); if (m.sub !== SUB) { PSUB = SUB; SUB = m.sub; subAt = now; if (PTR && PTR.type !== 'mouse') { PTR = null; hover(); } } dirty = true; }
+  else if (m.k !== lastK) { lastK = m.k;  stage(false); if (m.sub !== SUB) { PSUB = SUB; SUB = m.sub; subAt = now; if (steps[m.k].classList.contains('tall')) sp = m.p; /* a quote step has p = 0: coming back up into the tall step, start from its real progress, not by easing up from 0 */ if (PTR && PTR.type !== 'mouse') { PTR = null; hover(); } } dirty = true; }
   if (m.kc !== lastKC) { lastKC = m.kc; steps.forEach((s, j) => s.classList.toggle('on', j === m.kc)); }
   if (Math.abs(m.p - prog) > 1e-4) { prog = m.p; if (switched) sp = prog; dirty = true; }
   const S = SC[scene];

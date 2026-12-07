@@ -81,7 +81,8 @@ body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-
 .step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
 .card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 26px 14px;font-size:17px}
 @media (max-width:899px){.card{max-height:34svh;padding:16px 18px;font-size:16px;box-shadow:5px 5px 0 var(--shadow)}}
-@media (max-width:599px){.card{width:100%}}
+/* phones: 8px in on each side so the card's shadow stops short of the progress rail dots (they sit 14px from the edge) */
+@media (max-width:599px){.card{width:calc(100% - 16px)}}
 .card h2{font:700 26px/1.1 var(--display);letter-spacing:-.025em;margin:0 0 8px;padding-right:34px;text-wrap:balance}
 @media (max-width:899px){.card h2{font-size:22px;margin-bottom:8px}}
 .card p{margin:0 0 10px}
