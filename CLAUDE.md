@@ -9,7 +9,7 @@ This is Aaron Yan's personal site: a homepage, three Pudding-style scrollytellin
 
 ## Build
 - `python3 build.py` writes `site/`. Deploy only `site/`.
-- The film story is built from `src/movie/workspace/`: run `python3 src/movie/workspace/build.py`, copy its `index.tpl.html` to `src/movie/index.tpl.html`, then run the main build.
+- The film story is edited in `src/movie/workspace/`. `build.py` builds it and copies it to `src/movie/index.tpl.html` on every run, so never edit that copy.
 - Which stories show, and how: `data/stories.json` (`live`, `soon` or `hidden`). Cards, menus and the More band are generated from it; never hard-code them in a template.
 - Colours: edit `data/themes.json`, then `python3 tools/themes.py`. Never use `light-dark()` in CSS; use the per-mode tokens.
 

@@ -194,9 +194,17 @@ def impact_page():
     return story(page, "impact")
 
 
+def film():
+    """The film story is built in src/movie/workspace/ by its own build, with its own checks (it needs node), and
+    copied in as src/movie/index.tpl.html, so every build ships the film as it is in the workspace."""
+    subprocess.run([sys.executable, str(SRC / "movie/workspace/build.py")], check=True, stdout=subprocess.DEVNULL)
+    shutil.copyfile(SRC / "movie/workspace/index.tpl.html", SRC / "movie/index.tpl.html")
+
+
 def main():
     # themes.css must match data/themes.json and pass the contrast floors (see docs/themes.md)
     subprocess.run([sys.executable, str(ROOT / "tools/themes.py"), "--check"], check=True)
+    film()
     if WP:
         return wordpress()
     pages = {

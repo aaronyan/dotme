@@ -44,6 +44,8 @@ The repo's build checks (for example, no em or en dashes) do not run on posts wr
 
 ## Deploying the theme
 
+Every push to master deploys: `.github/workflows/deploy.yml` builds the site with its checks, checks the theme's PHP, then runs `tools/wp_deploy.sh` with a deploy key kept in the repo's secrets (`WPCOM_SSH_KEY`, attached to the site as `github-actions-dot-me`, and `WPCOM_KNOWN_HOSTS`, the fingerprint of `ssh.wp.com`). It can also be started by hand from the Actions tab. To cut it off, detach or delete that key in WordPress.com.
+
 `tools/wp_deploy.sh` builds the templates, uploads the theme and the 2015 site's files over SSH, and clears the cache. The 2015 site's css, js, images and fonts live in the web root (`htdocs/archive/2015/`), because the web server answers requests for those file types itself and never passes them to WordPress. Its pages have no file extension, which the server would send as downloads, so the theme sends them as HTML. It needs your SSH key attached to the site (WordPress.com, Hosting, Settings, SFTP/SSH) and loaded in your SSH agent.
 
 ## Importing the repo's posts
