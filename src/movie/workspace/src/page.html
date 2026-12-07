@@ -60,21 +60,23 @@ body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-
 .tip .m{color:var(--muted);display:block}
 
 /* ---------- steps (MOTION section 4) ----------
-   step 150svh phone, 140svh desktop; scrub steps 300 / 280; quote steps 100. Each card waits --solo plus the space
-   under a card before it comes on screen, so the picture always gets 35svh alone between two cards. */
+   step 115svh phone, 105svh desktop; scrub steps 225 / 210; quote steps 85: about one screen a card, as on the Pudding.
+   Each card waits --solo plus the space under a card before it comes on screen, so the picture always gets 35svh alone
+   between two cards. */
 /* flow-root: the last step's bottom margin (below) stays inside the steps instead of collapsing out past the field */
 .steps{position:relative;display:flow-root;margin-top:-100lvh;padding:0 16px;pointer-events:none}
-.step{min-height:150svh;pointer-events:none;position:relative}
-/* the last step also takes the room the end scene needs after it (60svh, 50svh on wide screens): its card, the sign-off,
-   stays pinned until the field ends, then scrolls away with it, with About the numbers after it. The step stops short of
-   the end of the steps by the space under the card (--under) and by the address bar's height (100lvh - 100svh, nothing
-   on a desktop), so the card comes loose exactly as the picture does and keeps that space under it as they leave. */
-.step:last-child{min-height:calc(310svh - 100lvh - var(--under));margin-bottom:calc(var(--under) + 100lvh - 100svh)}
-@media (min-width:900px){.step:last-child{min-height:calc(290svh - 100lvh - var(--under))}}
-.step.tall{min-height:300svh}
-.step.tall.t200{min-height:200svh}
-.step.quote{min-height:100svh}
-@media (min-width:900px){.step{min-height:140svh}.step.tall{min-height:280svh}.step.tall.t200{min-height:200svh}.step.quote{min-height:100svh}}
+.step{min-height:115svh;pointer-events:none;position:relative}
+/* the last step is only as tall as its card (the sign-off, with the Like button on WordPress) plus a short pause
+   (::after, 20svh): once the last press lands, a little more scrolling brings the end of the field and About the
+   numbers. The card stays pinned through the pause, then scrolls away with the field. The step stops short of the end
+   of the steps by the space under the card (--under) and by the address bar's height (100lvh - 100svh, nothing on a
+   desktop), so the card comes loose exactly as the picture does and keeps that space under it as they leave. */
+.step:last-child{min-height:0;margin-bottom:calc(var(--under) + 100lvh - 100svh)}
+.step:last-child::after{content:"";display:block;height:20svh}
+.step.tall{min-height:225svh}
+.step.tall.t200{min-height:155svh}
+.step.quote{min-height:85svh}
+@media (min-width:900px){.step{min-height:105svh}.step.tall{min-height:210svh}.step.tall.t200{min-height:150svh}.step.quote{min-height:85svh}}
 .card,.q{pointer-events:auto;position:sticky;top:calc(100svh - var(--under) - 12rem);margin:calc(var(--solo) + var(--under) + 16px) auto 0;z-index:2;transition:opacity .4s var(--ease)}
 .step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
 .card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 26px 14px;font-size:17px}

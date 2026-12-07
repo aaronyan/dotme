@@ -106,12 +106,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const yMore = () => { const r = more.getBoundingClientRect(); return scrollY + r.top - Math.max(0, 68 - (parseFloat(getComputedStyle(more).paddingTop) || 0)); };
   const title = j => { const h = steps[j] && steps[j].querySelector('h1,h2,h3'); return h ? h.textContent.trim().replace(/\s+/g, ' ') : ''; };
 
+  /* a press glides there with its own easing, about 0.7s a screen (0.8s to 2.4s), not the browser's quick smooth
+     scroll, so a scrub scene the press crosses plays out instead of racing */
+  let raf = 0;
+  const stopGlide = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const move = top => {
+    stopGlide();
+    if (calm.matches) { scrollTo({ top, behavior: 'auto' }); return; }
+    const from = scrollY, d = top - from, dur = Math.min(2400, Math.max(800, Math.abs(d) / innerHeight * 700)), t0 = performance.now();
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const frame = now => { const t = Math.min(1, (now - t0) / dur); scrollTo({ top: Math.round(from + d * ease(t)), behavior: 'instant' }); raf = t < 1 ? requestAnimationFrame(frame) : 0; };
+    raf = requestAnimationFrame(frame);
+  };
   let goal = -1, settle = 0;
   const go = () => {
     let k = active(); if (goal > k) k = goal;
     const j = Math.min(k + 1, steps.length), y = j < steps.length ? yFor(j) : yMore();
     goal = j;
-    scrollTo({ top: Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))), behavior: calm.matches ? 'auto' : 'smooth' });
+    move(Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))));
     live.textContent = j < steps.length ? title(j) : 'More stories';
     clearTimeout(settle); settle = setTimeout(check, 400);
   };
@@ -120,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const rail = document.querySelector('.srail'), dots = steps.map((s, j) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.title = title(j) || 'Section ' + (j + 1); b.setAttribute('aria-label', 'Section ' + (j + 1) + ' of ' + steps.length + (title(j) ? ': ' + title(j) : ''));
-    b.innerHTML = '<i></i>'; b.addEventListener('click', () => { goal = j; scrollTo({ top: Math.round(Math.max(0, Math.min(maxY(), j ? yFor(j) : 0))), behavior: calm.matches ? 'auto' : 'smooth' }); clearTimeout(settle); settle = setTimeout(check, 400); });
+    b.innerHTML = '<i></i>'; b.addEventListener('click', () => { goal = j; move(Math.round(Math.max(0, Math.min(maxY(), j ? yFor(j) : 0)))); clearTimeout(settle); settle = setTimeout(check, 400); });
     li.appendChild(b); rail.appendChild(li); return li; });
   const paintRail = () => { const k = active(); dots.forEach((d, j) => { d.className = j < k ? 'done' : j === k ? 'now' : ''; const b = d.firstChild; if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
   /* once the scroll settles: if the scene did not start where expected, creep on until it does */
@@ -131,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   addEventListener('scroll', () => { if (goal >= 0 && settle) { clearTimeout(settle); settle = setTimeout(check, 200); } }, { passive: true });
   /* the reader taking over cancels any queued step */
-  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; };
+  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; stopGlide(); };
   addEventListener('wheel', drop, { passive: true });
   addEventListener('touchstart', drop, { passive: true });
   addEventListener('keydown', drop);

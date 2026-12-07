@@ -445,12 +445,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const yMore = () => { const r = more.getBoundingClientRect(); return scrollY + r.top - Math.max(0, 68 - (parseFloat(getComputedStyle(more).paddingTop) || 0)); };
   const title = j => { const h = steps[j] && steps[j].querySelector('h1,h2,h3'); return h ? h.textContent.trim().replace(/\s+/g, ' ') : ''; };
 
+  /* a press glides there with its own easing, about 0.7s a screen (0.8s to 2.4s), not the browser's quick smooth
+     scroll, so a scrub scene the press crosses plays out instead of racing */
+  let raf = 0;
+  const stopGlide = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const move = top => {
+    stopGlide();
+    if (calm.matches) { scrollTo({ top, behavior: 'auto' }); return; }
+    const from = scrollY, d = top - from, dur = Math.min(2400, Math.max(800, Math.abs(d) / innerHeight * 700)), t0 = performance.now();
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const frame = now => { const t = Math.min(1, (now - t0) / dur); scrollTo({ top: Math.round(from + d * ease(t)), behavior: 'instant' }); raf = t < 1 ? requestAnimationFrame(frame) : 0; };
+    raf = requestAnimationFrame(frame);
+  };
   let goal = -1, settle = 0;
   const go = () => {
     let k = active(); if (goal > k) k = goal;
     const j = Math.min(k + 1, steps.length), y = j < steps.length ? yFor(j) : yMore();
     goal = j;
-    scrollTo({ top: Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))), behavior: calm.matches ? 'auto' : 'smooth' });
+    move(Math.round(Math.max(scrollY + 1, Math.min(maxY(), y))));
     live.textContent = j < steps.length ? title(j) : 'More stories';
     clearTimeout(settle); settle = setTimeout(check, 400);
   };
@@ -459,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const rail = document.querySelector('.srail'), dots = steps.map((s, j) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.title = title(j) || 'Section ' + (j + 1); b.setAttribute('aria-label', 'Section ' + (j + 1) + ' of ' + steps.length + (title(j) ? ': ' + title(j) : ''));
-    b.innerHTML = '<i></i>'; b.addEventListener('click', () => { goal = j; scrollTo({ top: Math.round(Math.max(0, Math.min(maxY(), j ? yFor(j) : 0))), behavior: calm.matches ? 'auto' : 'smooth' }); clearTimeout(settle); settle = setTimeout(check, 400); });
+    b.innerHTML = '<i></i>'; b.addEventListener('click', () => { goal = j; move(Math.round(Math.max(0, Math.min(maxY(), j ? yFor(j) : 0)))); clearTimeout(settle); settle = setTimeout(check, 400); });
     li.appendChild(b); rail.appendChild(li); return li; });
   const paintRail = () => { const k = active(); dots.forEach((d, j) => { d.className = j < k ? 'done' : j === k ? 'now' : ''; const b = d.firstChild; if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
   /* once the scroll settles: if the scene did not start where expected, creep on until it does */
@@ -470,7 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   addEventListener('scroll', () => { if (goal >= 0 && settle) { clearTimeout(settle); settle = setTimeout(check, 200); } }, { passive: true });
   /* the reader taking over cancels any queued step */
-  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; };
+  const drop = e => { if (e && btn.contains(e.target)) return; goal = -1; clearTimeout(settle); settle = 0; stopGlide(); };
   addEventListener('wheel', drop, { passive: true });
   addEventListener('touchstart', drop, { passive: true });
   addEventListener('keydown', drop);
@@ -599,21 +611,23 @@ body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-
 .tip .m{color:var(--muted);display:block}
 
 /* ---------- steps (MOTION section 4) ----------
-   step 150svh phone, 140svh desktop; scrub steps 300 / 280; quote steps 100. Each card waits --solo plus the space
-   under a card before it comes on screen, so the picture always gets 35svh alone between two cards. */
+   step 115svh phone, 105svh desktop; scrub steps 225 / 210; quote steps 85: about one screen a card, as on the Pudding.
+   Each card waits --solo plus the space under a card before it comes on screen, so the picture always gets 35svh alone
+   between two cards. */
 /* flow-root: the last step's bottom margin (below) stays inside the steps instead of collapsing out past the field */
 .steps{position:relative;display:flow-root;margin-top:-100lvh;padding:0 16px;pointer-events:none}
-.step{min-height:150svh;pointer-events:none;position:relative}
-/* the last step also takes the room the end scene needs after it (60svh, 50svh on wide screens): its card, the sign-off,
-   stays pinned until the field ends, then scrolls away with it, with About the numbers after it. The step stops short of
-   the end of the steps by the space under the card (--under) and by the address bar's height (100lvh - 100svh, nothing
-   on a desktop), so the card comes loose exactly as the picture does and keeps that space under it as they leave. */
-.step:last-child{min-height:calc(310svh - 100lvh - var(--under));margin-bottom:calc(var(--under) + 100lvh - 100svh)}
-@media (min-width:900px){.step:last-child{min-height:calc(290svh - 100lvh - var(--under))}}
-.step.tall{min-height:300svh}
-.step.tall.t200{min-height:200svh}
-.step.quote{min-height:100svh}
-@media (min-width:900px){.step{min-height:140svh}.step.tall{min-height:280svh}.step.tall.t200{min-height:200svh}.step.quote{min-height:100svh}}
+.step{min-height:115svh;pointer-events:none;position:relative}
+/* the last step is only as tall as its card (the sign-off, with the Like button on WordPress) plus a short pause
+   (::after, 20svh): once the last press lands, a little more scrolling brings the end of the field and About the
+   numbers. The card stays pinned through the pause, then scrolls away with the field. The step stops short of the end
+   of the steps by the space under the card (--under) and by the address bar's height (100lvh - 100svh, nothing on a
+   desktop), so the card comes loose exactly as the picture does and keeps that space under it as they leave. */
+.step:last-child{min-height:0;margin-bottom:calc(var(--under) + 100lvh - 100svh)}
+.step:last-child::after{content:"";display:block;height:20svh}
+.step.tall{min-height:225svh}
+.step.tall.t200{min-height:155svh}
+.step.quote{min-height:85svh}
+@media (min-width:900px){.step{min-height:105svh}.step.tall{min-height:210svh}.step.tall.t200{min-height:150svh}.step.quote{min-height:85svh}}
 .card,.q{pointer-events:auto;position:sticky;top:calc(100svh - var(--under) - 12rem);margin:calc(var(--solo) + var(--under) + 16px) auto 0;z-index:2;transition:opacity .4s var(--ease)}
 .step:not(.on) :is(.card,.q),.card.gone,.q.gone{opacity:0}
 .card{width:min(100%,34rem);max-height:30svh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:16px 26px 14px;font-size:17px}
