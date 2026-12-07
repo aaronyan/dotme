@@ -19,11 +19,15 @@
    grows from the click (from the button's centre for Enter or Space); without view transitions, or with
    reduced motion, it switches at once. */
 /* Every page starts at the top: no remembered scroll position between visits, reloads or Back.
-   A link to a section (#stories) still lands on that section. */
+   A link to a section (#stories) still lands on that section. Once the reader scrolls, swipes, clicks or presses a
+   key, the page is theirs: 'pageshow' only fires after everything has loaded (fonts, likes, images), so on a slow
+   connection a reader is often already reading by then, and jumping them back to the title shows it twice. */
 (() => {
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-  const top = () => { if (!location.hash) scrollTo(0, 0); };
-  addEventListener('pageshow', top);
+  let moved = false;
+  for (const t of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(t, () => { moved = true; }, { capture: true, passive: true });
+  const top = () => { if (!location.hash && !moved) scrollTo(0, 0); };
+  addEventListener('pageshow', e => { if (e.persisted) moved = false; top(); });
   addEventListener('DOMContentLoaded', top);
 })();
 (() => {
