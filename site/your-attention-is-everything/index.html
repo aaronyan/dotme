@@ -172,6 +172,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--s
     if (!e.viewTransition) return;
     const to = e.activation && e.activation.entry && e.activation.entry.url;
     if (!to) return;
+    /* the 2015 archive never takes part, so Chrome would abort the transition with an uncaught error: skip it here */
+    if (/^\/archive\//.test(new URL(to).pathname)) {
+      for (const p of ['ready', 'finished', 'updateCallbackDone']) e.viewTransition[p].catch(() => {});
+      e.viewTransition.skipTransition();
+      return;
+    }
     /* the homepage header scrolls away, so after scrolling down its square is off screen and nothing could travel.
        Pin it, just for the transition, to where it sits at the top of the page: it stays put at the top left and
        glides to the next page's square, the same as leaving a page whose nav is fixed */
@@ -2714,8 +2720,8 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
     { const m = ['aaronyan815', 'gmail.com'].join('@'); document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + m; }); } } }
 </script>
 <style>
-/* Site footer: the line at the very bottom of every page. "Made with data and curiosity." on the left and "Powered by
-   WordPress." on the right; on phones the two stack, centred, under the centred Elsewhere band. The build adds it just before </body>
+/* Site footer: the line at the very bottom of every page. "Made with data and curiosity since 2015." on the left and
+   "Powered by WordPress." on the right; on phones the two stack, centred, under the centred Elsewhere band. The build adds it just before </body>
    (fill() in assemble.py and in pkg/aaron-site/build.py), so it always comes after the page's own ending
    (a story's More stories band and credits, an article's More bands) and right after the shared Elsewhere band
    (elsewhere.tpl.html), which fill() adds just above it. Never inside a story's sticky graphic.
@@ -2728,13 +2734,269 @@ a.mo-card:active{transform:translate(-1px,-1px) scale(.99)!important;box-shadow:
 @media (min-width:720px){body:has(.mo,.mw) .sitefoot{padding-left:max(24px,5vw,calc((100% - 1180px) / 2));padding-right:max(24px,5vw,calc((100% - 1180px) / 2))}}
 @media (max-width:719px){.sitefoot{padding-left:16px;padding-right:16px;flex-direction:column;align-items:center;text-align:center}}
 .sitefoot p{margin:0}
-.sitefoot .sf-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sitefoot .sf-vh,.rw-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .sitefoot a:hover{color:var(--ink);text-decoration-color:currentColor}
 @media print{.sitefoot{background:none}}
-</style>
-<div class="sitefoot"><p class="sf-made">Made with data and curiosity.</p><p class="sf-wp">Powered by <a href="https://wordpress.com/" target="_blank" rel="noopener">WordPress<span class="sf-vh"> (opens in a new tab)</span></a>.</p></div>
 
+/* The 2015 egg, part 1: the door. "since 2015" reads as part of the line; the year is a link to the old site
+   (/archive/2015/), set in Geist Mono like a date stamp, with a dotted underline quieter than WordPress's solid one.
+   The closing period sits inside the link, in the line's own face and without an underline, so the focus ring wraps
+   "2015." instead of cutting through the period, and 2px on the left keep the ring clear of "since".
+   Hover or focus: ink, a solid underline and a one-tick slip of the digits (none under reduced motion). The ::before
+   makes the hit area 44px square without moving the line. Without JavaScript it is a plain link. */
+.sitefoot .sf-2015{position:relative;display:inline-block;margin-left:2px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sitefoot .sf-2015::before{content:"";position:absolute;inset:-13px -7px}
+.sitefoot .sf-yr{display:inline-block;font-family:"Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:0;text-decoration:underline dotted 1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px}
+.sitefoot .sf-2015:hover,.sitefoot .sf-2015:focus-visible{color:var(--ink)}
+.sitefoot .sf-2015:hover .sf-yr,.sitefoot .sf-2015:focus-visible .sf-yr{text-decoration-style:solid;text-decoration-color:currentColor}
+.sitefoot .sf-2015:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:2px}
+@media (prefers-reduced-motion:no-preference){.sitefoot .sf-2015:hover .sf-yr,.sitefoot .sf-2015:focus-visible .sf-yr{animation:sf-tick 240ms cubic-bezier(.2,.7,.2,1)}}
+@keyframes sf-tick{45%{transform:translateY(3px)}}
+
+/* The 2015 egg, part 2: the trip (built by the script below only when the year is pressed). A full-screen 2026 with
+   one line, "Hold on, we're going back a bit.", holds for 0.7s. Then the last two digits roll back like a slot
+   machine, one year at a time (25, 24, 23 ... 16, 15), quickening and then slowing, while the page's paper fades to
+   the old site's sky (#87c3ff to #bddeff, sampled from its header and banner) and the ink turns to its slate
+   #3f505e. On 2015 the year drops into the old site's typeface with a little weight, two of its hand-drawn clouds
+   drift in, it holds 1.3s, and /archive/2015/ opens on that same sky. No yellow anywhere. */
+.rw{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px calc(110px + env(safe-area-inset-bottom));text-align:center;background:var(--paper);color:var(--ink);overflow:hidden;overscroll-behavior:contain;opacity:0;transition:opacity 250ms ease;-webkit-tap-highlight-color:transparent}
+.rw *,.rw *::before,.rw *::after{box-sizing:border-box}
+.rw.rw-in{opacity:1}
+.rw.rw-out{opacity:0;pointer-events:none;transition-duration:200ms}
+.rw.rw-then-on{color:#3f505e}
+.rw-sky{position:absolute;inset:0;background:linear-gradient(#87c3ff,#bddeff 130px,#bddeff);opacity:0}
+.rw-mid{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.rw-yrbox{position:relative;font-size:clamp(72px,min(18vw,26vh),220px);line-height:1.15}
+/* one window per digit (the last two roll), each one digit tall with soft top and bottom edges, like the glass on a slot machine */
+.rw-yr{position:relative;z-index:1;display:flex;justify-content:center;font:800 1em/1.15 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:-.04em}
+.rw-win{height:1.15em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.rw-reel{display:flex;flex-direction:column;will-change:transform}
+.rw-reel span{display:block;height:1.15em}
+/* the landed 2015, in the old site's Source Sans Pro Light */
+.rw-then{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font:300 1em/1.15 "Source Sans Pro","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;opacity:0}
+.rw.rw-landed .rw-yr{visibility:hidden}
+.rw.rw-landed .rw-then{opacity:1}
+.rw-cap{position:relative;z-index:1;margin:10px 0 0;max-width:30ch;min-height:2.7em;text-wrap:balance;font:400 19px/1.35 "Newsreader",Georgia,serif;opacity:.75;transition:opacity 300ms ease}
+.rw-cap.rw-off{opacity:0}
+/* the old site's own cloud (171 x 60), one each side of the year, where they frame the name on the old homepage */
+.rw-cloud{position:absolute;z-index:0;width:171px;max-width:none;height:auto;opacity:0;pointer-events:none}
+.rw-cl{right:calc(50% + clamp(70px,22vw,279px));top:64%;transform:translateX(-70vw)}
+.rw-cr{left:calc(50% + clamp(70px,22vw,279px));top:-22%;transform:translateX(70vw)}
+/* phones: both above the year, partly off the edges as on the old site */
+@media (max-width:600px){.rw-cl{top:-95%}.rw-cr{top:-190%}}
+.rw.rw-clouds .rw-cloud{opacity:1;transform:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1),opacity 300ms ease}
+/* reduced motion: the landed frame, still */
+.rw.rw-still{color:#3f505e}
+.rw.rw-still .rw-sky{opacity:1}
+.rw-ctl{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding:0 16px}
+.rw-ctl button{min-width:44px;min-height:44px;margin:0;padding:0 18px;border:1.5px solid currentColor;border-radius:0;background:transparent;color:inherit;font:500 14px/1 var(--display,"Geist","Helvetica Neue",Arial,sans-serif);cursor:pointer;touch-action:manipulation;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s cubic-bezier(.2,.7,.2,1)}
+.rw-ctl .rw-stay{border-color:transparent;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.rw-ctl .rw-go:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 currentColor}
+.rw-ctl .rw-stay:hover{text-decoration-color:currentColor}
+.rw-ctl button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.rw-ctl button{transition:none}.rw-ctl .rw-go:hover{transform:none}}
+@media print{.rw{display:none}}
+</style>
+<!-- Hi, source reader. The 2015 in the footer is a door. It goes to the first version of this site, which I coded by hand. -->
+<div class="sitefoot"><p class="sf-made">Made with data and curiosity since <a class="sf-2015" href="/archive/2015/" data-rewind><span class="sf-yr">2015</span>.</a></p><p class="sf-wp">Powered by <a href="https://wordpress.com/" target="_blank" rel="noopener">WordPress<span class="sf-vh"> (opens in a new tab)</span></a>.</p></div>
+<script>
+/* The 2015 egg: pressing the footer's "2015" rolls a slot machine year from 2026 back to 2015 and then opens the old
+   site. A plain left click, tap or Enter only: a middle, modified or no-JS click is the plain link. Nothing is built
+   until then. One timeline on its own clock with a run counter, so Skip, Stay and Esc just bump the counter and every
+   pending step stops. Esc and "Stay in 2026" close it and put focus back on the year. Reduced motion: no spinning,
+   the landed 2015 on the sky at once and no automatic jump. sessionStorage 'ay-2015-from' (this page) and
+   'ay-2015-paper' (its paper and ink) let the old site's "Back to 2026" pill bring you back here
+   (site/archive/2015/js/back-to-2026.js); 'ay-2015-egg' tells it you came the scenic way. */
+(() => {
+  console.log('Psst. The 2015 in the footer is a door. It goes to the site I coded by hand.');
+  const link = document.querySelector('.sitefoot [data-rewind]');
+  if (!link) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const H = 1.15, STOP = {}, CAP = "Hold on, we're going back a bit.";
+  const CLOUD = '/archive/2015/images/objects/cloudframe.png';
+  /* the timeline, in ms from the press. The overlay fades in (250ms) and 2026 holds 0.7s. From 950ms the last two
+     digits roll back a year at a time. ticks are the gaps between one roll and the next, quickening and then slowing;
+     each roll takes at most roll ms (the rest of the gap the year sits still, so you can read it) and the last one,
+     onto 15, takes last. That lands at about 4.1s; 2015 drops into the old typeface (thud), holds 1.3s once the clouds
+     are in, and the old site opens at about 5.65s. The line fades out at 2050ms, and the paper fades to the sky from
+     1250ms to 3950ms, quickest in the middle. */
+  const T = { spin: 950, ticks: [380, 320, 270, 235, 215, 205, 215, 245, 300, 380], roll: 230, last: 400, sky: 300, skyFade: 2700, cap: 1100, thud: 520, hold: 1300 };
+  /* the ink turns slate at the moment slate reads better than the page's ink on the fading sky, so the year never sits
+     in a murky middle (in dark mode, white on a darkening blue and then slate on a lightening one). Worked out from
+     this page's own paper and ink, so it holds for every story's colours. */
+  const SKY = [189, 222, 255], SLATE = [63, 80, 94];
+  const rgb = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+  const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+  const con = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  function turn(paper, ink) {
+    for (let a = 0; a <= 1; a += .01) { const bg = paper.map((p, i) => p + (SKY[i] - p) * a); if (con(SLATE, bg) >= con(ink, bg)) return a; }
+    return 1;
+  }
+  let ov = null, run = 0, held = [];
+  const store = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} };
+  /* resolves after ms unless the trip was cancelled in the meantime */
+  const sleep = (ms, r) => new Promise((ok, no) => setTimeout(() => (r === run ? ok() : no(STOP)), ms));
+  const y = i => 'translateY(' + (-i * H).toFixed(3) + 'em)';
+
+  const go = () => { run++; store('ay-2015-egg', '1'); location.href = link.href; };
+
+  /* a reel: a column of digits in a window one digit tall, showing the one at index at. Rolling to a lower index
+     slides the column down, so each new digit drops in from above and the years count backwards. */
+  const reel = (digits, at) => '<span class="rw-win"><span class="rw-reel" style="transform:' + y(at) + '">'
+    + digits.map(d => '<span>' + d + '</span>').join('') + '</span></span>';
+  /* tens: 2 then 1. ones: 6 down through 0 and round to 5. */
+  const TENS = [1, 2], ONES = [5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6];
+
+  /* keyframes for a reel that rolls down one place on each of the given ticks and sits still in between */
+  function frames(start, moves, sched, D) {
+    const k = [{ transform: y(start), offset: 0 }];
+    let at = start;
+    sched.forEach(([t, d], i) => {
+      if (!moves(i)) return;
+      k.push({ transform: y(at), offset: t / D, easing: i === sched.length - 1 ? 'cubic-bezier(.2,.6,.3,1)' : 'cubic-bezier(.35,0,.25,1)' });
+      k.push({ transform: y(--at), offset: (t + d) / D });
+    });
+    k.push({ transform: y(at), offset: 1 });
+    return k;
+  }
+
+  function build(still) {
+    const o = document.createElement('div');
+    o.className = 'rw' + (still ? ' rw-still rw-landed rw-clouds' : '');
+    o.setAttribute('role', 'dialog');
+    o.setAttribute('aria-modal', 'true');
+    o.setAttribute('aria-label', still ? 'Go back to 2015?' : 'Going back to 2015');
+    o.innerHTML = '<div class="rw-sky" aria-hidden="true"></div>'
+      + '<div class="rw-mid" aria-hidden="true"><div class="rw-yrbox">'
+      + '<img class="rw-cloud rw-cl" src="' + CLOUD + '" alt=""><img class="rw-cloud rw-cr" src="' + CLOUD + '" alt="">'
+      + '<span class="rw-yr">' + reel([2], 0) + reel([0], 0) + reel(TENS, 1) + reel(ONES, ONES.length - 1) + '</span><span class="rw-then">2015</span></div>'
+      + (still ? '' : '<p class="rw-cap">' + CAP + '</p>') + '</div>'
+      + '<p class="rw-live" aria-live="polite"></p>'
+      + '<div class="rw-ctl"><button type="button" class="rw-go">' + (still ? 'Go to 2015' : 'Skip the trip') + '</button>'
+      + '<button type="button" class="rw-stay">Stay in 2026</button></div>';
+    o.querySelector('.rw-go').addEventListener('click', go);
+    o.querySelector('.rw-stay').addEventListener('click', close);
+    /* the page behind stays put: no wheel or swipe scrolling under the overlay (pinch zoom still works; taps are
+       not touchmoves, so the buttons still work) */
+    o.addEventListener('wheel', e => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
+    o.addEventListener('touchmove', e => { if (e.touches.length < 2) e.preventDefault(); }, { passive: false });
+    return o;
+  }
+
+  async function trip(r) {
+    const o = ov, t0 = performance.now();
+    const at = ms => sleep(Math.max(0, t0 + ms - performance.now()), r);
+    await at(T.spin);
+    /* the last two digits roll back a year at a time: [start, roll] for each of the 11 rolls, 26 to 15 */
+    const sched = [];
+    let t = 0;
+    T.ticks.forEach(g => { sched.push([t, Math.min(T.roll, g * .75)]); t += g; });
+    sched.push([t, T.last]);
+    const D = t + T.last, [, , tens, ones] = o.querySelectorAll('.rw-reel');
+    ones.style.transform = y(0); tens.style.transform = y(0);
+    ones.animate(frames(ONES.length - 1, () => true, sched, D), { duration: D });
+    tens.animate(frames(1, i => i === 6, sched, D), { duration: D }); /* 20 to 19 */
+    const sky = o.querySelector('.rw-sky'), cut = turn(rgb(o.dataset.paper), rgb(o.dataset.ink));
+    sky.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T.skyFade, delay: T.sky, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    const watch = () => { if (r !== run) return; if (+getComputedStyle(sky).opacity >= cut) o.classList.add('rw-then-on'); else requestAnimationFrame(watch); };
+    requestAnimationFrame(watch);
+    await at(T.spin + T.cap); o.querySelector('.rw-cap').classList.add('rw-off');
+    const land = T.spin + D;
+    await at(land);
+    /* 2015 drops into the old typeface: it falls from a touch bigger, lands with a small squash, and the picture
+       gives under it, while the rolling digits let go and the clouds drift in */
+    o.querySelector('.rw-yr').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' });
+    o.querySelector('.rw-then').animate([
+      { opacity: 0, transform: 'translateY(-.18em) scale(1.12)', easing: 'cubic-bezier(.55,0,.85,.4)' },
+      { opacity: 1, transform: 'translateY(.03em) scale(.97)', offset: .45, easing: 'cubic-bezier(.2,.6,.3,1)' },
+      { opacity: 1, transform: 'translateY(-.01em) scale(1.005)', offset: .75, easing: 'ease-in-out' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: T.thud, fill: 'forwards' });
+    o.querySelector('.rw-mid').animate([
+      { transform: 'none' }, { transform: 'translateY(5px)', offset: .3 }, { transform: 'translateY(-2px)', offset: .65 }, { transform: 'none' },
+    ], { duration: 300, delay: T.thud * .45, easing: 'ease-out' });
+    await at(land + T.thud * .45);
+    o.classList.add('rw-clouds');
+    o.querySelector('.rw-live').textContent = '2015.';
+    await at(land + T.thud * .45 + T.hold);
+    go();
+  }
+
+  function fonts() {
+    /* the old site's typeface, for the year once it lands (Helvetica Neue if it is slow) */
+    if (document.getElementById('rw-font')) return;
+    const l = document.createElement('link');
+    l.id = 'rw-font'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css?family=Source+Sans+Pro:300&display=swap';
+    l.onload = () => { if (document.fonts) document.fonts.load('300 100px "Source Sans Pro"', '2015').catch(() => {}); };
+    document.head.appendChild(l);
+  }
+
+  function onKey(e) {
+    if (!ov) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'Tab') {
+      /* keep focus on the two buttons while the trip is open */
+      const b = [...ov.querySelectorAll('button')], i = b.indexOf(document.activeElement);
+      e.preventDefault();
+      b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
+  }
+
+  function open() {
+    const r = ++run, still = calm.matches;
+    fonts();
+    ov = build(still);
+    document.body.appendChild(ov);
+    held = [...document.body.children].filter(n => n !== ov && !n.inert);
+    held.forEach(n => { n.inert = true; });
+    /* where to come back to, and in which paper and ink (this page's, in the mode you are in) */
+    const probe = document.createElement('i');
+    probe.style.cssText = 'position:absolute;visibility:hidden;background:var(--paper);color:var(--ink)';
+    ov.appendChild(probe);
+    const s = getComputedStyle(probe);
+    store('ay-2015-from', location.href);
+    store('ay-2015-paper', s.backgroundColor + '|' + s.color);
+    ov.dataset.paper = s.backgroundColor; ov.dataset.ink = s.color;
+    probe.remove();
+    void ov.offsetWidth;
+    ov.classList.add('rw-in');
+    /* "Go to 2015" has focus even in the calm version: the dialog's name says where it goes, and nothing moves
+       until you choose */
+    ov.querySelector('.rw-go').focus({ preventScroll: true });
+    document.addEventListener('keydown', onKey, true);
+    const live = ov.querySelector('.rw-live');
+    setTimeout(() => { if (r === run && ov && !still) live.textContent = CAP; }, 150);
+    if (!still) trip(r).catch(err => { if (err !== STOP) go(); });
+  }
+
+  /* Stay in 2026: fade out, give the page back, focus the year again. instant: back from the old site through the
+     browser's Back button, where the page comes back from its cache still showing the trip */
+  function close(instant) {
+    if (!ov) return;
+    run++;
+    const o = ov;
+    ov = null;
+    document.removeEventListener('keydown', onKey, true);
+    held.forEach(n => { n.inert = false; });
+    held = [];
+    if (instant === true) { o.remove(); return; }
+    store('ay-2015-from', null); store('ay-2015-paper', null);
+    o.classList.add('rw-out');
+    setTimeout(() => o.remove(), 220);
+    link.focus({ preventScroll: true });
+  }
+
+  link.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || ov) return;
+    e.preventDefault();
+    open();
+  });
+  /* coming back with the Back button: the page returns from the cache without the overlay */
+  addEventListener('pageshow', e => { if (e.persisted) close(true); });
+})();
+</script>
 <script>
 /* Years at Automattic since Feb 1, 2016, so every "10+" updates itself */
 { const s = new Date(2016, 1, 1), n = new Date(); let y = n.getFullYear() - s.getFullYear(); if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--; document.querySelectorAll('[data-tenure]').forEach(e => { e.textContent = y + '+'; }); }

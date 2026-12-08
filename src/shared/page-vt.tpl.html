@@ -35,6 +35,12 @@
     if (!e.viewTransition) return;
     const to = e.activation && e.activation.entry && e.activation.entry.url;
     if (!to) return;
+    /* the 2015 archive never takes part, so Chrome would abort the transition with an uncaught error: skip it here */
+    if (/^\/archive\//.test(new URL(to).pathname)) {
+      for (const p of ['ready', 'finished', 'updateCallbackDone']) e.viewTransition[p].catch(() => {});
+      e.viewTransition.skipTransition();
+      return;
+    }
     /* the homepage header scrolls away, so after scrolling down its square is off screen and nothing could travel.
        Pin it, just for the transition, to where it sits at the top of the page: it stays put at the top left and
        glides to the next page's square, the same as leaving a page whose nav is fixed */

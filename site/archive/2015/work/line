@@ -319,5 +319,6 @@
 			</div>
 		</footer>
 		<script src="../js/lightbox/lightbox-plus-jquery.min.js"></script>
+		<script src="/archive/2015/js/back-to-2026.js" defer></script>
 	</body>
 </html>
