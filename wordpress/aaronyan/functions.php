@@ -317,6 +317,7 @@ function ay_archive_file( $rel ) {
 }
 
 add_action( 'after_switch_theme', 'flush_rewrite_rules' );
+add_filter( 'feed_links_show_comments_feed', '__return_false' );
 
 /**
  * Make room for the admin bar. WordPress calls this only when it draws the bar (logged in, or through the
@@ -331,6 +332,8 @@ add_action(
 	'after_setup_theme',
 	function () {
 		add_theme_support( 'admin-bar', array( 'callback' => 'ay_admin_bar_bump' ) );
+		// the feed's <link> in <head>, so feed readers find /feed/ from any page; posts only, no comments feed
+		add_theme_support( 'automatic-feed-links' );
 	}
 );
 function ay_admin_bar_bump() {
@@ -696,6 +699,7 @@ function ay_article( $post ) {
 	$content = apply_filters( 'the_content', $post->post_content );
 	$card    = ay_story_card( $post );
 	$likes   = ay_likes();
+	$follow  = ay_tpl( 'follow.html' );
 	$filed   = $filed ? '<p class="filed">' . $filed . '</p>' : '';
 	$more    = $others ? ay_more_writing( $others ) : '';
 	$main    = <<<HTML
@@ -712,6 +716,7 @@ function ay_article( $post ) {
   </div>
   <footer class="art-f col">
     {$likes}
+    {$follow}
     {$card}
     {$filed}
   </footer>

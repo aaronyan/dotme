@@ -1,0 +1,31 @@
+<style>
+/* Subscribe: at the end of a post, after the Like button, and in a story where its template has the FOLLOW marker
+   (the film's last card). A GET form to WordPress.com's subscribe page, so it works with no script; the Elsewhere
+   band's script opens it in the subscribe dialog instead ([data-subscribe]). The static build (writing.py article,
+   build.py story) and the theme (ay_article, from templates/follow.html) use this one file. */
+.follow{margin:0 0 24px;padding:20px 20px 22px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:400 16px/1.45 var(--body,var(--serif))}
+.follow .follow-h{margin:0 0 4px;font:700 20px/1.2 var(--display);letter-spacing:-.01em}
+.follow .follow-d{margin:0 0 14px;color:var(--muted)}
+.follow-row{display:flex;flex-wrap:wrap;gap:10px}
+.follow input,.follow button{min-height:44px;margin:0;border:1.5px solid var(--ink);border-radius:0;font:600 15px/1 var(--display)}
+.follow input{flex:1 1 220px;min-width:0;padding:0 14px;background:var(--paper);color:var(--ink);font-weight:500}
+.follow input::placeholder{color:var(--muted);opacity:1}
+.follow input:focus-visible,.follow button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.follow button{padding:0 20px;background:var(--ink);color:var(--paper);cursor:pointer}
+.follow button:hover{background:var(--paper);color:var(--ink)}
+.follow .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media print{.follow{display:none}}
+</style>
+<form class="follow" action="https://subscribe.wordpress.com/memberships/" method="get" target="_blank" data-subscribe aria-labelledby="follow-h">
+  <p class="follow-h" id="follow-h">Get the next one by email</p>
+  <p class="follow-d">A few emails a year, only when I put something new up. Unsubscribe anytime.</p>
+  <div class="follow-row">
+    <label class="vh" for="follow-email">Email address</label>
+    <input id="follow-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <button type="submit">Subscribe</button>
+  </div>
+  <input type="hidden" name="blog" value="91573746">
+  <input type="hidden" name="plan" value="newsletter">
+  <input type="hidden" name="source" value="jetpack_subscribe">
+  <input type="hidden" name="post_access_level" value="everybody">
+</form>

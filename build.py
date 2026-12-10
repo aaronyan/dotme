@@ -107,6 +107,8 @@ def story(page, key):
     assert n == 1
     # a story that is not live yet still builds, but asks search engines to leave it out
     page = stories.robots(page, key, STORIES)
+    # <!--FOLLOW-->: the subscribe form (src/shared/follow.tpl.html), as at the end of a post
+    page = page.replace("<!--FOLLOW-->", writing.FOLLOW.strip(), 1)
     # <!--LIKES-->: where the WordPress theme puts the Like button (the static site has none)
     if not WP:
         page = re.sub(r"[ \t]*<!--LIKES-->\n?", "", page)
@@ -164,7 +166,8 @@ def wordpress():
              "impact-machine.html": impact_page(),
              "compounding.html": story((SRC / "compounding/index.tpl.html").read_text(), "money"),
              "your-attention-is-everything.html": story((SRC / "movie/index.tpl.html").read_text(), "movie"),
-             "list.html": (SRC / "writing/list.tpl.html").read_text()}
+             "list.html": (SRC / "writing/list.tpl.html").read_text(),
+             "follow.html": writing.FOLLOW}
     # the live stories, for a post's companion story card
     pages["live.json"] = json.dumps(sorted(stories.live(STORIES))) + "\n"
     out.mkdir(parents=True, exist_ok=True)

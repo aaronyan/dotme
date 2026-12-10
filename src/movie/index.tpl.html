@@ -323,6 +323,15 @@ body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo]
 </section>
 
 <style>
+/* after the story, before About the numbers: the subscribe form, as at the end of a post, on the story's field and
+   centred like the cards. It is in the page's flow, not in the last card, so on a short screen it never crowds the
+   picture or the bottom 86px (the last card already carries the Like button on WordPress). */
+.sub-end{background:var(--field);padding:0 max(var(--rail),5vw) clamp(48px,7vw,88px)}
+.sub-end .follow{max-width:34rem;margin:0 auto}
+</style>
+<div class="sub-end"><!--FOLLOW--></div>
+
+<style>
 .notes{background:var(--surface);color:var(--ink);border-top:2px solid var(--ink);padding:clamp(44px,6vw,88px) max(var(--rail),5vw)}
 .notes-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px}
 .notes h2{grid-column:1 / -1;font:800 clamp(32px,2rem + 1.2vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 12px}

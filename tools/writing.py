@@ -30,6 +30,8 @@ from pathlib import Path
 WORDS_PER_MINUTE = 230
 MENU_LIMIT = 3
 AARON = ("<!--aaron-->", "<!--/aaron-->")  # Aaron's own words: exempt from the dash check
+# the subscribe form at the end of a post; the theme reads the same file (templates/follow.html, written by build.py)
+FOLLOW = (Path(__file__).resolve().parent.parent / "src/shared/follow.tpl.html").read_text()
 
 
 # ---------------------------------------------------------------- posts
@@ -323,6 +325,7 @@ def article(tpl, post, posts, list_tpl, nav_html, more_html, live=None):
 {AARON[1]}
   </div>
   <footer class="art-f col">
+    {FOLLOW}
     {story}
     {orig}
     {f'<p class="filed">{filed}</p>' if filed else ""}
