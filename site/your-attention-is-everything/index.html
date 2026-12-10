@@ -645,7 +645,10 @@ body:is([data-scene=all],[data-scene=letgo]) .sa:not(.sa-paper){--sa-f:var(--on-
    numbers. The card stays pinned through the pause, then scrolls away with the field. The step stops short of the end
    of the steps by the space under the card (--under) and by the address bar's height (100lvh - 100svh, nothing on a
    desktop), so the card comes loose exactly as the picture does and keeps that space under it as they leave. */
-.step:last-child{min-height:0;margin-bottom:calc(var(--under) + 100lvh - 100svh)}
+/* flow-root keeps the card's top margin inside the step. Collapsed out of it, WebKit (and Chrome's painting, though
+   not its layout) let the loose card hang up to 64px past the step's end on narrow screens, so the card and picture
+   did not come loose together and the space under the card changed with the screen. */
+.step:last-child{display:flow-root;min-height:0;margin-bottom:calc(var(--under) + 100lvh - 100svh)}
 .step:last-child::after{content:"";display:block;height:20svh}
 .step.tall{min-height:225svh}
 .step.tall.t200{min-height:155svh}
@@ -738,6 +741,9 @@ body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo]
 
 /* ---------- the end: the closing lines, then the sign-off on the field ---------- */
 .card.bare{background:transparent;border-color:transparent;box-shadow:none;color:var(--on-field);text-align:left;overflow:visible}
+/* the sign-off is never capped: data-fit keeps it whole on screen, and a capped box let the sign-off spill past the
+   card on short screens, under the subscribe box that follows it */
+.card.bare{max-height:none}
 .card.bare a{color:var(--on-field)}
 .card.bare :focus-visible{outline-color:var(--on-field)}
 .sign{margin:6px 0 0!important;font:800 clamp(34px,9.4vw,72px)/.98 var(--display);letter-spacing:-.04em;text-wrap:balance}
@@ -899,7 +905,10 @@ body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo]
 /* after the story, before About the numbers: the subscribe form, as at the end of a post, on the story's field and
    centred like the cards. It is in the page's flow, not in the last card, so on a short screen it never crowds the
    picture or the bottom 86px (the last card already carries the Like button on WordPress). */
-.sub-end{background:var(--field);padding:0 max(var(--rail),5vw) clamp(48px,7vw,88px)}
+/* The last step leaves the space under its card (--under, plus the address bar on phones) empty as the card scrolls
+   away; the box moves up into it, to 32px under the card, and that space goes under the box instead. It only moves
+   what comes after the steps, so the card and picture come loose as before. */
+.sub-end{position:relative;z-index:3;background:var(--field);margin-top:calc(32px - var(--under) - (100lvh - 100svh));padding:0 max(var(--rail),5vw) calc(clamp(48px,7vw,88px) + var(--under) - 32px)}
 /* in the story's own look, so it reads as one more card: the card's rounded box, ink edge and hard shadow, a pill
    field, and the Subscribe button as the story's buttons are, with the yellow dot, since here you act */
 .sub-end .follow{max-width:34rem;margin:0 auto;padding:18px 26px 22px;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);font-size:17px}
