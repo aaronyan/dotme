@@ -900,7 +900,16 @@ body:is([data-scene=hero],[data-scene=all],[data-scene=bagel],[data-scene=letgo]
    centred like the cards. It is in the page's flow, not in the last card, so on a short screen it never crowds the
    picture or the bottom 86px (the last card already carries the Like button on WordPress). */
 .sub-end{background:var(--field);padding:0 max(var(--rail),5vw) clamp(48px,7vw,88px)}
-.sub-end .follow{max-width:34rem;margin:0 auto}
+/* in the story's own look, so it reads as one more card: the card's rounded box, ink edge and hard shadow, a pill
+   field, and the Subscribe button as the story's buttons are, with the yellow dot, since here you act */
+.sub-end .follow{max-width:34rem;margin:0 auto;padding:18px 26px 22px;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);font-size:17px}
+.sub-end .follow input,.sub-end .follow button{border-width:2px;border-radius:999px}
+.sub-end .follow input{padding:0 18px;background:var(--paper)}
+.sub-end .follow button{display:inline-flex;align-items:center;gap:10px;padding:0 18px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--shadow)}
+.sub-end .follow button::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--you);outline:1.5px solid var(--on-you)}
+.sub-end .follow button:hover{background:var(--card)}
+.sub-end .follow button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+@media (max-width:899px){.sub-end .follow{padding:16px 18px 20px;font-size:16px;box-shadow:5px 5px 0 var(--shadow)}}
 </style>
 <div class="sub-end"><style>
 /* Subscribe: at the end of a post, after the Like button, and in a story where its template has the FOLLOW marker
