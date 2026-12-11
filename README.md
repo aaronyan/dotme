@@ -21,8 +21,10 @@ A couple more stories are in progress and hidden until they're ready.
 ## How it works
 
 No framework and nothing to install. A few small Python scripts put the pages
-together from `src/` and write plain HTML to `site/`. Vercel serves `site/` and
-nothing else.
+together from `src/` and write plain HTML to `site/`. The live site runs on
+WordPress.com: the same pages become templates in a small theme
+(`wordpress/aaronyan/`), and posts are written in the WordPress editor. Every
+push to master deploys it.
 
 ```
 python3 build.py
@@ -35,7 +37,8 @@ src/     the pages: home, stories, writing, and parts every page shares
 data/    which stories are live, every color, the data behind the charts
 tools/   build helpers
 docs/    guides for working on the site
-site/    the built site (this is what gets deployed)
+site/    the static build, where the checks run
+wordpress/  the WordPress theme that serves aaronyan.me
 ```
 
 ## Common changes

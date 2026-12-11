@@ -1,6 +1,6 @@
 # aaronyan.me on WordPress
 
-A proof of concept: the same site, served by WordPress, so posts can be written and edited in the WordPress editor. It runs on https://aarontheintern.wpcomstaging.com. aaronyan.me is unchanged and still served from `site/`.
+aaronyan.me is a WordPress.com site: the same pages, served by a small theme, so posts can be written and edited in the WordPress editor. Every push to master deploys it (see Deploying the theme).
 
 ## How it works
 

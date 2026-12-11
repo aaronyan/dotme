@@ -2,9 +2,11 @@
 
 The full reference for aaronyan.me: what to deploy, how to edit and rebuild, the shared parts, story status, adding stories and posts. The short version is in `README.md`.
 
-## What to deploy
+## How it is served
 
-Only the `site/` folder. It is plain static HTML (no build step needed to host it), so GitHub Pages, Netlify, Cloudflare Pages, a WordPress.com site's file hosting, or any web server works:
+aaronyan.me is a WordPress.com site. `python3 build.py --wordpress` turns these pages into the templates of a small theme (`wordpress/aaronyan/`), which fills in the posts, and every push to master deploys it (`.github/workflows/deploy.yml`, then `tools/wp_deploy.sh`). `wordpress/README.md` covers the theme, the deploy and the site settings. Posts are written in the WordPress editor now; the copies in `src/writing/posts/` were the one-time import.
+
+`python3 build.py` writes the same pages as plain static HTML to `site/`. The checks run on it, and it is the quickest way to look at a change locally:
 
 ```
 site/index.html                    homepage: intro, story cards, contact
@@ -15,7 +17,7 @@ site/writing/index.html            Writing: the list of regular posts
 site/writing/<slug>/index.html     one page per post
 ```
 
-Deploy only `site/`. Keep `docs/voice.md` (a private analysis of Aaron's internal writing) out of the repo and out of any deploy; it is gitignored.
+Keep `docs/voice.md` (a private analysis of Aaron's internal writing) out of the repo and out of any deploy; it is gitignored.
 
 ## Editing and rebuilding
 
@@ -40,7 +42,7 @@ These live once in `src/shared/` and `build.py` adds them, so a page never carri
 - Every story, in `story()`: the nav, the next arrow and progress rail, the background texture, and the "More stories" band: before the story's own credits `<footer>` if it has one (compounding, impact), else at the end of `<body>` (the film story has no credits).
 - The writing pages get the same More stories band from `tools/writing.py`, under the More writing band. Both bands centre a 1180px box (`margin-inline:auto`), like the writing list's column, with 16px sides on phones.
 
-The Elsewhere band sits right above the site footer on every page: the homepage, the writing list, each post and each story. It is one template with its own CSS, markup and script: the portrait, the "Elsewhere" heading, a rotating multiverse quote with a link to the film story (`{MOVIE}`, filled per page), and a row of four icons (Email, GitHub, LinkedIn, X), the WordPress core social glyphs. Its CSS is sealed: everything is under `#elsewhere` with `ew-` classes, the section resets what it would inherit (`all:initial`) and everything inside starts from browser defaults (`all:revert`), so page rules for `p`, `a`, `h2`, `.wrap` and the like neither reach in nor out. It carries its own 1240px centred box (the homepage's `.wrap`). Its script keeps the room of the tallest of the four quotes at the current width (measured on load, on resize and once fonts load) and sizes the portrait to match (down to the icons' bottom when they sit under the text), so the band never moves as the quotes rotate; it also assembles the email address, once per page. The photo is `{PHOTO}`: `build.py` makes it `{HOME}aaron.jpg`, the one cached `site/aaron.jpg` (copied from `src/home/aaron.jpg`); the artifact build inlines a 320x400 copy as a data: URI. On the homepage, its script adds the blue halftone and tilt to the portrait (it looks for `#elsewhere .ew-me` once the page has loaded and adds `.ht`); everywhere else it is the plain photo with no canvas or button. Never write an Elsewhere band, a `data-verse` or `id="elsewhere"` into a page: the build stops if it finds one.
+The Elsewhere band sits right above the site footer on every page: the homepage, the writing list, each post and each story. It is one template with its own CSS, markup and script: the portrait, the "Let's chat" heading, a rotating multiverse quote with a link to the film story (`{MOVIE}`, filled per page), a Subscribe button and a row of five icons (Email, GitHub, LinkedIn, X, RSS), the WordPress core social glyphs. Its CSS is sealed: everything is under `#elsewhere` with `ew-` classes, the section resets what it would inherit (`all:initial`) and everything inside starts from browser defaults (`all:revert`), so page rules for `p`, `a`, `h2`, `.wrap` and the like neither reach in nor out. It carries its own 1240px centred box (the homepage's `.wrap`). Its script keeps the room of the tallest of the four quotes at the current width (measured on load, on resize and once fonts load) and sizes the portrait to match (down to the icons' bottom when they sit under the text), so the band never moves as the quotes rotate; it also assembles the email address, once per page. The photo is `{PHOTO}`: `build.py` makes it `{HOME}aaron.jpg`, the one cached `site/aaron.jpg` (copied from `src/home/aaron.jpg`); the artifact build inlines a 320x400 copy as a data: URI. On the homepage, its script adds the blue halftone and tilt to the portrait (it looks for `#elsewhere .ew-me` once the page has loaded and adds `.ht`); everywhere else it is the plain photo with no canvas or button. Never write an Elsewhere band, a `data-verse` or `id="elsewhere"` into a page: the build stops if it finds one.
 
 Subscribe is email by Jetpack Subscriptions on WordPress.com: each new post (and each story that is a post) goes to subscribers, who confirm their address and can unsubscribe from the email. There are two ways in, both `[data-subscribe]` links or forms to `subscribe.wordpress.com/memberships/` for blog 91573746, so each works without a script: the Subscribe button in the Elsewhere band (with an RSS icon to `/feed/` after the other icons) and the form at the end of each post and under the film's sign-off (`src/shared/follow.tpl.html`: `writing.py` adds it to posts, `build.py` puts it at a story's `<!--FOLLOW-->`, and the theme's `ay_article` reads it as `templates/follow.html`). On aaronyan.me the band's script opens that page in a dialog instead, as Jetpack's own Subscribe block does; WordPress.com lets only aaronyan.me frame it, so anywhere else it opens in a new tab.
 
@@ -80,6 +82,8 @@ The full guide is `docs/STORY-GUIDE.md`: the idea, structure, palette, texture, 
 ## Adding a post
 
 Writing is for regular, text-first posts. Scroll-driven data stories are Stories (above).
+
+On aaronyan.me, write posts in the WordPress editor (see "Writing a post" in `wordpress/README.md`). The Markdown route below builds the static `site/` only.
 
 1. Add `src/writing/posts/<slug>.md`. Start it with front matter, then the post in Markdown:
 
@@ -130,7 +134,7 @@ Light and dark have their own inking. On white paper the currents are drawn in `
 
 How it is built:
 
-- `python3 tools/islands_art/bake.py src/home/index.tpl.html` reads `source.png` and `coasts.json` (the coastlines and high points) and writes one canvas and a block of JSON (about 28 KB: the currents and cloud arcs as encoded polylines, the bubbles, the coasts, and `cg`, how many arcs belong to each cloud so a cloud moves as one piece) between the `<!--ISLES-->` markers. The script after the intro lays the polylines out at the box's size and strokes them; only the moved part of the canvas is repainted while the cursor bends the lines. The output is the same every time; it needs numpy, scipy, Pillow and scikit-image, and takes about ten seconds. Then copy the template to the assembly (`site/index.tpl.html`) and build as usual. Nothing is traced or fetched when the page loads.
+- `python3 tools/islands_art/bake.py src/home/index.tpl.html` reads `source.png` and `coasts.json` (the coastlines and high points) and writes one canvas and a block of JSON (about 28 KB: the currents and cloud arcs as encoded polylines, the bubbles, the coasts, and `cg`, how many arcs belong to each cloud so a cloud moves as one piece) between the `<!--ISLES-->` markers. The script after the intro lays the polylines out at the box's size and strokes them; only the moved part of the canvas is repainted while the cursor bends the lines. The output is the same every time; it needs numpy, scipy, Pillow and scikit-image, and takes about ten seconds. Then build as usual. Nothing is traced or fetched when the page loads.
 - The bake, step by step (the top of `bake.py` says the same): the drawing's heavy island outlines are found by a flood from a seed inside each island (`SEEDS`), and the real coast is scaled onto each one. Bubbles are the small round patches of paper ringed with ink. The direction of the ink everywhere comes from the structure tensor (the local grain of the lines), and evenly spaced streamlines are grown through it (Jobard and Lefer), so they stop at bubbles, clouds and coasts and spiral in where his lines do. They come in four levels of spacing (`LEVELS`: 40, 28, 20 and 14 drawing pixels). The clouds are hand-placed ovals (`CLOUDS`), each turned into overlapping puffs and drawn as the arcs the puffs in front leave showing. `HONU` and `YOU` say where the honu swims and where you start. Lines are simplified and stored as zigzag varints in half-pixel steps.
 - The page fits the drawing to its box: it always fills the box (cut, never letterboxed), with the island chain in the middle and some sea around it, and a wide band shows more swirls instead of bigger islands. It then shows as many levels as keep the currents at least 8px apart (a little more in a big box, so it stays a few thousand dots: about 3,600 at 1440px, 4,800 in the widest band, 1,000 to 1,900 on phones), puts a dot every 5.6px or so down each line, keeps every dot a few pixels off the coasts, and thins out at the edges.
 - The CSS (`.isles`) and the script that lays out and draws the dots live in the same template, right after the intro. The numbers at the top of the script set the look: dot spacing, the closest two currents may sit, the land stipple, how wide the cursor's path is and how fast it closes.
@@ -153,7 +157,7 @@ Write tenure as `<span data-tenure>10+</span> years`. `src/shared/tenure.tpl.htm
 
 ## Your photo
 
-`src/home/aaron.jpg` (800x1000) is copied next to the homepage by the build. The page redraws it as a halftone of bits and shows the original on hover, focus or tap. To change it, replace the file (same size) and rebuild.
+`src/home/aaron.jpg` (800x1000) is copied next to the homepage by the build. It is the portrait in the Let's chat band, a plain photo that lifts and tilts on hover. To change it, replace the file (same size) and rebuild.
 
 ## Before launching the work story
 
@@ -171,11 +175,11 @@ Write tenure as `<span data-tenure>10+</span> years`. `src/shared/tenure.tpl.htm
 Start with `CLAUDE.md`, `DESIGN-SYSTEM.md` and `docs/themes.md`, then `docs/voice.md` for tone (private: never commit or deploy it). To make a new story, follow `docs/STORY-GUIDE.md`. Keep yellow for "you" only, label anything simulated, cite real data in an "About the numbers" section, and never use em dashes in copy.
 
 ### Images in posts
-Put image files in `src/writing/images/` and reference them in a post as `![alt text](images/name.jpg){width=1400 height=840}`. The build inlines them as data: URIs, so each page stays one self-contained file (the claude.ai artifact viewer blocks images from other hosts). Resize to about 1400px wide first; the originals from the old blog were resized this way.
+Put image files in `src/writing/images/` and reference them in a post as `![alt text](images/name.jpg){width=1400 height=840}`. The build inlines them as data: URIs, so each page stays one self-contained file. Resize to about 1400px wide first; the originals from the old blog were resized this way.
 
 ## The 2015 site
 
-The original site (2015 to 2026, a data scientist portfolio built with Skeleton) is kept as-is in `site/archive/2015/`, so it is served at `/archive/2015/` next to the new site. Its pages are extensionless files (`index`, `about`, `work/summary`, `work/line`); `vercel.json` sends them as HTML. The build never touches `site/archive/`. Its full history is in this repo's git log before the move.
+The original site (2015 to 2026, a data scientist portfolio built with Skeleton) is kept as-is in `site/archive/2015/`, so it is served at `/archive/2015/` next to the new site. Its pages are extensionless files (`index`, `about`, `work/summary`, `work/line`); the theme sends them as HTML (see `wordpress/README.md`). The build never touches `site/archive/`. Its full history is in this repo's git log before the move.
 
 The way in is an easter egg in the site footer: the "2015" in "Made with data and curiosity since 2015." links to `/archive/2015/` (all in `src/shared/site-footer.tpl.html`, so both builds ship it with no build change). A plain click, tap or Enter plays a short trip first: a big 2026 holds 0.7s with "Hold on, we're going back a bit.", then its last two digits roll back like a slot machine, one year at a time from 26 to 15, quickening and then slowing, while the page fades to the old site's sky. 2015 drops into the old site's typeface with a little weight, two of its clouds drift in, it holds 1.3s, and the old homepage opens on that same sky, about 5.7 seconds after the press (measured in headless Chrome). The timings are the `T` object at the top of the script. "Skip the trip" goes now; "Stay in 2026" or Esc closes it and puts focus back on the year. With reduced motion it opens straight on the 2015 sky with "Go to 2015" and never jumps by itself. A middle or modified click, or no JavaScript, is the plain link. The overlay is built only when pressed, so idle pages pay nothing. On the way, sessionStorage keeps the page you left (`ay-2015-from`), its paper and ink (`ay-2015-paper`) and a one-time hello flag (`ay-2015-egg`). For people who read source, the same template leaves an HTML comment and a console line that point at the door.
 

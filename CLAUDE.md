@@ -8,7 +8,7 @@ This is Aaron Yan's personal site: a homepage, three Pudding-style scrollytellin
 - `DESIGN-SYSTEM.md` and `docs/themes.md`: tokens, colours, light and dark.
 
 ## Build
-- `python3 build.py` writes `site/`. Deploy only `site/`.
+- `python3 build.py` writes `site/`, the static build the checks run on. aaronyan.me is a WordPress.com site served by the theme in `wordpress/aaronyan/`, and every push to master deploys it (`.github/workflows/deploy.yml`, see `wordpress/README.md`).
 - The film story is edited in `src/movie/workspace/`. `build.py` builds it and copies it to `src/movie/index.tpl.html` on every run, so never edit that copy.
 - Which stories show, and how: `data/stories.json` (`live`, `soon` or `hidden`). Cards, menus and the More band are generated from it; never hard-code them in a template.
 - Colours: edit `data/themes.json`, then `python3 tools/themes.py`. Never use `light-dark()` in CSS; use the per-mode tokens.

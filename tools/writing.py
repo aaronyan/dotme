@@ -6,7 +6,6 @@ builds the pieces the site needs:
 
     load_posts(folder)              every post, newest first
     urls(posts, depth)              {WRITING} and {W_<slug>} for a page `depth` folders deep
-    art_urls(posts)                 the same keys for the claude.ai artifact build (placeholders)
     home(page, posts, list_tpl)     fills <!--WRITING-LIST--> and <!--WRITING-MENU--> on the homepage
     nav(nav_tpl, posts)             fills <!--WRITING-MENU--> in the shared story nav
     article(tpl, post, posts, ...)  one article page, before links and theme are filled (a companion story card only for a live story)
@@ -83,14 +82,6 @@ def urls(posts, depth):
     return u
 
 
-def art_urls(posts):
-    """Placeholders for the claude.ai artifact build, until each page is published."""
-    u = {"WRITING": "https://claude.ai/artifact/PENDING-writing"}
-    for p in posts:
-        u[p["key"]] = "https://claude.ai/artifact/PENDING-" + p["slug"]
-    return u
-
-
 # ---------------------------------------------------------------- Markdown
 
 def _esc(s):
@@ -126,7 +117,7 @@ def _figure(img_line, caption):
     m = IMG.match(img_line)
     alt, src, w, h = m.group(1), m.group(2), m.group(3) or "1200", m.group(4) or "800"
     if src.startswith("images/") and IMG_DIR:
-        # inline local images so a page is one self-contained file (the artifact viewer blocks other hosts)
+        # inline local images so a page is one self-contained file
         ext = os.path.splitext(src)[1].lower().lstrip(".")
         mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp", "gif": "image/gif"}[ext]
         with open(os.path.join(IMG_DIR, src[len("images/"):]), "rb") as f:
