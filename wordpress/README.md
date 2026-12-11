@@ -13,6 +13,7 @@ The stories, the homepage and the writing page shell are still designed and buil
 - WordPress, Jetpack and plugin stylesheets are dropped on the front end. The templates carry every style they need.
 - The film story ends with the WordPress.com Like button too, in its last card under the sign-off (`<!--LIKES-->` in its template, `ay_story_likes` in `functions.php`). It loads as soon as the page does, so it is ready when the last scene arrives. A story without the marker has none.
 - Posts end with the WordPress.com Like button and count (Jetpack Likes, `ay_likes` in `functions.php`). The button is an iframe drawn by WordPress.com, so the theme can only set its text colours and font, which it takes from the theme tokens and sends again when you flip light or dark. Likes, notifications and the Reader work as on any WordPress.com site.
+- Under each Like button is a row of [Boop](https://boop.space.fast) reaction buttons (`ay_boops` in `functions.php`): 🙌 💡 😂 on posts, 🥯 🪨 🌭 on the film. Boop counts the presses per page under the site key in `AY_BOOPS_STYLE` (public, it is in every page); see them at boop.space.fast/dashboard. The emoji sets are `AY_BOOPS_POST` and `AY_BOOPS_FILM`.
 - Through the Automattic proxy (or logged in), WordPress.com adds the admin bar, a PROXIED badge and Debug Bar. Readers don't get them.
 
 | Page | Served from |

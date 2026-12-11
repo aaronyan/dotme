@@ -571,6 +571,30 @@ function ay_likes() {
 	return $html ? '<div class="likes">' . $html . '</div>' . AY_LIKES_STYLE : '';
 }
 
+// The Boop buttons under the Like button (https://boop.space.fast): posts get these, the film story its own.
+const AY_BOOPS_POST = array( '🙌', '💡', '😂' );
+const AY_BOOPS_FILM = array( '🥯', '🪨', '🌭' );
+
+/**
+ * A row of Boop reaction buttons, one per emoji, counted per page by boop.space.fast under the site key
+ * 4d821746b57a (public: it is in every page). Boop's script draws each button in the .boop span; this only
+ * sets its colours from the theme tokens, and a button you pressed turns yellow, since that one is you.
+ */
+function ay_boops( $emojis ) {
+	$spans = implode( '', array_map( fn( $e ) => '<span class="boop" data-emoji="' . esc_attr( $e ) . '"></span>', $emojis ) );
+	return '<div class="boops">' . $spans . '</div>' . AY_BOOPS_STYLE;
+}
+
+const AY_BOOPS_STYLE = <<<'HTML'
+<script src="https://boop.space.fast/embed.js" data-site="4d821746b57a" defer></script>
+<style id="ay-boops">
+.boops{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font:600 15px/1 var(--display)}
+.boops .boop{--boop-bg:transparent;--boop-border:var(--rule);--boop-accent:var(--ink)}
+.boops .boop--mine .boop__btn{background:var(--you);color:var(--on-you);border-color:var(--on-you)}
+@media print{.boops{display:none}}
+</style>
+HTML;
+
 /**
  * Jetpack loads a Like button only once it is near the screen and the scrolling has stopped. A story's last card
  * waits far down the page until the last scene, so its button would still say Loading... when the last press lands.
@@ -628,6 +652,8 @@ function ay_story_likes( $page ) {
 			. '.card .likes .sd-text-color{color:var(--on-field)}.card .likes .sd-link-color{color:var(--on-field);text-decoration:underline}</style>'
 			. AY_STORY_LIKES_EARLY;
 	}
+	$likes .= ay_boops( AY_BOOPS_FILM )
+		. '<style>.card .boops{margin:12px 0 0}.card .boops .boop{--boop-border:color-mix(in srgb,var(--on-field) 45%,transparent);--boop-accent:var(--on-field)}</style>';
 	return ay_put( $page, '<!--LIKES-->', $likes );
 }
 
@@ -698,7 +724,7 @@ function ay_article( $post ) {
 	$minutes = ay_minutes( $post );
 	$content = apply_filters( 'the_content', $post->post_content );
 	$card    = ay_story_card( $post );
-	$likes   = ay_likes();
+	$likes   = ay_likes() . ay_boops( AY_BOOPS_POST );
 	$follow  = ay_tpl( 'follow.html' );
 	$filed   = $filed ? '<p class="filed">' . $filed . '</p>' : '';
 	$more    = $others ? ay_more_writing( $others ) : '';
