@@ -375,8 +375,8 @@ remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'wp_head', 'wp_site_icon', 99 ); // the templates carry the site's own icons
 
-// Jetpack extras that would land inside a post: sharing buttons, likes, related posts. The Like
-// button comes back at the end of a post, in the footer (ay_likes).
+// Jetpack extras that would land inside a post: sharing buttons, likes, related posts. The theme draws its own
+// Like button at the end of a post (ay_like); Jetpack Likes stay on for the site, since they let a post be liked.
 add_filter( 'sharing_show', '__return_false' );
 add_filter( 'wpl_is_likes_visible', '__return_false' );
 add_filter( 'jetpack_relatedposts_filter_enabled_for_request', '__return_false' );
@@ -553,152 +553,139 @@ function ay_story_card( $post ) {
 	);
 }
 
-/**
- * The WordPress.com Like button and count for the current post, from Jetpack. The button itself is an
- * iframe drawn by WordPress.com: the page can only hand it colours and a font (read from the two empty
- * sd-*-color spans), and style the frame around it.
- */
-function ay_likes() {
-	if ( ! class_exists( 'Jetpack_Likes' ) ) {
-		return '';
-	}
-	// Jetpack checks both filters that keep its extras out of the post body; lift them for this one call
-	remove_filter( 'sharing_show', '__return_false' );
-	remove_filter( 'wpl_is_likes_visible', '__return_false' );
-	$html = Jetpack_Likes::init()->post_likes( '' );
-	add_filter( 'sharing_show', '__return_false' );
-	add_filter( 'wpl_is_likes_visible', '__return_false' );
-	return $html ? '<div class="likes">' . $html . '</div>' . AY_LIKES_STYLE : '';
-}
-
-// The Boop buttons under the Like button (https://boop.space.fast): posts get these, the film story its own.
+// The Boop buttons after the Like button (https://boop.space.fast): posts get these, the film story its own.
 const AY_BOOPS_POST = array( '🙌', '💡', '😂' );
 const AY_BOOPS_FILM = array( '🥯', '🪨', '🌭' );
 
 /**
- * A row of Boop reaction buttons, one per emoji, counted per page by boop.space.fast under the site key
- * 4d821746b57a (public: it is in every page). Boop's script draws each button in the .boop span; this only
- * sets its colours from the theme tokens, and a button you pressed turns yellow, since that one is you.
+ * A row of reaction buttons for the current post: the Like button, then one Boop button per emoji, counted per
+ * page by boop.space.fast under the site key 4d821746b57a (public: it is in every page). Boop's script draws each
+ * button in the .boop span and brings the stylesheet the Like button borrows; this only sets their colours from
+ * the theme tokens, and a button you pressed turns yellow, since that one is you.
  */
 function ay_boops( $emojis ) {
 	$spans = implode( '', array_map( fn( $e ) => '<span class="boop" data-emoji="' . esc_attr( $e ) . '"></span>', $emojis ) );
-	return '<div class="boops">' . $spans . '</div>' . AY_BOOPS_STYLE;
+	return '<div class="boops">' . ay_like() . $spans . '</div>' . AY_BOOPS_STYLE;
 }
 
 const AY_BOOPS_STYLE = <<<'HTML'
 <script src="https://boop.space.fast/embed.js" data-site="4d821746b57a" defer></script>
 <style id="ay-boops">
 .boops{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font:600 15px/1 var(--display)}
-.boops .boop{--boop-bg:transparent;--boop-border:var(--rule);--boop-accent:var(--ink)}
+.boops .boop,.boops .ay-like{--boop-bg:transparent;--boop-border:var(--rule);--boop-accent:var(--ink)}
 .boops .boop--mine .boop__btn{background:var(--you);color:var(--on-you);border-color:var(--on-you)}
 @media print{.boops{display:none}}
 </style>
 HTML;
 
 /**
- * Jetpack loads a Like button only once it is near the screen and the scrolling has stopped. A story's last card
- * waits far down the page until the last scene, so its button would still say Loading... when the last press lands.
- * This loads it as soon as Jetpack's master frame is ready, the way Jetpack's own script does (whose functions are
- * not reachable from the page): a frame after the placeholder, then loadLikeWidget to the master once it loads.
- * Jetpack then finds the widget loaded and leaves it alone.
+ * The WordPress.com app the Like button signs readers in with (developer.wordpress.com/apps/155482, named
+ * aaronyan.me). Its settings list https://aaronyan.me as a JavaScript origin and the theme's
+ * assets/like-callback.html as a redirect URL; the button only works from there.
  */
-const AY_STORY_LIKES_EARLY = <<<'HTML'
+const AY_LIKE_CLIENT = 155482;
+
+/**
+ * The Like button for the current post, first in the Boop row: a real WordPress.com Like, so it shows in the
+ * Reader and in notifications, but drawn as a Boop button. Jetpack's own button is an iframe the theme could only
+ * hand colours to; this one is the page's own, and casts the Like through the WordPress.com REST API with the
+ * reader's account (AY_LIKE_SCRIPT). Jetpack Likes stay switched on for the site: they are what lets a post be liked.
+ */
+function ay_like() {
+	return sprintf(
+		'<span class="ay-like" data-site="%s" data-post="%d" data-client="%d" data-callback="%s"></span>',
+		esc_attr( wp_parse_url( home_url(), PHP_URL_HOST ) ),
+		get_the_ID(),
+		AY_LIKE_CLIENT,
+		esc_url( get_theme_file_uri( 'assets/like-callback.html' ) )
+	) . AY_LIKE_SCRIPT;
+}
+
+/*
+ * The count and whether you liked it come from the post's public list of likers; the page knows you by the user
+ * ID your last Like came back with. A press with no token opens WordPress.com's sign-in in a popup, asking only
+ * for the posts scope (likes are part of it). assets/like-callback.html keeps the token it returns (two weeks),
+ * then tells this page, which sends the Like. A token WordPress.com turns down is dropped, so the next press signs
+ * in again. The button is built once Boop's deferred script has added the stylesheet it borrows (boop__btn and
+ * its squish, boop--mine, boop--nope, boop__pop). The star is WordPress.com's own, from Automattic's Gridicons
+ * (star-outline, then star once you liked it), in the button's text colour, since yellow only ever means you.
+ */
+const AY_LIKE_SCRIPT = <<<'HTML'
+<style id="ay-like">
+.ay-like{display:inline-flex;vertical-align:middle;position:relative}
+.ay-like__s{width:1.15em;height:1.15em;fill:currentColor;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.ay-like__on,.boop--mine .ay-like__off{display:none}
+.boop--mine .ay-like__on{display:inline}
+.ay-like--bump .ay-like__s{transform:scale(1.35) rotate(-8deg)}
+@media (prefers-reduced-motion:reduce){.ay-like__s{transition:none}.ay-like--bump .ay-like__s{transform:none}}
+</style>
 <script>
-(() => {
-  const ws = [...document.querySelectorAll('.card .jetpack-likes-widget-unloaded')];
-  if (!ws.length) return;
-  const say = data => { const m = window.frames['likes-master']; if (m) m.postMessage(JSON.stringify({ type: 'likesMessage', data }), '*'); };
-  let ready = false;
-  const load = () => ws.forEach(w => {
-    const ph = w.querySelector('.post-likes-widget-placeholder');
-    if (!ph || !w.classList.contains('jetpack-likes-widget-unloaded')) return; // Jetpack got there first
-    const f = document.createElement('iframe');
-    f.className = 'post-likes-widget jetpack-likes-widget'; f.name = w.dataset.name; f.src = w.dataset.src; f.title = w.dataset.title;
-    f.height = '55px'; f.width = '100%'; f.frameBorder = '0'; f.scrolling = 'no';
-    ph.after(f); w.classList.replace('jetpack-likes-widget-unloaded', 'jetpack-likes-widget-loading');
-    f.addEventListener('load', () => {
-      say({ event: 'loadLikeWidget', name: f.name, width: f.width });
-      ph.style.display = 'none'; w.classList.replace('jetpack-likes-widget-loading', 'jetpack-likes-widget-loaded');
-    });
-  });
-  addEventListener('message', e => {
-    if (ready || e.origin !== 'https://widgets.wp.com') return;
-    let d = e.data; try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (err) { return; }
-    // after Jetpack's own handler has sent the master the colours
-    if (d && d.data && d.data.event === 'masterReady') { ready = true; setTimeout(load, 0); }
-  });
-  // the master says it is ready once, maybe before this listens: ask again until it answers
-  const ping = () => { if (ready) return; say({ event: 'queryMasterReady' }); setTimeout(ping, 500); };
-  ping();
-})();
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.querySelector('.ay-like');
+  if (!el) return;
+  const { site, post, client, callback } = el.dataset;
+  const api = `https://public-api.wordpress.com/rest/v1.1/sites/${site}/posts/${post}/likes`;
+  const read = () => { try { return JSON.parse(localStorage.getItem('ay-like')) || {}; } catch (e) { return {}; } };
+  const write = s => { try { localStorage.setItem('ay-like', JSON.stringify(s)); } catch (e) {} };
+  el.innerHTML = '<button type="button" class="boop__btn" aria-pressed="false" title="Like with your WordPress.com account"><svg class="ay-like__s" viewBox="0 0 24 24" aria-hidden="true"><path class="ay-like__off" d="M12 6.308l1.176 3.167.347.936.997.041 3.374.139-2.647 2.092-.784.62.27.962.911 3.249-2.814-1.871-.83-.553-.83.552-2.814 1.871.911-3.249.27-.962-.784-.62-2.648-2.092 3.374-.139.997-.041.347-.936L12 6.308M12 2L9.418 8.953 2 9.257l5.822 4.602L5.82 21 12 16.891 18.18 21l-2.002-7.141L22 9.257l-7.418-.305L12 2z"/><path class="ay-like__on" d="M12 2l2.582 6.953L22 9.257l-5.822 4.602L18.18 21 12 16.891 5.82 21l2.002-7.141L2 9.257l7.418-.304z"/></svg><span>Like</span><span class="boop__count"></span></button>';
+  const btn = el.firstChild, num = btn.lastChild;
+  let count = 0, liked = false, busy = false, pressed = false;
+  const draw = () => { num.textContent = count || ''; el.classList.toggle('boop--mine', liked); btn.setAttribute('aria-pressed', String(liked)); };
+  const nope = () => { el.classList.remove('boop--nope'); void el.offsetWidth; el.classList.add('boop--nope'); };
+  const pop = () => {
+    el.classList.add('ay-like--bump'); setTimeout(() => el.classList.remove('ay-like--bump'), 160);
+    const p = document.createElement('span'); p.className = 'boop__pop boop__pop--css'; p.textContent = '+1';
+    el.append(p); setTimeout(() => p.remove(), 750);
+  };
+  fetch(api).then(r => r.json()).then(d => {
+    if (pressed) return; // a press since has the newer numbers
+    const me = read().user;
+    count = d.found || 0; liked = !!me && (d.likes || []).some(l => l.ID === me); draw();
+  }).catch(() => {});
+  const signIn = () => {
+    const state = crypto.randomUUID();
+    write({ ...read(), state });
+    const q = new URLSearchParams({ client_id: client, redirect_uri: callback, response_type: 'token', scope: 'posts', state });
+    if (!open('https://public-api.wordpress.com/oauth2/authorize?' + q, 'ay-like', 'popup,width=600,height=760')) nope();
+  };
+  const press = async () => {
+    const me = read();
+    if (!me.token || me.expires < Date.now()) return signIn();
+    if (busy) return;
+    busy = pressed = true;
+    const was = liked, before = count;
+    liked = !was; count += was ? -1 : 1; draw();
+    if (liked) pop();
+    try {
+      const r = await fetch(api + (was ? '/mine/delete' : '/new'), { method: 'POST', headers: { Authorization: 'Bearer ' + me.token } });
+      if (!r.ok) { write({ user: me.user }); throw r.status; }
+      const d = await r.json();
+      liked = !!d.i_like; count = d.like_count;
+      if (d.liker) write({ ...read(), user: d.liker.ID });
+    } catch (e) { liked = was; count = before; nope(); }
+    busy = false; draw();
+  };
+  btn.addEventListener('click', press);
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'ay-like-signed-in') press(); });
+  draw();
+});
 </script>
 HTML;
 
 /**
- * A story's Like button, at <!--LIKES--> in its template: the film puts it in its last card, under the sign-off,
- * so the last press of the next arrow lands on it, still in the story and before About the numbers. The card
- * sits on the story's coloured field, so the widget's text takes the light on-field colour. A story without the
- * marker has no Like button.
+ * A story's Like and Boop buttons, at <!--LIKES--> in its template: the film puts them in its last card, under the
+ * sign-off, so the last press of the next arrow lands on them, still in the story and before About the numbers. The
+ * card sits on the story's coloured field, so the buttons take its light on-field colour. A story without the marker
+ * has none.
  */
 function ay_story_likes( $page ) {
 	if ( false === strpos( $page, '<!--LIKES-->' ) ) {
 		return $page;
 	}
-	add_filter( 'wpl_is_likes_visible', '__return_true', 99 ); // Jetpack leaves pages out by default
-	$likes = ay_likes();
-	remove_filter( 'wpl_is_likes_visible', '__return_true', 99 );
-	if ( $likes ) {
-		$likes .= '<style>.card.bare:has(.likes){max-height:none}.card .likes{margin:22px 0 0}'
-			. '.card .likes .sd-text-color{color:var(--on-field)}.card .likes .sd-link-color{color:var(--on-field);text-decoration:underline}</style>'
-			. AY_STORY_LIKES_EARLY;
-	}
-	$likes .= ay_boops( AY_BOOPS_FILM )
-		. '<style>.card .boops{margin:12px 0 0}.card .boops .boop{--boop-border:color-mix(in srgb,var(--on-field) 45%,transparent);--boop-accent:var(--on-field)}</style>';
-	return ay_put( $page, '<!--LIKES-->', $likes );
+	$row = ay_boops( AY_BOOPS_FILM )
+		. '<style>.card .boops{margin:22px 0 0}.card .boops .boop,.card .boops .ay-like{--boop-border:color-mix(in srgb,var(--on-field) 45%,transparent);--boop-accent:var(--on-field)}</style>';
+	return ay_put( $page, '<!--LIKES-->', $row );
 }
-
-/*
- * The Like frame in the site's tokens, in place of Jetpack's stylesheet (dropped with the rest). The two
- * sd-*-color spans are what Jetpack reads to colour the button's text, so they carry the tokens too.
- * color-scheme:light on the frame keeps the browser from painting a white box behind it in dark mode.
- * Jetpack sends those colours once, when the frame loads; when the theme flips (the themechange event
- * from theme-head.tpl.html) the script sends the new ones and reloads the frame. The popup's own border
- * marks it, so it drops the focus outline Jetpack's focus() would draw around it.
- */
-const AY_LIKES_STYLE = <<<'HTML'
-<style id="ay-likes">
-.likes{margin:0 0 8px}
-.likes .sd-title,.post-likes-widget-placeholder .button{display:none}
-.likes .sd-text-color{color:var(--muted);font:500 14px/1.4 var(--display)}
-.likes .sd-link-color{color:var(--ink);font:600 14px/1.4 var(--display);text-decoration:none}
-.likes iframe{display:block;border:0;color-scheme:light}
-.jetpack-likes-widget-loaded .likes-widget-placeholder,.jetpack-likes-widget-unloaded iframe,.jetpack-likes-widget-loading iframe{display:none}
-.post-likes-widget-placeholder .loading{display:flex;align-items:center;height:100%;font:500 14px/1 var(--display);color:var(--muted)}
-#likes-other-gravatars{display:none;position:absolute;z-index:40;min-width:220px;max-height:240px;overflow:auto;padding:10px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font:500 13px/1.3 var(--display)}
-#likes-other-gravatars:focus{outline:none}
-#likes-other-gravatars .likes-text{padding-bottom:8px;color:var(--muted)}
-#likes-other-gravatars ul{margin:0;padding:0;list-style:none}
-#likes-other-gravatars li{margin:0 0 4px}
-#likes-other-gravatars a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
-#likes-other-gravatars a:hover span{text-decoration:underline;text-underline-offset:3px}
-#likes-other-gravatars img{border-radius:50%}
-#likes-other-gravatars .wpl-likes-remaining{color:var(--muted)}
-@media print{.likes{display:none}}
-</style>
-<script>
-document.addEventListener('themechange', () => {
-  const master = window.frames['likes-master'], t = document.querySelector('.likes .sd-text-color'), l = document.querySelector('.likes .sd-link-color');
-  if (!master || !t || !l) return;
-  const pick = e => { const s = getComputedStyle(e); return { color: s.color, fontFamily: s.fontFamily, fontSize: s.fontSize, fontWeight: s.fontWeight, fontStyle: s.fontStyle, textDecoration: s.textDecoration, direction: s.direction }; };
-  master.postMessage(JSON.stringify({ type: 'likesMessage', data: { event: 'injectStyles', textStyles: pick(t), linkStyles: pick(l) } }), '*');
-  // a loaded frame keeps its first colours until the master draws it again: ask it to, in place, so the button
-  // never reloads or shows "Loading..." (frames not loaded yet pick up the new colours when they load)
-  document.querySelectorAll('.likes .jetpack-likes-widget-loaded iframe').forEach(f => {
-    master.postMessage(JSON.stringify({ type: 'likesMessage', data: { event: 'loadLikeWidget', name: f.name, width: f.width } }), '*');
-  });
-});
-</script>
-HTML;
 
 function ay_article( $post ) {
 	$cats = array();
@@ -724,7 +711,7 @@ function ay_article( $post ) {
 	$minutes = ay_minutes( $post );
 	$content = apply_filters( 'the_content', $post->post_content );
 	$card    = ay_story_card( $post );
-	$likes   = ay_likes() . ay_boops( AY_BOOPS_POST );
+	$likes   = ay_boops( AY_BOOPS_POST );
 	$follow  = ay_tpl( 'follow.html' );
 	$filed   = $filed ? '<p class="filed">' . $filed . '</p>' : '';
 	$more    = $others ? ay_more_writing( $others ) : '';

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Like | Aaron Yan</title>
+<p id="m" style="font:16px/1.5 system-ui,sans-serif;margin:40px auto;max-width:28em;padding:0 16px"></p>
+<script>
+/* Where WordPress.com sends the reader after the Like button's sign-in (ay_like in functions.php). The token comes
+   in the address's #fragment, which never reaches a server. Keep it where the button reads it, only when the state
+   matches the sign-in the button started, then tell the page, which sends the Like, and close. */
+const p = new URLSearchParams(location.hash.slice(1));
+history.replaceState(null, '', location.pathname); // the token leaves the address bar and the history
+let s = {};
+try { s = JSON.parse(localStorage.getItem('ay-like')) || {}; } catch (e) {}
+const ok = !!p.get('access_token') && !!s.state && p.get('state') === s.state;
+try {
+  localStorage.setItem('ay-like', JSON.stringify(ok
+    ? { user: s.user, token: p.get('access_token'), expires: Date.now() + (Number(p.get('expires_in')) - 60) * 1000 }
+    : { user: s.user, token: s.token, expires: s.expires }));
+} catch (e) {}
+if (window.opener) {
+  if (ok) opener.postMessage('ay-like-signed-in', location.origin);
+  close();
+}
+document.getElementById('m').textContent = ok
+  ? 'You are signed in. Close this window and press Like again.'
+  : 'Nothing was liked. You can close this window.';
+</script>
+</html>
